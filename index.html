@@ -693,6 +693,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   *{transition-duration:.01ms!important}
 }
 #o-unit,#o-total{white-space:nowrap}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--line)}.btn-ghost:hover{box-shadow:0 0 0 1.5px var(--purple-2);color:var(--purple)}
 /* ---- moved from wrapper so the published page keeps it ---- */
 /* plans (Intelligence Hub) */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
@@ -787,7 +788,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
         <div class="ddp ddp-ind"><a href="#industries" data-cat="1">Furniture &amp; Interiors</a><a href="#industries" data-cat="0">Textiles &amp; Apparel</a><a href="#industries" data-cat="2">Hotel &amp; Corporate Supplies</a><a href="#industries" data-cat="3">Beauty &amp; Personal Care</a><a href="#industries" data-cat="4">Food &amp; Beverage</a><a href="#industries" data-cat="5">Home &amp; Kitchen</a><a href="#industries" data-cat="6">Building Materials &amp; Finishes</a><a href="#industries" data-cat="7">Packaging &amp; Printing</a><a href="#industries" data-cat="8">Electrical &amp; Industrial</a></div></div>
       <a class="tl" href="catalogue.html">Ready Catalogue</a>
       <a class="tl hubl" href="hub.html">Intelligence Hub</a>
-      <a class="tl" href="#dashboard">Client Dashboard</a>
+      <a class="tl" href="dashboard.html">Client Dashboard</a>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Company<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp">
           <a href="#" aria-disabled="true" class="soon"><b>Egypt Manufacturing Map</b><small>Page coming soon</small></a>
@@ -935,7 +936,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   <div class="wrap">
     <div class="shead">
       <div><span class="kicker">Your Productory dashboard</span><h2>Every order, every cost, <span class="grad">in one place.</span></h2></div>
-      <p>Each client gets a dashboard that estimates costs, tracks production, shares quality reports and follows every shipment. Try it below with an example account. Prefer chat? Do all of it on WhatsApp too.</p>
+      <div><p>Each client gets a dashboard that estimates costs, tracks production, shares quality reports and follows every shipment. Try it below with an example account. Prefer chat? Do all of it on WhatsApp too.</p><a class="btn btn-ghost" href="dashboard.html" style="margin-top:16px">Open the full demo</a></div>
     </div>
     <div class="app" id="app">
       <div class="appbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.productory.com / <b id="appcrumb">Estimate</b></span><span class="acct"><span class="wa-chip">● WhatsApp connected</span> Example account · Nila Home Co.</span></div>
@@ -1296,7 +1297,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   <div class="wrap foot">
     <div><a class="logo" href="#top" aria-label="Productory home" style="padding:0;margin-bottom:12px"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a><p>Your product partner in Egypt. We design, source and manufacture products under your brand, and ship them worldwide.</p></div>
     <div><h4>Services</h4><a href="#services">Launch Your Own Brand</a><a href="#services">Manufacture Your Product</a><a href="#services">Hotels &amp; Businesses</a><a href="#services">Set Up Your Factory in Egypt</a></div>
-    <div><h4>Explore</h4><a href="#industries">Industries</a><a href="catalogue.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="#dashboard">Client dashboard</a><a href="#features">Try It Yourself</a><a href="#egypt">Why Egypt</a><a href="#how">How it works</a></div>
+    <div><h4>Explore</h4><a href="#industries">Industries</a><a href="catalogue.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="dashboard.html">Client dashboard</a><a href="#features">Try It Yourself</a><a href="#egypt">Why Egypt</a><a href="#how">How it works</a></div>
     <div><h4>Contact</h4><a href="#quote">Talk to Us</a><span style="display:block;padding:3px 0">Cairo, Egypt</span></div>
     <div class="base"><span>© 2026 Productory</span><span>Preview build · photography from Unsplash</span></div>
   </div>
@@ -1605,7 +1606,7 @@ function initShip(){
 const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],V=[9.8,11.2,12.6,14.1,13.4,16.8,17.5,18.9,19.7,23.4,26.9];
 function initIns(){
   const bars=$("#bars"),tip=$("#ctip"),max=30;
-  bars.innerHTML=M.map((m,k)=>`<div class="bc${k===M.length-1?" last":""}" tabindex="0" data-k="${k}" aria-label="${m}: ${PTC.money(V[k]*1000*K)}"><i></i><span>${m}</span></div>`).join("");
+  bars.innerHTML=M.map((m,k)=>`<div class="bc${k===M.length-1?" last":""}" tabindex="0" data-k="${k}" aria-label="${window.PT?PT(m):m}: ${PTC.money(V[k]*1000*K)}"><i></i><span>${m}</span></div>`).join("");
   setTimeout(()=>$$("#bars .bc i").forEach((i,k)=>i.style.height=(V[k]/max*100)+"%"),60);
   const show=el=>{const k=+el.dataset.k,cr=$(".chartcard").getBoundingClientRect(),r=el.querySelector("i").getBoundingClientRect();tip.hidden=false;tip.textContent=`${M[k]} · ${PTC.money(V[k]*1000*K)}`+(k?` · ${V[k]>=V[k-1]?"+":""}${Math.round((V[k]/V[k-1]-1)*100)}%`:"");tip.style.left=(r.left+r.width/2-cr.left)+"px";tip.style.top=(r.top-cr.top-4)+"px"};
   $$("#bars .bc").forEach(el=>{el.addEventListener("mouseenter",()=>show(el));el.addEventListener("focus",()=>show(el));el.addEventListener("mouseleave",()=>tip.hidden=true);el.addEventListener("blur",()=>tip.hidden=true)});

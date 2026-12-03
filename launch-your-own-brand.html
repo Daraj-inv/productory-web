@@ -194,7 +194,7 @@ html[dir=rtl] .kpi b{text-align:right;direction:rtl}
 html[lang=ar] .hero h1{font-size:clamp(40px,4.6vw,66px)}
 .kpi.main{background:linear-gradient(135deg,#F1ECFF,#E7F1FF);border-color:transparent}
 .kpi.main b{font-size:26px;color:var(--purple)}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
 .tl li{position:relative;padding-top:26px}
 .tl li::before{content:"";position:absolute;top:6px;inset-inline:0;height:4px;border-radius:4px;background:var(--lilac)}
 .tl li::after{content:"";position:absolute;top:0;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--purple);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--purple)}
@@ -205,7 +205,7 @@ html[lang=ar] .hero h1{font-size:clamp(40px,4.6vw,66px)}
 .out .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto}
 .out .row p{font-size:13px;color:var(--muted);max-width:34em}
 @media (max-width:900px){.est{grid-template-columns:1fr}}
-@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:span 2}.kpis .kpi{grid-column:1/-1}.tl{grid-template-columns:1fr 1fr;row-gap:18px}}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:span 2}.kpis .kpi{grid-column:1/-1}ol.tl{grid-template-columns:1fr 1fr;row-gap:18px}}
 
 /* 5 TRUST */
 .trust{background:linear-gradient(180deg,var(--white),#F3F0FF)}
@@ -294,7 +294,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
         <div class="ddp ddp-ind"><a href="index.html#industries">Furniture &amp; Interiors</a><a href="index.html#industries">Textiles &amp; Apparel</a><a href="index.html#industries">Hotel &amp; Corporate Supplies</a><a href="index.html#industries">Beauty &amp; Personal Care</a><a href="index.html#industries">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="index.html#industries">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a></div></div>
       <a class="tl" href="catalogue.html">Ready Catalogue</a>
       <a class="tl" href="hub.html">Intelligence Hub</a>
-      <a class="tl" href="index.html#dashboard">Client Dashboard</a>
+      <a class="tl" href="dashboard.html">Client Dashboard</a>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Company<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp">
           <a href="#" aria-disabled="true" class="soon"><b>Egypt Manufacturing Map</b><small>Page coming soon</small></a>
