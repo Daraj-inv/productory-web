@@ -3,7 +3,7 @@
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
 .plan{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
 .plan.hi{border-color:#CDBFFF;box-shadow:0 20px 40px -30px rgba(90,43,232,.6)}
-.plan .pl-n{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:.04em}
+.plan .pl-n{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--purple);}
 .plan .pl-n em{font-style:normal;text-transform:none;letter-spacing:0;font-size:11.5px;background:#FFF3DC;color:#9A6200;border-radius:999px;padding:.15em .6em}
 .plan b{display:block;font-size:22px;font-weight:800;margin-top:8px}
 .plan p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
@@ -37,6 +37,43 @@
 .indm-foot{margin-top:16px;display:flex;justify-content:flex-end}
 @media (max-width:560px){.indm-grid{grid-template-columns:1fr}}
 @media (max-width:440px){#navquote{padding:.65em .9em;font-size:12.5px;white-space:nowrap}.nav .logo small{display:none}}
+
+/* dropdown menu */
+.links{align-items:center}
+.links .tl{text-decoration:none;color:var(--muted);font-weight:600}
+.dd{position:relative}
+.ddb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14.5px;padding:8px 0}
+.ddb:hover,.dd.open .ddb{color:var(--ink)}
+.ddb:focus-visible,.links a:focus-visible,.menub:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px;border-radius:6px}
+.ddb .chev{transition:transform .2s cubic-bezier(.2,0,0,1)}
+.dd.open .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 10px);inset-inline-start:-16px;min-width:300px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 30px 60px -30px rgba(20,18,56,.45);display:none;z-index:40}
+.dd.open .ddp{display:grid;animation:ddIn .2s cubic-bezier(.2,0,0,1)}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ddp a{display:block;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:12px}
+.ddp a:hover{background:var(--mist)}
+.ddp a b{display:block;font-size:14.5px;font-weight:700}
+.ddp a small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.ddp a.soon{cursor:default}.ddp a.soon b{color:var(--muted)}
+.ddp-ind{grid-template-columns:1fr 1fr;min-width:440px}
+.ddp-ind a{font-size:14.5px;font-weight:700}
+.menub{order:5;display:none;border:1px solid var(--line);background:var(--white);width:42px;height:42px;border-radius:12px;cursor:pointer;place-items:center;color:var(--ink)}
+@media (max-width:1220px){
+ .menub{display:grid}
+ .links{display:none!important}
+ .links.open{display:flex!important;position:fixed;inset:74px 0 auto 0;max-height:calc(100vh - 74px);overflow:auto;flex-direction:column;align-items:stretch;gap:0!important;background:var(--white);padding:8px 16px 20px;border-top:1px solid var(--line);box-shadow:0 30px 50px -30px rgba(20,18,56,.4)}
+ .links.open .ddb,.links.open .tl{display:flex;justify-content:space-between;width:100%;padding:14px 4px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);box-sizing:border-box}
+ .links.open .ddp{position:static;box-shadow:none;border:0;min-width:0;padding:4px 0 8px;animation:none}
+ .links.open .ddp-ind{grid-template-columns:1fr}
+}
+/* industries grid (static, no marquee) */
+.ind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ind-grid .tile{width:auto;aspect-ratio:16/10}
+@media (max-width:900px){.ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ind-grid{grid-template-columns:1fr}.ind-grid .tile{aspect-ratio:16/9}}
+.how-steps .bar{display:none}
+.m-cta{display:none!important}
+@media (max-width:560px){#navquote{display:none}.links.open .m-cta{display:flex!important;margin-top:16px;color:#fff}}
 </style></head><body>
 <title>Productory</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -141,7 +178,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rg
 .live i{width:7px;height:7px;border-radius:50%;background:#3BE39A;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
 .answer{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:18px 20px 18px}
-.answer .q{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.answer .q{font-size:12.5px;font-weight:700;color:var(--muted);}
 .answer h3{font-size:clamp(22px,2vw,28px);font-weight:800;margin-top:4px;overflow-wrap:anywhere}
 .svc{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--lilac);color:var(--purple);border-radius:999px;padding:.35em .85em;font-size:13px;font-weight:700}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -184,7 +221,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rg
 /* ---------- INDUSTRIES ---------- */
 .ind{padding-block:clamp(72px,9vw,120px);background:linear-gradient(180deg,var(--white),var(--mist))}
 .ind-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:44px}
-.kicker{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+.kicker{font-size:14.5px;font-weight:700;color:var(--purple)}
 .ind h2{font-size:clamp(36px,4.8vw,68px);font-weight:800;margin-top:14px}
 .ind h2 .grad{background:linear-gradient(100deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ind-head p{color:var(--muted);font-size:17px}
@@ -261,7 +298,7 @@ section.s{padding-block:clamp(72px,9vw,120px)}
 .jcopy{position:relative;min-height:420px}
 .jc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .8s var(--ease);pointer-events:none}
 .jc.on{opacity:1;transform:none;pointer-events:auto}
-.jc .num{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--purple);letter-spacing:.08em;text-transform:uppercase}
+.jc .num{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--purple);}
 .jc .num b{width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:15px;letter-spacing:0}
 .jc h2{font-size:clamp(34px,4.2vw,60px);font-weight:800}
 .jc p{color:var(--muted);font-size:clamp(16px,1.25vw,18px);max-width:31em}
@@ -271,7 +308,7 @@ section.s{padding-block:clamp(72px,9vw,120px)}
 .js img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.08));transition:transform .3s linear}
 .js figcaption{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.92);border-radius:999px;padding:.4em .9em;font-size:12.5px;font-weight:700}
 .order{position:absolute;z-index:5;right:16px;bottom:16px;width:min(380px,calc(100% - 32px));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:16px 18px 14px;box-shadow:0 24px 60px -24px rgba(20,18,56,.4)}
-.order .top{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.order .top{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;color:var(--muted);}
 .order .pn{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:6px;line-height:1.2;overflow-wrap:anywhere}
 .order .st{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:14px}
 .order .st i{width:9px;height:9px;border-radius:50%;background:#1FB673;box-shadow:0 0 0 4px rgba(31,182,115,.16);flex:none}
@@ -355,7 +392,7 @@ section.s{padding-block:clamp(72px,9vw,120px)}
 
 footer{padding-block:48px 56px;border-top:1px solid var(--line);margin-top:clamp(72px,9vw,120px)}
 .foot{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:28px;font-size:14px;color:var(--muted)}
-.foot h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.foot h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--ink);}
 .foot a{display:block;text-decoration:none;padding:3px 0}
 .foot a:hover{color:var(--purple)}
 .foot .base{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;font-size:13px}
@@ -393,7 +430,7 @@ footer{padding-block:48px 56px;border-top:1px solid var(--line);margin-top:clamp
 .pane{display:none;padding:24px;min-width:0;animation:paneIn .45s var(--ease)}
 .pane.on{display:block}
 @keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.k{display:block;font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.k{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px}
 /* estimate */
 .estgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
 .ctl{display:flex;flex-direction:column;gap:22px;background:var(--mist);border-radius:20px;padding:20px}
@@ -614,7 +651,7 @@ em.up,.up{color:#16784A!important}
 .pass-card{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--white);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(20,18,56,.5)}
 .pass-card>img{width:100%;height:100%;object-fit:cover;min-height:300px}
 .pass-body{padding:20px 20px 20px;display:flex;flex-direction:column;gap:8px}
-.pass-body small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--purple)}
+.pass-body small{font-size:12px;font-weight:800;color:var(--purple)}
 .pass-body b{font-size:18px;font-weight:800;padding-right:84px}
 .pass-body dl{margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pass-body dt{font-size:12px;color:var(--muted);font-weight:700}
@@ -735,12 +772,28 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
-    <nav class="links" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#industries">Industries</a>
-      <a href="catalogue.html">Ready Catalogue</a>
-      <a class="hubl" href="hub.html">Intelligence Hub</a>
-      <a href="#dashboard">Client dashboard</a>
+    <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <nav class="links" id="mainnav" aria-label="Main">
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Services<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp">
+          <a href="#svc-1"><b>Launch Your Own Brand</b><small>For entrepreneurs, online sellers and retailers</small></a>
+          <a href="#svc-2"><b>Manufacture Your Product</b><small>Your design, we make it</small></a>
+          <a href="#svc-3"><b>Branded Supplies for Hotels &amp; Businesses</b><small>For hotels, resorts, offices and clinics</small></a>
+          <a href="#svc-4"><b>Set Up Your Factory in Egypt</b><small>For foreign manufacturers, for example from China, Turkey or India</small></a>
+        </div></div>
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp ddp-ind"><a href="#industries" data-cat="1">Furniture &amp; Interiors</a><a href="#industries" data-cat="0">Textiles &amp; Apparel</a><a href="#industries" data-cat="2">Hotel &amp; Corporate Supplies</a><a href="#industries" data-cat="3">Beauty &amp; Personal Care</a><a href="#industries" data-cat="4">Food &amp; Beverage</a><a href="#industries" data-cat="5">Home &amp; Kitchen</a><a href="#industries" data-cat="6">Building Materials &amp; Finishes</a><a href="#industries" data-cat="7">Packaging &amp; Printing</a><a href="#industries" data-cat="8">Electrical &amp; Industrial</a></div></div>
+      <a class="tl" href="catalogue.html">Ready Catalogue</a>
+      <a class="tl hubl" href="hub.html">Intelligence Hub</a>
+      <a class="tl" href="#dashboard">Client Dashboard</a>
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Company<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp">
+          <a href="#" aria-disabled="true" class="soon"><b>Egypt Manufacturing Map</b><small>Page coming soon</small></a>
+          <a href="#egypt"><b>Why Egypt</b></a>
+          <a href="#how"><b>How it works</b></a>
+          <a href="#quote"><b>Contact</b></a>
+        </div></div>
+      <a class="btn btn-primary m-cta" href="#quote">Start Your Project</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
     <a class="btn btn-primary" href="#quote" id="navquote">Start Your Project</a>
@@ -762,7 +815,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <label for="q">What do you want to make?</label>
           <input id="q" type="text" maxlength="60" placeholder="What do you want to make?" enterkeyhint="search">
-          <button class="btn btn-primary" type="submit">Show me <span>how</span> →</button>
+          <button class="btn btn-primary" type="submit">Show me <span>how</span></button>
         </div>
         <div class="try" id="try"><span>Try:</span></div>
       </form>
@@ -786,7 +839,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
             <div><small>Sample in</small><b id="sample">2–3 weeks</b></div>
             <div><small>Made in</small><b id="where">Egypt</b></div>
           </div>
-          <div class="row"><span class="note">Indicative. Your quote confirms the details.</span><a class="btn btn-primary" href="#quote" id="cta" data-quote>Start Your Project →</a></div>
+          <div class="row"><span class="note">Indicative. Your quote confirms the details.</span><a class="btn btn-primary" href="#quote" id="cta" data-quote>Start Your Project</a></div>
         </div>
       </div>
     </div>
@@ -801,10 +854,10 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
       <p>Choose the one that sounds like you. Each comes with one account manager from the first message to delivery.</p>
     </div>
     <div class="services">
-      <a class="svcard" href="#quote" data-svc="Launch Your Own Brand"><div class="im"><img src="img/b-pink.jpg" alt="Skincare range with blank pink packaging" loading="lazy"></div><div class="bd"><span class="who">For entrepreneurs, online sellers and retailers</span><h3>Launch Your Own Brand</h3><ul><li>Choose ready products from our catalog</li><li>We design your label and packaging</li><li>Start with a small first order</li></ul><span class="go">Start my brand →</span></div></a>
-      <a class="svcard" href="#quote" data-svc="Manufacture Your Product"><div class="im"><img src="img/cncshop.jpg" alt="Bright CNC machining workshop" loading="lazy"></div><div class="bd"><span class="who">Your design, we make it</span><h3>Manufacture Your Product</h3><ul><li>Send a design, sample or technical file</li><li>We find the factory and negotiate the price</li><li>We manage production and quality</li></ul><span class="go">Send my design →</span></div></a>
-      <a class="svcard" href="#quote" data-svc="Branded Supplies for Hotels &amp; Businesses"><div class="im"><img src="img/s-hotel.jpg" alt="Rolled white hotel towels" loading="lazy"></div><div class="bd"><span class="who">For hotels, resorts, offices and clinics</span><h3>Branded Supplies for Hotels &amp; Businesses</h3><ul><li>Amenities, towels, uniforms, cleaning products</li><li>Your logo on every item</li><li>Scheduled restocks, one supplier</li></ul><span class="go">Plan my supplies →</span></div></a>
-      <a class="svcard" href="#quote" data-svc="Set Up Your Factory in Egypt"><div class="im"><img src="img/j-factory.jpg" alt="A modern factory floor" loading="lazy"></div><div class="bd"><span class="who">For foreign manufacturers, for example from China, Turkey or India</span><h3>Set Up Your Factory in Egypt</h3><ul><li>Produce in Egypt to serve Africa, the Gulf and Europe</li><li>Location, SCZone incentives and licences</li><li>Local partners and starting production</li></ul><span class="go">Plan my factory →</span></div></a>
+      <a class="svcard" id="svc-1" href="#quote" data-svc="Launch Your Own Brand"><div class="im"><img src="img/b-pink.jpg" alt="Skincare range with blank pink packaging" loading="lazy"></div><div class="bd"><span class="who">For entrepreneurs, online sellers and retailers</span><h3>Launch Your Own Brand</h3><ul><li>Choose ready products from our catalog</li><li>We design your label and packaging</li><li>Start with a small first order</li></ul><span class="go">Start my brand</span></div></a>
+      <a class="svcard" id="svc-2" href="#quote" data-svc="Manufacture Your Product"><div class="im"><img src="img/cncshop.jpg" alt="Bright CNC machining workshop" loading="lazy"></div><div class="bd"><span class="who">Your design, we make it</span><h3>Manufacture Your Product</h3><ul><li>Send a design, sample or technical file</li><li>We find the factory and negotiate the price</li><li>We manage production and quality</li></ul><span class="go">Send my design</span></div></a>
+      <a class="svcard" id="svc-3" href="#quote" data-svc="Branded Supplies for Hotels &amp; Businesses"><div class="im"><img src="img/s-hotel.jpg" alt="Rolled white hotel towels" loading="lazy"></div><div class="bd"><span class="who">For hotels, resorts, offices and clinics</span><h3>Branded Supplies for Hotels &amp; Businesses</h3><ul><li>Amenities, towels, uniforms, cleaning products</li><li>Your logo on every item</li><li>Scheduled restocks, one supplier</li></ul><span class="go">Plan my supplies</span></div></a>
+      <a class="svcard" id="svc-4" href="#quote" data-svc="Set Up Your Factory in Egypt"><div class="im"><img src="img/j-factory.jpg" alt="A modern factory floor" loading="lazy"></div><div class="bd"><span class="who">For foreign manufacturers, for example from China, Turkey or India</span><h3>Set Up Your Factory in Egypt</h3><ul><li>Produce in Egypt to serve Africa, the Gulf and Europe</li><li>Location, SCZone incentives and licences</li><li>Local partners and starting production</li></ul><span class="go">Plan my factory</span></div></a>
     </div>
   </div>
 </section>
@@ -815,10 +868,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     <div><span class="kicker">Industries</span><h2>Whatever you sell, <span class="grad">we can make it.</span></h2></div>
     <p>9 industries. Pick one to see custom manufacturing and ready products.</p>
   </div>
-  <div class="rows">
-    <div class="row-m" style="--dur:70s"><div class="track" id="r1"></div></div>
-    <div class="row-m rev" style="--dur:80s"><div class="track" id="r2"></div></div>
-  </div>
+  <div class="wrap"><div class="ind-grid" id="indgrid"></div></div>
   <div class="wrap ind-foot">
     <p>Don't see your product? <b>Every list has an "Other" option.</b> If it can be manufactured, we can make it.</p>
   </div>
@@ -828,12 +878,12 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     <div class="indm-pane on" data-t="custom">
       <p>Your design or idea, made to your specification. Pick a product type to start your request.</p>
       <div class="indm-chips" id="indm-subs"></div>
-      <div class="indm-foot"><a class="btn btn-primary" href="#quote" id="indm-q">Request custom manufacturing →</a></div>
+      <div class="indm-foot"><a class="btn btn-primary" href="#quote" id="indm-q">Request custom manufacturing</a></div>
     </div>
     <div class="indm-pane" data-t="ready">
       <p>Ready products you can launch under your brand, each with its own request form.</p>
       <div class="indm-grid" id="indm-ready"></div>
-      <div class="indm-foot"><a class="btn btn-primary" href="catalogue.html" id="indm-cat">Open in Ready Catalogue →</a></div>
+      <div class="indm-foot"><a class="btn btn-primary" href="catalogue.html" id="indm-cat">Open in Ready Catalogue</a></div>
     </div>
   </dialog>
 </section>
@@ -851,21 +901,21 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
         <li><b>Open tenders</b> we can bid on for you</li>
         <li><b>Ask in Arabic or English</b> and get an answer in seconds</li>
       </ul>
-      <a class="btn btn-primary" href="hub.html">Open Intelligence Hub →</a>
+      <a class="btn btn-primary" href="hub.html">Open Intelligence Hub</a>
     </div>
     <a class="hubt-card" href="hub.html" aria-label="Open Intelligence Hub">
-      <div class="hc-top"><span class="hc-q">🔎 Upholstered chairs &amp; hotel seating</span><span class="hc-ai">✦ AI</span></div>
+      <div class="hc-top"><span class="hc-q">Upholstered chairs &amp; hotel seating</span><span class="hc-ai">AI</span></div>
       <div class="hc-row">
         <div class="hc-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="g0"/><circle cx="60" cy="60" r="50" class="g1" id="hcg"/></svg><div><b id="hcs">0</b><small>out of 100</small></div></div>
-        <div class="hc-meta"><small>Best entry market</small><b>🇸🇦 Saudi Arabia</b><span>Growth <em class="up">High</em></span><span>Duty from Egypt <em class="up">0% · GAFTA</em></span><span>Shipping <em>4–6 days</em></span></div>
+        <div class="hc-meta"><small>Best entry market</small><b>Saudi Arabia</b><span>Growth <em class="up">High</em></span><span>Duty from Egypt <em class="up">0% · GAFTA</em></span><span>Shipping <em>4–6 days</em></span></div>
       </div>
       <div class="hc-table">
-        <div><span>🇸🇦 Saudi Arabia</span><b>$2.9B</b><em class="up">▲ 18%</em><i>0%</i></div>
-        <div><span>🇦🇪 UAE</span><b>$2.1B</b><em class="up">▲ 12%</em><i>0%</i></div>
-        <div><span>🇰🇪 Kenya</span><b>$0.31B</b><em class="up">▲ 22%</em><i>0%</i></div>
+        <div><span>Saudi Arabia</span><b>$2.9B</b><em class="up">▲ 18%</em><i>0%</i></div>
+        <div><span>UAE</span><b>$2.1B</b><em class="up">▲ 12%</em><i>0%</i></div>
+        <div><span>Kenya</span><b>$0.31B</b><em class="up">▲ 22%</em><i>0%</i></div>
       </div>
       <div class="hc-ai-box"><b>AI summary</b> Saudi imports of upholstered seating grew 18% a year. Egypt ships duty-free in under a week, about 28 days faster than China.</div>
-      <span class="hc-go">Explore the full hub →</span>
+      <span class="hc-go">Explore the full hub</span>
     </a>
   </div>
 <div class="wrap">
@@ -935,7 +985,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
                 <div class="tlbar" id="o-tl"></div>
                 <div class="tlleg" id="o-tll"></div>
               </div>
-              <div class="estcta"><span>Illustrative estimate. Your quote confirms the real price.</span><a class="btn btn-primary" href="#quote" id="e-go">Talk to Us →</a></div>
+              <div class="estcta"><span>Illustrative estimate. Your quote confirms the real price.</span><a class="btn btn-primary" href="#quote" id="e-go">Talk to Us</a></div>
             </div>
           </div>
         </div>
@@ -1018,21 +1068,6 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   </div>
 </section>
 
-<!-- ================= MAP ================= -->
-<section class="s mapsec" id="map">
-  <div class="wrap">
-    <div class="shead">
-      <div><span class="kicker">Egypt Manufacturing Map</span><h2>Partner capacity <span class="grad">across Egypt.</span></h2></div>
-      <p>Capacity by industry and region, in totals</p>
-    </div>
-    <div class="map-card">
-      <div class="seg" id="mp-ind"><button type="button" data-k="all" aria-pressed="true">All industries</button><button type="button" data-k="fur" aria-pressed="false">Furniture</button><button type="button" data-k="tex" aria-pressed="false">Textiles</button><button type="button" data-k="food" aria-pressed="false">Food</button><button type="button" data-k="chem" aria-pressed="false">Beauty &amp; chemicals</button></div>
-      <div class="mp-rows" id="mp-rows"></div>
-      <p class="fp-note">We never publish factory names. You deal with one company: us. Illustrative totals.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ================= SIGNATURE FEATURES ================= -->
 <section class="s sig" id="features">
   <div class="wrap">
@@ -1042,12 +1077,12 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     </div>
     <div class="sig-grid">
       <div class="sig-list" role="tablist" aria-label="Signature features" id="sigtabs">
-        <button role="tab" aria-selected="true" data-f="0"><i>⚡</i><span><b>Idea-to-Shelf in 60 seconds</b><small>Brief, match, estimate and mockup in one minute</small></span></button>
-        <button role="tab" aria-selected="false" data-f="1"><i>▦</i><span><b>Digital Product Passport</b><small>A QR code on every product tells its story</small></span></button>
-        <button role="tab" aria-selected="false" data-f="2"><i>⚖</i><span><b>Landed Cost Simulator</b><small>Egypt vs China vs Turkey, door to door</small></span></button>
-        <button role="tab" aria-selected="false" data-f="3"><i>🔒</i><span><b>Price Lock contract</b><small>Fixed price and quantity for the whole term</small></span></button>
-        <button role="tab" aria-selected="false" data-f="5"><i>⛨</i><span><b>Milestone payments</b><small>Escrow-style: money moves when work is done</small></span></button>
-        <button role="tab" aria-selected="false" data-f="6"><i>🎁</i><span><b>Brand-in-a-Box</b><small>Ready products, your brand, live in 30 days</small></span></button>
+        <button role="tab" aria-selected="true" data-f="0"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></i><span><b>Idea-to-Shelf in 60 seconds</b><small>Brief, match, estimate and mockup in one minute</small></span></button>
+        <button role="tab" aria-selected="false" data-f="1"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20h.01M17 17h3v3"/></svg></i><span><b>Digital Product Passport</b><small>A QR code on every product tells its story</small></span></button>
+        <button role="tab" aria-selected="false" data-f="2"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7h6zM18 7l-3 7h6z"/></svg></i><span><b>Landed Cost Simulator</b><small>Egypt vs China vs Turkey, door to door</small></span></button>
+        <button role="tab" aria-selected="false" data-f="3"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></i><span><b>Price Lock contract</b><small>Fixed price and quantity for the whole term</small></span></button>
+        <button role="tab" aria-selected="false" data-f="5"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Milestone payments</b><small>Escrow-style: money moves when work is done</small></span></button>
+        <button role="tab" aria-selected="false" data-f="6"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></i><span><b>Brand-in-a-Box</b><small>Ready products, your brand, live in 30 days</small></span></button>
       </div>
       <div class="sig-stage">
         <!-- 0 idea to shelf -->
@@ -1060,7 +1095,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
             <li><b>4 · Your mockup</b><span>Your name on the real pouch, ready to approve</span></li>
           </ol>
           <div class="i2s-photo"><img src="img/coffeebag.jpg" alt="Coffee pouch" loading="lazy"><span class="i2s-brand" id="i2s-brand">NILA</span></div>
-          <div class="fp-foot"><button type="button" class="btn btn-primary" id="i2s-run">Run the demo</button><a href="#top" class="fp-link">Try with your product ↑</a></div>
+          <div class="fp-foot"><button type="button" class="btn btn-primary" id="i2s-run">Run the demo</button><a href="#top" class="fp-link">Try with your product</a></div>
         </div>
         <!-- 1 passport -->
         <div class="fp" data-f="1">
@@ -1087,7 +1122,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
           <label class="k" for="lc-q">Quantity: <b id="lc-qv">2,000</b> chairs</label>
           <input type="range" id="lc-q" min="200" max="10000" step="100" value="2000">
           <div class="lc-bars" id="lc-bars"></div>
-          <a href="hub.html#sim" class="fp-link">Open the full simulator in Intelligence Hub →</a>
+          <a href="hub.html#sim" class="fp-link">Open the full simulator in Intelligence Hub</a>
         </div>
         <!-- 3 price lock -->
         <div class="fp" data-f="3">
@@ -1118,7 +1153,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
               <div class="fp-head"><b>Launch a skincare brand in 30 days</b></div>
               <div class="cal" id="cal"></div>
               <ul class="bib-l"><li>Ready, tested formulas</li><li>Label and box designed for you</li><li>Small first order, from 500 units</li></ul>
-              <a href="#brand" class="fp-link">See your name on it →</a>
+              <a href="#brand" class="fp-link">See your name on it</a>
             </div>
           </div>
         </div>
@@ -1154,7 +1189,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
           </div></div>
         <label class="upload" for="logo"><input id="logo" type="file" accept="image/*"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="logotxt">Upload your logo (PNG or JPG)</span><button type="button" class="clear" id="logoclr" hidden>Remove</button></label>
         <p class="small">Your logo stays in your browser. Nothing is uploaded to us.</p>
-        <a class="btn btn-primary" href="#quote" data-quote>Make these with my brand →</a>
+        <a class="btn btn-primary" href="#quote" data-quote>Make these with my brand</a>
       </div>
       <div class="mocks st-modern" id="mocks">
         <figure class="mock"><div class="ratio"><img class="base" src="img/j-product.jpg" alt="Amber glass serum bottle with your label"><div class="lbl" style="left:50%;top:63.5%;width:15%;height:20%;font-size:4.2cqw" data-sub="Face serum"></div></div><figcaption>Beauty · serum bottle</figcaption></figure>
@@ -1246,7 +1281,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
         <div><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name" placeholder="Mohamed Ali"></div>
         <div><label for="f-contact">Email or WhatsApp</label><input id="f-contact" type="text" autocomplete="email" placeholder="+20 100 000 0000"></div>
         <div class="full"><label for="f-msg">Anything else? (optional)</label><textarea id="f-msg" placeholder="Target price, deadline, country you ship to…"></textarea></div>
-        <div class="full"><button class="btn btn-primary" type="submit">Send my request →</button></div>
+        <div class="full"><button class="btn btn-primary" type="submit">Send my request</button></div>
         <div class="formmsg" id="formmsg" role="status"></div>
       </form>
     </div>
@@ -1335,7 +1370,7 @@ const tr=$("#try");
 CHIPS.forEach(id=>{const p=byId[id];const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=id;b.textContent=p.name.replace(/ with your logo| under your brand| in your bottles/,"");b.onclick=()=>{stopAuto();const nm=p.name.replace(/ with your logo| under your brand| in your bottles/,"");input.value=T(nm);show(p,nm)};tr.appendChild(b)});
 
 /* typing placeholder + auto tour */
-const input=$("#q");let auto=!reduce,ai=0,timer=null,typer=null;
+const input=$("#q");let auto=false,ai=0,timer=null,typer=null;
 const bar=$("#bar");
 function typePlaceholder(text,done){
   clearInterval(typer);let i=0;input.placeholder="";
@@ -1378,7 +1413,7 @@ function openInd(id){
 function tab(t){dlg.querySelectorAll(".indm-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));dlg.querySelectorAll(".indm-pane").forEach(p=>p.classList.toggle("on",p.dataset.t===t))}
 function toQuote(prod){dlg.close&&dlg.close();const f=$("#f-prod");if(f&&prod)f.value=T(prod);const s=$("#f-svc");if(s)s.selectedIndex=1;$("#quote").scrollIntoView({behavior:reduce?"auto":"smooth"})}
 if(dlg){
-  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".tile[data-cat]");if(t){e.preventDefault();openInd(+t.dataset.cat)}});
+  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cat]");if(t){e.preventDefault();window.closeMenu&&closeMenu();openInd(+t.dataset.cat)}});
   dlg.querySelectorAll(".indm-tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
   $("#indm-x").onclick=()=>dlg.close();
   dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
@@ -1386,9 +1421,7 @@ if(dlg){
   $("#indm-q").addEventListener("click",e=>{e.preventDefault();toQuote(null)});
   window.addEventListener("pt:lang",()=>{if(dlg.open)openInd(+dlg.dataset.cat)});
 }
-const a=INDS.slice(0,5),b=INDS.slice(5);
-$("#r1").innerHTML=tiles(a)+tiles(a).replace(/class="tile"/g,'class="tile" tabindex="-1" aria-hidden="true"');
-$("#r2").innerHTML=tiles(b)+tiles(b).replace(/class="tile"/g,'class="tile" tabindex="-1" aria-hidden="true"');
+$("#indgrid").innerHTML=tiles(INDS);
 })();
 </script>
 <script>
@@ -1560,7 +1593,7 @@ const SH=[
  {n:"PR-2402 · LED bulbs",c:"1 × 40ft container",a:"Port Said",b:"Mombasa",pct:30,eta:"Arrives 12 Nov",docs:[["COMESA certificate",1],["Bill of lading",1],["KEBS approval",0]]}
 ];
 function initShip(){
-  $("#ships").innerHTML=SH.map(s=>`<div class="shp"><div class="top"><div><b>${s.n}</b> <small>${s.c}</small></div><span class="eta">${s.eta}</span></div><div class="route"><span>${s.a}</span><div class="line"><i></i><em aria-hidden="true">🚢</em></div><span>${s.b}</span></div><div class="docs">${s.docs.map(([d,ok])=>`<span class="${ok?"ok":""}">${ok?"":"◷ "}${d}</span>`).join("")}</div></div>`).join("");
+  $("#ships").innerHTML=SH.map(s=>`<div class="shp"><div class="top"><div><b>${s.n}</b> <small>${s.c}</small></div><span class="eta">${s.eta}</span></div><div class="route"><span>${s.a}</span><div class="line"><i></i><em aria-hidden="true"></em></div><span>${s.b}</span></div><div class="docs">${s.docs.map(([d,ok])=>`<span class="${ok?"ok":""}">${ok?"":"◷ "}${d}</span>`).join("")}</div></div>`).join("");
   setTimeout(()=>$$("#ships .shp").forEach((el,k)=>{el.querySelector(".line i").style.width=SH[k].pct+"%";el.querySelector(".line em").style.left=SH[k].pct+"%"}),80);
 }
 
@@ -1645,7 +1678,7 @@ const MP={all:[["Greater Cairo",6200],["10th of Ramadan",2900],["Alexandria",270
 function mp(k){const rows=MP[k],max=Math.max(...rows.map(r=>r[1]));
  $("#mp-rows").innerHTML=rows.map(([n,v])=>`<div class="mpr"><span>${n}</span><div class="t"><i style="width:0" data-w="${(v/max*100).toFixed(1)}"></i></div><b>${v.toLocaleString("en-US")}</b></div>`).join("")+`<div class="mpr" style="border-top:1px solid var(--line);padding-top:8px"><span>Total partners</span><span></span><b>${rows.reduce((a,r)=>a+r[1],0).toLocaleString("en-US")}</b></div>`;
  requestAnimationFrame(()=>setTimeout(()=>$$("#mp-rows i").forEach(i=>i.style.width=i.dataset.w+"%"),30))}
-$$("#mp-ind button").forEach(b=>b.addEventListener("click",()=>{$$("#mp-ind button").forEach(x=>x.setAttribute("aria-pressed",x===b));mp(b.dataset.k)}));mp("all");
+$$("#mp-ind button").forEach(b=>b.addEventListener("click",()=>{$$("#mp-ind button").forEach(x=>x.setAttribute("aria-pressed",x===b));mp(b.dataset.k)}));if(document.getElementById("mp-rows"))mp("all");
 
 /* 5 milestones */
 let msI=1;const MSS=["Funds held safely","Released for production","Released after inspection","Order complete"];
@@ -1673,7 +1706,6 @@ steps.forEach((s,k)=>s.querySelector("button").addEventListener("click",()=>{set
 $(".how-grid").addEventListener("mouseenter",()=>paused=true);$(".how-grid").addEventListener("mouseleave",()=>{paused=false;t0=performance.now()-(parseFloat(steps[hi].querySelector(".bar i").style.width)||0)/100*DUR});
 let visible=false;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)t0=performance.now()},{threshold:.3}).observe($(".how-grid"));
 function loop(t){if(visible&&!paused&&!reduce){const k=Math.min(1,(t-t0)/DUR);steps[hi].querySelector(".bar i").style.width=(k*100)+"%";if(k>=1)setStep((hi+1)%steps.length)}requestAnimationFrame(loop)}
-requestAnimationFrame(loop);
 window.addEventListener("pt:lang",()=>{$("#how-status").textContent=T(STATUS[hi])});
 
 /* ---- WhatsApp chat demo ---- */
@@ -1686,7 +1718,7 @@ const S={
  invoice:{me:"Send my invoice",bot:[{doc:"Invoice INV-1043.pdf",t:"Your invoice and quality report are also in your dashboard."}],opts:[["Reorder 3,000 T-shirts","reorder"],["Start again","start"]]},
  reorder:{me:"Reorder 3,000 T-shirts",bot:[{t:"Done. Same specs and the same locked price from your supply contract. Delivery in 21 days."}],opts:[["Start again","start"]]}
 };
-let busy=false,auto=!reduce,aT=null,clock=9*60+41;
+let busy=false,auto=false,aT=null,clock=9*60+41;
 const tm=()=>{clock+=1;const h=Math.floor(clock/60),m=clock%60;return `${h}:${String(m).padStart(2,"0")}`};
 function bubble(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html+`<time>${tm()}</time>`;body.appendChild(d);body.scrollTop=body.scrollHeight}
 function run(key,fromUser){
@@ -1703,6 +1735,19 @@ function run(key,fromUser){
 }
 let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;run("start")}},{threshold:.3}).observe($(".phone"));
 window.addEventListener("pt:lang",()=>{if(started){busy=false;clearTimeout(aT);run("start")}});
+})();
+</script>
+<script>
+/* menu: dropdowns + mobile sheet */
+(()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
+const dds=[...nav.querySelectorAll(".dd")];
+const closeAll=ex=>dds.forEach(d=>{if(d!==ex){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});
+dds.forEach(d=>{const b=d.querySelector(".ddb");b.addEventListener("click",e=>{e.stopPropagation();const o=!d.classList.contains("open");closeAll(d);d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});
+window.closeMenu=()=>{closeAll();nav.classList.remove("open");mb&&mb.setAttribute("aria-expanded","false")};
+mb&&mb.addEventListener("click",e=>{e.stopPropagation();const o=!nav.classList.contains("open");nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)});
+document.addEventListener("click",e=>{if(!nav.contains(e.target))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classList.contains("soon")){e.preventDefault();return}closeMenu()}));
 })();
 </script>
 <script src="catalogue-data.js"></script>
