@@ -706,7 +706,7 @@ dialog.sg .bt{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;fle
         <div class="ddp ddp-ind"><a href="index.html#industries">Furniture &amp; Interiors</a><a href="index.html#industries">Textiles &amp; Apparel</a><a href="index.html#industries">Hotel &amp; Corporate Supplies</a><a href="index.html#industries">Beauty &amp; Personal Care</a><a href="index.html#industries">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="index.html#industries">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a></div></div>
       <a class="tl" href="catalogue.html">Ready Catalogue</a>
       <a class="tl" href="hub.html">Intelligence Hub</a>
-      <a class="tl cur" href="dashboard.html" aria-current="page">Client Dashboard</a>
+      <a class="tl" href="dashboard.html">Client Dashboard</a>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Company<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp">
           <a href="#" aria-disabled="true" class="soon"><b>Egypt Manufacturing Map</b><small>Page coming soon</small></a>
@@ -972,10 +972,13 @@ function go(v,push){
  if(!seen[v]){seen[v]=1;INIT[v]&&INIT[v]()}
  if(v==="intel")maybeTour();
  if(push!==false)history.replaceState(null,"","#"+v);
- const rb=$('#rail button[data-v="'+v+'"]');if(rb&&innerWidth<=1000)rb.scrollIntoView({block:"nearest",inline:"center",behavior:reduce?"auto":"smooth"});
+ const rb=$('#rail button[data-v="'+v+'"]'),rl=$("#rail");if(rb&&innerWidth<=1000){const a=rb.getBoundingClientRect(),c=rl.getBoundingClientRect();rl.scrollBy({left:a.left-c.left-(c.width-a.width)/2,behavior:reduce?"auto":"smooth"})}
 }
-$$("#rail button").forEach(b=>b.addEventListener("click",()=>{go(b.dataset.v);if(innerWidth<=1000)$(".dmain").scrollIntoView({behavior:reduce?"auto":"smooth"})}));
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);window.scrollTo({top:$(".dsec").offsetTop-74,behavior:reduce?"auto":"smooth"})}
+/* every button that opens a section starts at the top of the page */
+const toTop=()=>window.scrollTo({top:0,behavior:"auto"});
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+$$("#rail button").forEach(b=>b.addEventListener("click",()=>{go(b.dataset.v);toTop()}));
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);toTop()}
  const t=e.target.closest("[data-toast]");if(t)toast(t.dataset.toast)});
 
 /* ---------- command center: orbit ---------- */
@@ -1008,7 +1011,7 @@ function orbit(){
 function card(o,style){return `<button type="button" class="oc ${o.alert?"alert":""}" ${style?`style="${style}"`:""} data-order="${o.id}"><img src="img/${o.img}" alt=""><span class="t"><b>${esc(T(o.n))}</b><span class="id">${o.id} · ${esc(T(STAGES[o.s]))}</span><span class="bar"><i style="width:${o.p}%"></i></span><span class="st"><span>${esc(T(o.st))}</span><span>${esc(T(o.s===5?"Delivered":"Due "+o.eta))}</span></span></span></button>`}
 function list(){$("#olist").innerHTML=O.map(o=>card(o)).join("")}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-order]");if(c){openOrder(c.dataset.order)}});
-function openOrder(id){go("orders");setTimeout(()=>{const r=$(`.orow[data-id="${id}"]`);if(r){if(!r.nextElementSibling.classList.contains("on"))r.click();r.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})}},60)}
+function openOrder(id){go("orders");toTop();setTimeout(()=>{const r=$(`.orow[data-id="${id}"]`);if(r&&!r.nextElementSibling.classList.contains("on"))r.click()},60)}
 
 /* actions */
 let left=3;
@@ -1221,7 +1224,7 @@ $("#signin").addEventListener("click",()=>$("#sgd").showModal());$("#sgx").addEv
 function rerender(){if(seen.cmd){orbit()}maps();if(seen.orders)renderOrders();if(seen.radar)INIT.radar();if(seen.updates)renderUp();if(seen.account)INIT.account();if(seen.ready)INIT.ready();if(seen.intel){mtab();topop();lc();globe();$$("#rq button").forEach((b,k)=>{b.querySelector("b").textContent=T(RQ[k][0]);b.querySelector("small").textContent=T(RQ[k][1])})}if(seen.msgs){renderTh();renderConv()}$("#vtitle").textContent=T(VT[cur][0])}
 addEventListener("pt:lang",rerender);addEventListener("pt:cur",()=>{if(seen.orders)renderOrders();if(seen.intel)lc();if(seen.ready)INIT.ready();if(seen.msgs)renderConv()});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(seen.cmd)orbit();maps();if(seen.intel)globe()},150)});
-go((location.hash||"#cmd").slice(1),false);
+go((location.hash||"#cmd").slice(1),false);toTop();
 
 </script>
 <script src="i18n.js"></script>

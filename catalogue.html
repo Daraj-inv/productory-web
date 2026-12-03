@@ -209,7 +209,7 @@ $("#st-p").textContent=total;$("#st-sub").textContent=D.cats.reduce((a,c)=>a+c.s
 /* category strip */
 function drawCats(){
   $("#cats").innerHTML=`<button type="button" class="cat all" data-c="-1" aria-pressed="${cat===-1}"><span>${esc(T("All industries"))}</span></button>`+D.cats.map((c,i)=>`<button type="button" class="cat" data-c="${i}" aria-pressed="${cat===i}"><img src="${c.img}" alt="" loading="lazy"><span>${esc(T(c.n))}</span></button>`).join("");
-  $$("#cats .cat").forEach(b=>b.onclick=()=>{cat=+b.dataset.c;history.replaceState(null,"",cat>=0?"?cat="+cat:location.pathname);render();document.querySelector(".body").scrollIntoView({behavior:"smooth",block:"start"})});
+  $$("#cats .cat").forEach(b=>b.onclick=()=>{cat=+b.dataset.c;history.replaceState(null,"",cat>=0?"?cat="+cat:location.pathname);render();window.scrollTo({top:0,behavior:"auto"})});
 }
 const norm=s=>s.toLowerCase();
 function hl(s){if(!q)return esc(s);const i=norm(s).indexOf(norm(q));return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
