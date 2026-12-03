@@ -771,6 +771,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
 .m-cta{display:none!important}
 @media (max-width:560px){#navquote{display:none}.links.open .m-cta{display:flex!important;margin-top:16px;color:#fff}}
 .links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
+.links .tl,.links .ddb{white-space:nowrap}@media (min-width:1221px){.nav{gap:12px}.links{gap:10px;font-size:13px}.logo small{display:none}.links .soonb{display:none}.nav .btn{padding:.7em 1em}}
 </style>
 
 <header data-nocur>
@@ -871,7 +872,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     <p>Don't see your product? <b>Every list has an "Other" option.</b> If it can be manufactured, we can make it.</p>
   </div>
   <dialog class="indm" id="indm" aria-labelledby="indm-t">
-    <div class="indm-top"><img id="indm-img" src="img/bluearm.jpg" alt=""><div><h3 id="indm-t">Industry</h3><small id="indm-s"></small></div><button type="button" class="indm-x" id="indm-x" aria-label="Close">✕</button></div>
+    <div class="indm-top"><img id="indm-img" src="img/ind-furniture.jpg" alt=""><div><h3 id="indm-t">Industry</h3><small id="indm-s"></small></div><button type="button" class="indm-x" id="indm-x" aria-label="Close">✕</button></div>
     <div class="indm-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="custom">Custom Manufacturing</button><button type="button" role="tab" aria-selected="false" data-t="ready">Ready Products</button></div>
     <div class="indm-pane on" data-t="custom">
       <p>Your design or idea, made to your specification. Pick a product type to start your request.</p>
@@ -1009,9 +1010,9 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
               </ul>
             </div>
             <div class="qphotos">
-              <figure><img src="img/tshirts.jpg" alt="Inspected T-shirts laid out" loading="lazy"><figcaption>Finished goods</figcaption></figure>
-              <figure><img src="img/s-make.jpg" alt="Inspector on the production line" loading="lazy"><figcaption>Line inspection</figcaption></figure>
-              <figure><img src="img/p-kraftbox.jpg" alt="Packed carton" loading="lazy"><figcaption>Packing check</figcaption></figure>
+              <figure><img src="img/qc-fabric.jpg" alt="Inspector checking a finished garment" loading="lazy"><figcaption>Finished goods</figcaption></figure>
+              <figure><img src="img/qc-inspector.jpg" alt="Sewing line during inspection" loading="lazy"><figcaption>Line inspection</figcaption></figure>
+              <figure><img src="img/qc-cartons.jpg" alt="Packed cartons ready to ship" loading="lazy"><figcaption>Packing check</figcaption></figure>
             </div>
           </div>
         </div>
@@ -1120,7 +1121,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
           <label class="k" for="lc-q">Quantity: <b id="lc-qv">2,000</b> chairs</label>
           <input type="range" id="lc-q" min="200" max="10000" step="100" value="2000">
           <div class="lc-bars" id="lc-bars"></div>
-          <a href="hub.html#sim" class="fp-link">Open the full simulator in Intelligence Hub</a>
+          <a href="hub-app.html#adv" class="fp-link">Open the full simulator in Intelligence Hub</a>
         </div>
         <!-- 3 price lock -->
         <div class="fp" data-f="3">
@@ -1245,10 +1246,10 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     <div class="how-grid">
       <div class="how-photo" aria-live="polite">
         <img class="on" src="img/parts.jpg" alt="Technical drawings with a metal part" data-i="0">
-        <img src="img/woodchair.jpg" alt="A product sample ready for approval" data-i="1" loading="lazy">
-        <img src="img/cncshop.jpg" alt="A bright factory floor" data-i="2" loading="lazy">
+        <img src="img/how-sample.jpg" alt="Designer preparing the product sample" data-i="1" loading="lazy">
+        <img src="img/how-floor.jpg" alt="Machines running on the production floor" data-i="2" loading="lazy">
         <img src="img/s-make.jpg" alt="Inspector checking products on the line" data-i="3" loading="lazy">
-        <img src="img/s-export.jpg" alt="Containers loading at a port" data-i="4" loading="lazy">
+        <img src="img/warehouse.jpg" alt="Orders packed and leaving the warehouse" data-i="4" loading="lazy">
         <div class="how-badge"><span class="dot"></span><span id="how-status">Brief received · spec in progress</span></div>
       </div>
       <ol class="how-steps" id="how-steps">
@@ -1298,7 +1299,23 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   </div>
 </footer>
 
-<script src="currency.js"></script>
+<script>
+/* Homepage: no currency button and no currency script. Demo prices are kept in
+   Egyptian pounds and shown as fixed US dollar examples (1 USD = 55 EGP). */
+(function(){
+  var K=55;
+  function n(v){v=v/K;var a=Math.abs(v);if(a>=1000)v=Math.round(v/10)*10;else if(a>=20)v=Math.round(v);
+    return v.toLocaleString("en-US",{maximumFractionDigits:a<20?2:0})}
+  function ar(){return (window.PT_lang&&PT_lang()==="ar")||document.documentElement.lang==="ar"}
+  function w(t){return ar()?"\u2067\u2066"+t+"\u2069 \u062f\u0648\u0644\u0627\u0631\u2069":"$"+t}
+  function paint(){var e=document.querySelectorAll("[data-egp]");for(var i=0;i<e.length;i++){var x=e[i],lo=+x.getAttribute("data-egp"),hi=x.getAttribute("data-egp-hi");
+    x.setAttribute("data-noi18n","");x.textContent=hi?w(n(lo)+" \u2013 "+n(+hi)):w(n(lo))}}
+  window.PTC={cur:"USD",money:function(v){return w(n(v))},range:function(a,b){return w(n(a)+" \u2013 "+n(b))},
+    conv:function(v){return v/K},approx:function(){return false},paint:paint,list:["USD"],note:function(){return ""},set:function(){}};
+  window.addEventListener("pt:lang",function(){paint();window.dispatchEvent(new Event("pt:cur"))});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint);else paint();
+})();
+</script>
 <script>
 (()=>{
 /* Product answers. Figures are indicative ranges, labelled as such on the card. */
@@ -1323,15 +1340,15 @@ const AUTO=["chair","tshirt","serum","parts","bulb","slippers","boxes","coffee",
 const CHIPS=["chair","tshirt","bulb","parts","slippers","boxes","armchair","coffee"];
 const CUSTOM={name:"",ind:"Custom manufacturing",img:"img/cncshop.jpg",svc:"Manufacture Your Product",moq:"Your quantity",sample:"We advise",where:"Egypt or partners"};
 const INDS=[
- ["Furniture & Interiors","Chairs · sofas · hotel and office furniture","img/bluearm.jpg",1,10],
- ["Textiles & Apparel","Shirts · uniforms · workwear · towels","img/tshirts.jpg",0,19],
- ["Hotel & Corporate Supplies","Amenities · gifts · stationery","img/h-soap.jpg",2,7],
- ["Beauty & Personal Care","Skincare · haircare · fragrance","img/b-pink.jpg",3,12],
- ["Food & Beverage","Olive oil · dates · coffee · spices","img/coffeebag.jpg",4,11],
- ["Home & Kitchen","Tableware · cookware · cleaning","img/ceramics.jpg",5,9],
- ["Building Materials & Finishes","Tiles · marble · aluminium · paints","img/bricks.jpg",6,8],
- ["Packaging & Printing","Boxes · labels · pouches · bottles","img/p-pinkbox.jpg",7,8],
- ["Electrical & Industrial","Lighting · cables · metal parts","img/bulb.jpg",8,8]
+ ["Furniture & Interiors","Chairs · sofas · hotel and office furniture","img/ind-furniture.jpg",1,10],
+ ["Textiles & Apparel","Shirts · uniforms · workwear · towels","img/ind-textile.jpg",0,19],
+ ["Hotel & Corporate Supplies","Amenities · gifts · stationery","img/ind-hotel.jpg",2,7],
+ ["Beauty & Personal Care","Skincare · haircare · fragrance","img/ind-beauty.jpg",3,12],
+ ["Food & Beverage","Olive oil · dates · coffee · spices","img/ind-food.jpg",4,11],
+ ["Home & Kitchen","Tableware · cookware · cleaning","img/ind-home.jpg",5,9],
+ ["Building Materials & Finishes","Tiles · marble · aluminium · paints","img/ind-build.jpg",6,8],
+ ["Packaging & Printing","Boxes · labels · pouches · bottles","img/ind-pack.jpg",7,8],
+ ["Electrical & Industrial","Lighting · cables · metal parts","img/ind-elec.jpg",8,8]
 ];
 const $=s=>document.querySelector(s);
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
@@ -1567,9 +1584,9 @@ window.addEventListener("pt:cur",()=>{calc();if(seen.ins)initIns()});
 
 /* ---------- orders ---------- */
 const OR=[
- {id:"PR-2417",n:"Cotton T-shirts",q:"3,000 pcs",img:"img/tshirts.jpg",pct:82,s:"Inspection passed",m:[["12 Sep","Brief and quote approved","Fabric 180 gsm, 5 sizes, 2 colours"],["19 Sep","Sample shipped to you","Courier to Cairo, 2 days"],["26 Sep","Sample approved","You asked for a 2 cm higher print"],["8 Oct","Production finished","Mahalla partner factory, 3 lines"],["14 Oct","Inspection passed","98.6% pass rate, report and photos shared",1],["21 Oct","Shipping to Jeddah","Booked on the 21 Oct sailing",0]]},
- {id:"PR-2421",n:"Designer wooden chairs",q:"240 pcs",img:"img/woodchair.jpg",pct:46,s:"In production",m:[["2 Oct","Brief and quote approved","Beech wood, natural oil finish"],["20 Oct","Sample approved","Seat height changed to 46 cm"],["28 Oct","In production","Damietta workshop, 60 pcs done",1],["18 Nov","Inspection","Load test and finish check",0],["25 Nov","Shipping to Genoa","Container booked",0]]},
- {id:"PR-2430",n:"Printed boxes",q:"10,000 pcs",img:"img/p-pinkbox.jpg",pct:18,s:"Sample on the way",m:[["30 Oct","Brief and quote approved","Rigid box, pink matte, gold foil"],["6 Nov","Sample on the way","Arrives in 2 days",1],["Nov","Your approval",""],["Dec","Production","10 working days",0],["Dec","Delivered to your warehouse","",0]]}
+ {id:"PR-2417",n:"Cotton T-shirts",q:"3,000 pcs",img:"img/ord-tees.jpg",pct:82,s:"Inspection passed",m:[["12 Sep","Brief and quote approved","Fabric 180 gsm, 5 sizes, 2 colours"],["19 Sep","Sample shipped to you","Courier to Cairo, 2 days"],["26 Sep","Sample approved","You asked for a 2 cm higher print"],["8 Oct","Production finished","Mahalla partner factory, 3 lines"],["14 Oct","Inspection passed","98.6% pass rate, report and photos shared",1],["21 Oct","Shipping to Jeddah","Booked on the 21 Oct sailing",0]]},
+ {id:"PR-2421",n:"Designer wooden chairs",q:"240 pcs",img:"img/ord-chairs.jpg",pct:46,s:"In production",m:[["2 Oct","Brief and quote approved","Beech wood, natural oil finish"],["20 Oct","Sample approved","Seat height changed to 46 cm"],["28 Oct","In production","Damietta workshop, 60 pcs done",1],["18 Nov","Inspection","Load test and finish check",0],["25 Nov","Shipping to Genoa","Container booked",0]]},
+ {id:"PR-2430",n:"Printed boxes",q:"10,000 pcs",img:"img/ord-boxes.jpg",pct:18,s:"Sample on the way",m:[["30 Oct","Brief and quote approved","Rigid box, pink matte, gold foil"],["6 Nov","Sample on the way","Arrives in 2 days",1],["Nov","Your approval",""],["Dec","Production","10 working days",0],["Dec","Delivered to your warehouse","",0]]}
 ];
 let oSel=0;
 function renderMiles(){
@@ -1714,7 +1731,7 @@ window.addEventListener("pt:lang",()=>{$("#how-status").textContent=T(STATUS[hi]
 /* ---- WhatsApp chat demo ---- */
 const body=$("#ph-body"),acts=$("#ph-actions");
 const S={
- start:{bot:[{t:"Hi Sara 👋 The sample for your order PR-2421 (240 wooden chairs) is ready."},{img:"img/woodchair.jpg",t:"Here is the photo from the workshop."}],opts:[["Approve sample","approve"],["Request a change","change"]]},
+ start:{bot:[{t:"Hi Sara 👋 The sample for your order PR-2421 (240 wooden chairs) is ready."},{img:"img/chat-sanding.jpg",t:"Here is the photo from the workshop."}],opts:[["Approve sample","approve"],["Request a change","change"]]},
  approve:{me:"Approve sample",bot:[{t:"Approved ✅ Production starts tomorrow. I'll send you photos every week."}],opts:[["Where is my shipment?","track"],["Send my invoice","invoice"]]},
  change:{me:"Request a change",bot:[{t:"Of course. Tell me what to change and your designer will send a new version within 24 hours."}],opts:[["Approve sample","approve"]]},
  track:{me:"Where is my shipment?",bot:[{t:"Your order PR-2417 left Sokhna port and arrives in Jeddah on 29 Oct.",trk:1}],opts:[["Reorder 3,000 T-shirts","reorder"],["Send my invoice","invoice"]]},

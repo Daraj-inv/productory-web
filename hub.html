@@ -4,687 +4,640 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Intelligence Hub</title>
-<meta name="description" content="Intelligence Hub: see where your product sells, then make it in Egypt. Import demand, duties, tenders and landed cost in one view.">
+<meta name="description" content="Know where to sell before you make it. The Productory Intelligence Hub shows demand, duties, tenders and buyers for your product, in Arabic and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
 <style>
-:root{
-  color-scheme:light;
-  --white:#FFFFFF;--mist:#F5F6FB;--sky:#D9EBFF;--lilac:#E9E2FF;
-  --ink:#141238;--muted:#5D5B7A;--line:#E6E6F0;
-  --purple:#5A2BE8;--purple-2:#7B4DFF;--blue:#2F7BFF;--green:#16784A;--amber:#B26A00;
-  --f:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
-}
+:root{color-scheme:light;--white:#fff;--mist:#F5F6FB;--sky:#D9EBFF;--lilac:#E9E2FF;--ink:#141238;--muted:#5D5B7A;--line:#E6E6F0;--purple:#5A2BE8;--purple-2:#7B4DFF;--blue:#2F7BFF;--green:#16784A;--warm:#B4451F;--f:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;--ease:cubic-bezier(.2,0,0,1)}
 *{box-sizing:border-box}
-html{background:var(--white)}
-body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
-html[lang=ar] body{font-family:"Cairo",var(--f)}
-h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
-html[lang=ar] h1,html[lang=ar] h2{letter-spacing:0;line-height:1.3}
+html{background:var(--white);scroll-padding-top:90px}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ar] body{font-family:"Cairo",var(--f);line-height:1.7}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
 p{margin:0}
 a{color:inherit}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--purple-2);outline-offset:2px;border-radius:10px}
-.wrap{max-width:1280px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--purple-2);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
 .grad{background:linear-gradient(100deg,var(--purple) 10%,var(--blue) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:14px;padding:.8em 1.2em;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.95em 1.5em;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn:active{transform:scale(.98)}
 .btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 10px 24px -10px rgba(90,43,232,.6)}
-.btn-primary:hover{transform:translateY(-2px)}
-.btn-ghost{background:var(--white);border:1px solid var(--line)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(90,43,232,.7)}
+.btn-ghost{background:var(--white);border:1.5px solid var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--purple-2);color:var(--purple)}
+.kicker{display:block;font-size:14.5px;font-weight:700;color:var(--purple)}
+section{padding-block:clamp(64px,8vw,104px)}
+.shead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.shead h2{font-size:clamp(34px,4.4vw,58px);font-weight:800;margin-top:12px}
+.shead p{color:var(--muted);font-size:17px}
+@media (max-width:860px){.shead{grid-template-columns:1fr;gap:12px}}
 
-/* header */
-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,230,240,.6)}
-.nav{display:flex;align-items:center;gap:22px;height:70px}
+/* header + menu (same as homepage) */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,230,240,.7)}
+.nav{display:flex;align-items:center;gap:24px;height:74px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
-.logo b{display:block;font-weight:800;font-size:21px;letter-spacing:-.04em;line-height:1}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
+.logo b{display:block;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
 .logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
-.links{display:flex;gap:22px;margin-inline-start:auto;font-size:14px;font-weight:600}
-.links a{text-decoration:none;color:var(--muted)}
-.links a:hover{color:var(--ink)}
-.links a.hubl{color:var(--purple);box-shadow:inset 0 -2px 0 var(--purple);padding-bottom:4px}
-.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.5em .9em;font-weight:800;font-size:13px;cursor:pointer}
-@media (max-width:1100px){.links{display:none}.lang{margin-inline-start:auto}}
-@media (max-width:480px){.nav .btn{padding:.7em .9em;font-size:13px}.logo small{display:none}}
-
-/* hero */
-.mi-hero{position:relative;padding-block:40px 22px;isolation:isolate}
-.mi-hero::before{content:"";position:absolute;inset:-40px 0 0;z-index:-1;background:radial-gradient(40% 60% at 85% 10%,var(--sky),transparent 70%),radial-gradient(35% 50% at 60% 0%,var(--lilac),transparent 70%)}
-.kick{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
-.kick span:last-child{color:var(--purple-2)}
-.mi-hero h1{font-size:clamp(36px,4.6vw,62px);font-weight:800;margin-top:14px}
-.mi-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.lead{color:var(--muted);font-size:clamp(15px,1.2vw,17px);max-width:38em;margin-top:14px}
-.srcs{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:var(--muted)}
-.srcs .live{display:flex;align-items:center;gap:6px}
-.srcs .live i{width:8px;height:8px;border-radius:50%;background:#1FB673;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.3}}
-
-/* search bar */
-.bar{display:grid;grid-template-columns:minmax(0,2.2fr) auto auto auto auto auto;gap:0;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 24px 60px -30px rgba(20,18,56,.3);margin-top:26px}
-.bar>*{padding:0 14px}
-.bar>*+*{border-inline-start:1px solid var(--line)}
-.sbox{display:flex;align-items:center;gap:10px}
-.sbox svg{flex:none;color:var(--purple)}
-.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:17px;font-weight:700;padding:.5em 0}
-.hs{font-size:12px;font-weight:800;color:var(--muted);background:var(--mist);border-radius:8px;padding:.25em .6em;white-space:nowrap}
-.fld small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
-.fld select{border:0;background:transparent;font-weight:800;font-size:14px;padding:2px 0;cursor:pointer;outline-offset:2px}
-.per{display:flex;gap:4px;margin-top:2px}
-.per button{border:0;background:var(--mist);border-radius:8px;padding:.25em .6em;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--muted)}
-.per button[aria-pressed=true]{background:var(--lilac);color:var(--purple)}
-.bar .mf{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:.6em .9em;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
-.bar .mf em{font-style:normal;background:var(--lilac);color:var(--purple);border-radius:999px;padding:0 .5em;margin-inline-start:4px;font-size:12px}
-.bar .btn{margin-inline-start:4px}
-.bar>.bend{border:0;padding:0 4px;display:flex;gap:8px;align-items:center}
-@media (max-width:1100px){
-  .bar{grid-template-columns:1fr 1fr;gap:12px;padding:14px}
-  .bar>*{padding:0}.bar>*+*{border:0}
-  .sbox{grid-column:1/-1;border-bottom:1px solid var(--line)!important;padding-bottom:8px!important}
-  .bar>.bend{grid-column:1/-1}
-  .bar>.bend .btn{flex:1}
+.links{display:flex;align-items:center;gap:22px;margin-inline-start:auto;font-size:14.5px;font-weight:600}
+.links .tl{text-decoration:none;color:var(--muted);white-space:nowrap}
+.ddb{white-space:nowrap}
+.logo small{white-space:nowrap}
+.links .tl:hover{color:var(--ink)}
+.dd{position:relative}
+.ddb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14.5px;padding:8px 0}
+.ddb:hover,.dd.open .ddb,.ddb.cur{color:var(--ink)}
+.ddb:focus-visible,.links a:focus-visible,.menub:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px;border-radius:6px}
+.ddb .chev{transition:transform .2s var(--ease)}
+.dd.open .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 10px);inset-inline-start:-16px;min-width:300px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 30px 60px -30px rgba(20,18,56,.45);display:none;z-index:40}
+.dd.open .ddp{display:grid;animation:ddIn .2s var(--ease)}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ddp a{display:block;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:12px}
+.ddp a:hover{background:var(--mist)}
+.ddp a.cur{background:var(--lilac)}
+.ddp a b{display:block;font-size:14.5px;font-weight:700}
+.ddp a small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.ddp a.soon{cursor:default}.ddp a.soon b{color:var(--muted)}
+.ddp-ind{grid-template-columns:1fr 1fr;min-width:440px}
+.ddp-ind a{font-size:14.5px;font-weight:700}
+.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.55em .95em;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--purple-2);color:var(--purple)}
+.nav .btn{padding:.75em 1.25em;font-size:14px}
+.menub{order:5;display:none;border:1px solid var(--line);background:var(--white);width:42px;height:42px;border-radius:12px;cursor:pointer;place-items:center;color:var(--ink)}
+.m-cta{display:none!important}
+@media (max-width:1220px){
+ .menub{display:grid}
+ .links{display:none!important}
+ .nav .lang{margin-inline-start:auto}
+ .links.open{display:flex!important;position:fixed;inset:74px 0 auto 0;max-height:calc(100vh - 74px);overflow:auto;flex-direction:column;align-items:stretch;gap:0;background:var(--white);padding:8px 20px 24px;box-shadow:0 30px 60px -30px rgba(20,18,56,.35);border-top:1px solid var(--line)}
+ .links.open .ddb,.links.open .tl{display:flex;justify-content:space-between;width:100%;padding:14px 4px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);box-sizing:border-box}
+ .links.open .ddp{position:static;box-shadow:none;border:0;min-width:0;padding:4px 0 8px;animation:none}
+ .links.open .ddp-ind{grid-template-columns:1fr}
 }
+@media (max-width:560px){.nav{gap:10px}#navquote{display:none}.links.open .m-cta{display:flex!important;margin-top:16px;color:#fff}.logo small{display:none}}
 
-/* presets */
-.rowx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
-.rowx>.lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-inline-end:6px;min-width:96px}
-.pre{border:1px solid #DDD5FF;background:#F6F3FF;color:var(--purple);border-radius:10px;padding:.45em .8em;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-.pre[aria-pressed=true]{background:var(--purple);color:#fff;border-color:var(--purple)}
-.tools{margin-inline-start:auto;display:flex;gap:8px}
-.tool{border:1px solid var(--line);background:var(--white);border-radius:10px;padding:.45em .8em;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-.tool:hover,.tool[aria-pressed=true]{border-color:var(--purple-2);color:var(--purple)}
-.chip{border:1px solid var(--line);background:var(--white);border-radius:12px;padding:.5em .9em;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s}
-.chip:hover{border-color:var(--purple-2)}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media (max-width:760px){.rowx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.rowx::-webkit-scrollbar{display:none}.tools{margin-inline-start:0}.rowx>.lab{min-width:auto}}
+/* 1 HERO */
+.hero{padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,88px);background:linear-gradient(180deg,#F3F0FF 0%,var(--white) 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.crumb{font-size:13.5px;font-weight:600;color:var(--muted)}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--purple)}
+.hero h1{font-size:clamp(42px,5.6vw,80px);font-weight:800;margin:18px 0 18px}
+.hero .lead{font-size:clamp(17px,1.4vw,20px);color:var(--muted);max-width:32em}
+.hero .lead b{color:var(--ink)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:700;color:var(--ink)}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.hero-photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:5/4;background:var(--mist);box-shadow:0 50px 90px -50px rgba(20,18,56,.55)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-note{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.hero-note b{font-size:clamp(26px,2.4vw,32px);font-weight:800;color:var(--purple);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.hero-note span{font-size:14px;color:var(--muted);font-weight:600}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:4/3}}
+@media (max-width:560px){.hero-note{flex-direction:column;align-items:flex-start;gap:6px}.kpi b{font-size:19px}.kpi.main b{font-size:24px}}
 
-/* cards */
-.grid1{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;margin-top:22px}
-.grid2{display:grid;grid-template-columns:minmax(0,6.5fr) minmax(0,5.5fr);gap:18px;margin-top:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
-.col{display:flex;flex-direction:column;gap:18px;min-width:0}
-.card{position:relative;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 30px 60px -50px rgba(20,18,56,.4);min-width:0}
-.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.ch h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
-.ch .ic{width:26px;height:26px;border-radius:8px;background:var(--lilac);color:var(--purple);display:grid;place-items:center;font-size:13px;font-weight:800}
-.ch .sub{margin-inline-start:auto;font-size:12px;font-weight:600;color:var(--muted)}
-.tagp{font-size:11.5px;font-weight:800;border-radius:999px;padding:.2em .7em;background:var(--lilac);color:var(--purple)}
-.tagg{background:#E4F6EC;color:var(--green)}
-@media (max-width:1000px){.grid1,.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+/* 2 JOURNEY: without vs with */
+.cmp{background:var(--white)}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.pick{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:6px 16px 6px 6px;font-weight:800;font-size:14.5px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.pick img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.pick:hover{border-color:var(--purple-2)}
+.pick[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.lane{border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:16px}
+.lane.alone{background:var(--mist);border:1px solid var(--line)}
+.lane.with{background:linear-gradient(140deg,#F1ECFF,#E6F0FF);border:1px solid #D9CFFF}
+.lane-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lane-h h3{font-size:clamp(20px,1.8vw,24px);font-weight:800}
+.lane-h small{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.dur{text-align:end;flex:none}
+.dur b{display:block;font-size:clamp(30px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.alone .dur b{color:var(--warm)}
+.with .dur b{color:var(--purple)}
+.dur span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--white);border-radius:14px;padding:11px 14px;font-size:14.5px;opacity:0;transform:translateY(6px);animation:stepIn .35s var(--ease) forwards}
+.steps li i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800}
+.alone .steps li i{background:#FBE9E2;color:var(--warm)}
+.with .steps li i{background:var(--lilac);color:var(--purple)}
+.steps li b{display:block;font-weight:800}
+.steps li span{display:block;color:var(--muted);font-size:13.5px}
+.steps li em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.with .steps li.you{background:var(--ink);color:#fff}
+.with .steps li.you span{color:#CFCBEA}
+.with .steps li.you i{background:#fff;color:var(--ink)}
+@keyframes stepIn{to{opacity:1;transform:none}}
+.lane-f{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--muted)}
+.saved{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;background:var(--ink);color:#fff;border-radius:22px;padding:18px 22px}
+.saved p{font-size:clamp(17px,1.5vw,20px);font-weight:700}
+.saved p b{color:#B9A5FF}
+.fine{font-size:13px;color:var(--muted);margin-top:12px}
+@media (max-width:900px){.lanes{grid-template-columns:1fr}}
+@media (max-width:560px){.lane-h{flex-direction:column;gap:8px}.dur{text-align:start}.steps li{padding:9px 12px;gap:10px}.steps li span{display:none}.steps li b{font-size:14px}}
 
-/* globe */
-.globe-card{background:linear-gradient(160deg,#FBFAFF,#F1EEFF);min-height:520px;overflow:hidden}
-.gwrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;align-items:center}
-#globe{width:100%;height:auto;display:block;cursor:grab;touch-action:none}
-#globe:active{cursor:grabbing}
-.gstats{display:flex;flex-direction:column;gap:10px}
-.gs{background:var(--white);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px -22px rgba(20,18,56,.5)}
-.gs small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
-.gs b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.gs span{display:block;font-size:12px;font-weight:700;color:var(--green)}
-.gs span.m{color:var(--muted)}
-.flows{background:var(--white);border-radius:16px;padding:12px 14px;min-width:190px;box-shadow:0 14px 34px -22px rgba(20,18,56,.5)}
-.flows b{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
-.flows div{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:2px 0}
-.flows em{font-style:normal;font-weight:800;color:var(--green)}
-.ghint{position:absolute;right:184px;top:0;font-size:11.5px;color:var(--muted);font-weight:600}
-.city{font-size:11px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
-.city tspan{fill:var(--green)}
-@media (max-width:700px){.gwrap{grid-template-columns:1fr}.gstats{flex-direction:row;overflow-x:auto}.gs{flex:1;min-width:140px}.flows{min-width:200px}.ghint{display:none}.globe-card{min-height:0}}
+/* 3 WHERE ARE YOU NOW */
+.now{background:linear-gradient(180deg,var(--mist),var(--white))}
+.now-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;transition:border-color .2s,box-shadow .2s}
+.opt b{display:block;font-size:17px;font-weight:800}
+.opt span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.opt:hover{border-color:var(--purple-2)}
+.opt[aria-checked="true"]{border-color:var(--purple);box-shadow:0 16px 34px -24px rgba(90,43,232,.7)}
+.opt .tagn{display:inline-block;font-style:normal;margin-top:8px;background:#FFF3DC;color:#8A5A00;border-radius:999px;padding:.15em .7em;font-size:12.5px;font-weight:800}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,30px);box-shadow:0 40px 80px -60px rgba(20,18,56,.5)}
+.plan-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.plan-h h3{font-size:clamp(21px,2vw,26px);font-weight:800}
+.plan-h p{color:var(--muted);font-size:15px;margin-top:6px;max-width:34em}
+.plan-h .pill{background:var(--lilac);color:var(--purple);border-radius:999px;padding:.35em .9em;font-size:13.5px;font-weight:800;white-space:nowrap}
+.plist{list-style:none;margin:0;padding:0;counter-reset:s}
+.plist li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.plist li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-weight:800;color:var(--purple)}
+.plist b{display:block;font-weight:800}
+.plist span{display:block;font-size:14px;color:var(--muted)}
+.plan .btn{margin-top:18px}
+@media (max-width:900px){.now-grid{grid-template-columns:1fr}}
 
-/* opportunity */
-.opp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
-.ring{position:relative;width:132px;height:132px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:12}
-.ring .r0{stroke:var(--mist)}
-.ring .r1{stroke:url(#rg);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.2s var(--ease)}
-.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring b{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.ring small{font-size:11.5px;color:var(--muted);font-weight:600}
-.om small{font-size:12px;color:var(--muted);font-weight:700}
-.om .mk{font-size:20px;font-weight:800;margin:2px 0 8px}
-.om dl{margin:0;display:flex;flex-direction:column;gap:6px}
-.om dl div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
-.om dt{color:var(--muted)}
-.om dd{margin:0;font-weight:800}
-.hi{color:var(--green)}.md{color:var(--amber)}
-@media (max-width:420px){.opp{grid-template-columns:1fr}.ring{margin-inline:auto}}
+/* 4 COST AND TIME */
+.est{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:stretch}
+.ctl{background:var(--mist);border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:22px}
+.ctl label,.lbl{display:block;font-size:13.5px;font-weight:800;margin-bottom:8px}
+.ctl select{width:100%;border:1.5px solid var(--line);background:var(--white);border-radius:14px;padding:.8em 1em;font-weight:700;outline:none}
+.ctl select:focus{border-color:var(--purple-2)}
+.qrow{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.qrow b{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.qrow span{color:var(--muted);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--purple) var(--fill,30%),#DDDAEA var(--fill,30%));direction:ltr}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer;box-shadow:0 4px 12px rgba(90,43,232,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer}
+.rticks{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:8px;direction:ltr}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.destrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0}.destrow .lbl{margin:0}.destrow.in{margin:0;display:block}.destrow.in .lbl{display:block;margin-bottom:8px}
+.curnote{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.seg button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.45em .95em;font-size:13.5px;font-weight:700;cursor:pointer}
+.seg button:hover{border-color:var(--purple-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.out{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:20px}
+.kpis{display:grid;grid-template-columns:1fr 1.35fr .85fr;gap:10px}
+#e-pp,#e-tot{white-space:nowrap;overflow-wrap:normal}
+#e-tot{font-size:19px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
+.kpi small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi b{unicode-bidi:isolate;direction:ltr}
+html[dir=rtl] .kpi b{text-align:right;direction:rtl}
+html[lang=ar] .hero h1{font-size:clamp(40px,4.6vw,66px)}
+.kpi.main{background:linear-gradient(135deg,#F1ECFF,#E7F1FF);border-color:transparent}
+.kpi.main b{font-size:26px;color:var(--purple)}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.tl li{position:relative;padding-top:26px}
+.tl li::before{content:"";position:absolute;top:6px;inset-inline:0;height:4px;border-radius:4px;background:var(--lilac)}
+.tl li::after{content:"";position:absolute;top:0;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--purple);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--purple)}
+.tl b{display:block;font-size:15px;font-weight:800}
+.tl span{display:block;font-size:13px;color:var(--muted)}
+.tl em{display:block;font-style:normal;font-size:12.5px;font-weight:800;color:var(--green);margin-top:6px}
+.tl .wk{display:block;font-size:13px;font-weight:800;color:var(--purple);margin-top:2px}
+.out .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto}
+.out .row p{font-size:13px;color:var(--muted);max-width:34em}
+@media (max-width:900px){.est{grid-template-columns:1fr}}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:span 2}.kpis .kpi{grid-column:1/-1}ol.tl{grid-template-columns:1fr 1fr;row-gap:18px}}
 
-/* AI summary */
-.ai p{font-size:15px;line-height:1.65}
-.ai p b{color:var(--purple)}
-.ask{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px;margin-top:14px;transition:border-color .2s}
-.ask:focus-within{border-color:var(--purple-2)}
-.ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;padding:.5em 0}
-.ask button{width:36px;height:36px;border:0;border-radius:10px;background:var(--purple);color:#fff;font-weight:800;cursor:pointer;flex:none}
-.answer{margin-top:12px;background:linear-gradient(135deg,#F4F0FF,#EBF3FF);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6}
-.answer small{display:block;font-size:11.5px;font-weight:800;color:var(--purple);margin-bottom:2px}
-.qs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.qs button{border:0;background:var(--mist);border-radius:999px;padding:.35em .8em;font-size:12.5px;font-weight:700;cursor:pointer}
-.qs button:hover{background:var(--lilac);color:var(--purple)}
+/* 5 TRUST */
+.trust{background:linear-gradient(180deg,var(--white),#F3F0FF)}
+.proms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.prom{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:22px}
+.prom svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--lilac);color:var(--purple);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.prom h3{font-size:18px;font-weight:800;margin-top:16px;line-height:1.25}
+.prom p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.faq{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px}
+.faq h3{font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.faq>div>p{color:var(--muted);margin-top:10px}
+details{background:var(--white);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 20px;font-weight:800;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex:none;border-right:2.4px solid var(--purple);border-bottom:2.4px solid var(--purple);transform:rotate(45deg) translateY(-3px);transition:transform .2s var(--ease)}
+details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:15px}
+@media (max-width:1000px){.proms{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}}
+@media (max-width:560px){.proms{grid-template-columns:1fr}}
 
-/* table */
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{text-align:start;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-.tbl th button{all:unset;cursor:pointer}
-.tbl th button:hover{color:var(--purple)}
-.tbl td{padding:11px 6px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
-.tbl tr.r{cursor:pointer;transition:background .2s}
-.tbl tr.r:hover{background:#FAF8FF}
-.tbl tr.sel{background:#F3EFFF}
-.tbl tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--purple)}
-.tbl .sz{width:56px;height:6px;border-radius:6px;background:var(--mist);overflow:hidden}
-.tbl .sz i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--purple-2),var(--blue))}
-.ag{font-size:11.5px;font-weight:800;border-radius:999px;padding:.2em .65em;background:#E4F6EC;color:var(--green)}
-.ag.eu{background:#E6EEFF;color:#2456C9}.ag.af{background:#FFF1DB;color:var(--amber)}
-.tscroll{overflow-x:auto;margin-inline:-6px}
-.empty{padding:30px;text-align:center;color:var(--muted);font-weight:600}
+/* 6 START */
+.start-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);border-radius:32px;padding:clamp(22px,4vw,56px);background:linear-gradient(135deg,#F3EEFF,#E8F2FF)}
+.start-box h2{font-size:clamp(32px,4vw,52px);font-weight:800}
+.start-box .side p{color:var(--muted);font-size:17px;margin-top:14px}
+.start-box .side ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px;font-weight:700}
+.start-box .side li{display:flex;gap:10px;align-items:center}
+.start-box .side li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--white);border-radius:26px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -40px rgba(20,18,56,.4)}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;background:var(--mist);border:1.5px solid transparent;border-radius:14px;padding:.85em 1em;outline:none;transition:border-color .2s,background .2s}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--purple-2);background:var(--white)}
+.form textarea{min-height:96px;resize:vertical}
+.form .optl{font-weight:600;color:var(--muted)}
+.form .btn{width:100%;padding-block:1.05em;font-size:16px}
+.form .hint{font-size:13px;color:var(--muted);text-align:center}
+.form .err{font-size:13px;color:#B42318;font-weight:700;margin-top:6px;display:none}
+.form .bad .err{display:block}
+.form .bad input,.form .bad select{border-color:#E7A49B}
+@media (max-width:900px){.start-box{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+/* sign-in step */
+dialog.sign{border:0;border-radius:26px;padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 40px 100px -30px rgba(20,18,56,.55);color:var(--ink)}
+dialog.sign::backdrop{background:rgba(20,18,56,.35);backdrop-filter:blur(4px)}
+.sign-in{padding:26px;display:flex;flex-direction:column;gap:14px}
+.sign-in h3{font-size:22px;font-weight:800}
+.sign-in p{color:var(--muted);font-size:15px}
+.sign-in input{width:100%;background:var(--mist);border:1.5px solid transparent;border-radius:14px;padding:.85em 1em;outline:none}
+.sign-in input:focus{border-color:var(--purple-2);background:#fff}
+.sign-in .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.done{display:none;text-align:center;padding:30px 26px}
+.done.on{display:block}
+.done b{display:block;font-size:22px;font-weight:800;margin-top:12px}
+.done p{color:var(--muted);margin-top:8px}
+.done .ok{width:56px;height:56px;border-radius:50%;background:#E4F6EC;margin:0 auto;display:grid;place-items:center}
 
-/* trend */
-#trend{width:100%;height:auto;display:block}
-.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:6px}
-.leg span{display:flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:50%}
-.leg .r{margin-inline-start:auto}
+footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp(56px,7vw,96px);font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--purple)}
 
-/* radar */
-.radar{position:relative;aspect-ratio:1;max-width:300px;margin:0 auto}
-.radar svg{width:100%;height:100%}
-.sweep{transform-origin:150px 150px;animation:sw 6s linear infinite}
-@keyframes sw{to{transform:rotate(360deg)}}
-.blip{cursor:pointer}
-.blip circle.p{animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
-.blip text{font-size:10.5px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
-.sig{background:var(--mist);border-radius:14px;padding:12px 14px;font-size:13.5px;margin-top:12px;min-height:62px}
-.sig b{color:var(--purple)}
+/* phone sticky CTA */
+.mbar{display:none}
+@media (max-width:560px){
+ .mbar{display:block;position:fixed;inset:auto 0 0 0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .25s var(--ease)}
+ .mbar .btn{width:100%}
+ .mbar.hide{transform:translateY(110%)}
+ footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
 
-/* tenders */
-.tn{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.tn:last-of-type{border-bottom:0}
-.tn .d{background:var(--mist);border-radius:10px;text-align:center;padding:6px 0;line-height:1.1}
-.tn .d b{display:block;font-size:18px;font-weight:800}
-.tn .d small{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase}
-.tn .t b{display:block;font-size:14px;font-weight:800;line-height:1.3}
-.tn .t small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-.tn .v{text-align:end}
-.tn .v b{display:block;font-size:15px;font-weight:800}
-.tn .v small{font-size:11px;color:var(--muted)}
-.link{display:inline-block;margin-top:10px;font-weight:800;color:var(--purple);font-size:13.5px;text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
-
-/* simulator */
-.sim label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);margin-top:10px}
-.sim label b{color:var(--ink)}
-.sim select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:.5em .7em;font-weight:700;background:var(--white);margin-top:6px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--purple) var(--fill,30%),#DDDAEA var(--fill,30%));margin:10px 0 4px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--purple);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:5px solid var(--purple)}
-.lcr{display:grid;grid-template-columns:72px minmax(0,1fr) 54px;gap:10px;align-items:center;margin-top:10px;font-size:13px;font-weight:700}
-.lcr .t{height:30px;background:var(--mist);border-radius:8px;overflow:hidden}
-.lcr .t i{display:flex;align-items:center;height:100%;padding:0 10px;font-style:normal;font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;border-radius:8px;transition:width .5s var(--ease)}
-.lcr small{text-align:end;color:var(--muted)}
-.k{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:16px;display:block}
-.fine{font-size:12px;color:var(--muted);margin-top:12px}
-
-/* CTA band */
-.cta-band{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px;border-radius:26px;padding:26px 30px;background:linear-gradient(110deg,var(--purple),var(--blue));color:#fff}
-.cta-band h2{font-size:clamp(22px,2.4vw,30px);font-weight:800}
-.cta-band p{opacity:.9;margin-top:4px}
-.cta-band .b{display:flex;gap:10px;flex-wrap:wrap}
-.cta-band .btn-w{background:#fff;color:var(--purple)}
-.cta-band .btn-o{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45)}
-.note{text-align:center;font-size:12.5px;color:var(--muted);padding:22px 0 40px}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:14px;padding:.8em 1.2em;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:all .35s var(--ease);z-index:50;max-width:calc(100% - 32px)}
+.links .tl,.links .ddb{white-space:nowrap}@media (min-width:1221px){.nav{gap:12px}.links{gap:10px;font-size:13px}.logo small{display:none}.links .soonb{display:none}.nav .btn{padding:.7em 1em}}
+/* ===== Intelligence Hub public page ===== */
+.hp-hero h1{font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.025em;max-width:13ch}
+.hp-sec{padding:clamp(64px,8vw,104px) 0;scroll-margin-top:72px}
+.hp-tint{background:var(--mist)}
+.hp-sec h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+.hp-p{color:var(--muted);font-size:17px;line-height:1.65;max-width:56ch;margin:0 0 22px}
+.hp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hp-ph{border-radius:24px;overflow:hidden;aspect-ratio:11/8;background:var(--mist)}
+.hp-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.hp-ph:hover img{transform:scale(1.025)}
+/* groups */
+.hp-groups{columns:3 300px;column-gap:18px}
+.hp-g{break-inside:avoid;margin-bottom:18px;display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 10px}
+.hp-g h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;margin:0 0 10px}
+.hp-ic{width:38px;height:38px;border-radius:12px;background:var(--lilac);color:var(--purple);display:grid;place-items:center;flex:none}
+.hp-g ul{list-style:none;margin:0;padding:0}
+.hp-g li{padding:11px 0;border-top:1px solid var(--line)}
+.hp-g li b{display:block;font-size:15px;font-weight:800}
+.hp-g li span{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+.hp-g li .hp-lk{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--ink);border-radius:999px;padding:.15em .7em;margin-inline-start:6px;vertical-align:2px}
+/* AI */
+.hp-qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.hp-qs button{all:unset;box-sizing:border-box;cursor:pointer;font-size:14px;font-weight:700;padding:.6em 1em;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);transition:background .15s,border-color .15s}
+.hp-qs button:hover{border-color:var(--purple)}
+.hp-qs button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple);color:var(--purple)}
+.hp-qs button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.hp-ans{display:grid;gap:10px}
+.hp-q{justify-self:end;background:var(--purple);color:#fff;border-radius:18px 18px 4px 18px;padding:10px 16px;font-weight:700;max-width:85%}
+[dir=rtl] .hp-q{border-radius:18px 18px 18px 4px}
+.hp-a{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:14px 16px;max-width:92%}
+[dir=rtl] .hp-a{border-radius:18px 18px 4px 18px}
+.hp-a p{margin:0 0 6px;font-weight:700;line-height:1.55}
+.hp-a small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
+.hp-sd{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;background:#FFF4D6;color:#8A5A00;border-radius:999px;padding:.2em .7em}
+/* steps */
+.hp-steps{list-style:none;margin:0 0 26px;padding:0;counter-reset:s;display:grid;gap:14px}
+.hp-steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}
+.hp-steps li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px}
+.hp-steps b{font-size:18px;font-weight:800;padding-top:2px}
+.hp-steps span{color:var(--muted);line-height:1.55}
+/* preview */
+.hp-shot{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(20,18,56,.45);background:#fff}
+.hp-shot img{display:block;width:100%;height:auto}
+.hp-c{text-align:center;margin-top:22px}
+/* sources */
+.hp-src{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.hp-src li{padding:10px 0;border-top:1px solid var(--line)}
+.hp-src b{display:block;font-size:14.5px;font-weight:800}
+.hp-src span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
+/* plans */
+.hp-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hp-plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.hp-plan.hl{border:2px solid var(--purple)}
+.hp-plan h3{font-size:22px;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hp-plan>p{color:var(--muted);margin:0 0 14px}
+.hp-plan ul{margin:0 0 22px;padding-inline-start:18px;line-height:1.85;flex:1}
+.hp-plan .btn{align-self:flex-start}
+.hp-soon{font-size:12px;font-weight:800;background:#FFF4D6;color:#8A5A00;border-radius:999px;padding:.2em .7em}
+.hp-end .ctas{margin-top:6px}
+/* toast */
+.toast{position:fixed;inset-inline-start:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:12px 18px;z-index:90;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px)}
+[dir=rtl] .toast{transform:translate(50%,20px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.fade{animation:fd .5s var(--ease)}
-@keyframes fd{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media print{header,.bar,.rowx,.cta-band,.ask,.qs{display:none!important}.card{break-inside:avoid;box-shadow:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+[dir=rtl] .toast.on{transform:translate(50%,0)}
+@media (max-width:900px){
+ .hp-split{grid-template-columns:minmax(0,1fr)}
+ .hp-split.rev .hp-ph{order:-1}
+ .hp-split .hp-ph{order:-1}
+ .hp-plans{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){.hp-src{grid-template-columns:1fr}.hp-g{padding:18px 18px 6px}}
+@media (prefers-reduced-motion:reduce){.hp-ph img,.toast,.hp-qs button{transition:none}.hp-ph:hover img{transform:none}}
 
-/* plans (Intelligence Hub) */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
-.plan{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
-.plan.hi{border-color:#CDBFFF;box-shadow:0 20px 40px -30px rgba(90,43,232,.6)}
-.plan .pl-n{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:.04em}
-.plan .pl-n em{font-style:normal;text-transform:none;letter-spacing:0;font-size:11.5px;background:#FFF3DC;color:#9A6200;border-radius:999px;padding:.15em .6em}
-.plan b{display:block;font-size:22px;font-weight:800;margin-top:8px}
-.plan p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
-@media (max-width:820px){.plans{grid-template-columns:1fr}}
-.plans-wrap{margin-top:26px}.plans-wrap h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}.plans-wrap .fine{color:var(--muted);font-size:13px;margin-top:12px}
-@media (max-width:440px){#navquote{padding:.65em .9em;font-size:12.5px;white-space:nowrap}.nav .logo small{display:none}}
 </style>
 </head>
 <body>
-<header>
+<header data-nocur>
   <div class="wrap nav">
     <a class="logo" href="index.html" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
-    <nav class="links" aria-label="Main">
-      <a href="index.html#services">Services</a>
-      <a href="index.html#industries">Industries</a>
-      <a href="catalogue.html">Ready Catalogue</a>
-      <a class="hubl" href="hub.html" aria-current="page">Intelligence Hub</a>
-      <a href="index.html#dashboard">Client dashboard</a>
+    <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <nav class="links" id="mainnav" aria-label="Main">
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Services<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp">
+          <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs, online sellers and retailers</small></a>
+          <a href="index.html#svc-2"><b>Manufacture Your Product</b><small>Your design, we make it</small></a>
+          <a href="index.html#svc-3"><b>Branded Supplies for Hotels &amp; Businesses</b><small>For hotels, resorts, offices and clinics</small></a>
+          <a href="index.html#svc-4"><b>Set Up Your Factory in Egypt</b><small>For foreign manufacturers, for example from China, Turkey or India</small></a>
+        </div></div>
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp ddp-ind"><a href="index.html#industries">Furniture &amp; Interiors</a><a href="index.html#industries">Textiles &amp; Apparel</a><a href="index.html#industries">Hotel &amp; Corporate Supplies</a><a href="index.html#industries">Beauty &amp; Personal Care</a><a href="index.html#industries">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="index.html#industries">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a></div></div>
+      <a class="tl" href="catalogue.html">Ready Catalogue</a>
+      <a class="tl cur" href="hub.html" aria-current="page">Intelligence Hub</a>
+      <a class="tl" href="dashboard.html">Client Dashboard</a>
+      <a class="tl soon" href="#" aria-disabled="true" title="Page coming soon">Egypt Manufacturing Map<em class="soonb">Soon</em></a>
+      <a class="btn btn-primary m-cta" href="index.html#quote">Start Your Project</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
     <a class="btn btn-primary" href="index.html#quote" id="navquote">Start Your Project</a>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="mi-hero">
-    <div class="kick"><span>Intelligence Hub</span><span>AI · updated monthly</span></div>
-    <div class="mi-top">
-      <div>
-        <h1>See where your product sells.<br><span class="grad">Then make it in Egypt.</span></h1>
-        <p class="lead">Import demand, growth, duties and open tenders for any product, in one view, with an AI summary and a landed-cost comparison from Egypt.</p>
+
+<main class="hubpub">
+<!-- 1 HERO -->
+<section class="hero hp-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="crumb">Intelligence Hub</p>
+      <h1>Know where to sell before you make it.</h1>
+      <p class="lead">The Intelligence Hub reads world trade, tender and price data for your product and tells you, in Arabic or English, which markets to target, what duty you will pay and who is buying.</p>
+      <div class="ctas">
+        <button type="button" class="btn btn-primary" data-join>Register Free</button>
+        <a class="btn btn-ghost" href="hub-app.html">See the demo</a>
       </div>
-      <div class="srcs"><span class="live"><i></i>Live data</span><span>UN Comtrade</span><span>WITS</span><span>TED Tenders</span><span>AfCFTA</span></div>
+      <ul class="ticks">
+        <li>3 free searches a month</li>
+        <li>Included for Productory clients</li>
+        <li>Arabic and English</li>
+      </ul>
     </div>
-
-    <form class="bar" id="bar" autocomplete="off">
-      <div class="sbox">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <label for="pq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Product</label>
-        <input id="pq" value="Upholstered chairs &amp; hotel seating" maxlength="60">
-        <span class="hs" id="hs">HS 9401</span>
-      </div>
-      <div class="fld"><small>Industry</small><select id="ind" aria-label="Industry"></select></div>
-      <div class="fld"><small>Target region</small><select id="reg" aria-label="Target region"><option value="all">Gulf + Europe + Africa</option><option value="gulf">Gulf</option><option value="eu">Europe</option><option value="af">Africa</option></select></div>
-      <div class="fld"><small>Period</small><div class="per" id="per"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="false">3Y</button><button type="button" data-y="5" aria-pressed="true">5Y</button></div></div>
-      <div class="bend"><button type="button" class="mf" id="mf">⚙ More filters <em>3</em></button><button type="submit" class="btn btn-primary" id="analyse">✦ Analyse with AI</button></div>
-    </form>
-
-    <div class="rowx" id="presets">
-      <span class="lab">Smart presets</span>
-      <button type="button" class="pre" data-p="growth" aria-pressed="false">↗ Fastest growing markets</button>
-      <button type="button" class="pre" data-p="zero" aria-pressed="false">0% Zero-duty markets for Egypt</button>
-      <button type="button" class="pre" data-p="tenders" aria-pressed="false">◎ Open tenders this week</button>
-      <button type="button" class="pre" data-p="fast" aria-pressed="false">⚓ Under 7 days</button>
-      <span class="tools"><button type="button" class="tool" id="cmp" aria-pressed="false">⇄ Compare</button><button type="button" class="tool" id="alert">🔔 Save &amp; alert</button><button type="button" class="tool" id="pdf">⤓ Export PDF report</button></span>
-    </div>
-    <div class="rowx" id="chips"><span class="lab">Try</span></div>
-  </section>
-
-  <div class="grid1">
-    <section class="card globe-card" aria-labelledby="g-h">
-      <div class="ch"><span class="ic">◎</span><h3 id="g-h">Live Trade Globe</h3><span class="tagp" id="g-tag">Exports from Egypt · HS 9401</span><span class="sub">Line width = import value · glow = growth</span></div>
-      <div class="gwrap">
-        <div style="position:relative">
-          <svg id="globe" viewBox="0 0 520 520" role="img" aria-label="Globe with trade routes from Egypt to target markets"></svg>
-        </div>
-        <div class="gstats">
-          <div class="gs"><small>Target-market imports</small><b id="s-imp">$0</b><span id="s-cagr">▲ 0% CAGR</span></div>
-          <div class="gs"><small>Egypt's current share</small><b id="s-share">0%</b><span>▲ room to grow</span></div>
-          <div class="gs"><small>Zero-duty markets</small><b id="s-zero">0</b><span class="m">via GAFTA · EU · AfCFTA</span></div>
-          <div class="flows" id="flows"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="col">
-      <section class="card" aria-labelledby="o-h">
-        <div class="ch"><span class="ic">◉</span><h3 id="o-h">Opportunity Score</h3><span class="sub"><span class="tagp tagg" id="o-tag">Strong market</span></span></div>
-        <div class="opp">
-          <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A2BE8"/><stop offset="1" stop-color="#2F7BFF"/></linearGradient></defs><circle cx="60" cy="60" r="50" class="r0"/><circle cx="60" cy="60" r="50" class="r1" id="ring"/></svg><div><b id="o-score">0</b><small>out of 100</small></div></div>
-          <div class="om">
-            <small id="o-lab">Best entry market for this product</small>
-            <div class="mk" id="o-mk">—</div>
-            <dl>
-              <div><dt>Demand growth</dt><dd id="o-gr">—</dd></div>
-              <div><dt>Duty from Egypt</dt><dd id="o-du">—</dd></div>
-              <div><dt>Shipping time</dt><dd id="o-sh">—</dd></div>
-              <div><dt>Competition</dt><dd id="o-co">—</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-      <section class="card ai" aria-labelledby="a-h">
-        <div class="ch"><span class="ic">✦</span><h3 id="a-h">AI Summary</h3><span class="sub" id="a-gen">Generated just now</span></div>
-        <p id="a-text" aria-live="polite"></p>
-        <form class="ask" id="askf"><label for="askq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask Productory AI</label><input id="askq" placeholder="Ask Productory AI… “ما هو أفضل سوق لكراسي الفنادق؟”"><button type="submit" aria-label="Ask">→</button></form>
-        <div class="qs" id="qs"><button type="button">Best market?</button><button type="button">What duty do I pay?</button><button type="button">Any tenders?</button><button type="button">Price per piece?</button></div>
-        <div class="answer" id="answer" hidden><small>Productory AI · demo answer</small><span id="ans"></span></div>
-      </section>
+    <div>
+      <div class="hero-photo"><img src="img/hub-hero.jpg" alt="Containers being loaded at a busy export port" width="1100" height="780"></div>
     </div>
   </div>
+</section>
 
-  <div class="grid2">
-    <section class="card" aria-labelledby="t-h">
-      <div class="ch"><span class="ic">▤</span><h3 id="t-h">Top importing markets</h3><span class="sub" id="t-sub">5-year view · USD · sorted by opportunity</span></div>
-      <div class="tscroll">
-        <table class="tbl">
-          <thead><tr><th>Market</th><th><button type="button" data-s="imp">Imports</button></th><th><button type="button" data-s="gr">Growth</button></th><th>Size</th><th><button type="button" data-s="du">Duty</button></th><th>Agreement</th><th><button type="button" data-s="sh">Shipping</button></th></tr></thead>
-          <tbody id="tb"></tbody>
-        </table>
-      </div>
-    </section>
-    <section class="card" aria-labelledby="c-h">
-      <div class="ch"><span class="ic">∿</span><h3 id="c-h">Import trend &amp; competitors</h3><span class="sub" id="c-sub">Saudi Arabia · share of imports</span></div>
-      <svg id="trend" viewBox="0 0 520 300" role="img" aria-label="Share of imports by supplier country over time"></svg>
-      <div class="leg"><span><i style="background:#5A2BE8"></i>Egypt</span><span><i style="background:#B8B5CC"></i>China</span><span><i style="background:#8FB4FF"></i>Turkey</span><span><i style="background:#E8C27A"></i>India</span><span class="r" id="c-eg">Egypt share ▲</span></div>
-    </section>
+<!-- 2 WHAT YOU GET -->
+<section class="hp-sec" id="get">
+  <div class="wrap">
+    <div class="shead"><div><h2>Everything you need to decide, in seven groups</h2></div><p>Each group opens from the left menu inside the Hub. Items marked Hub Pro or Enterprise open later.</p></div>
+    <div class="hp-groups" id="hp-groups"></div>
   </div>
+</section>
 
-  <div class="grid3">
-    <section class="card" aria-labelledby="r-h">
-      <div class="ch"><span class="ic">◉</span><h3 id="r-h">AI Market Radar</h3><span class="sub"><span class="tagp">This week</span></span></div>
-      <div class="radar"><svg viewBox="0 0 300 300" id="radar" aria-label="Market signals radar"></svg></div>
-      <div class="sig" id="sig" aria-live="polite"></div>
-    </section>
-    <section class="card" id="tenders" aria-labelledby="n-h">
-      <div class="ch"><span class="ic">#</span><h3 id="n-h">Matching tenders</h3><span class="sub" id="n-sub">12 open</span></div>
-      <div id="tl"></div>
-      <button type="button" class="link" id="bid">Productory can bid on your behalf →</button>
-    </section>
-    <section class="card sim" id="sim" aria-labelledby="s-h">
-      <div class="ch"><span class="ic">⇆</span><h3 id="s-h">Egypt Advantage Simulator</h3><span class="sub"><span class="tagp tagg" id="sv">Saves $0</span></span></div>
-      <label><span>Product</span> <b id="sp">Upholstered hotel chair</b></label>
-      <label for="sq"><span>Quantity</span> <b id="sqv">2,000 units</b></label>
-      <input type="range" id="sq" min="100" max="20000" step="100" value="2000">
-      <label for="sd">Destination</label>
-      <select id="sd"></select>
-      <span class="k">Landed cost per unit</span>
-      <div id="lc"></div>
-      <p class="fine">Includes production estimate, freight, insurance and duty. Final quote by your account manager.</p>
-    </section>
-  </div>
-
-  <section class="plans-wrap" id="plans">
-    <h2>Plans</h2>
-    <div class="plans">
-      <div class="plan"><span class="pl-n">Free</span><b>3 searches a month</b><p>Top-level results for any product. For everyone.</p></div>
-      <div class="plan hi"><span class="pl-n">Productory clients</span><b>Included</b><p>Full insights for every product you manufacture with us.</p></div>
-      <div class="plan"><span class="pl-n">Hub Pro <em>Coming soon</em></span><b>Unlimited</b><p>All markets, tenders, alerts, PDF reports and exports. Free or discounted with a Fixed-Rate Supply Contract.</p></div>
+<!-- 3 AI ANALYST -->
+<section class="hp-sec hp-tint" id="ai-sec">
+  <div class="wrap hp-split">
+    <div class="hp-ph"><img src="img/hub-ai.jpg" alt="Typing a question on a laptop" width="1100" height="780" loading="lazy"></div>
+    <div>
+      <h2>Ask the AI Analyst</h2>
+      <p class="hp-p">Write your question in Arabic or English. The answer comes from our own data, with the reason behind it.</p>
+      <div class="hp-qs" id="hp-qs" role="group" aria-label="Sample questions"></div>
+      <div class="hp-ans" id="hp-ans" aria-live="polite"></div>
     </div>
-    <p class="fine">Enterprise plans with custom reports and API access will follow.</p>
-  </section>
-  <div class="cta-band">
-    <div><h2 id="cta-h">Ready to sell in Saudi Arabia?</h2><p>Productory manufactures it in Egypt under your brand, with one fixed quote and one point of contact.</p></div>
-    <div class="b"><button type="button" class="btn btn-o" id="alert2">🔔 Save &amp; alert me</button><a class="btn btn-w" href="index.html#quote" id="mk">Manufacture this with Productory →</a></div>
   </div>
-  <p class="note">Sample data for illustration only. Sources at launch: UN Comtrade, World Bank WITS, EU TED. Supplier and factory identities are never shown; capacity appears as totals only.</p>
+</section>
+
+<!-- 4 HOW IT WORKS -->
+<section class="hp-sec" id="how-hub">
+  <div class="wrap hp-split rev">
+    <div>
+      <h2>How it works</h2>
+      <ol class="hp-steps">
+        <li><b>Choose your product</b><span>Pick from the list or type it in your own words.</span></li>
+        <li><b>Pick a market</b><span>One country, a region, or let the Hub find the best ten for you.</span></li>
+        <li><b>Get your answer</b><span>A score out of 100, a short summary and a report you can download and share.</span></li>
+      </ol>
+      <button type="button" class="btn btn-primary" data-join>Register Free</button>
+    </div>
+    <div class="hp-ph"><img src="img/hub-how.jpg" alt="A container ship heading out to sea" width="1100" height="780" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 5 PREVIEW -->
+<section class="hp-sec hp-tint" id="preview">
+  <div class="wrap">
+    <div class="shead"><div><h2>A look inside the Hub</h2></div><p>The left menu holds the seven groups. The screen on the right changes with each click. This demo uses sample data.</p></div>
+    <a class="hp-shot" href="hub-app.html"><img id="hp-shot" src="img/hub-preview-en.png" alt="The Intelligence Hub screen with the Morning Brief open" width="1440" height="900" loading="lazy"></a>
+    <div class="hp-c"><a class="btn btn-ghost" href="hub-app.html">Open the demo</a></div>
+  </div>
+</section>
+
+<!-- 6 DATA SOURCES -->
+<section class="hp-sec" id="sources">
+  <div class="wrap hp-split">
+    <div class="hp-ph"><img src="img/hub-src.jpg" alt="A wooden world map on a wall" width="1100" height="780" loading="lazy"></div>
+    <div>
+      <h2>Data we are allowed to use</h2>
+      <p class="hp-p">We only build on sources whose licence lets us reuse the data commercially, and we never show the names of factories or suppliers.</p>
+      <ul class="hp-src">
+        <li><b>CEPII BACI</b><span>World trade flows, built from United Nations trade records</span></li>
+        <li><b>World Bank Open Data</b><span>Economy, population and trade indicators</span></li>
+        <li><b>FAOSTAT</b><span>Food and agriculture production and trade</span></li>
+        <li><b>EU TED and World Bank procurement</b><span>Public tenders</span></li>
+        <li><b>European Central Bank rates</b><span>Daily exchange rates</span></li>
+        <li><b>Official national tariff schedules</b><span>Import duties by country</span></li>
+        <li><b>GDELT</b><span>Global news for sector headlines</span></li>
+        <li><b>OFAC, EU and UN sanctions lists</b><span>Risk screening</span></li>
+        <li><b>OpenStreetMap</b><span>Ports, airports and maps</span></li>
+        <li><b>Our own freight quotes</b><span>Shipping prices from Egypt</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 PLANS -->
+<section class="hp-sec hp-tint" id="hub-plans">
+  <div class="wrap">
+    <div class="shead"><div><h2>Plans</h2></div><p>Start free today. Productory clients get the full Hub with every order.</p></div>
+    <div class="hp-plans">
+      <div class="hp-plan">
+        <h3>Free</h3><p>For anyone exploring</p>
+        <ul><li>3 searches a month</li><li>Top-level results</li><li>Morning Brief</li></ul>
+        <button type="button" class="btn btn-primary" data-join>Register Free</button>
+      </div>
+      <div class="hp-plan hl">
+        <h3>Productory clients</h3><p>Included with every order</p>
+        <ul><li>Full Hub access</li><li>My Orders and reports</li><li>Your account manager</li></ul>
+        <a class="btn btn-ghost" href="index.html#quote">Start Your Project</a>
+      </div>
+      <div class="hp-plan">
+        <h3>Hub Pro <span class="hp-soon">Coming soon</span></h3><p>For exporters who need more</p>
+        <ul><li>Unlimited searches</li><li>Competitor Watch and sector reports</li><li>Free or discounted with a Fixed-Rate Supply Contract</li></ul>
+        <button type="button" class="btn btn-ghost" data-toast="We will tell you when Hub Pro opens.">Tell me when it opens</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 FINAL CTA -->
+<section class="hp-sec hp-end">
+  <div class="wrap hp-split">
+    <div>
+      <h2>Find your best market today</h2>
+      <p class="hp-p">Register with your email. Your first search is ready in seconds.</p>
+      <div class="ctas"><button type="button" class="btn btn-primary" data-join>Register Free</button><a class="btn btn-ghost" href="index.html#quote">Talk to Us</a></div>
+    </div>
+    <div class="hp-ph"><img src="img/hub-plans.jpg" alt="A team meeting around a table with laptops" width="1100" height="780"></div>
+  </div>
+</section>
 </main>
+
+<dialog class="sign" id="join" aria-labelledby="join-t">
+  <form class="sign-in" id="join-form" method="dialog">
+    <h3 id="join-t">Create your free account</h3>
+    <p>Register with your email to run 3 free searches a month. Productory clients get full access.</p>
+    <label for="join-mail" style="font-weight:800;font-size:13.5px">Email</label>
+    <input id="join-mail" type="email" autocomplete="email" required>
+    <div class="row"><button type="button" class="btn btn-ghost" id="join-x">Not now</button><button type="submit" class="btn btn-primary">Register Free</button></div>
+    <p class="small">Already a client? Use the same email to sign in.</p>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="lib/d3-array.min.js"></script>
-<script src="lib/d3-geo.min.js"></script>
-<script src="lib/topojson-client.min.js"></script>
-<script>
-(()=>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const T=x=>(window.PT?window.PT(x):x),AR=()=>window.PT_lang&&window.PT_lang()==="ar";
-const F=(k,o)=>T(k).replace(/\{([a-z]+)\}/gi,(_,n)=>o[n]!=null?o[n]:"{"+n+"}");
-const money=v=>{const n=v>=1?v.toFixed(1):v.toFixed(2);return AR()?`${n} مليار $`:`$${n}B`};
-const toast=t=>{const e=$("#toast");e.textContent=T(t);e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+<footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="catalogue.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><a href="index.html#quote">Contact</a></nav></div></footer>
 
-/* ---------- data (illustrative) ---------- */
-const PRODUCTS=[
- {id:"fur",chip:"🪑 Furniture",name:"Upholstered chairs & hotel seating",short:"seating",unit:"chair",hs:"9401",ind:"Furniture",scale:1,eg:46.5,kw:["chair","sofa","seat","furniture","armchair","كرسي","أثاث"]},
- {id:"tex",chip:"🛏 Home textiles",name:"Bed linen & towels",short:"bed linen and towels",unit:"set",hs:"6302",ind:"Home textiles",scale:.8,eg:11.2,kw:["towel","linen","sheet","textile","bed","مناشف"]},
- {id:"til",chip:"🧱 Ceramic tiles",name:"Ceramic & porcelain tiles",short:"ceramic tiles",unit:"m²",hs:"6907",ind:"Building materials",scale:.9,eg:6.4,kw:["tile","ceramic","porcelain","floor","سيراميك"]},
- {id:"cos",chip:"💄 Cosmetics",name:"Skincare & cosmetics",short:"skincare",unit:"unit",hs:"3304",ind:"Beauty",scale:1.3,eg:3.1,kw:["cosmetic","skin","cream","serum","beauty","تجميل"]},
- {id:"pkg",chip:"📦 Packaging",name:"Printed boxes & packaging",short:"packaging",unit:"box",hs:"4819",ind:"Packaging",scale:.7,eg:.62,kw:["box","packag","carton","bag","تغليف"]},
- {id:"led",chip:"💡 Lighting & electrical",name:"LED lighting & fixtures",short:"LED lighting",unit:"fixture",hs:"9405",ind:"Electrical",scale:1.1,eg:7.8,kw:["led","light","lamp","electric","إضاءة"]},
- {id:"alu",chip:"🪟 Glass & aluminium",name:"Aluminium profiles & glass",short:"aluminium profiles",unit:"kg",hs:"7604",ind:"Building materials",scale:.85,eg:3.9,kw:["alumin","glass","window","profile","ألومنيوم"]},
- {id:"app",chip:"👕 Apparel",name:"Cotton T-shirts & apparel",short:"cotton apparel",unit:"piece",hs:"6109",ind:"Apparel",scale:1.2,eg:3.4,kw:["shirt","apparel","cloth","cotton","uniform","ملابس"]},
- {id:"food",chip:"☕ Food & beverage",name:"Olive oil, dates & coffee",short:"packaged food",unit:"kg",hs:"1509",ind:"Food & beverage",scale:1,eg:4.6,kw:["food","oil","olive","date","coffee","tea","طعام"]}
-];
-// code, name, flag, region, city, lon, lat, agreement, cls, duty, ship days, size factor, base growth
-const MARKETS=[
- ["SA","Saudi Arabia","🇸🇦","gulf","Riyadh",46.7,24.7,"GAFTA","",0,"4–6",2.9,17],
- ["AE","UAE","🇦🇪","gulf","Dubai",55.3,25.2,"GAFTA","",0,"5–7",2.1,12],
- ["KW","Kuwait","🇰🇼","gulf","Kuwait",47.98,29.37,"GAFTA","",0,"6–8",.6,9],
- ["DE","Germany","🇩🇪","eu","Berlin",13.4,52.5,"EU-Egypt","eu",0,"9–12",9.8,3],
- ["GB","United Kingdom","🇬🇧","eu","London",-0.13,51.5,"UK-Egypt","eu",0,"11–14",5.6,4],
- ["IT","Italy","🇮🇹","eu","Milan",9.19,45.46,"EU-Egypt","eu",0,"5–8",4.1,5],
- ["MA","Morocco","🇲🇦","af","Casablanca",-7.6,33.57,"Agadir","",0,"7–10",.7,7],
- ["KE","Kenya","🇰🇪","af","Nairobi",36.8,-1.29,"COMESA","af",0,"12–15",.31,22],
- ["NG","Nigeria","🇳🇬","af","Lagos",3.38,6.52,"AfCFTA","af",5,"16–20",.42,15],
- ["ZA","South Africa","🇿🇦","af","Johannesburg",28.05,-26.2,"AfCFTA","af",8,"18–22",1.4,11]
-].map(([c,n,f,r,city,lon,lat,ag,cls,du,sh,sz,gr])=>({c,n,f,r,city,lon,lat,ag,cls,du,sh,sz,gr,shMin:+sh.split("–")[0]}));
-const EGYPT=[31.24,30.04];
-
-let seedv=1;const rnd=()=>(seedv=(seedv*9301+49297)%233280)/233280;
-function seed(s){seedv=[...s].reduce((a,c)=>a*31+c.charCodeAt(0),7)%233280}
-
-const S={p:PRODUCTS[0],reg:"all",years:5,preset:null,sort:null,sel:null,rows:[],cmp:false};
-
-function build(){
-  seed(S.p.id);
-  S.rows=MARKETS.map(m=>{
-    const imp=m.sz*S.p.scale*(.75+rnd()*.5);
-    const g5=Math.max(1,Math.round(m.gr*(.7+rnd()*.6)));
-    const g=S.years===1?Math.round(g5*(.6+rnd()*.9)):S.years===3?Math.round(g5*(.85+rnd()*.3)):g5;
-    const share=+(1+rnd()*3.4).toFixed(1);
-    const score=Math.round(Math.min(97,32+Math.min(g,25)*1.4+(m.du===0?14:4)+Math.max(0,14-m.shMin)*.9+Math.min(imp,6)*1.5));
-    const comp=imp>5?"High":imp>1.5?"Medium":"Low";
-    return {...m,imp,g,share,score,comp};
-  });
-}
-function visible(){
-  let r=S.rows.filter(m=>S.reg==="all"||m.r===S.reg);
-  if(S.preset==="zero")r=r.filter(m=>m.du===0);
-  if(S.preset==="fast")r=r.filter(m=>m.shMin<7);
-  const k=S.preset==="growth"?"g":S.sort||"score";
-  const dir=(k==="du"||k==="sh")?1:-1;
-  r.sort((a,b)=>{const va=k==="sh"?a.shMin:a[k],vb=k==="sh"?b.shMin:b[k];return (va-vb)*dir||b.score-a.score});
-  return r;
-}
-
-/* ---------- globe ---------- */
-const svg=$("#globe"),W=520,R=230;
-const proj=d3.geoOrthographic().scale(R).translate([W/2,W/2]).clipAngle(90).rotate([-30,-22]);
-const path=d3.geoPath(proj);
-const grat=d3.geoGraticule10();
-let land=null;
-fetch("lib/land-110m.json").then(r=>r.json()).then(t=>{land=topojson.feature(t,t.objects.land);draw()}).catch(()=>{});
-const LBL={GB:"l",DE:"u",IT:"l",MA:"l",NG:"l",SA:"b",KW:"u",AE:"r",KE:"r",ZA:"r"};
-let rot=[-30,-22],drag=null,idle=0;
-function visibleP(lonlat){const r=proj.rotate();return d3.geoDistance(lonlat,[-r[0],-r[1]])<Math.PI/2-0.05}
-function draw(){
-  proj.rotate(rot);
-  const rows=visible();const max=Math.max(...rows.map(m=>m.imp),1);
-  let h=`<defs><radialGradient id="ocean" cx="40%" cy="35%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F4F1FF"/><stop offset="1" stop-color="#E4DCFF"/></radialGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
-  h+=`<circle cx="${W/2}" cy="${W/2}" r="${R+14}" fill="#E9E2FF" opacity=".45"/><circle cx="${W/2}" cy="${W/2}" r="${R}" fill="url(#ocean)" stroke="#D6CCFF"/>`;
-  h+=`<path d="${path(grat)}" fill="none" stroke="#D9D1FF" stroke-width=".6"/>`;
-  if(land)h+=`<path d="${path(land)}" fill="#BFAFF8" stroke="#A895F2" stroke-width=".5"/>`;
-  rows.forEach(m=>{
-    const ls={type:"LineString",coordinates:[EGYPT,[(EGYPT[0]+m.lon)/2,(EGYPT[1]+m.lat)/2+6],[m.lon,m.lat]]};
-    const d=path(ls);if(!d)return;
-    const w=(1.2+3.8*Math.sqrt(m.imp/max)).toFixed(1);const sel=S.sel&&S.sel.c===m.c;
-    if(m.g>=10)h+=`<path d="${d}" fill="none" stroke="#7B4DFF" stroke-width="${(+w+5)}" opacity="${Math.min(.35,m.g/60)}" filter="url(#glow)"/>`;
-    h+=`<path d="${d}" fill="none" stroke="${sel?"#2F7BFF":"#5A2BE8"}" stroke-width="${w}" stroke-linecap="round" opacity="${sel?1:.85}" class="arc"/>`;
-  });
-  rows.forEach(m=>{
-    if(!visibleP([m.lon,m.lat]))return;const [x,y]=proj([m.lon,m.lat]);const sel=S.sel&&S.sel.c===m.c;
-    const side=LBL[m.c]||"r";const lx=side==="l"?x-9:side==="b"?x+6:x+9,ly=side==="b"?y+19:side==="u"?y-8:y+4,an=side==="l"?"end":"start";
-    h+=`<g class="cityg" data-c="${m.c}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${sel?7:5}" fill="#fff" stroke="${sel?"#2F7BFF":"#5A2BE8"}" stroke-width="2.5"/><text class="city" x="${lx}" y="${ly}" text-anchor="${an}">${T(m.city)} <tspan>+${m.g}%</tspan></text></g>`;
-  });
-  if(visibleP(EGYPT)){const [x,y]=proj(EGYPT);
-    h+=`<circle cx="${x}" cy="${y}" r="13" fill="#5A2BE8" opacity=".18"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="7" fill="#5A2BE8" stroke="#fff" stroke-width="2.5"/><g transform="translate(${x-52},${y+14})"><rect width="104" height="24" rx="12" fill="#141238"/><text x="52" y="16" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${T("🇪🇬 Made in Egypt")}</text></g>`}
-  svg.innerHTML=h;
-}
-svg.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,r:[...rot]};svg.setPointerCapture(e.pointerId)});
-svg.addEventListener("pointermove",e=>{if(!drag)return;const k=.35;rot=[drag.r[0]+(e.clientX-drag.x)*k,Math.max(-60,Math.min(60,drag.r[1]-(e.clientY-drag.y)*k))];idle=performance.now();draw()});
-svg.addEventListener("pointerup",e=>{const moved=drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4;drag=null;if(!moved){const g=e.target.closest(".cityg");if(g)select(g.dataset.c,true)}});
-let t0=performance.now(),dir=1;
-function spin(t){if(!drag&&t-idle>2500&&!reduce){rot[0]+=dir*.06;if(rot[0]>-5)dir=-1;if(rot[0]<-55)dir=1;draw()}requestAnimationFrame(spin)}
-requestAnimationFrame(spin);
-
-/* ---------- render all ---------- */
-function render(){
-  const rows=visible();
-  if(!S.sel||!rows.find(m=>m.c===S.sel.c))S.sel=rows.slice().sort((a,b)=>b.score-a.score)[0]||null;
-  // stats
-  const tot=rows.reduce((a,m)=>a+m.imp,0);const cagr=rows.length?(rows.reduce((a,m)=>a+m.g*m.imp,0)/tot):0;
-  $("#s-imp").textContent=money(tot);$("#s-cagr").textContent=T(`▲ ${cagr.toFixed(1)}% CAGR`);
-  $("#s-share").textContent=(rows.reduce((a,m)=>a+m.share*m.imp,0)/(tot||1)).toFixed(1)+"%";
-  $("#s-zero").textContent=rows.filter(m=>m.du===0).length;
-  $("#g-tag").textContent=T(`Exports from Egypt · HS ${S.p.hs}`);
-  $("#flows").innerHTML="<b>"+T("Top flows from Egypt")+"</b>"+rows.slice().sort((a,b)=>b.g-a.g).slice(0,4).map(m=>`<div><span>${m.f} ${T(m.n)}</span><em>+${m.g}%</em></div>`).join("");
-  // table
-  $("#t-sub").textContent=F("{y}-year view · USD · sorted by {k}",{y:S.years,k:T(S.preset==="growth"?"growth":S.sort?{imp:"imports",gr:"growth",du:"duty",sh:"shipping"}[S.sort]:"opportunity")});
-  const mx=Math.max(...rows.map(m=>m.imp),1);
-  $("#tb").innerHTML=rows.length?rows.map(m=>`<tr class="r${S.sel&&S.sel.c===m.c?" sel":""}" data-c="${m.c}" tabindex="0"><td>${m.f} ${T(m.n)}</td><td>${money(m.imp)}</td><td class="hi">▲ ${m.g}%</td><td><div class="sz"><i style="width:${(m.imp/mx*100).toFixed(0)}%"></i></div></td><td class="${m.du?"md":"hi"}">${m.du}%${m.du?" ↓":""}</td><td><span class="ag ${m.cls}">${T(m.ag)}</span></td><td>${F("{d} days",{d:m.sh})}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">${T("No markets match these filters.")}</td></tr>`;
-  $$("#tb tr.r").forEach(tr=>{tr.onclick=()=>select(tr.dataset.c,true);tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(tr.dataset.c,true)}}});
-  // simulator destinations
-  const sd=$("#sd");sd.innerHTML=MARKETS.map(m=>`<option value="${m.c}">${m.f} ${T(m.city)}, ${T(m.n)}</option>`).join("");
-  renderSel();tenders();radar();draw();
-}
-function select(c,user){S.sel=S.rows.find(m=>m.c===c);$$("#tb tr.r").forEach(tr=>tr.classList.toggle("sel",tr.dataset.c===c));renderSel(user);draw()}
-function renderSel(user){
-  const m=S.sel;if(!m)return;
-  const best=visible().slice().sort((a,b)=>b.score-a.score)[0];
-  $("#o-lab").textContent=T(m===best?"Best entry market for this product":"Selected market");
-  $("#o-mk").textContent=`${m.f} ${T(m.n)}`;
-  $("#o-gr").innerHTML=m.g>=12?`<span class="hi">${T("High")}</span>`:m.g>=6?`<span class="md">${T("Medium")}</span>`:T("Steady");
-  $("#o-du").innerHTML=`<span class="${m.du?"md":"hi"}">${m.du}% · ${T(m.ag)}</span>`;
-  $("#o-sh").textContent=F("{d} days",{d:m.sh});
-  $("#o-co").innerHTML=`<span class="${m.comp==="High"?"md":m.comp==="Low"?"hi":"md"}">${T(m.comp)}</span>`;
-  $("#o-tag").textContent=T(m.score>=80?"Strong market":m.score>=65?"Good market":"Watch");
-  const ring=$("#ring");ring.style.strokeDashoffset=(314*(1-m.score/100)).toFixed(1);
-  countTo($("#o-score"),m.score);
-  // summary
-  const days=Math.max(8,34-m.shMin);
-  const lc=landed(m,2000);
-  const nxt=(visible().filter(x=>x!==best).sort((a,b)=>b.score-a.score)[0]||{n:"UAE"}).n;
-  const txt=F("{m} imports of {p} grew <b>{g}% a year</b>{why}. Egypt ships {duty} in <b>{sh} days</b>, about <b>{days} days faster</b> than China. Best entry: <b>{best}</b>{then}. Estimated landed cost from Egypt: <b>${cost} per {unit}</b>.",{m:T(m.n),p:T(S.p.short),g:m.g,why:T(m.r==="gulf"?", driven by hotel and Vision 2030 projects":m.r==="af"?", driven by new hotels, offices and retail":", with buyers moving supply closer to Europe"),duty:m.du===0?T("duty-free"):F("at {d}% duty",{d:m.du}),sh:m.sh,days,best:T(best.n),then:best!==m?"":F(", then {n}",{n:T(nxt)}),cost:lc.eg.toFixed(2),unit:T(S.p.unit)});
-  const el=$("#a-text");el.classList.remove("fade");void el.offsetWidth;el.innerHTML=txt;el.classList.add("fade");$("#a-gen").textContent=T("Generated just now");
-  // trend
-  trend(m);
-  // CTA + sim
-  $("#cta-h").textContent=F("Ready to sell in {n}?",{n:T(m.n)});
-  $("#c-sub").textContent=F("{n} · share of imports",{n:T(m.n)});
-  $("#sd").value=m.c;$("#sp").textContent=T(S.p.name.split(" & ")[0]);sim();
-  if(user)$("#mk").href="index.html#quote";
-}
-function countTo(el,n){if(reduce){el.textContent=n;return}const from=+el.textContent||0,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(from+(n-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
-
-/* trend chart */
-function trend(m){
-  seed(S.p.id+m.c);
-  const Y=[2020,2021,2022,2023,2024,2025];const n=Y.length;
-  const eg0=Math.max(.8,m.share*.5),eg1=m.share*1.9;
-  const series=[
-   {c:"#B8B5CC",v:Y.map((_,i)=>42-i*1.2+rnd()*2)},
-   {c:"#8FB4FF",v:Y.map((_,i)=>18+i*.9+rnd()*1.5)},
-   {c:"#E8C27A",v:Y.map((_,i)=>7+i*.3+rnd())},
-   {c:"#5A2BE8",v:Y.map((_,i)=>(eg0+(eg1-eg0)*i/(n-1))*3+rnd()*.6),eg:true}
-  ];
-  const L=40,Rr=20,TT=14,B=34,w=520,h=300;const X=i=>L+(w-L-Rr)*i/(n-1),Yv=v=>TT+(h-TT-B)*(1-v/50);
-  let s="";for(let g=0;g<=50;g+=10)s+=`<line x1="${L}" x2="${w-Rr}" y1="${Yv(g)}" y2="${Yv(g)}" stroke="#EFEEF6"/><text x="${L-8}" y="${Yv(g)+4}" text-anchor="end" font-size="10.5" fill="#8F8DA8">${g}%</text>`;
-  Y.forEach((y,i)=>s+=`<text x="${X(i)}" y="${h-12}" text-anchor="middle" font-size="10.5" fill="#8F8DA8">${y}</text>`);
-  series.forEach(se=>{const d=se.v.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Yv(v).toFixed(1)}`).join("");
-    if(se.eg)s+=`<path d="${d}L${X(n-1)},${Yv(0)}L${X(0)},${Yv(0)}Z" fill="#5A2BE8" opacity=".08"/>`;
-    s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.eg?3.5:2}" stroke-linecap="round" ${se.eg?'class="drawl"':''}/>`;
-    const lv=se.v[n-1];s+=`<circle cx="${X(n-1)}" cy="${Yv(lv)}" r="${se.eg?5:3.5}" fill="#fff" stroke="${se.c}" stroke-width="2.5"/>`;
-    if(se.eg)s+=`<text x="${X(n-1)-8}" y="${Yv(lv)-12}" text-anchor="end" font-size="11" font-weight="800" fill="#5A2BE8">${T(`Egypt ${(lv/3).toFixed(1)}% (scaled ×3)`)}</text>`;
-  });
-  $("#trend").innerHTML=s;
-  const p=$("#trend .drawl");if(p&&!reduce){const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s ease";p.style.strokeDashoffset=0}
-  $("#c-eg").textContent=T(`Egypt share ▲ ${(series[3].v[0]/3).toFixed(1)} → ${(series[3].v[n-1]/3).toFixed(1)}%`);
-}
-
-/* radar */
-function radar(){
-  const rows=visible();seed(S.p.id+"r"+S.reg);
-  const tags=["demand ↑","prices ↑","duty cut","tender","buyers","hotel boom"];
-  const pick=rows.slice().sort(()=>rnd()-.5).slice(0,Math.min(5,rows.length));
-  let s=`<defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7B4DFF" stop-opacity="0"/><stop offset="1" stop-color="#7B4DFF" stop-opacity=".35"/></linearGradient></defs>`;
-  [130,95,60,25].forEach(r=>s+=`<circle cx="150" cy="150" r="${r}" fill="${r===130?"#F7F5FF":"none"}" stroke="#E2DCFF"/>`);
-  s+=`<line x1="20" y1="150" x2="280" y2="150" stroke="#E2DCFF"/><line x1="150" y1="20" x2="150" y2="280" stroke="#E2DCFF"/>`;
-  s+=`<g class="sweep"><path d="M150,150 L280,150 A130,130 0 0,0 242,58 Z" fill="url(#swg)"/><line x1="150" y1="150" x2="280" y2="150" stroke="#5A2BE8" stroke-width="2"/></g>`;
-  const SIG=[];
-  pick.forEach((m,i)=>{const a=(i/pick.length)*Math.PI*2+rnd(),r=40+rnd()*80;const x=150+Math.cos(a)*r,y=150+Math.sin(a)*r;const tg=tags[Math.floor(rnd()*tags.length)];const col=["#1FB673","#5A2BE8","#2F7BFF","#E39A1F"][i%4];
-    SIG.push({m,tg});
-    s+=`<g class="blip" data-i="${i}" tabindex="0" role="button" aria-label="${T(m.n)}: ${T(tg)}"><circle class="p" cx="${x}" cy="${y}" r="5" fill="${col}"/><circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="${col}" stroke-width="3"/><text x="${x+(x<110?9:-9)}" y="${y+4}" text-anchor="${x<110?"start":"end"}">${AR()?T(m.n):m.n.split(" ")[0]} · ${T(tg)}</text></g>`});
-  $("#radar").innerHTML=s;
-  const msg=({m,tg})=>{const du=m.du===0?T("duty-free"):F("at {d}% duty",{d:m.du});const ag=T(m.ag);
-    const head=`${m.f} <b>${F("{n}, {t}.",{n:T(m.n),t:T(tg.replace("↑","rising"))})}</b> `;
-    return head+(tg.includes("tender")?F("New public tender for {p}; Productory can bid for you.",{p:T(S.p.short)}):tg.includes("duty")?F("Egypt enters {d} under {a}.",{d:m.du===0?T("duty-free"):T("at lower duty"),a:ag}):tg.includes("hotel")?F("Hotel openings in {c} up {x}% this year.",{c:T(m.city),x:10+Math.round(rnd()*25)}):F("Imports up {g}% a year; Egypt enters {d} under {a}.",{g:m.g,d:du,a:ag}))};
-  if(SIG.length)$("#sig").innerHTML=msg(SIG[0]);
-  $$("#radar .blip").forEach(b=>{const f=()=>$("#sig").innerHTML=msg(SIG[+b.dataset.i]);b.addEventListener("click",f);b.addEventListener("focus",f);b.addEventListener("mouseenter",f)});
-}
-
-/* tenders */
-function tenders(){
-  const rows=visible();seed(S.p.id+"t"+S.reg);
-  const sp=T(S.p.short);const TN=[[F("Hotel guest-room {p}, {r} rooms",{p:sp,r:420}),"Government hospitality project"],[F("School & university {p}, {y}-year framework",{p:sp,y:3}),"Ministry tender"],[F("Public procurement: {p}",{p:sp}),"TED public procurement"],[F("Airport and retail fit-out: {p}",{p:sp}),"Infrastructure authority"],[F("Hospital & office supply: {p}",{p:sp}),"Facilities management tender"]];
-  const mon=["DEC","DEC","JAN","JAN","FEB"];const list=TN.slice(0,4).map((t,i)=>{const m=rows[i%Math.max(1,rows.length)]||MARKETS[0];return {d:[18,22,9,15][i],mo:T(mon[i]),t:t[0],w:`${m.f} ${T(m.city)} · ${T(t[1])}`,v:(m.r==="eu"?"€":"$")+(rnd()*2.2+.3).toFixed(1)+"M"}});
-  $("#tl").innerHTML=list.map(x=>`<div class="tn"><div class="d"><b>${x.d}</b><small>${x.mo}</small></div><div class="t"><b>${x.t.charAt(0).toUpperCase()+x.t.slice(1)}</b><small>${x.w}</small></div><div class="v"><b>${x.v}</b><small>${T("est. value")}</small></div></div>`).join("");
-  $("#n-sub").textContent=F("{n} open · {r}",{n:8+Math.round(rnd()*9),r:T({all:"Europe, Gulf & Africa",gulf:"Gulf",eu:"Europe",af:"Africa"}[S.reg])});
-}
-
-/* simulator */
-function landed(m,q){
-  const base=S.p.eg*Math.pow(q/2000,-0.06);
-  const fr={gulf:[.04,.12,.07],eu:[.05,.11,.06],af:[.07,.13,.1]}[m.r];
-  const chDu={gulf:5,eu:m.c==="GB"?4:6,af:m.du?m.du+10:15}[m.r]/100;
-  const tkDu={gulf:5,eu:0,af:m.du?m.du+5:10}[m.r]/100;
-  const eg=base*(1+fr[0])*(1+m.du/100);
-  const ch=base*1.02*(1+fr[1])*(1+chDu);
-  const tk=base*1.1*(1+fr[2])*(1+tkDu);
-  const chDays=m.r==="eu"?32:m.r==="gulf"?30:36;
-  return {eg,ch,tk,chDu,tkDu,chDays,tkDays:m.shMin+3};
-}
-function sim(){
-  const q=+$("#sq").value;$("#sq").style.setProperty("--fill",((q-100)/(19900)*100)+"%");$("#sqv").textContent=F("{q} units",{q:q.toLocaleString("en-US")});
-  const m=MARKETS.find(x=>x.c===$("#sd").value)||MARKETS[0];const l=landed(m,q);const mx=Math.max(l.eg,l.ch,l.tk)*1.06;
-  const row=(f,n,v,c,lab,d)=>`<div class="lcr"><span>${f} ${T(n)}</span><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}">$${v.toFixed(2)} · ${lab}</i></div><small>${F("{d} days",{d})}</small></div>`;
-  $("#lc").innerHTML=row("🇪🇬","Egypt",l.eg,"linear-gradient(90deg,#5A2BE8,#2F7BFF)",F("{d}% duty",{d:m.du}),m.shMin)+row("🇨🇳","China",l.ch,"#A9A6C2",F("{d}% duty",{d:Math.round(l.chDu*100)}),l.chDays)+row("🇹🇷","Turkey",l.tk,"#BDB9D3",F("{d}% duty",{d:Math.round(l.tkDu*100)}),l.tkDays);
-  const save=(Math.min(l.ch,l.tk)-l.eg)*q;$("#sv").textContent=save>0?F("Saves ${v}",{v:Math.round(save).toLocaleString("en-US")}):T("Similar cost");
-}
-$("#sq").addEventListener("input",sim);$("#sd").addEventListener("change",sim);
-
-/* ---------- controls ---------- */
-const indSel=$("#ind");[...new Set(PRODUCTS.map(p=>p.ind))].forEach(i=>indSel.add(new Option(T(i),i)));
-const chips=$("#chips");PRODUCTS.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=T(p.chip);b.dataset.id=p.id;b.setAttribute("aria-pressed",p===S.p);b.onclick=()=>setProduct(p);chips.appendChild(b)});
-function setProduct(p,query){S.p=p;S.sel=null;$("#pq").value=query||T(p.name);$("#hs").textContent="HS "+p.hs;indSel.value=p.ind;$$("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===p.id));build();render()}
-indSel.addEventListener("change",()=>setProduct(PRODUCTS.find(p=>p.ind===indSel.value)));
-$("#reg").addEventListener("change",e=>{S.reg=e.target.value;S.sel=null;render()});
-$$("#per button").forEach(b=>b.onclick=()=>{$$("#per button").forEach(x=>x.setAttribute("aria-pressed",x===b));S.years=+b.dataset.y;build();render()});
-function matchP(q){q=q.toLowerCase();return PRODUCTS.find(p=>p.kw.some(k=>q.includes(k)))}
-$("#bar").addEventListener("submit",e=>{e.preventDefault();const q=$("#pq").value.trim();const p=matchP(q);
-  const btn=$("#analyse");btn.textContent=T("✦ Analysing…");$("#a-gen").textContent=T("Analysing…");
-  setTimeout(()=>{btn.textContent=T("✦ Analyse with AI");if(p)setProduct(p,q);else{toast("We'll research this product for you. Showing the closest match.");setProduct(S.p,q)}},reduce?0:700)});
-$$("#presets .pre").forEach(b=>b.onclick=()=>{
-  const on=b.getAttribute("aria-pressed")!=="true";$$("#presets .pre").forEach(x=>x.setAttribute("aria-pressed",false));
-  if(b.dataset.p==="tenders"){$("#tenders").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});$("#tenders").animate([{boxShadow:"0 0 0 4px #7B4DFF"},{boxShadow:"0 0 0 0 transparent"}],{duration:1600});S.preset=null}
-  else{S.preset=on?b.dataset.p:null;b.setAttribute("aria-pressed",on)}
-  S.sort=null;render()});
-$$(".tbl th button").forEach(b=>b.onclick=()=>{S.sort=S.sort===b.dataset.s?null:b.dataset.s;S.preset=null;$$("#presets .pre").forEach(x=>x.setAttribute("aria-pressed",false));render()});
-$("#mf").onclick=()=>toast("More filters: order size, certifications, payment terms. Coming in the full version.");
-$("#cmp").onclick=()=>{S.cmp=!S.cmp;$("#cmp").setAttribute("aria-pressed",S.cmp);toast(S.cmp?"Compare on: tap two markets in the table.":"Compare off.")};
-const saveAlert=()=>toast(F("Saved. We'll alert you when {p} demand or tenders change in {m}.",{p:T(S.p.short),m:T(S.sel?S.sel.n:"your markets")}));
-$("#alert").onclick=saveAlert;$("#alert2").onclick=saveAlert;
-$("#pdf").onclick=()=>window.print();
-$("#bid").onclick=()=>toast("Your account manager will prepare the bid documents. Factory details stay confidential.");
-
-/* AI ask (demo, answers from the data on screen) */
-function answerQ(q){
-  const m=S.sel,best=visible().slice().sort((a,b)=>b.score-a.score)[0],l=landed(m,2000);const s=q.toLowerCase();
-  const P=T(S.p.short);
-  if(/duty|رسوم|جمارك|tax/.test(s))return F("{m} charges {d}% on {p} from Egypt under {a}. From China you'd pay about {c}%.",{m:T(m.n),d:m.du,p:P,a:T(m.ag),c:Math.round(l.chDu*100)});
-  if(/tender|مناقص|bid/.test(s))return F("There are open tenders for {p} this month; the largest is listed under Matching tenders. Productory can prepare and submit the bid for you.",{p:P});
-  if(/price|cost|سعر|تكلفة|piece/.test(s))return F("Estimated landed cost in {c}: ${e} per {u} from Egypt, vs ${h} from China, for 2,000 units.",{c:T(m.city),e:l.eg.toFixed(2),u:T(S.p.unit),h:l.ch.toFixed(2)});
-  return F("Best entry market for {p}: {f} {n} (score {s}/100). Imports grow {g}% a year, duty from Egypt is {d}%, and shipping takes {sh} days.",{p:P,f:best.f,n:T(best.n),s:best.score,g:best.g,d:best.du,sh:best.sh});
-}
-function ask(q){if(!q)return;const box=$("#answer"),el=$("#ans");box.hidden=false;const a=answerQ(q);el.textContent="";let i=0;clearInterval(ask._t);
-  if(reduce){el.textContent=a;return}ask._t=setInterval(()=>{i+=3;el.textContent=a.slice(0,i);if(i>=a.length)clearInterval(ask._t)},18)}
-$("#askf").addEventListener("submit",e=>{e.preventDefault();ask($("#askq").value.trim()||"best market")});
-$$("#qs button").forEach(b=>b.onclick=()=>{$("#askq").value=b.textContent;ask(b.textContent)});
-
-build();render();
-window.addEventListener("pt:lang",()=>{[...indSel.options].forEach(o=>o.text=T(o.value));$$("#chips .chip").forEach(c=>{const p=PRODUCTS.find(x=>x.id===c.dataset.id);c.textContent=T(p.chip)});$("#pq").value=T(S.p.name);$("#analyse").textContent=T("✦ Analyse with AI");$("#answer").hidden=true;render()});
-})();
-</script>
 <script src="ar.js"></script>
-<script src="currency.js"></script>
+<script>
+(()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
+const dds=[...nav.querySelectorAll(".dd")];
+const closeAll=ex=>dds.forEach(d=>{if(d!==ex){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});
+dds.forEach(d=>{const b=d.querySelector(".ddb");b.addEventListener("click",e=>{e.stopPropagation();const o=!d.classList.contains("open");closeAll(d);d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});
+window.closeMenu=()=>{closeAll();nav.classList.remove("open");mb&&mb.setAttribute("aria-expanded","false")};
+mb&&mb.addEventListener("click",e=>{e.stopPropagation();const o=!nav.classList.contains("open");nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)});
+document.addEventListener("click",e=>{if(!nav.contains(e.target))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classList.contains("soon")){e.preventDefault();return}closeMenu()}));
+})();
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=s=>window.PT?PT(s):s;
+const isAr=()=>window.PT_lang&&PT_lang()==="ar";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=n=>Math.round(n).toLocaleString("en-US");
+/* ================= Intelligence Hub public page ================= */
+const toTop=()=>window.scrollTo({top:0,behavior:"auto"});
+const ICON={
+ today:'<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',
+ opp:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ buy:'<path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 19v-1a4 4 0 0 0-3-3.9M15.5 4.1a3.5 3.5 0 0 1 0 6.8"/>',
+ moves:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
+ rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+ watch:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ plans:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'
+};
+const ic=(k,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+
+/* ---------- menu: 7 groups with every service ---------- */
+const G=[
+ {k:"today",n:"Today",items:[["brief","Morning Brief"],["orders","My Orders"],["tcount","Tender countdown"],["tip","Daily learning tip"]]},
+ {k:"opp",n:"Opportunities",items:[["finder","Opportunity Finder"],["otd","Opportunity of the Day"],["launch","Product Launch Score"],["entry","Market Entry Pack"],["match","Smart Matching"]]},
+ {k:"buy",n:"Buyers and Tenders",items:[["buyers","Buyer Finder"],["newbuy","New Buyers Today"],["talerts","Tender Alerts"]]},
+ {k:"moves",n:"Market Moves",items:[["malerts","Market alerts"],["trends","Price and demand trends"],["comp","Competitor Watch","pro"],["news","AI sector news"],["sreports","Sector reports","pro"]]},
+ {k:"money",n:"Money and Prices",items:[["rates","Live rates"],["landed","Landed cost"],["adv","Egypt Advantage Calculator"],["raw","Raw materials and price-lock savings"],["freight","Freight pulse"],["bench","Price benchmark"]]},
+ {k:"rules",n:"Rules and Duties",items:[["ralerts","Rule and duty alerts"],["risk","Supplier risk check"]]},
+ {k:"watch",n:"Watchlist and Reports",items:[["wl","Watchlist"],["pdf","PDF reports"],["monthly","Monthly business report"],["fairs","Trade fair calendar"],["cap","Egypt capacity map"],["briefs","Investor and government briefs","ent"]]}
+];
+const EXTRA=[["settings","Settings","set"],["plans","Plans","plans"]];
+const DESC={
+ brief:"The day's key changes for your products and markets, in one screen.",
+ orders:"Order timeline, reorder reminders and stock-out warnings.",
+ tcount:"Matched tenders and the days left to apply.",
+ tip:"A 2-minute daily tip on exporting, branding or pricing.",
+ finder:"Type a product and get the top 10 countries with demand, growth, duty and score.",
+ otd:"One product and market idea with a score, the reason and next steps.",
+ launch:"Demand, duty, competition and our cost in one \"should I make this?\" rating.",
+ entry:"For one product and country: demand, duty, certificates, tenders and a go/no-go.",
+ match:"Your product matched to the best markets, open tenders and buyers in one feed.",
+ buyers:"Companies abroad that import your product.",
+ newbuy:"Importers newly seen buying your product category.",
+ talerts:"Daily matched tenders (EU, World Bank, Gulf, Africa) by email or WhatsApp.",
+ malerts:"For example: \"Imports of your product into Saudi Arabia rose 18%\".",
+ trends:"Charts and alerts when a market's imports jump or drop.",
+ comp:"Which countries are winning or losing share in your product.",
+ news:"Five short headlines for your industry, summarised by AI.",
+ sreports:"A monthly outlook PDF, for example \"Egypt Furniture Export Outlook\".",
+ rates:"USD, EUR, SAR and EGP, plus your product's landed cost today.",
+ landed:"Full delivered cost per market, as a PDF.",
+ adv:"Duty from Egypt vs China or Turkey into any market.",
+ raw:"Cotton, wood, plastic, oil and metals, with a \"your price lock saved you X\" counter.",
+ freight:"Is shipping to your market getting cheaper or dearer this week?",
+ bench:"Average import price per kg by country, to price your product right.",
+ ralerts:"New certificates, bans or duty changes for your markets, in Arabic and English.",
+ risk:"Country risk, sanctions screening and certificates before you deal with someone.",
+ wl:"Follow any product, country or competitor and get pinged when it changes.",
+ pdf:"Download any screen as a clean report to share.",
+ monthly:"Spend, savings, markets and growth.",
+ fairs:"The right exhibitions for your sector and markets, with deadlines.",
+ cap:"Manufacturing capacity across Egypt, shown as numbers only.",
+ briefs:"Custom data studies for funds, embassies and SCZone.",
+ settings:"Language, currency, alerts and the products you follow.",
+ plans:"Free, included for Productory clients, and Hub Pro coming soon."
+};
+
+const QA=[
+ {q:"Where should I sell cotton T-shirts?",k:/t-?shirt|تيشيرت|قمصان/i,a:"Start with Saudi Arabia (score 86), then the UAE (81) and Kuwait (77).",w:"Why: they import the most, grow fastest and charge 0% duty on Egyptian goods."},
+ {q:"How much duty do I pay in Kenya from Egypt?",k:/kenya|duty|كينيا|رسوم/i,a:"0% from Egypt, compared with 25% from China or Turkey.",w:"Why: Egypt and Kenya are both members of COMESA."},
+ {q:"Is freight to Jeddah getting cheaper?",k:/freight|jeddah|ship|شحن|جدة/i,a:"No. It is 2% dearer this week, but still the shortest route at about 7 days.",w:"Why: our latest forwarder quotes for a 40-foot container from Alexandria."},
+ {q:"Which market is best for hotel amenity kits?",k:/amenit|hotel|ضيافة|فندق/i,a:"The UAE (score 84) and Saudi Arabia (82). Kenya (79) is the fastest growing.",w:"Why: hotel openings are rising and all three charge 0% duty from Egypt."}
+];
+function groups(){
+ $("#hp-groups").innerHTML=G.map(g=>`<article class="hp-g"><h3><span class="hp-ic">${ic(g.k,20)}</span>${esc(T(g.n))}</h3><ul>${g.items.map(([id,n,l])=>`<li><b>${esc(T(n))}${l?` <span class="hp-lk">${esc(T(l==="pro"?"Hub Pro":"Enterprise"))}</span>`:""}</b><span>${esc(T(DESC[id]))}</span></li>`).join("")}</ul></article>`).join("");
+}
+let qa=0;
+function ai(){
+ $("#hp-qs").innerHTML=QA.map((x,i)=>`<button type="button" data-q="${i}" aria-pressed="${i===qa}">${esc(T(x.q))}</button>`).join("");
+ const x=QA[qa];$("#hp-ans").innerHTML=`<div class="hp-q">${esc(T(x.q))}</div><div class="hp-a"><p>${esc(T(x.a))}</p><small>${esc(T(x.w))}</small><span class="hp-sd">${esc(T("Sample data"))}</span></div>`;
+}
+function shot(){const i=$("#hp-shot");if(i)i.src=isAr()?"img/hub-preview-ar.png":"img/hub-preview-en.png"}
+function render(){groups();ai();shot()}
+render();addEventListener("load",shot);new MutationObserver(shot).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+document.addEventListener("pt:lang",render);
+$("#hp-qs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;qa=+b.dataset.q;ai()});
+function toast(m){const t=$("#toast");t.textContent=T(m);t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)}
+let joined=false;try{joined=localStorage.getItem("pt-hub-joined")==="1"}catch(e){}
+document.addEventListener("click",e=>{
+ const j=e.target.closest("[data-join]");
+ if(j){e.preventDefault();if(joined){location.href="hub-app.html";return}const d=$("#join");if(d.showModal)d.showModal();else d.setAttribute("open","");return}
+ const t=e.target.closest("[data-toast]");if(t){toast(t.dataset.toast)}
+});
+$("#join-x").onclick=()=>$("#join").close();
+$("#join-form").onsubmit=e=>{e.preventDefault();try{localStorage.setItem("pt-hub-joined","1")}catch(x){}location.href="hub-app.html"};
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+if(!location.hash)toTop();
+
+</script>
 <script src="i18n.js"></script>
 </body>
 </html>
