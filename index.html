@@ -1,4 +1,43 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* plans (Intelligence Hub) */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.plan.hi{border-color:#CDBFFF;box-shadow:0 20px 40px -30px rgba(90,43,232,.6)}
+.plan .pl-n{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:.04em}
+.plan .pl-n em{font-style:normal;text-transform:none;letter-spacing:0;font-size:11.5px;background:#FFF3DC;color:#9A6200;border-radius:999px;padding:.15em .6em}
+.plan b{display:block;font-size:22px;font-weight:800;margin-top:8px}
+.plan p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+@media (max-width:820px){.plans{grid-template-columns:1fr}}
+
+/* map section */
+.mapsec{background:var(--mist)}
+.map-card{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,2.4vw,28px);max-width:980px}
+.map-card .mp-rows{background:var(--mist);margin-top:14px}
+/* industry dialog */
+.indm{border:0;padding:0;border-radius:26px;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 40px 100px -30px rgba(20,18,56,.5);color:var(--ink)}
+.indm::backdrop{background:rgba(20,18,56,.35);backdrop-filter:blur(3px)}
+.indm-top{display:flex;align-items:center;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.indm-top img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
+.indm-top h3{font-size:22px;font-weight:800;margin:0}
+.indm-top small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.indm-x{margin-inline-start:auto;border:1px solid var(--line);background:var(--white);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:15px;flex:none}
+.indm-tabs{display:flex;gap:8px;padding:14px 20px 0}
+.indm-tabs button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.6em 1.1em;font-weight:800;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.indm-tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;border-color:transparent}
+.indm-pane{display:none;padding:16px 20px 20px}
+.indm-pane.on{display:block}
+.indm-pane>p{color:var(--muted);margin:0 0 14px;font-size:15px}
+.indm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.indm-chips button{border:1px solid var(--line);background:var(--mist);border-radius:999px;padding:.5em .95em;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.indm-chips button:hover{border-color:var(--purple);color:var(--purple)}
+.indm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.indm-grid a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--mist);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px}
+.indm-grid a span{color:var(--muted);font-size:12.5px;font-weight:600}
+.indm-grid a:hover{outline:1.5px solid var(--purple)}
+.indm-foot{margin-top:16px;display:flex;justify-content:flex-end}
+@media (max-width:560px){.indm-grid{grid-template-columns:1fr}}
+@media (max-width:440px){#navquote{padding:.65em .9em;font-size:12.5px;white-space:nowrap}.nav .logo small{display:none}}
+</style></head><body>
 <title>Productory</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Productory designs, sources and manufactures products under your brand in Egypt, and ships them worldwide.">
@@ -697,16 +736,14 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
     <nav class="links" aria-label="Main">
-      <a href="catalogue.html">Catalogue</a>
       <a href="#services">Services</a>
-      <a href="#how">How it works</a>
-      <a href="#dashboard">Dashboard</a>
-      <a href="#whatsapp">WhatsApp</a>
-      <a href="#egypt">Why Egypt</a>
-      <a class="hubl" href="hub.html">Productory Hub</a>
+      <a href="#industries">Industries</a>
+      <a href="catalogue.html">Ready Catalogue</a>
+      <a class="hubl" href="hub.html">Intelligence Hub</a>
+      <a href="#dashboard">Client dashboard</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
-    <a class="btn btn-primary" href="#quote" id="navquote">Get your quote</a>
+    <a class="btn btn-primary" href="#quote" id="navquote">Start Your Project</a>
   </div>
 </header>
 
@@ -730,7 +767,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
         <div class="try" id="try"><span>Try:</span></div>
       </form>
 
-      <div class="proof"><span>Vetted partner factories</span><span>Quality checked before shipping</span><span>Export paperwork handled</span><span>Manage it all on WhatsApp</span></div>
+      <div class="proof"><span>Vetted partner factories</span><span>Quality checked before shipping</span><span>Export paperwork handled</span></div>
     </div>
 
     <div class="stagewrap" aria-live="polite">
@@ -749,26 +786,10 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
             <div><small>Sample in</small><b id="sample">2–3 weeks</b></div>
             <div><small>Made in</small><b id="where">Egypt</b></div>
           </div>
-          <div class="row"><span class="note">Indicative. Your quote confirms the details.</span><a class="btn btn-primary" href="#quote" id="cta" data-quote>Get a quote for this →</a></div>
+          <div class="row"><span class="note">Indicative. Your quote confirms the details.</span><a class="btn btn-primary" href="#quote" id="cta" data-quote>Start Your Project →</a></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= INDUSTRIES ================= -->
-<section class="ind" id="catalogue">
-  <div class="wrap ind-head">
-    <div><span class="kicker">Catalogue</span><h2>Whatever you sell, <span class="grad">we can make it.</span></h2></div>
-    <p>9 industries, 92 product types and more than 500 products, each with its own request form. Pick an industry to open it in the catalogue.</p>
-  </div>
-  <div class="rows">
-    <div class="row-m" style="--dur:70s"><div class="track" id="r1"></div></div>
-    <div class="row-m rev" style="--dur:80s"><div class="track" id="r2"></div></div>
-  </div>
-  <div class="wrap ind-foot">
-    <p>Don't see your product? <b>Every list has an "Other" option.</b> If it can be manufactured, we can make it.</p>
-    <a class="btn btn-primary" href="catalogue.html">Open the full catalogue →</a>
   </div>
 </section>
 
@@ -781,178 +802,80 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     </div>
     <div class="services">
       <a class="svcard" href="#quote" data-svc="Launch Your Own Brand"><div class="im"><img src="img/b-pink.jpg" alt="Skincare range with blank pink packaging" loading="lazy"></div><div class="bd"><span class="who">For entrepreneurs, online sellers and retailers</span><h3>Launch Your Own Brand</h3><ul><li>Choose ready products from our catalog</li><li>We design your label and packaging</li><li>Start with a small first order</li></ul><span class="go">Start my brand →</span></div></a>
-      <a class="svcard" href="#quote" data-svc="Manufacture Your Product"><div class="im"><img src="img/cncshop.jpg" alt="Bright CNC machining workshop" loading="lazy"></div><div class="bd"><span class="who">For brands and companies with their own design</span><h3>Manufacture Your Product</h3><ul><li>Send a design, sample or technical file</li><li>We find the factory and negotiate the price</li><li>We manage production and quality</li></ul><span class="go">Send my design →</span></div></a>
+      <a class="svcard" href="#quote" data-svc="Manufacture Your Product"><div class="im"><img src="img/cncshop.jpg" alt="Bright CNC machining workshop" loading="lazy"></div><div class="bd"><span class="who">Your design, we make it</span><h3>Manufacture Your Product</h3><ul><li>Send a design, sample or technical file</li><li>We find the factory and negotiate the price</li><li>We manage production and quality</li></ul><span class="go">Send my design →</span></div></a>
       <a class="svcard" href="#quote" data-svc="Branded Supplies for Hotels &amp; Businesses"><div class="im"><img src="img/s-hotel.jpg" alt="Rolled white hotel towels" loading="lazy"></div><div class="bd"><span class="who">For hotels, resorts, offices and clinics</span><h3>Branded Supplies for Hotels &amp; Businesses</h3><ul><li>Amenities, towels, uniforms, cleaning products</li><li>Your logo on every item</li><li>Scheduled restocks, one supplier</li></ul><span class="go">Plan my supplies →</span></div></a>
-      <a class="svcard" href="#egypt" data-svc="Manufacture in Egypt, Export to Africa"><div class="im"><img src="img/j-ship.jpg" alt="Cargo ship at sea" loading="lazy"></div><div class="bd"><span class="who">For manufacturers and brands outside Egypt</span><h3>Manufacture in Egypt, Export to Africa</h3><ul><li>Toll manufacturing or factory partners</li><li>Company setup and product registration</li><li>Distributors across Africa</li></ul><span class="go">Why Egypt →</span></div></a>
+      <a class="svcard" href="#quote" data-svc="Set Up Your Factory in Egypt"><div class="im"><img src="img/j-factory.jpg" alt="A modern factory floor" loading="lazy"></div><div class="bd"><span class="who">For foreign manufacturers, for example from China, Turkey or India</span><h3>Set Up Your Factory in Egypt</h3><ul><li>Produce in Egypt to serve Africa, the Gulf and Europe</li><li>Location, SCZone incentives and licences</li><li>Local partners and starting production</li></ul><span class="go">Plan my factory →</span></div></a>
     </div>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
-<section class="s how" id="how">
-  <div class="wrap">
-    <div class="shead">
-      <div><span class="kicker">How it works</span><h2>From idea to delivery <span class="grad">in five clear steps.</span></h2></div>
-      <p>One account manager runs every step for you. You follow it all from your dashboard or on WhatsApp.</p>
-    </div>
-    <div class="how-grid">
-      <div class="how-photo" aria-live="polite">
-        <img class="on" src="img/parts.jpg" alt="Technical drawings with a metal part" data-i="0">
-        <img src="img/woodchair.jpg" alt="A product sample ready for approval" data-i="1" loading="lazy">
-        <img src="img/cncshop.jpg" alt="A bright factory floor" data-i="2" loading="lazy">
-        <img src="img/s-make.jpg" alt="Inspector checking products on the line" data-i="3" loading="lazy">
-        <img src="img/s-export.jpg" alt="Containers loading at a port" data-i="4" loading="lazy">
-        <div class="how-badge"><span class="dot"></span><span id="how-status">Brief received · spec in progress</span></div>
-      </div>
-      <ol class="how-steps" id="how-steps">
-        <li class="on" data-i="0"><button type="button"><b>1</b><span><strong>Tell us your idea</strong><small>Send a sketch, a photo, a sample or just a message. We turn it into a clear specification and a fixed quote.</small></span></button><i class="bar"><i></i></i></li>
-        <li data-i="1"><button type="button"><b>2</b><span><strong>Design and sample</strong><small>We design your label and packaging and make a paid sample. Nothing is produced until you approve it.</small></span></button><i class="bar"><i></i></i></li>
-        <li data-i="2"><button type="button"><b>3</b><span><strong>Production</strong><small>Your order goes to the right vetted factory. We manage the schedule and send you progress photos.</small></span></button><i class="bar"><i></i></i></li>
-        <li data-i="3"><button type="button"><b>4</b><span><strong>Quality check</strong><small>Inspections during production and before packing, with a full report you can open anywhere.</small></span></button><i class="bar"><i></i></i></li>
-        <li data-i="4"><button type="button"><b>5</b><span><strong>Shipping and delivery</strong><small>Sea, air or road freight with all customs papers, delivered to your door. Reordering takes one message.</small></span></button><i class="bar"><i></i></i></li>
-      </ol>
-    </div>
+<!-- ================= INDUSTRIES ================= -->
+<section class="ind" id="industries">
+  <div class="wrap ind-head">
+    <div><span class="kicker">Industries</span><h2>Whatever you sell, <span class="grad">we can make it.</span></h2></div>
+    <p>9 industries. Pick one to see custom manufacturing and ready products.</p>
   </div>
+  <div class="rows">
+    <div class="row-m" style="--dur:70s"><div class="track" id="r1"></div></div>
+    <div class="row-m rev" style="--dur:80s"><div class="track" id="r2"></div></div>
+  </div>
+  <div class="wrap ind-foot">
+    <p>Don't see your product? <b>Every list has an "Other" option.</b> If it can be manufactured, we can make it.</p>
+  </div>
+  <dialog class="indm" id="indm" aria-labelledby="indm-t">
+    <div class="indm-top"><img id="indm-img" src="img/bluearm.jpg" alt=""><div><h3 id="indm-t">Industry</h3><small id="indm-s"></small></div><button type="button" class="indm-x" id="indm-x" aria-label="Close">✕</button></div>
+    <div class="indm-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="custom">Custom Manufacturing</button><button type="button" role="tab" aria-selected="false" data-t="ready">Ready Products</button></div>
+    <div class="indm-pane on" data-t="custom">
+      <p>Your design or idea, made to your specification. Pick a product type to start your request.</p>
+      <div class="indm-chips" id="indm-subs"></div>
+      <div class="indm-foot"><a class="btn btn-primary" href="#quote" id="indm-q">Request custom manufacturing →</a></div>
+    </div>
+    <div class="indm-pane" data-t="ready">
+      <p>Ready products you can launch under your brand, each with its own request form.</p>
+      <div class="indm-grid" id="indm-ready"></div>
+      <div class="indm-foot"><a class="btn btn-primary" href="catalogue.html" id="indm-cat">Open in Ready Catalogue →</a></div>
+    </div>
+  </dialog>
 </section>
 
-<!-- ================= BRAND PREVIEW ================= -->
-<section class="s brand" id="brand">
-  <div class="wrap">
-    <div class="shead">
-      <div><span class="kicker">See your brand on it</span><h2>Type your name. <span class="grad">Watch it go on the product.</span></h2></div>
-      <p>This is how private label works: our product, your brand. Try your name or upload your logo, choose a style, and see it on real products.</p>
+<!-- ================= INTELLIGENCE HUB ================= -->
+<section class="s hubt" id="hub">
+  <div class="wrap hubt-grid">
+    <div class="hubt-copy">
+      <span class="kicker">Intelligence Hub</span>
+      <h2>See where your product sells. <span class="grad">Then make it in Egypt.</span></h2>
+      <p class="hubt-lead">Import demand, growth, duties and open tenders for any product, with an AI summary and a landed-cost comparison from Egypt. </p>
+      <ul class="hubt-list">
+        <li><b>Opportunity score</b> for every market</li>
+        <li><b>Zero-duty markets</b> under AfCFTA, GAFTA, EU and COMESA</li>
+        <li><b>Open tenders</b> we can bid on for you</li>
+        <li><b>Ask in Arabic or English</b> and get an answer in seconds</li>
+      </ul>
+      <a class="btn btn-primary" href="hub.html">Open Intelligence Hub →</a>
     </div>
-    <div class="studio">
-      <div class="controls">
-        <div><label class="k" for="bname">Your brand name</label><input class="namein" id="bname" type="text" maxlength="16" value="NILA" autocomplete="off" spellcheck="false"></div>
-        <div><span class="k" style="display:block;font-size:13px;font-weight:800;margin-bottom:8px">Style</span>
-          <div class="opts" id="styles" role="group" aria-label="Label style">
-            <button type="button" class="opt" data-st="modern" aria-pressed="true">Modern</button>
-            <button type="button" class="opt" data-st="classic" aria-pressed="false">Classic</button>
-            <button type="button" class="opt" data-st="mono" aria-pressed="false">Bold caps</button>
-            <button type="button" class="opt" data-st="arabic" aria-pressed="false">عربي</button>
-          </div></div>
-        <div><span class="k" style="display:block;font-size:13px;font-weight:800;margin-bottom:8px">Print colour</span>
-          <div class="inks" id="inks" role="group" aria-label="Print colour">
-            <button type="button" class="ink" data-c="#1B1A2E" style="background:#1B1A2E" aria-label="Black ink" aria-pressed="true"></button>
-            <button type="button" class="ink" data-c="#5A2BE8" style="background:#5A2BE8" aria-label="Purple ink" aria-pressed="false"></button>
-            <button type="button" class="ink" data-c="#1E5B4A" style="background:#1E5B4A" aria-label="Green ink" aria-pressed="false"></button>
-            <button type="button" class="ink" data-c="#A5432B" style="background:#A5432B" aria-label="Terracotta ink" aria-pressed="false"></button>
-            <button type="button" class="ink" data-c="#8A6A2F" style="background:#8A6A2F" aria-label="Gold ink" aria-pressed="false"></button>
-          </div></div>
-        <label class="upload" for="logo"><input id="logo" type="file" accept="image/*"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="logotxt">Upload your logo (PNG or JPG)</span><button type="button" class="clear" id="logoclr" hidden>Remove</button></label>
-        <p class="small">Your logo stays in your browser. Nothing is uploaded to us.</p>
-        <a class="btn btn-primary" href="#quote" data-quote>Make these with my brand →</a>
+    <a class="hubt-card" href="hub.html" aria-label="Open Intelligence Hub">
+      <div class="hc-top"><span class="hc-q">🔎 Upholstered chairs &amp; hotel seating</span><span class="hc-ai">✦ AI</span></div>
+      <div class="hc-row">
+        <div class="hc-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="g0"/><circle cx="60" cy="60" r="50" class="g1" id="hcg"/></svg><div><b id="hcs">0</b><small>out of 100</small></div></div>
+        <div class="hc-meta"><small>Best entry market</small><b>🇸🇦 Saudi Arabia</b><span>Growth <em class="up">High</em></span><span>Duty from Egypt <em class="up">0% · GAFTA</em></span><span>Shipping <em>4–6 days</em></span></div>
       </div>
-      <div class="mocks st-modern" id="mocks">
-        <figure class="mock"><div class="ratio"><img class="base" src="img/j-product.jpg" alt="Amber glass serum bottle with your label"><div class="lbl" style="left:50%;top:63.5%;width:15%;height:20%;font-size:4.2cqw" data-sub="Face serum"></div></div><figcaption>Beauty · serum bottle</figcaption></figure>
-        <figure class="mock"><div class="ratio"><img class="base" src="img/f-coffee.jpg" alt="Kraft coffee pouch with your brand printed"><div class="lbl" style="left:41.5%;top:50%;width:13%;height:22%;font-size:4.2cqw;--rot:-1deg" data-sub="Coffee"></div></div><figcaption>Food · coffee pouch</figcaption></figure>
-        <figure class="mock"><div class="ratio"><img class="base" src="img/p-pinkbox.jpg" alt="Printed box and tube with your brand"><div class="lbl f-serif" style="left:44%;top:48%;width:20%;height:20%;font-size:5.2cqw;--sk:-5deg" data-sub="Body cream"></div><div class="lbl f-serif" style="left:69.5%;top:42%;width:12%;height:14%;font-size:3.4cqw;--rot:0deg" data-sub=""></div></div><figcaption>Packaging · box and tube</figcaption></figure>
-        <figure class="mock crop"><div class="ratio"><img class="base" src="img/tshirts.jpg" alt="Folded T-shirts with your brand printed on the chest"><div class="lbl f-tee" style="left:43%;top:62%;width:22%;height:10%;font-size:6cqw;--rot:-29deg" data-sub=""></div></div><figcaption>Apparel · T-shirts</figcaption></figure>
+      <div class="hc-table">
+        <div><span>🇸🇦 Saudi Arabia</span><b>$2.9B</b><em class="up">▲ 18%</em><i>0%</i></div>
+        <div><span>🇦🇪 UAE</span><b>$2.1B</b><em class="up">▲ 12%</em><i>0%</i></div>
+        <div><span>🇰🇪 Kenya</span><b>$0.31B</b><em class="up">▲ 22%</em><i>0%</i></div>
       </div>
-    </div>
+      <div class="hc-ai-box"><b>AI summary</b> Saudi imports of upholstered seating grew 18% a year. Egypt ships duty-free in under a week, about 28 days faster than China.</div>
+      <span class="hc-go">Explore the full hub →</span>
+    </a>
   </div>
-</section>
-
-<!-- ================= SIGNATURE FEATURES ================= -->
-<section class="s sig" id="features">
-  <div class="wrap">
-    <div class="shead">
-      <div><span class="kicker" data-i18n="sig.k">Only at Productory</span><h2 data-i18n-html="sig.h">Seven things <span class="grad">no factory gives you.</span></h2></div>
-      <p data-i18n="sig.p">Built into every order and every client account. Pick one to try it.</p>
+<div class="wrap">
+    <div class="plans">
+      <div class="plan"><span class="pl-n">Free</span><b>3 searches a month</b><p>Top-level results for any product. For everyone.</p></div>
+      <div class="plan hi"><span class="pl-n">Productory clients</span><b>Included</b><p>Full insights for every product you manufacture with us.</p></div>
+      <div class="plan"><span class="pl-n">Hub Pro <em>Coming soon</em></span><b>Unlimited</b><p>All markets, tenders, alerts, PDF reports and exports. Free or discounted with a Fixed-Rate Supply Contract.</p></div>
     </div>
-    <div class="sig-grid">
-      <div class="sig-list" role="tablist" aria-label="Signature features" id="sigtabs">
-        <button role="tab" aria-selected="true" data-f="0"><i>⚡</i><span><b>Idea-to-Shelf in 60 seconds</b><small>Brief, match, estimate and mockup in one minute</small></span></button>
-        <button role="tab" aria-selected="false" data-f="1"><i>▦</i><span><b>Digital Product Passport</b><small>A QR code on every product tells its story</small></span></button>
-        <button role="tab" aria-selected="false" data-f="2"><i>⚖</i><span><b>Landed Cost Simulator</b><small>Egypt vs China vs Turkey, door to door</small></span></button>
-        <button role="tab" aria-selected="false" data-f="3"><i>🔒</i><span><b>Price Lock contract</b><small>Fixed price and quantity for the whole term</small></span></button>
-        <button role="tab" aria-selected="false" data-f="4"><i>⌖</i><span><b>Egypt Manufacturing Map</b><small>Capacity by industry and region, in totals</small></span></button>
-        <button role="tab" aria-selected="false" data-f="5"><i>⛨</i><span><b>Milestone payments</b><small>Escrow-style: money moves when work is done</small></span></button>
-        <button role="tab" aria-selected="false" data-f="6"><i>🎁</i><span><b>Brand-in-a-Box</b><small>Ready products, your brand, live in 30 days</small></span></button>
-      </div>
-      <div class="sig-stage">
-        <!-- 0 idea to shelf -->
-        <div class="fp on" data-f="0">
-          <div class="fp-head"><b>Idea-to-Shelf in 60 seconds</b><span class="clock" id="i2s-clock">0:60</span></div>
-          <ol class="i2s" id="i2s">
-            <li><b>1 · Your brief</b><span>“Organic coffee for cafés in Dubai, 500 bags a month”</span></li>
-            <li><b>2 · Factory match</b><span>3 vetted partners fit your product and quantity</span></li>
-            <li><b>3 · Estimate</b><span>$5.40 – $6.20 per bag, landed in Dubai</span></li>
-            <li><b>4 · Your mockup</b><span>Your name on the real pouch, ready to approve</span></li>
-          </ol>
-          <div class="i2s-photo"><img src="img/coffeebag.jpg" alt="Coffee pouch" loading="lazy"><span class="i2s-brand" id="i2s-brand">NILA</span></div>
-          <div class="fp-foot"><button type="button" class="btn btn-primary" id="i2s-run">Run the demo</button><a href="#top" class="fp-link">Try with your product ↑</a></div>
-        </div>
-        <!-- 1 passport -->
-        <div class="fp" data-f="1">
-          <div class="pass-card">
-            <img src="img/ceramics.jpg" alt="Ceramic tableware" loading="lazy">
-            <div class="pass-body">
-              <small>Digital Product Passport</small>
-              <b>Ceramic dinner set · Batch PR-2391</b>
-              <dl>
-                <div><dt>Made in</dt><dd>Egypt</dd></div>
-                <div><dt>Material</dt><dd>Stoneware, lead-free glaze</dd></div>
-                <div><dt>Quality check</dt><dd class="up">✓ Passed, 99.1%</dd></div>
-                <div><dt>Shipped</dt><dd>Alexandria → Hamburg</dd></div>
-              </dl>
-              <div class="pass-steps" id="pass-steps"><span>Clay</span><span>Shaped</span><span>Fired</span><span>Checked</span><span>Shipped</span></div>
-            </div>
-            <div class="qr" id="qr" aria-hidden="true"></div>
-          </div>
-          <p class="fp-note">Your customers scan the code on the box and see where it was made, what it's made of and that it passed inspection. Factory names are never shown.</p>
-        </div>
-        <!-- 2 landed cost -->
-        <div class="fp" data-f="2">
-          <div class="fp-head"><b>Landed cost per chair, delivered to Riyadh</b><span class="pill up">Egypt saves <span id="lc-save">$11,000</span></span></div>
-          <label class="k" for="lc-q">Quantity: <b id="lc-qv">2,000</b> chairs</label>
-          <input type="range" id="lc-q" min="200" max="10000" step="100" value="2000">
-          <div class="lc-bars" id="lc-bars"></div>
-          <a href="hub.html#sim" class="fp-link">Open the full simulator in Productory Hub →</a>
-        </div>
-        <!-- 3 price lock -->
-        <div class="fp" data-f="3">
-          <div class="fp-head"><b>Your price stays the same for <span id="pl-mv">12</span> months</b><span class="pill up">You save <span id="pl-save">$0</span></span></div>
-          <svg class="pl-chart" id="pl-chart" viewBox="0 0 600 220" role="img" aria-label="Market price rising while your locked price stays flat"></svg>
-          <div class="pl-leg"><span><i style="background:#C9BBFF"></i>Market price</span><span><i style="background:var(--purple)"></i>Your locked price</span></div>
-          <label class="k" for="pl-m">Contract term</label>
-          <div class="seg" id="pl-m"><button type="button" data-v="6" aria-pressed="false">6 months</button><button type="button" data-v="12" aria-pressed="true">12 months</button><button type="button" data-v="24" aria-pressed="false">24 months</button></div>
-          <p class="fp-note">A Fixed-Rate Supply Contract: fixed quantity, fixed price, deliveries on schedule. Example: 3,000 T-shirts a month.</p>
-        </div>
-        <!-- 4 map -->
-        <div class="fp" data-f="4">
-          <div class="fp-head"><b>Partner capacity in Egypt</b><span class="pill">Totals only</span></div>
-          <div class="seg" id="mp-ind"><button type="button" data-k="all" aria-pressed="true">All industries</button><button type="button" data-k="fur" aria-pressed="false">Furniture</button><button type="button" data-k="tex" aria-pressed="false">Textiles</button><button type="button" data-k="food" aria-pressed="false">Food</button><button type="button" data-k="chem" aria-pressed="false">Beauty &amp; chemicals</button></div>
-          <div class="mp-rows" id="mp-rows"></div>
-          <p class="fp-note">We never publish factory names. You deal with one company: us. Illustrative totals.</p>
-        </div>
-        <!-- 5 milestones -->
-        <div class="fp" data-f="5">
-          <div class="fp-head"><b>Order PR-2421 · Wooden chairs</b><span class="pill" id="ms-state">Funds held safely</span></div>
-          <div class="ms" id="ms">
-            <div class="msi done"><i>✓</i><b>Deposit held</b><span>Held until work starts</span></div>
-            <div class="msi"><i>2</i><b>Sample approved</b><span>You approve, then we release</span></div>
-            <div class="msi"><i>3</i><b>Inspection passed</b><span>Report and photos first</span></div>
-            <div class="msi"><i>4</i><b>Delivered</b><span>Final release on arrival</span></div>
-          </div>
-          <div class="fp-foot"><button type="button" class="btn btn-primary" id="ms-next">Approve next milestone</button><span class="fp-note" style="margin:0">Payment terms are agreed per client and product.</span></div>
-        </div>
-        <!-- 6 brand in a box -->
-        <div class="fp" data-f="6">
-          <div class="bib">
-            <img src="img/b-serums.jpg" alt="Ready skincare range" loading="lazy">
-            <div>
-              <div class="fp-head"><b>Launch a skincare brand in 30 days</b></div>
-              <div class="cal" id="cal"></div>
-              <ul class="bib-l"><li>Ready, tested formulas</li><li>Label and box designed for you</li><li>Small first order, from 500 units</li></ul>
-              <a href="#brand" class="fp-link">See your name on it →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <p class="fine">Enterprise plans with custom reports and API access will follow.</p>
+</div>
 </section>
 
 <!-- ================= DASHBOARD ================= -->
@@ -1012,7 +935,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
                 <div class="tlbar" id="o-tl"></div>
                 <div class="tlleg" id="o-tll"></div>
               </div>
-              <div class="estcta"><span>Illustrative estimate. Your quote confirms the real price.</span><a class="btn btn-primary" href="#quote" id="e-go">Get the exact quote →</a></div>
+              <div class="estcta"><span>Illustrative estimate. Your quote confirms the real price.</span><a class="btn btn-primary" href="#quote" id="e-go">Talk to Us →</a></div>
             </div>
           </div>
         </div>
@@ -1095,35 +1018,151 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   </div>
 </section>
 
-<!-- ================= PRODUCTORY HUB TEASER ================= -->
-<section class="s hubt" id="hub">
-  <div class="wrap hubt-grid">
-    <div class="hubt-copy">
-      <span class="kicker" data-i18n="hub.k">Productory Hub · Market intelligence</span>
-      <h2 data-i18n-html="hub.h">See where your product sells. <span class="grad">Then make it in Egypt.</span></h2>
-      <p class="hubt-lead" data-i18n="hub.p">Import demand, growth, duties and open tenders for any product, with an AI summary and a landed-cost comparison from Egypt. Free for every client.</p>
-      <ul class="hubt-list">
-        <li><b>Opportunity score</b> for every market</li>
-        <li><b>Zero-duty markets</b> under AfCFTA, GAFTA, EU and COMESA</li>
-        <li><b>Open tenders</b> we can bid on for you</li>
-        <li><b>Ask in Arabic or English</b> and get an answer in seconds</li>
-      </ul>
-      <a class="btn btn-primary" href="hub.html" data-i18n="hub.cta">Open Productory Hub →</a>
+<!-- ================= MAP ================= -->
+<section class="s mapsec" id="map">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Egypt Manufacturing Map</span><h2>Partner capacity <span class="grad">across Egypt.</span></h2></div>
+      <p>Capacity by industry and region, in totals</p>
     </div>
-    <a class="hubt-card" href="hub.html" aria-label="Open Productory Hub">
-      <div class="hc-top"><span class="hc-q">🔎 Upholstered chairs &amp; hotel seating</span><span class="hc-ai">✦ AI</span></div>
-      <div class="hc-row">
-        <div class="hc-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="g0"/><circle cx="60" cy="60" r="50" class="g1" id="hcg"/></svg><div><b id="hcs">0</b><small>out of 100</small></div></div>
-        <div class="hc-meta"><small>Best entry market</small><b>🇸🇦 Saudi Arabia</b><span>Growth <em class="up">High</em></span><span>Duty from Egypt <em class="up">0% · GAFTA</em></span><span>Shipping <em>4–6 days</em></span></div>
+    <div class="map-card">
+      <div class="seg" id="mp-ind"><button type="button" data-k="all" aria-pressed="true">All industries</button><button type="button" data-k="fur" aria-pressed="false">Furniture</button><button type="button" data-k="tex" aria-pressed="false">Textiles</button><button type="button" data-k="food" aria-pressed="false">Food</button><button type="button" data-k="chem" aria-pressed="false">Beauty &amp; chemicals</button></div>
+      <div class="mp-rows" id="mp-rows"></div>
+      <p class="fp-note">We never publish factory names. You deal with one company: us. Illustrative totals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNATURE FEATURES ================= -->
+<section class="s sig" id="features">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Try It Yourself</span><h2>Six things <span class="grad">no factory gives you.</span></h2></div>
+      <p>Built into every order and every client account. Pick one to try it.</p>
+    </div>
+    <div class="sig-grid">
+      <div class="sig-list" role="tablist" aria-label="Signature features" id="sigtabs">
+        <button role="tab" aria-selected="true" data-f="0"><i>⚡</i><span><b>Idea-to-Shelf in 60 seconds</b><small>Brief, match, estimate and mockup in one minute</small></span></button>
+        <button role="tab" aria-selected="false" data-f="1"><i>▦</i><span><b>Digital Product Passport</b><small>A QR code on every product tells its story</small></span></button>
+        <button role="tab" aria-selected="false" data-f="2"><i>⚖</i><span><b>Landed Cost Simulator</b><small>Egypt vs China vs Turkey, door to door</small></span></button>
+        <button role="tab" aria-selected="false" data-f="3"><i>🔒</i><span><b>Price Lock contract</b><small>Fixed price and quantity for the whole term</small></span></button>
+        <button role="tab" aria-selected="false" data-f="5"><i>⛨</i><span><b>Milestone payments</b><small>Escrow-style: money moves when work is done</small></span></button>
+        <button role="tab" aria-selected="false" data-f="6"><i>🎁</i><span><b>Brand-in-a-Box</b><small>Ready products, your brand, live in 30 days</small></span></button>
       </div>
-      <div class="hc-table">
-        <div><span>🇸🇦 Saudi Arabia</span><b>$2.9B</b><em class="up">▲ 18%</em><i>0%</i></div>
-        <div><span>🇦🇪 UAE</span><b>$2.1B</b><em class="up">▲ 12%</em><i>0%</i></div>
-        <div><span>🇰🇪 Kenya</span><b>$0.31B</b><em class="up">▲ 22%</em><i>0%</i></div>
+      <div class="sig-stage">
+        <!-- 0 idea to shelf -->
+        <div class="fp on" data-f="0">
+          <div class="fp-head"><b>Idea-to-Shelf in 60 seconds</b><span class="clock" id="i2s-clock">0:60</span></div>
+          <ol class="i2s" id="i2s">
+            <li><b>1 · Your brief</b><span>“Organic coffee for cafés in Dubai, 500 bags a month”</span></li>
+            <li><b>2 · Factory match</b><span>3 vetted partners fit your product and quantity</span></li>
+            <li><b>3 · Estimate</b><span>$5.40 – $6.20 per bag, landed in Dubai</span></li>
+            <li><b>4 · Your mockup</b><span>Your name on the real pouch, ready to approve</span></li>
+          </ol>
+          <div class="i2s-photo"><img src="img/coffeebag.jpg" alt="Coffee pouch" loading="lazy"><span class="i2s-brand" id="i2s-brand">NILA</span></div>
+          <div class="fp-foot"><button type="button" class="btn btn-primary" id="i2s-run">Run the demo</button><a href="#top" class="fp-link">Try with your product ↑</a></div>
+        </div>
+        <!-- 1 passport -->
+        <div class="fp" data-f="1">
+          <div class="pass-card">
+            <img src="img/ceramics.jpg" alt="Ceramic tableware" loading="lazy">
+            <div class="pass-body">
+              <small>Digital Product Passport</small>
+              <b>Ceramic dinner set · Batch PR-2391</b>
+              <dl>
+                <div><dt>Made in</dt><dd>Egypt</dd></div>
+                <div><dt>Material</dt><dd>Stoneware, lead-free glaze</dd></div>
+                <div><dt>Quality check</dt><dd class="up">✓ Passed, 99.1%</dd></div>
+                <div><dt>Shipped</dt><dd>Alexandria → Hamburg</dd></div>
+              </dl>
+              <div class="pass-steps" id="pass-steps"><span>Clay</span><span>Shaped</span><span>Fired</span><span>Checked</span><span>Shipped</span></div>
+            </div>
+            <div class="qr" id="qr" aria-hidden="true"></div>
+          </div>
+          <p class="fp-note">Your customers scan the code on the box and see where it was made, what it's made of and that it passed inspection. Factory names are never shown.</p>
+        </div>
+        <!-- 2 landed cost -->
+        <div class="fp" data-f="2">
+          <div class="fp-head"><b>Landed cost per chair, delivered to Riyadh</b><span class="pill up">Egypt saves <span id="lc-save">$11,000</span></span></div>
+          <label class="k" for="lc-q">Quantity: <b id="lc-qv">2,000</b> chairs</label>
+          <input type="range" id="lc-q" min="200" max="10000" step="100" value="2000">
+          <div class="lc-bars" id="lc-bars"></div>
+          <a href="hub.html#sim" class="fp-link">Open the full simulator in Intelligence Hub →</a>
+        </div>
+        <!-- 3 price lock -->
+        <div class="fp" data-f="3">
+          <div class="fp-head"><b>Your price stays the same for <span id="pl-mv">12</span> months</b><span class="pill up">You save <span id="pl-save">$0</span></span></div>
+          <svg class="pl-chart" id="pl-chart" viewBox="0 0 600 220" role="img" aria-label="Market price rising while your locked price stays flat"></svg>
+          <div class="pl-leg"><span><i style="background:#C9BBFF"></i>Market price</span><span><i style="background:var(--purple)"></i>Your locked price</span></div>
+          <label class="k" for="pl-m">Contract term</label>
+          <div class="seg" id="pl-m"><button type="button" data-v="6" aria-pressed="false">6 months</button><button type="button" data-v="12" aria-pressed="true">12 months</button><button type="button" data-v="24" aria-pressed="false">24 months</button></div>
+          <p class="fp-note">A Fixed-Rate Supply Contract: fixed quantity, fixed price, deliveries on schedule. Example: 3,000 T-shirts a month.</p>
+        </div>
+        <!-- 4 map -->
+        <!-- 5 milestones -->
+        <div class="fp" data-f="5">
+          <div class="fp-head"><b>Order PR-2421 · Wooden chairs</b><span class="pill" id="ms-state">Funds held safely</span></div>
+          <div class="ms" id="ms">
+            <div class="msi done"><i>✓</i><b>Deposit held</b><span>Held until work starts</span></div>
+            <div class="msi"><i>2</i><b>Sample approved</b><span>You approve, then we release</span></div>
+            <div class="msi"><i>3</i><b>Inspection passed</b><span>Report and photos first</span></div>
+            <div class="msi"><i>4</i><b>Delivered</b><span>Final release on arrival</span></div>
+          </div>
+          <div class="fp-foot"><button type="button" class="btn btn-primary" id="ms-next">Approve next milestone</button><span class="fp-note" style="margin:0">Payment terms are agreed per client and product.</span></div>
+        </div>
+        <!-- 6 brand in a box -->
+        <div class="fp" data-f="6">
+          <div class="bib">
+            <img src="img/b-serums.jpg" alt="Ready skincare range" loading="lazy">
+            <div>
+              <div class="fp-head"><b>Launch a skincare brand in 30 days</b></div>
+              <div class="cal" id="cal"></div>
+              <ul class="bib-l"><li>Ready, tested formulas</li><li>Label and box designed for you</li><li>Small first order, from 500 units</li></ul>
+              <a href="#brand" class="fp-link">See your name on it →</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="hc-ai-box"><b>AI summary</b> Saudi imports of upholstered seating grew 18% a year. Egypt ships duty-free in under a week, about 28 days faster than China.</div>
-      <span class="hc-go">Explore the full hub →</span>
-    </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRAND PREVIEW ================= -->
+<section class="s brand" id="brand">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">See your brand on it</span><h2>Type your name. <span class="grad">Watch it go on the product.</span></h2></div>
+      <p>This is how private label works: our product, your brand. Try your name or upload your logo, choose a style, and see it on real products.</p>
+    </div>
+    <div class="studio">
+      <div class="controls">
+        <div><label class="k" for="bname">Your brand name</label><input class="namein" id="bname" type="text" maxlength="16" value="NILA" autocomplete="off" spellcheck="false"></div>
+        <div><span class="k" style="display:block;font-size:13px;font-weight:800;margin-bottom:8px">Style</span>
+          <div class="opts" id="styles" role="group" aria-label="Label style">
+            <button type="button" class="opt" data-st="modern" aria-pressed="true">Modern</button>
+            <button type="button" class="opt" data-st="classic" aria-pressed="false">Classic</button>
+            <button type="button" class="opt" data-st="mono" aria-pressed="false">Bold caps</button>
+            <button type="button" class="opt" data-st="arabic" aria-pressed="false">عربي</button>
+          </div></div>
+        <div><span class="k" style="display:block;font-size:13px;font-weight:800;margin-bottom:8px">Print colour</span>
+          <div class="inks" id="inks" role="group" aria-label="Print colour">
+            <button type="button" class="ink" data-c="#1B1A2E" style="background:#1B1A2E" aria-label="Black ink" aria-pressed="true"></button>
+            <button type="button" class="ink" data-c="#5A2BE8" style="background:#5A2BE8" aria-label="Purple ink" aria-pressed="false"></button>
+            <button type="button" class="ink" data-c="#1E5B4A" style="background:#1E5B4A" aria-label="Green ink" aria-pressed="false"></button>
+            <button type="button" class="ink" data-c="#A5432B" style="background:#A5432B" aria-label="Terracotta ink" aria-pressed="false"></button>
+            <button type="button" class="ink" data-c="#8A6A2F" style="background:#8A6A2F" aria-label="Gold ink" aria-pressed="false"></button>
+          </div></div>
+        <label class="upload" for="logo"><input id="logo" type="file" accept="image/*"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="logotxt">Upload your logo (PNG or JPG)</span><button type="button" class="clear" id="logoclr" hidden>Remove</button></label>
+        <p class="small">Your logo stays in your browser. Nothing is uploaded to us.</p>
+        <a class="btn btn-primary" href="#quote" data-quote>Make these with my brand →</a>
+      </div>
+      <div class="mocks st-modern" id="mocks">
+        <figure class="mock"><div class="ratio"><img class="base" src="img/j-product.jpg" alt="Amber glass serum bottle with your label"><div class="lbl" style="left:50%;top:63.5%;width:15%;height:20%;font-size:4.2cqw" data-sub="Face serum"></div></div><figcaption>Beauty · serum bottle</figcaption></figure>
+        <figure class="mock"><div class="ratio"><img class="base" src="img/f-coffee.jpg" alt="Kraft coffee pouch with your brand printed"><div class="lbl" style="left:41.5%;top:50%;width:13%;height:22%;font-size:4.2cqw;--rot:-1deg" data-sub="Coffee"></div></div><figcaption>Food · coffee pouch</figcaption></figure>
+        <figure class="mock"><div class="ratio"><img class="base" src="img/p-pinkbox.jpg" alt="Printed box and tube with your brand"><div class="lbl f-serif" style="left:44%;top:48%;width:20%;height:20%;font-size:5.2cqw;--sk:-5deg" data-sub="Body cream"></div><div class="lbl f-serif" style="left:69.5%;top:42%;width:12%;height:14%;font-size:3.4cqw;--rot:0deg" data-sub=""></div></div><figcaption>Packaging · box and tube</figcaption></figure>
+        <figure class="mock crop"><div class="ratio"><img class="base" src="img/tshirts.jpg" alt="Folded T-shirts with your brand printed on the chest"><div class="lbl f-tee" style="left:43%;top:62%;width:22%;height:10%;font-size:6cqw;--rot:-29deg" data-sub=""></div></div><figcaption>Apparel · T-shirts</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1163,20 +1202,47 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   </div>
 </section>
 
+<!-- ================= HOW IT WORKS ================= -->
+<section class="s how" id="how">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">How it works</span><h2>From idea to delivery <span class="grad">in five clear steps.</span></h2></div>
+      <p>One account manager runs every step for you. You follow it all from your dashboard.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-photo" aria-live="polite">
+        <img class="on" src="img/parts.jpg" alt="Technical drawings with a metal part" data-i="0">
+        <img src="img/woodchair.jpg" alt="A product sample ready for approval" data-i="1" loading="lazy">
+        <img src="img/cncshop.jpg" alt="A bright factory floor" data-i="2" loading="lazy">
+        <img src="img/s-make.jpg" alt="Inspector checking products on the line" data-i="3" loading="lazy">
+        <img src="img/s-export.jpg" alt="Containers loading at a port" data-i="4" loading="lazy">
+        <div class="how-badge"><span class="dot"></span><span id="how-status">Brief received · spec in progress</span></div>
+      </div>
+      <ol class="how-steps" id="how-steps">
+        <li class="on" data-i="0"><button type="button"><b>1</b><span><strong>Tell us your idea</strong><small>Send a sketch, a photo, a sample or just a message. We turn it into a clear specification and a fixed quote.</small></span></button><i class="bar"><i></i></i></li>
+        <li data-i="1"><button type="button"><b>2</b><span><strong>Design and sample</strong><small>We design your label and packaging and make a paid sample. Nothing is produced until you approve it.</small></span></button><i class="bar"><i></i></i></li>
+        <li data-i="2"><button type="button"><b>3</b><span><strong>Production</strong><small>Your order goes to the right vetted factory. We manage the schedule and send you progress photos.</small></span></button><i class="bar"><i></i></i></li>
+        <li data-i="3"><button type="button"><b>4</b><span><strong>Quality check</strong><small>Inspections during production and before packing, with a full report you can open anywhere.</small></span></button><i class="bar"><i></i></i></li>
+        <li data-i="4"><button type="button"><b>5</b><span><strong>Shipping and delivery</strong><small>Sea, air or road freight with all customs papers, delivered to your door. Reordering takes one message.</small></span></button><i class="bar"><i></i></i></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- ================= QUOTE ================= -->
 <section class="s" id="quote" style="padding-bottom:0">
   <div class="wrap">
     <div class="quote">
       <div class="side">
-        <span class="kicker">Get your quote</span>
+        <span class="kicker">Start Your Project</span>
         <h2>Tell us what you want to make.</h2>
-        <p>You'll get a price range and next steps within one working day.</p>
+        <p>Your account manager replies within one working day with clear next steps.</p>
         <ul><li>Free to ask, no commitment</li><li>Arabic or English, by email or WhatsApp</li><li>One account manager from start to delivery</li></ul>
       </div>
       <form class="qform" id="qform" novalidate>
         <div class="full"><label for="f-prod">Product</label><input id="f-prod" type="text" placeholder="For example: ergonomic office chairs"></div>
         <div><label for="f-qty">Quantity</label><input id="f-qty" type="text" inputmode="numeric" placeholder="For example: 500 pieces"></div>
-        <div><label for="f-svc">Service</label><select id="f-svc"><option>Launch Your Own Brand</option><option>Manufacture Your Product</option><option>Branded Supplies for Hotels &amp; Businesses</option><option>Manufacture in Egypt, Export to Africa</option></select></div>
+        <div><label for="f-svc">Service</label><select id="f-svc"><option>Launch Your Own Brand</option><option>Manufacture Your Product</option><option>Branded Supplies for Hotels &amp; Businesses</option><option>Set Up Your Factory in Egypt</option></select></div>
         <div><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name" placeholder="Mohamed Ali"></div>
         <div><label for="f-contact">Email or WhatsApp</label><input id="f-contact" type="text" autocomplete="email" placeholder="+20 100 000 0000"></div>
         <div class="full"><label for="f-msg">Anything else? (optional)</label><textarea id="f-msg" placeholder="Target price, deadline, country you ship to…"></textarea></div>
@@ -1192,9 +1258,9 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
 <footer>
   <div class="wrap foot">
     <div><a class="logo" href="#top" aria-label="Productory home" style="padding:0;margin-bottom:12px"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a><p>Your product partner in Egypt. We design, source and manufacture products under your brand, and ship them worldwide.</p></div>
-    <div><h4>Services</h4><a href="#services">Launch Your Own Brand</a><a href="#services">Manufacture Your Product</a><a href="#services">Hotels &amp; Businesses</a><a href="#egypt">Manufacture in Egypt</a></div>
-    <div><h4>Explore</h4><a href="catalogue.html">Catalogue</a><a href="#brand">See your brand</a><a href="#how">How it works</a><a href="#dashboard">Client dashboard</a><a href="#whatsapp">WhatsApp</a><a href="#features">Signature features</a><a href="hub.html">Productory Hub</a><a href="#egypt">Why Egypt</a></div>
-    <div><h4>Contact</h4><a href="#quote">Get a quote</a><span style="display:block;padding:3px 0">Cairo, Egypt</span></div>
+    <div><h4>Services</h4><a href="#services">Launch Your Own Brand</a><a href="#services">Manufacture Your Product</a><a href="#services">Hotels &amp; Businesses</a><a href="#services">Set Up Your Factory in Egypt</a></div>
+    <div><h4>Explore</h4><a href="#industries">Industries</a><a href="catalogue.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="#dashboard">Client dashboard</a><a href="#features">Try It Yourself</a><a href="#egypt">Why Egypt</a><a href="#how">How it works</a></div>
+    <div><h4>Contact</h4><a href="#quote">Talk to Us</a><span style="display:block;padding:3px 0">Cairo, Egypt</span></div>
     <div class="base"><span>© 2026 Productory</span><span>Preview build · photography from Unsplash</span></div>
   </div>
 </footer>
@@ -1212,9 +1278,9 @@ const P=[
  {id:"slippers",name:"Hotel towels and amenities",ind:"Hotels & Hospitality",img:"img/s-hotel.jpg",svc:"Branded Supplies for Hotels & Businesses",moq:"from 1,000 sets",sample:"2 weeks",where:"Egypt",kw:["hotel","towel","slipper","amenit","robe","resort","guest","فندق","فنادق","مناشف","فوط","روب"]},
  {id:"coffee",name:"Specialty coffee in your bag",ind:"Food & Beverage",img:"img/coffeebag.jpg",svc:"Launch Your Own Brand",moq:"from 500 bags",sample:"1–2 weeks",where:"Egypt",kw:["coffee","date","food","snack","honey","spice","tea","juice","drink","beverage","قهوة","بن","تمر","شاي","طعام","أكل"]},
  {id:"boxes",name:"Printed boxes and packaging",ind:"Packaging",img:"img/p-kraftbox.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"1–2 weeks",where:"Egypt",kw:["box","packag","carton","bag","label","pouch","mailer","bottle","jar","tube","علب","علبة","تغليف","كرتون","أكياس"]},
- {id:"oil",name:"Olive oil in your bottles",ind:"Food & Beverage",img:"img/oliveoil.jpg",svc:"Manufacture in Egypt, Export to Africa",moq:"from 2,000 bottles",sample:"2 weeks",where:"Egypt",kw:["olive","oil","زيت","زيتون"]},
+ {id:"oil",name:"Olive oil in your bottles",ind:"Food & Beverage",img:"img/oliveoil.jpg",svc:"Launch Your Own Brand",moq:"from 2,000 bottles",sample:"2 weeks",where:"Egypt",kw:["olive","oil","زيت","زيتون"]},
  {id:"boards",name:"Electronic boards and kits",ind:"Electronics & Lighting",img:"img/boards.jpg",svc:"Manufacture Your Product",moq:"from 500 pcs",sample:"4–6 weeks",where:"Partner network",kw:["electronic","pcb","board","circuit","charger","cable","gadget","device","sensor","إلكترون","لوحات","شاحن"]},
- {id:"bricks",name:"Building blocks and materials",ind:"Building Materials",img:"img/bricks.jpg",svc:"Manufacture in Egypt, Export to Africa",moq:"from 1 container",sample:"2–3 weeks",where:"Egypt",kw:["brick","block","cement","tile","marble","granite","building","construction","pipe","wood","panel","طوب","بلاط","رخام","بناء","سيراميك"]},
+ {id:"bricks",name:"Building blocks and materials",ind:"Building Materials",img:"img/bricks.jpg",svc:"Manufacture Your Product",moq:"from 1 container",sample:"2–3 weeks",where:"Egypt",kw:["brick","block","cement","tile","marble","granite","building","construction","pipe","wood","panel","طوب","بلاط","رخام","بناء","سيراميك"]},
  {id:"cleaner",name:"Home cleaning products",ind:"Home & Cleaning",img:"img/c-lemon.jpg",svc:"Launch Your Own Brand",moq:"from 1,000 units",sample:"2 weeks",where:"Egypt",kw:["clean","detergent","spray","dish","laundry","disinfect","تنظيف","منظف","مطهر"]},
  {id:"ceramics",name:"Ceramic tableware",ind:"Home & Kitchen",img:"img/ceramics.jpg",svc:"Launch Your Own Brand",moq:"from 500 pcs",sample:"3–4 weeks",where:"Egypt",kw:["ceramic","plate","bowl","mug","cup","kitchen","tableware","cookware","glass","أطباق","أكواب","مطبخ","فخار"]},
  {id:"armchair",name:"Upholstered armchairs",ind:"Furniture",img:"img/bluearm.jpg",svc:"Manufacture Your Product",moq:"from 20 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["sofa","armchair","furniture","table","bed","cabinet","desk","wardrobe","كنبة","فوتيه","أثاث","سرير","طاولة"]}
@@ -1297,7 +1363,29 @@ if(auto)tour();else show(byId.chair,null);
 window.addEventListener("pt:lang",()=>{if(auto){clearTimeout(timer);ai=Math.max(0,ai-1);tour()}else{input.placeholder=T("What do you want to make?")}});
 
 /* industries wall */
-function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" href="catalogue.html?cat=${id}" aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
+function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" href="#industries" data-cat="${id}" aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
+
+/* industry dialog: custom manufacturing + ready products */
+const dlg=$("#indm");
+function openInd(id){
+  const D=window.PT_CAT;if(!D||!dlg)return;const c=D.cats[id];const row=INDS.find(r=>r[3]===id)||[c.n,"",c.img];
+  $("#indm-img").src=row[2];$("#indm-t").textContent=T(row[0]);$("#indm-s").textContent=T(row[1]);
+  $("#indm-subs").innerHTML=c.subs.map(u=>`<button type="button" data-n="${u.n.replace(/"/g,"&quot;")}">${T(u.n)}</button>`).join("");
+  $("#indm-ready").innerHTML=c.subs.slice(0,10).map((u,k)=>`<a href="catalogue.html?cat=${id}"><b>${T(u.p[0])}</b><span>${T(u.n)}</span></a>`).join("");
+  $("#indm-cat").href="catalogue.html?cat="+id;dlg.dataset.cat=id;
+  tab("custom");if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+}
+function tab(t){dlg.querySelectorAll(".indm-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));dlg.querySelectorAll(".indm-pane").forEach(p=>p.classList.toggle("on",p.dataset.t===t))}
+function toQuote(prod){dlg.close&&dlg.close();const f=$("#f-prod");if(f&&prod)f.value=T(prod);const s=$("#f-svc");if(s)s.selectedIndex=1;$("#quote").scrollIntoView({behavior:reduce?"auto":"smooth"})}
+if(dlg){
+  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".tile[data-cat]");if(t){e.preventDefault();openInd(+t.dataset.cat)}});
+  dlg.querySelectorAll(".indm-tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+  $("#indm-x").onclick=()=>dlg.close();
+  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+  $("#indm-subs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)toQuote(b.dataset.n)});
+  $("#indm-q").addEventListener("click",e=>{e.preventDefault();toQuote(null)});
+  window.addEventListener("pt:lang",()=>{if(dlg.open)openInd(+dlg.dataset.cat)});
+}
 const a=INDS.slice(0,5),b=INDS.slice(5);
 $("#r1").innerHTML=tiles(a)+tiles(a).replace(/class="tile"/g,'class="tile" tabindex="-1" aria-hidden="true"');
 $("#r2").innerHTML=tiles(b)+tiles(b).replace(/class="tile"/g,'class="tile" tabindex="-1" aria-hidden="true"');
@@ -1557,7 +1645,7 @@ const MP={all:[["Greater Cairo",6200],["10th of Ramadan",2900],["Alexandria",270
 function mp(k){const rows=MP[k],max=Math.max(...rows.map(r=>r[1]));
  $("#mp-rows").innerHTML=rows.map(([n,v])=>`<div class="mpr"><span>${n}</span><div class="t"><i style="width:0" data-w="${(v/max*100).toFixed(1)}"></i></div><b>${v.toLocaleString("en-US")}</b></div>`).join("")+`<div class="mpr" style="border-top:1px solid var(--line);padding-top:8px"><span>Total partners</span><span></span><b>${rows.reduce((a,r)=>a+r[1],0).toLocaleString("en-US")}</b></div>`;
  requestAnimationFrame(()=>setTimeout(()=>$$("#mp-rows i").forEach(i=>i.style.width=i.dataset.w+"%"),30))}
-$$("#mp-ind button").forEach(b=>b.addEventListener("click",()=>{$$("#mp-ind button").forEach(x=>x.setAttribute("aria-pressed",x===b));mp(b.dataset.k)}));INIT[4]=()=>mp("all");
+$$("#mp-ind button").forEach(b=>b.addEventListener("click",()=>{$$("#mp-ind button").forEach(x=>x.setAttribute("aria-pressed",x===b));mp(b.dataset.k)}));mp("all");
 
 /* 5 milestones */
 let msI=1;const MSS=["Funds held safely","Released for production","Released after inspection","Order complete"];
@@ -1617,6 +1705,7 @@ let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!starte
 window.addEventListener("pt:lang",()=>{if(started){busy=false;clearTimeout(aT);run("start")}});
 })();
 </script>
+<script src="catalogue-data.js"></script>
 <script src="ar.js"></script>
 <script src="i18n.js"></script>
 </body></html>

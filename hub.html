@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Productory Hub</title>
-<meta name="description" content="Productory Hub: see where your product sells, then make it in Egypt. Import demand, duties, tenders and landed cost in one view.">
+<title>Intelligence Hub</title>
+<meta name="description" content="Intelligence Hub: see where your product sells, then make it in Egypt. Import demand, duties, tenders and landed cost in one view.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@600;800&display=swap">
@@ -244,6 +244,18 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 @keyframes fd{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media print{header,.bar,.rowx,.cta-band,.ask,.qs{display:none!important}.card{break-inside:avoid;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+
+/* plans (Intelligence Hub) */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.plan.hi{border-color:#CDBFFF;box-shadow:0 20px 40px -30px rgba(90,43,232,.6)}
+.plan .pl-n{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:.04em}
+.plan .pl-n em{font-style:normal;text-transform:none;letter-spacing:0;font-size:11.5px;background:#FFF3DC;color:#9A6200;border-radius:999px;padding:.15em .6em}
+.plan b{display:block;font-size:22px;font-weight:800;margin-top:8px}
+.plan p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+@media (max-width:820px){.plans{grid-template-columns:1fr}}
+.plans-wrap{margin-top:26px}.plans-wrap h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}.plans-wrap .fine{color:var(--muted);font-size:13px;margin-top:12px}
+@media (max-width:440px){#navquote{padding:.65em .9em;font-size:12.5px;white-space:nowrap}.nav .logo small{display:none}}
 </style>
 </head>
 <body>
@@ -253,18 +265,18 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
     <nav class="links" aria-label="Main">
       <a href="index.html#services">Services</a>
       <a href="index.html#industries">Industries</a>
-      <a class="hubl" href="hub.html" aria-current="page">Productory Hub</a>
+      <a href="catalogue.html">Ready Catalogue</a>
+      <a class="hubl" href="hub.html" aria-current="page">Intelligence Hub</a>
       <a href="index.html#dashboard">Client dashboard</a>
-      <a href="index.html#egypt">Why Egypt</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
-    <a class="btn btn-primary" href="index.html#quote" id="navquote">Start a project</a>
+    <a class="btn btn-primary" href="index.html#quote" id="navquote">Start Your Project</a>
   </div>
 </header>
 
 <main class="wrap">
   <section class="mi-hero">
-    <div class="kick"><span>Productory Hub · Market intelligence</span><span>AI · updated monthly</span></div>
+    <div class="kick"><span>Intelligence Hub</span><span>AI · updated monthly</span></div>
     <div class="mi-top">
       <div>
         <h1>See where your product sells.<br><span class="grad">Then make it in Egypt.</span></h1>
@@ -381,6 +393,15 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
     </section>
   </div>
 
+  <section class="plans-wrap" id="plans">
+    <h2>Plans</h2>
+    <div class="plans">
+      <div class="plan"><span class="pl-n">Free</span><b>3 searches a month</b><p>Top-level results for any product. For everyone.</p></div>
+      <div class="plan hi"><span class="pl-n">Productory clients</span><b>Included</b><p>Full insights for every product you manufacture with us.</p></div>
+      <div class="plan"><span class="pl-n">Hub Pro <em>Coming soon</em></span><b>Unlimited</b><p>All markets, tenders, alerts, PDF reports and exports. Free or discounted with a Fixed-Rate Supply Contract.</p></div>
+    </div>
+    <p class="fine">Enterprise plans with custom reports and API access will follow.</p>
+  </section>
   <div class="cta-band">
     <div><h2 id="cta-h">Ready to sell in Saudi Arabia?</h2><p>Productory manufactures it in Egypt under your brand, with one fixed quote and one point of contact.</p></div>
     <div class="b"><button type="button" class="btn btn-o" id="alert2">🔔 Save &amp; alert me</button><a class="btn btn-w" href="index.html#quote" id="mk">Manufacture this with Productory →</a></div>
