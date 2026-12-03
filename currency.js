@@ -80,11 +80,18 @@
     sel.setAttribute("aria-label",L==="ar"?"العملة":"Currency");
     var lab=sel.parentNode&&sel.parentNode.querySelector("b");if(lab)lab.textContent=L==="ar"?UNIT_AR[cur]:cur;
   }
+  /* top menu fits on laptop screens on every page (also where the currency button is hidden) */
+  function navfix(){
+    if(document.getElementById("pt-navfix"))return;var n=document.createElement("style");n.id="pt-navfix";
+    n.textContent=".links .tl,.links .ddb{white-space:nowrap}@media (min-width:1221px){.nav{gap:12px!important}.links{gap:14px!important;font-size:13.5px!important}.logo small{display:none!important}.links .soonb{display:none!important}}@media (min-width:1221px){.links{gap:10px!important;font-size:13px!important}.nav .btn{padding:.7em 1em!important}}";
+    document.head.appendChild(n);
+  }
   function mount(){
+    navfix();
     var lb=document.querySelector(".nav .lang")||document.querySelector(".lang");
-    if(!lb||document.querySelector(".curpick"))return;
+    if(!lb||document.querySelector(".curpick")||document.querySelector("[data-nocur]"))return;
     var st=document.createElement("style");
-    st.textContent=".links .tl,.links .ddb{white-space:nowrap}@media (min-width:1221px) and (max-width:1440px){.nav{gap:14px!important}.links{gap:16px!important;font-size:14px!important}.logo small{display:none!important}}"+
+    st.textContent=""+
       ".curpick{position:relative;display:inline-flex;align-items:center;border:1px solid var(--line,#e3e0ef);background:var(--white,#fff);border-radius:999px;padding:.55em .9em;font-weight:800;font-size:13px;line-height:1;white-space:nowrap;cursor:pointer}"+
       ".curpick:focus-within{outline:2px solid var(--purple,#5A2BE8);outline-offset:2px}"+
       ".curpick b{font-weight:800;pointer-events:none}.curpick i{display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-3px 0 0 .45em;pointer-events:none}"+

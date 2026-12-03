@@ -2951,6 +2951,7 @@ window.PT_AR={
 "<i style=\"background:var(--purple)\"></i>On track": "<i style=\"background:var(--purple)\"></i>في الموعد",
 "<i style=\"background:var(--rose)\"></i>Needs you": "<i style=\"background:var(--rose)\"></i>يحتاج إليك",
 "Open the full demo": "افتح النسخة التجريبية كاملة",
+"Egypt Manufacturing Map<em class=\"soonb\">Soon</em>": "خريطة التصنيع في مصر<em class=\"soonb\">قريبًا</em>",
 "Starting range from our price table, delivered in Egypt. Shipping abroad and taxes are added in your plan. Production starts only after you approve the sample.": "نطاق مبدئي من جدول أسعارنا، شاملاً التسليم داخل مصر. تُضاف تكلفة الشحن إلى الخارج والضرائب في خطتك، ولا يبدأ الإنتاج إلا بعد موافقتك على العينة.",
 "Inside Egypt": "داخل مصر",
 "Outside Egypt": "خارج مصر",

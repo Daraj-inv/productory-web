@@ -770,9 +770,10 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
 .how-steps .bar{display:none}
 .m-cta{display:none!important}
 @media (max-width:560px){#navquote{display:none}.links.open .m-cta{display:flex!important;margin-top:16px;color:#fff}}
+.links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
 </style>
 
-<header>
+<header data-nocur>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
     <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -789,13 +790,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
       <a class="tl" href="catalogue.html">Ready Catalogue</a>
       <a class="tl hubl" href="hub.html">Intelligence Hub</a>
       <a class="tl" href="dashboard.html">Client Dashboard</a>
-      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Company<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="ddp">
-          <a href="#" aria-disabled="true" class="soon"><b>Egypt Manufacturing Map</b><small>Page coming soon</small></a>
-          <a href="#egypt"><b>Why Egypt</b></a>
-          <a href="#how"><b>How it works</b></a>
-          <a href="#quote"><b>Contact</b></a>
-        </div></div>
+      <a class="tl soon" href="#" aria-disabled="true" title="Page coming soon">Egypt Manufacturing Map<em class="soonb">Soon</em></a>
       <a class="btn btn-primary m-cta" href="#quote">Start Your Project</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
