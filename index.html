@@ -618,6 +618,74 @@ em.up,.up{color:#16784A!important}
 @media (max-width:960px){.sig-grid{grid-template-columns:1fr}.sig-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}.sig-list button{flex:none;width:250px}.sig-stage{min-height:0}}
 @media (max-width:600px){.i2s{grid-template-columns:1fr}.pass-card,.bib{grid-template-columns:1fr}.pass-card>img{min-height:180px;max-height:200px}.ms{grid-template-columns:1fr 1fr}.mpr{grid-template-columns:110px minmax(0,1fr) 60px}.lcb{grid-template-columns:70px minmax(0,1fr) 54px}}
 
+
+/* ---------- HOW IT WORKS ---------- */
+.how{background:var(--mist)}
+.how-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+.how-photo{position:relative;border-radius:28px;overflow:hidden;min-height:480px;background:var(--white);box-shadow:0 40px 80px -50px rgba(20,18,56,.5)}
+.how-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 1.6s var(--ease)}
+.how-photo img.on{opacity:1;transform:none}
+.how-badge{position:absolute;inset-inline-start:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:999px;padding:.6em 1.1em;font-weight:700;font-size:14px;box-shadow:0 10px 30px -14px rgba(20,18,56,.4)}
+.how-badge .dot{width:9px;height:9px;border-radius:50%;background:#1FB673;box-shadow:0 0 0 4px rgba(31,182,115,.18)}
+.how-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.how-steps li{position:relative;background:var(--white);border:1.5px solid transparent;border-radius:20px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.how-steps li.on{border-color:var(--line);box-shadow:0 20px 40px -28px rgba(20,18,56,.45)}
+.how-steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:16px;align-items:flex-start;width:100%;padding:16px 18px}
+.how-steps button:focus-visible{outline:2px solid var(--purple-2);outline-offset:-2px;border-radius:20px}
+.how-steps b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--muted);display:grid;place-items:center;font-weight:800;transition:background .3s,color .3s}
+.how-steps li.on b{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff}
+.how-steps strong{display:block;font-size:17px;font-weight:800;margin-top:6px}
+.how-steps small{display:block;font-size:14.5px;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.how-steps li.on small{max-height:120px;opacity:1;margin-top:6px}
+.how-steps .bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:transparent}
+.how-steps .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue))}
+@media (max-width:900px){.how-grid{grid-template-columns:1fr}.how-photo{min-height:300px}}
+
+/* ---------- WHATSAPP ---------- */
+.wa{background:linear-gradient(180deg,var(--white),#EEF9F3 55%,var(--white))}
+.wa-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
+.wa h2{font-size:clamp(36px,4.6vw,64px);font-weight:800;margin-top:14px}
+.wa .kicker{color:#128C5A}
+.wa-lead{font-size:18px;color:var(--muted);margin-top:16px;max-width:32em}
+.wa-list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wa-list li{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.wa-list b{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800}
+.wa-list b::before{content:"";width:9px;height:9px;border-radius:50%;background:#25B86A}
+.wa-list span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.wa-note{margin-top:18px;font-size:14px;font-weight:700;color:#128C5A}
+.phone{width:min(380px,100%);margin-inline:auto;border-radius:40px;background:#fff;border:10px solid #fff;box-shadow:0 0 0 1px var(--line),0 60px 100px -50px rgba(20,18,56,.55);overflow:hidden;display:flex;flex-direction:column;height:620px}
+.ph-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#F3FBF6;border-bottom:1px solid #E1F1E7;border-radius:30px 30px 0 0}
+.ph-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;display:grid;place-items:center;font-weight:800}
+.ph-top b{display:block;font-size:15px}
+.ph-top small{display:block;font-size:12px;color:#128C5A;font-weight:600}
+.ph-body{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px;background:#F7F5F0;scroll-behavior:smooth}
+.msg{max-width:84%;padding:9px 12px 6px;border-radius:14px;font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.06);animation:msgIn .35s var(--ease)}
+.msg.in{align-self:flex-start;background:#fff;border-start-start-radius:4px}
+.msg.out{align-self:flex-end;background:#DCF8E6;border-start-end-radius:4px}
+.msg time{display:block;text-align:end;font-size:10.5px;color:#7A8A80;margin-top:2px}
+.msg img{display:block;width:100%;border-radius:10px;margin-bottom:6px;aspect-ratio:4/3;object-fit:cover}
+.msg .doc{display:flex;align-items:center;gap:10px;background:#F2F2F2;border-radius:10px;padding:10px;margin-bottom:4px;font-weight:700}
+.msg .doc i{font-style:normal;width:34px;height:40px;border-radius:6px;background:#E5484D;color:#fff;font-size:10px;display:grid;place-items:center}
+.msg .trk{height:6px;border-radius:6px;background:#E8ECE9;margin:8px 0 4px;overflow:hidden}
+.msg .trk i{display:block;height:100%;width:64%;background:linear-gradient(90deg,#25B86A,#128C5A)}
+.typing{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#A9B4AD;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-4px);opacity:.5}}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#fff;border-top:1px solid #EEE;min-height:64px;align-content:center}
+.ph-actions button{border:1.5px solid #25B86A;background:#fff;color:#128C5A;border-radius:999px;padding:.5em 1em;font-weight:800;font-size:13.5px;cursor:pointer;transition:background .2s,color .2s}
+.ph-actions button:hover{background:#25B86A;color:#fff}
+@media (max-width:900px){.wa-grid{grid-template-columns:1fr}.phone{height:560px}}
+@media (max-width:520px){.wa-list{grid-template-columns:1fr}}
+
+/* industries: 9 categories */
+.tile .cnt{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;background:rgba(255,255,255,.22);border-radius:999px;padding:.2em .7em}
+.rows,.row-m,.track{direction:ltr}
+.tile .tb{direction:inherit}
+html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
+
+.wa-chip{color:#128C5A;background:#E6F7EE;border-radius:999px;padding:.2em .7em;margin-inline-end:8px;font-size:12px}
 @media (prefers-reduced-motion: reduce){
   .sky i,.track,.live i{animation:none!important}
   .row-m{overflow-x:auto}
@@ -629,11 +697,11 @@ em.up,.up{color:#16784A!important}
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
     <nav class="links" aria-label="Main">
-      <a href="#industries">Industries</a>
-      <a href="#brand">Your brand</a>
-      <a href="#journey">How it works</a>
-      <a href="#dashboard">Dashboard</a>
+      <a href="catalogue.html">Catalogue</a>
       <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#whatsapp">WhatsApp</a>
       <a href="#egypt">Why Egypt</a>
       <a class="hubl" href="hub.html">Productory Hub</a>
     </nav>
@@ -662,7 +730,7 @@ em.up,.up{color:#16784A!important}
         <div class="try" id="try"><span>Try:</span></div>
       </form>
 
-      <div class="proof"><span>Vetted partner factories</span><span>Quality checked before shipping</span><span>Export paperwork handled</span></div>
+      <div class="proof"><span>Vetted partner factories</span><span>Quality checked before shipping</span><span>Export paperwork handled</span><span>Manage it all on WhatsApp</span></div>
     </div>
 
     <div class="stagewrap" aria-live="polite">
@@ -689,18 +757,61 @@ em.up,.up{color:#16784A!important}
 </section>
 
 <!-- ================= INDUSTRIES ================= -->
-<section class="ind" id="industries">
+<section class="ind" id="catalogue">
   <div class="wrap ind-head">
-    <div><span class="kicker">Industries</span><h2>Whatever you sell, <span class="grad">we can make it.</span></h2></div>
-    <p>From a single chair design to full container loads. Tap any industry to see how Productory would make it for you.</p>
+    <div><span class="kicker">Catalogue</span><h2>Whatever you sell, <span class="grad">we can make it.</span></h2></div>
+    <p>9 industries, 92 product types and more than 500 products, each with its own request form. Pick an industry to open it in the catalogue.</p>
   </div>
   <div class="rows">
     <div class="row-m" style="--dur:70s"><div class="track" id="r1"></div></div>
     <div class="row-m rev" style="--dur:80s"><div class="track" id="r2"></div></div>
   </div>
   <div class="wrap ind-foot">
-    <p>Don't see your product? <b>Type it in the box above.</b> If it can be manufactured, we can source it.</p>
-    <a class="btn btn-primary" href="#top" id="toask">Ask about your product ↑</a>
+    <p>Don't see your product? <b>Every list has an "Other" option.</b> If it can be manufactured, we can make it.</p>
+    <a class="btn btn-primary" href="catalogue.html">Open the full catalogue →</a>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="s" id="services">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Services</span><h2>Four ways to <span class="grad">work with us.</span></h2></div>
+      <p>Choose the one that sounds like you. Each comes with one account manager from the first message to delivery.</p>
+    </div>
+    <div class="services">
+      <a class="svcard" href="#quote" data-svc="Launch Your Own Brand"><div class="im"><img src="img/b-pink.jpg" alt="Skincare range with blank pink packaging" loading="lazy"></div><div class="bd"><span class="who">For entrepreneurs, online sellers and retailers</span><h3>Launch Your Own Brand</h3><ul><li>Choose ready products from our catalog</li><li>We design your label and packaging</li><li>Start with a small first order</li></ul><span class="go">Start my brand →</span></div></a>
+      <a class="svcard" href="#quote" data-svc="Manufacture Your Product"><div class="im"><img src="img/cncshop.jpg" alt="Bright CNC machining workshop" loading="lazy"></div><div class="bd"><span class="who">For brands and companies with their own design</span><h3>Manufacture Your Product</h3><ul><li>Send a design, sample or technical file</li><li>We find the factory and negotiate the price</li><li>We manage production and quality</li></ul><span class="go">Send my design →</span></div></a>
+      <a class="svcard" href="#quote" data-svc="Branded Supplies for Hotels &amp; Businesses"><div class="im"><img src="img/s-hotel.jpg" alt="Rolled white hotel towels" loading="lazy"></div><div class="bd"><span class="who">For hotels, resorts, offices and clinics</span><h3>Branded Supplies for Hotels &amp; Businesses</h3><ul><li>Amenities, towels, uniforms, cleaning products</li><li>Your logo on every item</li><li>Scheduled restocks, one supplier</li></ul><span class="go">Plan my supplies →</span></div></a>
+      <a class="svcard" href="#egypt" data-svc="Manufacture in Egypt, Export to Africa"><div class="im"><img src="img/j-ship.jpg" alt="Cargo ship at sea" loading="lazy"></div><div class="bd"><span class="who">For manufacturers and brands outside Egypt</span><h3>Manufacture in Egypt, Export to Africa</h3><ul><li>Toll manufacturing or factory partners</li><li>Company setup and product registration</li><li>Distributors across Africa</li></ul><span class="go">Why Egypt →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="s how" id="how">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">How it works</span><h2>From idea to delivery <span class="grad">in five clear steps.</span></h2></div>
+      <p>One account manager runs every step for you. You follow it all from your dashboard or on WhatsApp.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-photo" aria-live="polite">
+        <img class="on" src="img/parts.jpg" alt="Technical drawings with a metal part" data-i="0">
+        <img src="img/woodchair.jpg" alt="A product sample ready for approval" data-i="1" loading="lazy">
+        <img src="img/cncshop.jpg" alt="A bright factory floor" data-i="2" loading="lazy">
+        <img src="img/s-make.jpg" alt="Inspector checking products on the line" data-i="3" loading="lazy">
+        <img src="img/s-export.jpg" alt="Containers loading at a port" data-i="4" loading="lazy">
+        <div class="how-badge"><span class="dot"></span><span id="how-status">Brief received · spec in progress</span></div>
+      </div>
+      <ol class="how-steps" id="how-steps">
+        <li class="on" data-i="0"><button type="button"><b>1</b><span><strong>Tell us your idea</strong><small>Send a sketch, a photo, a sample or just a message. We turn it into a clear specification and a fixed quote.</small></span></button><i class="bar"><i></i></i></li>
+        <li data-i="1"><button type="button"><b>2</b><span><strong>Design and sample</strong><small>We design your label and packaging and make a paid sample. Nothing is produced until you approve it.</small></span></button><i class="bar"><i></i></i></li>
+        <li data-i="2"><button type="button"><b>3</b><span><strong>Production</strong><small>Your order goes to the right vetted factory. We manage the schedule and send you progress photos.</small></span></button><i class="bar"><i></i></i></li>
+        <li data-i="3"><button type="button"><b>4</b><span><strong>Quality check</strong><small>Inspections during production and before packing, with a full report you can open anywhere.</small></span></button><i class="bar"><i></i></i></li>
+        <li data-i="4"><button type="button"><b>5</b><span><strong>Shipping and delivery</strong><small>Sea, air or road freight with all customs papers, delivered to your door. Reordering takes one message.</small></span></button><i class="bar"><i></i></i></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -743,50 +854,116 @@ em.up,.up{color:#16784A!important}
   </div>
 </section>
 
-<!-- ================= JOURNEY ================= -->
-<div class="journey" id="journey">
-  <div class="wrap jstage">
-    <div class="jcopy">
-      <div class="jc on" data-i="0"><span class="num"><b>1</b>Your idea</span><h2>Start with a sketch, a sample or a photo.</h2><p>Send us anything: a drawing, a product you like, a technical file, or just a voice note. We turn it into a clear specification.</p></div>
-      <div class="jc" data-i="1"><span class="num"><b>2</b>Design &amp; sample</span><h2>Hold your <span class="grad" id="jprod">product</span> before you order.</h2><p>We design your label and packaging, then make a real sample for you to approve. Nothing goes into production without your OK.</p></div>
-      <div class="jc" data-i="2"><span class="num"><b>3</b>The factory</span><h2>The right factory for your product.</h2><p>We match your order to a vetted partner factory that fits your product, quantity and budget, and we manage it day to day.</p></div>
-      <div class="jc" data-i="3"><span class="num"><b>4</b>Quality check</span><h2>Checked before it leaves.</h2><p>Inspections during production and before packing, with photos and a report you can see from anywhere.</p></div>
-      <div class="jc" data-i="4"><span class="num"><b>5</b>Shipping</span><h2>Shipped from Egypt to the world.</h2><p>Sea, air or road freight, customs files and certificates of origin, all prepared by us.</p></div>
-      <div class="jc" data-i="5"><span class="num"><b>6</b>Delivered</span><h2>At your door, ready to sell.</h2><p>Delivered to your warehouse or store. Reordering takes one message.</p><div><a class="btn btn-primary" href="#quote" data-quote>Start my order →</a></div></div>
+<!-- ================= SIGNATURE FEATURES ================= -->
+<section class="s sig" id="features">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker" data-i18n="sig.k">Only at Productory</span><h2 data-i18n-html="sig.h">Seven things <span class="grad">no factory gives you.</span></h2></div>
+      <p data-i18n="sig.p">Built into every order and every client account. Pick one to try it.</p>
     </div>
-    <div class="jframe">
-      <figure class="js on" data-i="0" style="margin:0"><img src="img/parts.jpg" alt="Metal part resting on engineering drawings"><figcaption>Idea</figcaption></figure>
-      <figure class="js" data-i="1" style="margin:0"><img id="js1" src="img/woodchair.jpg" alt="Product sample"><figcaption>Sample</figcaption></figure>
-      <figure class="js" data-i="2" style="margin:0"><img id="js2" src="img/cncshop.jpg" alt="Bright factory floor"><figcaption>Factory</figcaption></figure>
-      <figure class="js" data-i="3" style="margin:0"><img src="img/s-make.jpg" alt="Inspector checking bottles on a production line"><figcaption>Quality check</figcaption></figure>
-      <figure class="js" data-i="4" style="margin:0"><img src="img/s-export.jpg" alt="Container ship loading at a port, seen from above"><figcaption>Shipping</figcaption></figure>
-      <figure class="js" data-i="5" style="margin:0"><img src="img/warehouse.jpg" alt="Boxes being moved through a warehouse"><figcaption>Delivered</figcaption></figure>
-      <div class="order" aria-live="polite">
-        <div class="top"><span>Example order</span><span id="oqty">PR-2417</span></div>
-        <div class="pn" id="opn">Designer wooden chairs</div>
-        <div class="st"><i></i><span id="ost">Idea received</span></div>
-        <div class="otrack" id="otrack" role="group" aria-label="Order stages">
-          <button type="button" data-go="0"><span></span>Idea</button>
-          <button type="button" data-go="1"><span></span>Sample</button>
-          <button type="button" data-go="2"><span></span>Factory</button>
-          <button type="button" data-go="3"><span></span>Check</button>
-          <button type="button" data-go="4"><span></span>Ship</button>
-          <button type="button" data-go="5"><span></span>Delivered</button>
+    <div class="sig-grid">
+      <div class="sig-list" role="tablist" aria-label="Signature features" id="sigtabs">
+        <button role="tab" aria-selected="true" data-f="0"><i>⚡</i><span><b>Idea-to-Shelf in 60 seconds</b><small>Brief, match, estimate and mockup in one minute</small></span></button>
+        <button role="tab" aria-selected="false" data-f="1"><i>▦</i><span><b>Digital Product Passport</b><small>A QR code on every product tells its story</small></span></button>
+        <button role="tab" aria-selected="false" data-f="2"><i>⚖</i><span><b>Landed Cost Simulator</b><small>Egypt vs China vs Turkey, door to door</small></span></button>
+        <button role="tab" aria-selected="false" data-f="3"><i>🔒</i><span><b>Price Lock contract</b><small>Fixed price and quantity for the whole term</small></span></button>
+        <button role="tab" aria-selected="false" data-f="4"><i>⌖</i><span><b>Egypt Manufacturing Map</b><small>Capacity by industry and region, in totals</small></span></button>
+        <button role="tab" aria-selected="false" data-f="5"><i>⛨</i><span><b>Milestone payments</b><small>Escrow-style: money moves when work is done</small></span></button>
+        <button role="tab" aria-selected="false" data-f="6"><i>🎁</i><span><b>Brand-in-a-Box</b><small>Ready products, your brand, live in 30 days</small></span></button>
+      </div>
+      <div class="sig-stage">
+        <!-- 0 idea to shelf -->
+        <div class="fp on" data-f="0">
+          <div class="fp-head"><b>Idea-to-Shelf in 60 seconds</b><span class="clock" id="i2s-clock">0:60</span></div>
+          <ol class="i2s" id="i2s">
+            <li><b>1 · Your brief</b><span>“Organic coffee for cafés in Dubai, 500 bags a month”</span></li>
+            <li><b>2 · Factory match</b><span>3 vetted partners fit your product and quantity</span></li>
+            <li><b>3 · Estimate</b><span>$5.40 – $6.20 per bag, landed in Dubai</span></li>
+            <li><b>4 · Your mockup</b><span>Your name on the real pouch, ready to approve</span></li>
+          </ol>
+          <div class="i2s-photo"><img src="img/coffeebag.jpg" alt="Coffee pouch" loading="lazy"><span class="i2s-brand" id="i2s-brand">NILA</span></div>
+          <div class="fp-foot"><button type="button" class="btn btn-primary" id="i2s-run">Run the demo</button><a href="#top" class="fp-link">Try with your product ↑</a></div>
+        </div>
+        <!-- 1 passport -->
+        <div class="fp" data-f="1">
+          <div class="pass-card">
+            <img src="img/ceramics.jpg" alt="Ceramic tableware" loading="lazy">
+            <div class="pass-body">
+              <small>Digital Product Passport</small>
+              <b>Ceramic dinner set · Batch PR-2391</b>
+              <dl>
+                <div><dt>Made in</dt><dd>Egypt</dd></div>
+                <div><dt>Material</dt><dd>Stoneware, lead-free glaze</dd></div>
+                <div><dt>Quality check</dt><dd class="up">✓ Passed, 99.1%</dd></div>
+                <div><dt>Shipped</dt><dd>Alexandria → Hamburg</dd></div>
+              </dl>
+              <div class="pass-steps" id="pass-steps"><span>Clay</span><span>Shaped</span><span>Fired</span><span>Checked</span><span>Shipped</span></div>
+            </div>
+            <div class="qr" id="qr" aria-hidden="true"></div>
+          </div>
+          <p class="fp-note">Your customers scan the code on the box and see where it was made, what it's made of and that it passed inspection. Factory names are never shown.</p>
+        </div>
+        <!-- 2 landed cost -->
+        <div class="fp" data-f="2">
+          <div class="fp-head"><b>Landed cost per chair, delivered to Riyadh</b><span class="pill up">Egypt saves <span id="lc-save">$11,000</span></span></div>
+          <label class="k" for="lc-q">Quantity: <b id="lc-qv">2,000</b> chairs</label>
+          <input type="range" id="lc-q" min="200" max="10000" step="100" value="2000">
+          <div class="lc-bars" id="lc-bars"></div>
+          <a href="hub.html#sim" class="fp-link">Open the full simulator in Productory Hub →</a>
+        </div>
+        <!-- 3 price lock -->
+        <div class="fp" data-f="3">
+          <div class="fp-head"><b>Your price stays the same for <span id="pl-mv">12</span> months</b><span class="pill up">You save <span id="pl-save">$0</span></span></div>
+          <svg class="pl-chart" id="pl-chart" viewBox="0 0 600 220" role="img" aria-label="Market price rising while your locked price stays flat"></svg>
+          <div class="pl-leg"><span><i style="background:#C9BBFF"></i>Market price</span><span><i style="background:var(--purple)"></i>Your locked price</span></div>
+          <label class="k" for="pl-m">Contract term</label>
+          <div class="seg" id="pl-m"><button type="button" data-v="6" aria-pressed="false">6 months</button><button type="button" data-v="12" aria-pressed="true">12 months</button><button type="button" data-v="24" aria-pressed="false">24 months</button></div>
+          <p class="fp-note">A Fixed-Rate Supply Contract: fixed quantity, fixed price, deliveries on schedule. Example: 3,000 T-shirts a month.</p>
+        </div>
+        <!-- 4 map -->
+        <div class="fp" data-f="4">
+          <div class="fp-head"><b>Partner capacity in Egypt</b><span class="pill">Totals only</span></div>
+          <div class="seg" id="mp-ind"><button type="button" data-k="all" aria-pressed="true">All industries</button><button type="button" data-k="fur" aria-pressed="false">Furniture</button><button type="button" data-k="tex" aria-pressed="false">Textiles</button><button type="button" data-k="food" aria-pressed="false">Food</button><button type="button" data-k="chem" aria-pressed="false">Beauty &amp; chemicals</button></div>
+          <div class="mp-rows" id="mp-rows"></div>
+          <p class="fp-note">We never publish factory names. You deal with one company: us. Illustrative totals.</p>
+        </div>
+        <!-- 5 milestones -->
+        <div class="fp" data-f="5">
+          <div class="fp-head"><b>Order PR-2421 · Wooden chairs</b><span class="pill" id="ms-state">Funds held safely</span></div>
+          <div class="ms" id="ms">
+            <div class="msi done"><i>✓</i><b>Deposit held</b><span>Held until work starts</span></div>
+            <div class="msi"><i>2</i><b>Sample approved</b><span>You approve, then we release</span></div>
+            <div class="msi"><i>3</i><b>Inspection passed</b><span>Report and photos first</span></div>
+            <div class="msi"><i>4</i><b>Delivered</b><span>Final release on arrival</span></div>
+          </div>
+          <div class="fp-foot"><button type="button" class="btn btn-primary" id="ms-next">Approve next milestone</button><span class="fp-note" style="margin:0">Payment terms are agreed per client and product.</span></div>
+        </div>
+        <!-- 6 brand in a box -->
+        <div class="fp" data-f="6">
+          <div class="bib">
+            <img src="img/b-serums.jpg" alt="Ready skincare range" loading="lazy">
+            <div>
+              <div class="fp-head"><b>Launch a skincare brand in 30 days</b></div>
+              <div class="cal" id="cal"></div>
+              <ul class="bib-l"><li>Ready, tested formulas</li><li>Label and box designed for you</li><li>Small first order, from 500 units</li></ul>
+              <a href="#brand" class="fp-link">See your name on it →</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ================= DASHBOARD ================= -->
 <section class="s dash" id="dashboard">
   <div class="wrap">
     <div class="shead">
       <div><span class="kicker">Your Productory dashboard</span><h2>Every order, every cost, <span class="grad">in one place.</span></h2></div>
-      <p>Each client gets a dashboard that estimates costs, tracks production, shares quality reports and follows every shipment. Try it below with an example account.</p>
+      <p>Each client gets a dashboard that estimates costs, tracks production, shares quality reports and follows every shipment. Try it below with an example account. Prefer chat? Do all of it on WhatsApp too.</p>
     </div>
     <div class="app" id="app">
-      <div class="appbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.productory.com / <b id="appcrumb">Estimate</b></span><span class="acct">Example account · Nila Home Co.</span></div>
+      <div class="appbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.productory.com / <b id="appcrumb">Estimate</b></span><span class="acct"><span class="wa-chip">● WhatsApp connected</span> Example account · Nila Home Co.</span></div>
       <div class="appbody">
         <nav class="side" role="tablist" aria-label="Dashboard">
           <button role="tab" aria-selected="true" data-tab="est"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 18h2m3 0h3"/></svg>Estimate</button>
@@ -893,6 +1070,31 @@ em.up,.up{color:#16784A!important}
   </div>
 </section>
 
+<!-- ================= WHATSAPP ================= -->
+<section class="s wa" id="whatsapp">
+  <div class="wrap wa-grid">
+    <div class="wa-copy">
+      <span class="kicker">Dashboard or WhatsApp</span>
+      <h2>Run your whole order <span class="grad">from WhatsApp.</span></h2>
+      <p class="wa-lead">Everything you can do in your dashboard, you can also do in a WhatsApp chat. No app to learn, no login needed.</p>
+      <ul class="wa-list">
+        <li><b>Quotes</b><span>Ask for a price and get your quote in the chat</span></li>
+        <li><b>Approvals</b><span>Approve designs and samples with one tap</span></li>
+        <li><b>Live updates</b><span>Production photos and status at every step</span></li>
+        <li><b>Tracking</b><span>Where your shipment is and when it arrives</span></li>
+        <li><b>Documents</b><span>Invoices, quality reports and shipping papers</span></li>
+        <li><b>Reorders</b><span>Repeat your last order in one message</span></li>
+      </ul>
+      <p class="wa-note">Reply within 24 hours, in Arabic or English. Every chat is saved to your dashboard too.</p>
+    </div>
+    <div class="phone" aria-label="Example WhatsApp chat with Productory">
+      <div class="ph-top"><span class="ph-av">P</span><span><b>Productory</b><small>Your account manager · online</small></span></div>
+      <div class="ph-body" id="ph-body" aria-live="polite"></div>
+      <div class="ph-actions" id="ph-actions"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= PRODUCTORY HUB TEASER ================= -->
 <section class="s hubt" id="hub">
   <div class="wrap hubt-grid">
@@ -922,123 +1124,6 @@ em.up,.up{color:#16784A!important}
       <div class="hc-ai-box"><b>AI summary</b> Saudi imports of upholstered seating grew 18% a year. Egypt ships duty-free in under a week, about 28 days faster than China.</div>
       <span class="hc-go">Explore the full hub →</span>
     </a>
-  </div>
-</section>
-
-<!-- ================= SIGNATURE FEATURES ================= -->
-<section class="s sig" id="features">
-  <div class="wrap">
-    <div class="shead">
-      <div><span class="kicker" data-i18n="sig.k">Only at Productory</span><h2 data-i18n-html="sig.h">Seven things <span class="grad">no factory gives you.</span></h2></div>
-      <p data-i18n="sig.p">Built into every order and every client account. Pick one to try it.</p>
-    </div>
-    <div class="sig-grid">
-      <div class="sig-list" role="tablist" aria-label="Signature features" id="sigtabs">
-        <button role="tab" aria-selected="true" data-f="0"><i>⚡</i><span><b>Idea-to-Shelf in 60 seconds</b><small>Brief, match, estimate and mockup in one minute</small></span></button>
-        <button role="tab" aria-selected="false" data-f="1"><i>▦</i><span><b>Digital Product Passport</b><small>A QR code on every product tells its story</small></span></button>
-        <button role="tab" aria-selected="false" data-f="2"><i>⚖</i><span><b>Landed Cost Simulator</b><small>Egypt vs China vs Turkey, door to door</small></span></button>
-        <button role="tab" aria-selected="false" data-f="3"><i>🔒</i><span><b>Price Lock contract</b><small>Fixed price and quantity for the whole term</small></span></button>
-        <button role="tab" aria-selected="false" data-f="4"><i>⌖</i><span><b>Egypt Manufacturing Map</b><small>Capacity by industry and region, in totals</small></span></button>
-        <button role="tab" aria-selected="false" data-f="5"><i>⛨</i><span><b>Milestone payments</b><small>Escrow-style: money moves when work is done</small></span></button>
-        <button role="tab" aria-selected="false" data-f="6"><i>🎁</i><span><b>Brand-in-a-Box</b><small>Ready products, your brand, live in 30 days</small></span></button>
-      </div>
-      <div class="sig-stage">
-        <!-- 0 idea to shelf -->
-        <div class="fp on" data-f="0">
-          <div class="fp-head"><b>Idea-to-Shelf in 60 seconds</b><span class="clock" id="i2s-clock">0:60</span></div>
-          <ol class="i2s" id="i2s">
-            <li><b>1 · Your brief</b><span>“Organic coffee for cafés in Dubai, 500 bags a month”</span></li>
-            <li><b>2 · Factory match</b><span>3 vetted partners fit your product and quantity</span></li>
-            <li><b>3 · Estimate</b><span>$5.40 – $6.20 per bag, landed in Dubai</span></li>
-            <li><b>4 · Your mockup</b><span>Your name on the real pouch, ready to approve</span></li>
-          </ol>
-          <div class="i2s-photo"><img src="img/coffeebag.jpg" alt="Coffee pouch" loading="lazy"><span class="i2s-brand" id="i2s-brand">NILA</span></div>
-          <div class="fp-foot"><button type="button" class="btn btn-primary" id="i2s-run">Run the demo</button><a href="#top" class="fp-link">Try with your product ↑</a></div>
-        </div>
-        <!-- 1 passport -->
-        <div class="fp" data-f="1">
-          <div class="pass-card">
-            <img src="img/ceramics.jpg" alt="Ceramic tableware" loading="lazy">
-            <div class="pass-body">
-              <small>Digital Product Passport</small>
-              <b>Ceramic dinner set · Batch PR-2391</b>
-              <dl>
-                <div><dt>Made in</dt><dd>Egypt</dd></div>
-                <div><dt>Material</dt><dd>Stoneware, lead-free glaze</dd></div>
-                <div><dt>Quality check</dt><dd class="up">✓ Passed, 99.1%</dd></div>
-                <div><dt>Shipped</dt><dd>Alexandria → Hamburg</dd></div>
-              </dl>
-              <div class="pass-steps" id="pass-steps"><span>Clay</span><span>Shaped</span><span>Fired</span><span>Checked</span><span>Shipped</span></div>
-            </div>
-            <div class="qr" id="qr" aria-hidden="true"></div>
-          </div>
-          <p class="fp-note">Your customers scan the code on the box and see where it was made, what it's made of and that it passed inspection. Factory names are never shown.</p>
-        </div>
-        <!-- 2 landed cost -->
-        <div class="fp" data-f="2">
-          <div class="fp-head"><b>Landed cost per chair, delivered to Riyadh</b><span class="pill up">Egypt saves <span id="lc-save">$11,000</span></span></div>
-          <label class="k" for="lc-q">Quantity: <b id="lc-qv">2,000</b> chairs</label>
-          <input type="range" id="lc-q" min="200" max="10000" step="100" value="2000">
-          <div class="lc-bars" id="lc-bars"></div>
-          <a href="hub.html#sim" class="fp-link">Open the full simulator in Productory Hub →</a>
-        </div>
-        <!-- 3 price lock -->
-        <div class="fp" data-f="3">
-          <div class="fp-head"><b>Your price stays the same for <span id="pl-mv">12</span> months</b><span class="pill up">You save <span id="pl-save">$0</span></span></div>
-          <svg class="pl-chart" id="pl-chart" viewBox="0 0 600 220" role="img" aria-label="Market price rising while your locked price stays flat"></svg>
-          <div class="pl-leg"><span><i style="background:#C9BBFF"></i>Market price</span><span><i style="background:var(--purple)"></i>Your locked price</span></div>
-          <label class="k" for="pl-m">Contract term</label>
-          <div class="seg" id="pl-m"><button type="button" data-v="6" aria-pressed="false">6 months</button><button type="button" data-v="12" aria-pressed="true">12 months</button><button type="button" data-v="24" aria-pressed="false">24 months</button></div>
-          <p class="fp-note">A Fixed-Rate Supply Contract: fixed quantity, fixed price, deliveries on schedule. Example: 3,000 T-shirts a month.</p>
-        </div>
-        <!-- 4 map -->
-        <div class="fp" data-f="4">
-          <div class="fp-head"><b>Partner capacity in Egypt</b><span class="pill">Totals only</span></div>
-          <div class="seg" id="mp-ind"><button type="button" data-k="all" aria-pressed="true">All industries</button><button type="button" data-k="fur" aria-pressed="false">Furniture</button><button type="button" data-k="tex" aria-pressed="false">Textiles</button><button type="button" data-k="food" aria-pressed="false">Food</button><button type="button" data-k="chem" aria-pressed="false">Beauty &amp; chemicals</button></div>
-          <div class="mp-rows" id="mp-rows"></div>
-          <p class="fp-note">We never publish factory names. You deal with one company: us. Illustrative totals.</p>
-        </div>
-        <!-- 5 milestones -->
-        <div class="fp" data-f="5">
-          <div class="fp-head"><b>Order PR-2421 · Wooden chairs</b><span class="pill" id="ms-state">Funds held safely</span></div>
-          <div class="ms" id="ms">
-            <div class="msi done"><i>✓</i><b>Deposit held</b><span>Held until work starts</span></div>
-            <div class="msi"><i>2</i><b>Sample approved</b><span>You approve, then we release</span></div>
-            <div class="msi"><i>3</i><b>Inspection passed</b><span>Report and photos first</span></div>
-            <div class="msi"><i>4</i><b>Delivered</b><span>Final release on arrival</span></div>
-          </div>
-          <div class="fp-foot"><button type="button" class="btn btn-primary" id="ms-next">Approve next milestone</button><span class="fp-note" style="margin:0">Payment terms are agreed per client and product.</span></div>
-        </div>
-        <!-- 6 brand in a box -->
-        <div class="fp" data-f="6">
-          <div class="bib">
-            <img src="img/b-serums.jpg" alt="Ready skincare range" loading="lazy">
-            <div>
-              <div class="fp-head"><b>Launch a skincare brand in 30 days</b></div>
-              <div class="cal" id="cal"></div>
-              <ul class="bib-l"><li>Ready, tested formulas</li><li>Label and box designed for you</li><li>Small first order, from 500 units</li></ul>
-              <a href="#brand" class="fp-link">See your name on it →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SERVICES ================= -->
-<section class="s" id="services">
-  <div class="wrap">
-    <div class="shead">
-      <div><span class="kicker">Services</span><h2>Four ways to <span class="grad">work with us.</span></h2></div>
-      <p>Choose the one that sounds like you. Each comes with one account manager from the first message to delivery.</p>
-    </div>
-    <div class="services">
-      <a class="svcard" href="#quote" data-svc="Launch Your Own Brand"><div class="im"><img src="img/b-pink.jpg" alt="Skincare range with blank pink packaging" loading="lazy"></div><div class="bd"><span class="who">For entrepreneurs, online sellers and retailers</span><h3>Launch Your Own Brand</h3><ul><li>Choose ready products from our catalog</li><li>We design your label and packaging</li><li>Start with a small first order</li></ul><span class="go">Start my brand →</span></div></a>
-      <a class="svcard" href="#quote" data-svc="Manufacture Your Product"><div class="im"><img src="img/cncshop.jpg" alt="Bright CNC machining workshop" loading="lazy"></div><div class="bd"><span class="who">For brands and companies with their own design</span><h3>Manufacture Your Product</h3><ul><li>Send a design, sample or technical file</li><li>We find the factory and negotiate the price</li><li>We manage production and quality</li></ul><span class="go">Send my design →</span></div></a>
-      <a class="svcard" href="#quote" data-svc="Branded Supplies for Hotels &amp; Businesses"><div class="im"><img src="img/s-hotel.jpg" alt="Rolled white hotel towels" loading="lazy"></div><div class="bd"><span class="who">For hotels, resorts, offices and clinics</span><h3>Branded Supplies for Hotels &amp; Businesses</h3><ul><li>Amenities, towels, uniforms, cleaning products</li><li>Your logo on every item</li><li>Scheduled restocks, one supplier</li></ul><span class="go">Plan my supplies →</span></div></a>
-      <a class="svcard" href="#egypt" data-svc="Manufacture in Egypt, Export to Africa"><div class="im"><img src="img/j-ship.jpg" alt="Cargo ship at sea" loading="lazy"></div><div class="bd"><span class="who">For manufacturers and brands outside Egypt</span><h3>Manufacture in Egypt, Export to Africa</h3><ul><li>Toll manufacturing or factory partners</li><li>Company setup and product registration</li><li>Distributors across Africa</li></ul><span class="go">Why Egypt →</span></div></a>
-    </div>
   </div>
 </section>
 
@@ -1101,13 +1186,14 @@ em.up,.up{color:#16784A!important}
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
   <div class="wrap foot">
     <div><a class="logo" href="#top" aria-label="Productory home" style="padding:0;margin-bottom:12px"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a><p>Your product partner in Egypt. We design, source and manufacture products under your brand, and ship them worldwide.</p></div>
     <div><h4>Services</h4><a href="#services">Launch Your Own Brand</a><a href="#services">Manufacture Your Product</a><a href="#services">Hotels &amp; Businesses</a><a href="#egypt">Manufacture in Egypt</a></div>
-    <div><h4>Explore</h4><a href="#industries">Industries</a><a href="#brand">See your brand</a><a href="#journey">How it works</a><a href="#dashboard">Client dashboard</a><a href="#features">Signature features</a><a href="hub.html">Productory Hub</a><a href="#egypt">Why Egypt</a></div>
+    <div><h4>Explore</h4><a href="catalogue.html">Catalogue</a><a href="#brand">See your brand</a><a href="#how">How it works</a><a href="#dashboard">Client dashboard</a><a href="#whatsapp">WhatsApp</a><a href="#features">Signature features</a><a href="hub.html">Productory Hub</a><a href="#egypt">Why Egypt</a></div>
     <div><h4>Contact</h4><a href="#quote">Get a quote</a><span style="display:block;padding:3px 0">Cairo, Egypt</span></div>
     <div class="base"><span>© 2026 Productory</span><span>Preview build · photography from Unsplash</span></div>
   </div>
@@ -1117,41 +1203,39 @@ em.up,.up{color:#16784A!important}
 (()=>{
 /* Product answers. Figures are indicative ranges, labelled as such on the card. */
 const P=[
- {id:"office",name:"Ergonomic office chairs",ind:"Office Furniture",img:"img/chair.jpg",svc:"Manufacture Your Product",moq:"from 50 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["office","ergonomic","desk","workstation"]},
- {id:"chair",name:"Designer wooden chairs",ind:"Furniture",img:"img/woodchair.jpg",svc:"Launch Your Own Brand",moq:"from 50 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["chair","seat","stool","wooden"]},
- {id:"tshirt",name:"Cotton T-shirts with your logo",ind:"Textiles & Apparel",img:"img/tshirts.jpg",svc:"Launch Your Own Brand",moq:"from 300 pcs",sample:"2 weeks",where:"Egypt · Mahalla",kw:["shirt","t-shirt","tshirt","tee","hoodie","clothing","clothes","apparel","uniform","textile","fabric","polo"]},
- {id:"bulb",name:"LED bulbs and lighting",ind:"Electronics & Lighting",img:"img/bulb.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"3–4 weeks",where:"Partner network",kw:["led","bulb","light","lamp","lighting"]},
- {id:"serum",name:"Face serums under your brand",ind:"Beauty & Personal Care",img:"img/j-product.jpg",svc:"Launch Your Own Brand",moq:"from 500 units",sample:"2–3 weeks",where:"Egypt",kw:["serum","cream","skin","beauty","cosmetic","shampoo","lotion","perfume","soap","hair"]},
- {id:"parts",name:"Machined metal parts",ind:"Industrial Parts",img:"img/parts.jpg",svc:"Manufacture Your Product",moq:"from 100 pcs",sample:"2–4 weeks",where:"Egypt · 10th of Ramadan",kw:["metal","part","bracket","steel","cnc","machin","aluminium","aluminum","bolt","industrial","spare"]},
- {id:"slippers",name:"Hotel towels and amenities",ind:"Hotels & Hospitality",img:"img/s-hotel.jpg",svc:"Branded Supplies for Hotels & Businesses",moq:"from 1,000 sets",sample:"2 weeks",where:"Egypt",kw:["hotel","towel","slipper","amenit","robe","resort","guest"]},
- {id:"coffee",name:"Specialty coffee in your bag",ind:"Food & Beverage",img:"img/coffeebag.jpg",svc:"Launch Your Own Brand",moq:"from 500 bags",sample:"1–2 weeks",where:"Egypt",kw:["coffee","date","food","snack","honey","spice","tea","juice","drink","beverage"]},
- {id:"boxes",name:"Printed boxes and packaging",ind:"Packaging",img:"img/p-kraftbox.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"1–2 weeks",where:"Egypt",kw:["box","packag","carton","bag","label","pouch","mailer","bottle","jar","tube"]},
- {id:"oil",name:"Olive oil in your bottles",ind:"Food & Beverage",img:"img/oliveoil.jpg",svc:"Manufacture in Egypt, Export to Africa",moq:"from 2,000 bottles",sample:"2 weeks",where:"Egypt",kw:["olive","oil"]},
- {id:"boards",name:"Electronic boards and kits",ind:"Electronics & Lighting",img:"img/boards.jpg",svc:"Manufacture Your Product",moq:"from 500 pcs",sample:"4–6 weeks",where:"Partner network",kw:["electronic","pcb","board","circuit","charger","cable","gadget","device","sensor"]},
- {id:"bricks",name:"Building blocks and materials",ind:"Building Materials",img:"img/bricks.jpg",svc:"Manufacture in Egypt, Export to Africa",moq:"from 1 container",sample:"2–3 weeks",where:"Egypt",kw:["brick","block","cement","tile","marble","granite","building","construction","pipe","wood","panel"]},
- {id:"cleaner",name:"Home cleaning products",ind:"Home & Cleaning",img:"img/c-lemon.jpg",svc:"Launch Your Own Brand",moq:"from 1,000 units",sample:"2 weeks",where:"Egypt",kw:["clean","detergent","spray","dish","laundry","disinfect"]},
- {id:"ceramics",name:"Ceramic tableware",ind:"Home & Kitchen",img:"img/ceramics.jpg",svc:"Launch Your Own Brand",moq:"from 500 pcs",sample:"3–4 weeks",where:"Egypt",kw:["ceramic","plate","bowl","mug","cup","kitchen","tableware","cookware","glass"]},
- {id:"armchair",name:"Upholstered armchairs",ind:"Furniture",img:"img/bluearm.jpg",svc:"Manufacture Your Product",moq:"from 20 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["sofa","armchair","furniture","table","bed","cabinet","desk","wardrobe"]}
+ {id:"office",name:"Ergonomic office chairs",ind:"Office Furniture",img:"img/chair.jpg",svc:"Manufacture Your Product",moq:"from 50 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["office","ergonomic","desk","workstation","مكتب","مكتبي"]},
+ {id:"chair",name:"Designer wooden chairs",ind:"Furniture",img:"img/woodchair.jpg",svc:"Launch Your Own Brand",moq:"from 50 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["chair","seat","stool","wooden","كرسي","كراسي","خشب"]},
+ {id:"tshirt",name:"Cotton T-shirts with your logo",ind:"Textiles & Apparel",img:"img/tshirts.jpg",svc:"Launch Your Own Brand",moq:"from 300 pcs",sample:"2 weeks",where:"Egypt · Mahalla",kw:["shirt","t-shirt","tshirt","tee","hoodie","clothing","clothes","apparel","uniform","textile","fabric","polo","تيشيرت","تي شيرت","قميص","ملابس","يونيفورم","زي"]},
+ {id:"bulb",name:"LED bulbs and lighting",ind:"Electronics & Lighting",img:"img/bulb.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"3–4 weeks",where:"Partner network",kw:["led","bulb","light","lamp","lighting","لمبة","إضاءة","ليد"]},
+ {id:"serum",name:"Face serums under your brand",ind:"Beauty & Personal Care",img:"img/j-product.jpg",svc:"Launch Your Own Brand",moq:"from 500 units",sample:"2–3 weeks",where:"Egypt",kw:["serum","cream","skin","beauty","cosmetic","shampoo","lotion","perfume","soap","hair","سيروم","كريم","تجميل","بشرة","شامبو","عطر","صابون"]},
+ {id:"parts",name:"Machined metal parts",ind:"Industrial Parts",img:"img/parts.jpg",svc:"Manufacture Your Product",moq:"from 100 pcs",sample:"2–4 weeks",where:"Egypt · 10th of Ramadan",kw:["metal","part","bracket","steel","cnc","machin","aluminium","aluminum","bolt","industrial","spare","معدن","قطع","حديد","مخرطة"]},
+ {id:"slippers",name:"Hotel towels and amenities",ind:"Hotels & Hospitality",img:"img/s-hotel.jpg",svc:"Branded Supplies for Hotels & Businesses",moq:"from 1,000 sets",sample:"2 weeks",where:"Egypt",kw:["hotel","towel","slipper","amenit","robe","resort","guest","فندق","فنادق","مناشف","فوط","روب"]},
+ {id:"coffee",name:"Specialty coffee in your bag",ind:"Food & Beverage",img:"img/coffeebag.jpg",svc:"Launch Your Own Brand",moq:"from 500 bags",sample:"1–2 weeks",where:"Egypt",kw:["coffee","date","food","snack","honey","spice","tea","juice","drink","beverage","قهوة","بن","تمر","شاي","طعام","أكل"]},
+ {id:"boxes",name:"Printed boxes and packaging",ind:"Packaging",img:"img/p-kraftbox.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"1–2 weeks",where:"Egypt",kw:["box","packag","carton","bag","label","pouch","mailer","bottle","jar","tube","علب","علبة","تغليف","كرتون","أكياس"]},
+ {id:"oil",name:"Olive oil in your bottles",ind:"Food & Beverage",img:"img/oliveoil.jpg",svc:"Manufacture in Egypt, Export to Africa",moq:"from 2,000 bottles",sample:"2 weeks",where:"Egypt",kw:["olive","oil","زيت","زيتون"]},
+ {id:"boards",name:"Electronic boards and kits",ind:"Electronics & Lighting",img:"img/boards.jpg",svc:"Manufacture Your Product",moq:"from 500 pcs",sample:"4–6 weeks",where:"Partner network",kw:["electronic","pcb","board","circuit","charger","cable","gadget","device","sensor","إلكترون","لوحات","شاحن"]},
+ {id:"bricks",name:"Building blocks and materials",ind:"Building Materials",img:"img/bricks.jpg",svc:"Manufacture in Egypt, Export to Africa",moq:"from 1 container",sample:"2–3 weeks",where:"Egypt",kw:["brick","block","cement","tile","marble","granite","building","construction","pipe","wood","panel","طوب","بلاط","رخام","بناء","سيراميك"]},
+ {id:"cleaner",name:"Home cleaning products",ind:"Home & Cleaning",img:"img/c-lemon.jpg",svc:"Launch Your Own Brand",moq:"from 1,000 units",sample:"2 weeks",where:"Egypt",kw:["clean","detergent","spray","dish","laundry","disinfect","تنظيف","منظف","مطهر"]},
+ {id:"ceramics",name:"Ceramic tableware",ind:"Home & Kitchen",img:"img/ceramics.jpg",svc:"Launch Your Own Brand",moq:"from 500 pcs",sample:"3–4 weeks",where:"Egypt",kw:["ceramic","plate","bowl","mug","cup","kitchen","tableware","cookware","glass","أطباق","أكواب","مطبخ","فخار"]},
+ {id:"armchair",name:"Upholstered armchairs",ind:"Furniture",img:"img/bluearm.jpg",svc:"Manufacture Your Product",moq:"from 20 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["sofa","armchair","furniture","table","bed","cabinet","desk","wardrobe","كنبة","فوتيه","أثاث","سرير","طاولة"]}
 ];
 const AUTO=["chair","tshirt","serum","parts","bulb","slippers","boxes","coffee","armchair","bricks","boards"];
 const CHIPS=["chair","tshirt","bulb","parts","slippers","boxes","armchair","coffee"];
 const CUSTOM={name:"",ind:"Custom manufacturing",img:"img/cncshop.jpg",svc:"Manufacture Your Product",moq:"Your quantity",sample:"We advise",where:"Egypt or partners"};
 const INDS=[
- ["Furniture","Sofas · armchairs · beds","img/bluearm.jpg","armchair"],
- ["Textiles & Apparel","T-shirts · uniforms · towels","img/threads.jpg","tshirt"],
- ["Electronics & Lighting","LED lamps · boards · kits","img/bulb.jpg","bulb"],
- ["Industrial Parts","CNC · metal · spare parts","img/cncshop.jpg","parts"],
- ["Building Materials","Blocks · tiles · marble","img/bricks.jpg","bricks"],
- ["Office Furniture","Desks · office chairs","img/chair.jpg","office"],
- ["Beauty & Personal Care","Serums · creams · shampoo","img/b-pink.jpg","serum"],
- ["Hotels & Hospitality","Towels · amenities · slippers","img/h-soap.jpg","slippers"],
- ["Food & Beverage","Coffee · olive oil · snacks","img/coffeebag.jpg","coffee"],
- ["Packaging","Boxes · tubes · bags","img/p-pinkbox.jpg","boxes"],
- ["Home & Kitchen","Ceramics · cookware","img/ceramics.jpg","ceramics"],
- ["Home & Cleaning","Sprays · detergents","img/c-lemon.jpg","cleaner"]
+ ["Furniture & Interiors","Chairs · sofas · hotel and office furniture","img/bluearm.jpg",1,10],
+ ["Textiles & Apparel","Shirts · uniforms · workwear · towels","img/tshirts.jpg",0,19],
+ ["Hotel & Corporate Supplies","Amenities · gifts · stationery","img/h-soap.jpg",2,7],
+ ["Beauty & Personal Care","Skincare · haircare · fragrance","img/b-pink.jpg",3,12],
+ ["Food & Beverage","Olive oil · dates · coffee · spices","img/coffeebag.jpg",4,11],
+ ["Home & Kitchen","Tableware · cookware · cleaning","img/ceramics.jpg",5,9],
+ ["Building Materials & Finishes","Tiles · marble · aluminium · paints","img/bricks.jpg",6,8],
+ ["Packaging & Printing","Boxes · labels · pouches · bottles","img/p-pinkbox.jpg",7,8],
+ ["Electrical & Industrial","Lighting · cables · metal parts","img/bulb.jpg",8,8]
 ];
 const $=s=>document.querySelector(s);
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const T=x=>(window.PT?window.PT(x):x),isAR=()=>window.PT_lang&&window.PT_lang()==="ar";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* photo layers */
@@ -1164,10 +1248,10 @@ function show(p,query){
   if(curSrc!==p.img){Object.values(layers).forEach(x=>x.classList.remove("on"));void L.offsetWidth;L.classList.add("on");curSrc=p.img;L.querySelector("img").alt=p.name}
   card.classList.add("swapping");
   setTimeout(()=>{
-    $("#qline").textContent=query?`You asked for “${query}”`:"Customers ask us for";
-    $("#pname").textContent=p.name||query;
-    $("#ind").textContent=p.ind;$("#svc").textContent=p.svc;
-    $("#moq").textContent=p.moq;$("#sample").textContent=p.sample;$("#where").textContent=p.where;
+    $("#qline").textContent=query?T("You asked for “{q}”").replace("{q}",T(query)):T("Customers ask us for");
+    $("#pname").textContent=p.name?T(p.name):query;
+    $("#ind").textContent=T(p.ind);$("#svc").textContent=T(p.svc);
+    $("#moq").textContent=T(p.moq);$("#sample").textContent=T(p.sample);$("#where").textContent=T(p.where);
     card.classList.remove("swapping");
   },reduce?0:260);
   document.querySelectorAll("#try .chip").forEach(c=>c.classList.toggle("on",c.dataset.id===p.id));
@@ -1182,7 +1266,7 @@ function match(q){
 
 /* chips */
 const tr=$("#try");
-CHIPS.forEach(id=>{const p=byId[id];const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=id;b.textContent=p.name.replace(/ with your logo| under your brand| in your bottles/,"");b.onclick=()=>{stopAuto();input.value=b.textContent;show(p,b.textContent)};tr.appendChild(b)});
+CHIPS.forEach(id=>{const p=byId[id];const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=id;b.textContent=p.name.replace(/ with your logo| under your brand| in your bottles/,"");b.onclick=()=>{stopAuto();const nm=p.name.replace(/ with your logo| under your brand| in your bottles/,"");input.value=T(nm);show(p,nm)};tr.appendChild(b)});
 
 /* typing placeholder + auto tour */
 const input=$("#q");let auto=!reduce,ai=0,timer=null,typer=null;
@@ -1195,11 +1279,11 @@ function tour(){
   if(!auto)return;
   const p=byId[AUTO[ai%AUTO.length]];ai++;
   show(p,null);
-  typePlaceholder(p.name.toLowerCase().replace(/ with your logo| under your brand| in your bottles/,"")+"…");
+  {const nm=p.name.replace(/ with your logo| under your brand| in your bottles/,"");typePlaceholder((isAR()?T(nm):nm.toLowerCase())+"…")}
   bar.style.transition="none";bar.style.width="0";void bar.offsetWidth;bar.style.transition="width 3.8s linear";bar.style.width="100%";
   timer=setTimeout(tour,4000);
 }
-function stopAuto(){if(!auto)return;auto=false;clearTimeout(timer);clearInterval(typer);input.placeholder="What do you want to make?";bar.style.transition="width .3s";bar.style.width="0"}
+function stopAuto(){if(!auto)return;auto=false;clearTimeout(timer);clearInterval(typer);input.placeholder=T("What do you want to make?");bar.style.transition="width .3s";bar.style.width="0"}
 input.addEventListener("focus",stopAuto);
 let deb;
 input.addEventListener("input",()=>{stopAuto();clearTimeout(deb);deb=setTimeout(answer,280)});
@@ -1210,14 +1294,13 @@ function answer(force){
   if(p)show(p,q);else if(force||q.length>=4)show({...CUSTOM,name:q.charAt(0).toUpperCase()+q.slice(1)},q);
 }
 if(auto)tour();else show(byId.chair,null);
+window.addEventListener("pt:lang",()=>{if(auto){clearTimeout(timer);ai=Math.max(0,ai-1);tour()}else{input.placeholder=T("What do you want to make?")}});
 
 /* industries wall */
-function tiles(list){return list.map(([n,s,img,id])=>`<button type="button" class="tile" data-id="${id}" aria-label="${n}: ${s}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${s}</small></span></button>`).join("")}
-const a=INDS.slice(0,6),b=INDS.slice(6);
+function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" href="catalogue.html?cat=${id}" aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
+const a=INDS.slice(0,5),b=INDS.slice(5);
 $("#r1").innerHTML=tiles(a)+tiles(a).replace(/class="tile"/g,'class="tile" tabindex="-1" aria-hidden="true"');
 $("#r2").innerHTML=tiles(b)+tiles(b).replace(/class="tile"/g,'class="tile" tabindex="-1" aria-hidden="true"');
-document.querySelectorAll(".tile").forEach(t=>t.addEventListener("click",()=>{const p=byId[t.dataset.id];stopAuto();input.value=p.name;show(p,p.name);scrollTo({top:0,behavior:reduce?"auto":"smooth"})}));
-$("#toask").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?"auto":"smooth"});setTimeout(()=>input.focus({preventScroll:true}),reduce?0:500)});
 })();
 </script>
 <script>
@@ -1256,23 +1339,9 @@ if(document.fonts)document.fonts.ready.then(renderLabels);
 $$("#mocks img.base").forEach(i=>i.complete?0:i.addEventListener("load",renderLabels));
 renderLabels();
 
-/* ---- journey ---- */
-const FACT={"Textiles & Apparel":"img/threads.jpg"};
-const STATUS=["Idea received · spec in progress","Sample approved by you","In production at partner factory","Inspection passed · photos sent","On the way · customs files ready","Delivered to your warehouse"];
-const J=$("#journey"),scenes=$$(".js"),copies=$$(".jc"),tb=$$("#otrack button");let cur=-1;
-function applyPick(){
-  const p=pick.p;$("#opn").textContent=p.name;$("#jprod").textContent=(p.name||"product").toLowerCase();
-  const i1=$("#js1");if(i1.getAttribute("src")!==p.img){i1.src=p.img;i1.alt=p.name}
-  const f=FACT[p.ind]||"img/cncshop.jpg";const i2=$("#js2");if(i2.getAttribute("src")!==f)i2.src=f;
-}
-window.addEventListener("pv:pick",e=>{pick=e.detail;applyPick()});
+/* ---- why egypt counters ---- */
+window.addEventListener("pv:pick",e=>{pick=e.detail});
 function onScroll(){
-  const r=J.getBoundingClientRect(),total=J.offsetHeight-innerHeight;
-  const pr=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
-  const f=pr*6,i=Math.min(5,Math.floor(f)),local=Math.min(1,f-i);
-  if(i!==cur){cur=i;scenes.forEach((s,j)=>s.classList.toggle("on",j===i));copies.forEach((c,j)=>c.classList.toggle("on",j===i));$("#ost").textContent=STATUS[i]}
-  if(!reduce)scenes[i].querySelector("img").style.setProperty("--z",(1.1-0.1*local).toFixed(4));
-  tb.forEach((b,j)=>{b.querySelector("span").style.setProperty("--f",j<i?1:j===i?Math.max(.08,local):0);b.classList.toggle("done",j<i);b.classList.toggle("on",j===i)});
   const d=$("#deals"),dr=d.getBoundingClientRect();const dp=(innerHeight*.85-dr.top)/(dr.height*.9);
   $$("#deals .deal").forEach((el,k,arr)=>el.classList.toggle("lit",reduce||dp>=k/arr.length));
   const nb=$("#nums");
@@ -1282,19 +1351,19 @@ function onScroll(){
       const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
   }
 }
-tb.forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.go,total=J.offsetHeight-innerHeight;scrollTo({top:J.offsetTop+total*(i+0.5)/6-74,behavior:reduce?"auto":"smooth"})}));
-addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();applyPick();
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
 
 /* ---- quote prefill ---- */
-function setSvc(want){const s=$("#f-svc");[...s.options].forEach((o,k)=>{if(o.text===want)s.selectedIndex=k})}
-function prefill(){$("#f-prod").value=pick.query||pick.p.name||"";setSvc(pick.p.svc)}
+const T=x=>(window.PT?window.PT(x):x);
+function setSvc(want){const s=$("#f-svc");[...s.options].forEach((o,k)=>{if(o.text===want||o.text===T(want)||o.value===want)s.selectedIndex=k})}
+function prefill(){$("#f-prod").value=pick.query?T(pick.query):T(pick.p.name||"");setSvc(pick.p.svc)}
 $$("[data-quote]").forEach(a=>a.addEventListener("click",prefill));
 $("#navquote").addEventListener("click",prefill);
 $$(".svcard").forEach(a=>a.addEventListener("click",()=>setSvc(a.dataset.svc)));
 $("#qform").addEventListener("submit",e=>{e.preventDefault();
   const n=$("#f-name").value.trim(),c=$("#f-contact").value.trim(),m=$("#formmsg");
-  if(!n||!c){m.style.color="#B4372F";m.textContent="Add your name and an email or WhatsApp number so we can reply.";return}
-  m.style.color="#1F8A5B";m.textContent=`Thanks, ${n}. This preview isn't connected yet, so nothing was sent.`;
+  if(!n||!c){m.style.color="#B4372F";m.textContent=T("Add your name and an email or WhatsApp number so we can reply.");return}
+  m.style.color="#1F8A5B";m.textContent=T("Thanks, {n}. This preview isn't connected yet, so nothing was sent.").replace("{n}",n);
 });
 })();
 </script>
@@ -1501,5 +1570,53 @@ INIT[6]=()=>{const c=$("#cal");c.innerHTML=Array.from({length:30},(_,i)=>`<span>
  c.insertAdjacentHTML("afterend","")};
 })();
 </script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const T=s=>(window.PT?window.PT(s):s);
+
+/* ---- how it works stepper (no scroll hijack) ---- */
+const steps=$$("#how-steps li"),photos=$$(".how-photo img");
+const STATUS=["Brief received · spec in progress","Sample approved by you","In production · photos sent weekly","Inspection passed · report shared","Delivered to your warehouse"];
+let hi=0,ht=null,paused=false,t0=0;const DUR=6000;
+function setStep(i){hi=i;steps.forEach((s,k)=>s.classList.toggle("on",k===i));photos.forEach((p,k)=>p.classList.toggle("on",k===i));$("#how-status").textContent=T(STATUS[i]);steps.forEach(s=>s.querySelector(".bar i").style.width="0");t0=performance.now()}
+steps.forEach((s,k)=>s.querySelector("button").addEventListener("click",()=>{setStep(k)}));
+$(".how-grid").addEventListener("mouseenter",()=>paused=true);$(".how-grid").addEventListener("mouseleave",()=>{paused=false;t0=performance.now()-(parseFloat(steps[hi].querySelector(".bar i").style.width)||0)/100*DUR});
+let visible=false;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)t0=performance.now()},{threshold:.3}).observe($(".how-grid"));
+function loop(t){if(visible&&!paused&&!reduce){const k=Math.min(1,(t-t0)/DUR);steps[hi].querySelector(".bar i").style.width=(k*100)+"%";if(k>=1)setStep((hi+1)%steps.length)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+window.addEventListener("pt:lang",()=>{$("#how-status").textContent=T(STATUS[hi])});
+
+/* ---- WhatsApp chat demo ---- */
+const body=$("#ph-body"),acts=$("#ph-actions");
+const S={
+ start:{bot:[{t:"Hi Sara 👋 The sample for your order PR-2421 (240 wooden chairs) is ready."},{img:"img/woodchair.jpg",t:"Here is the photo from the workshop."}],opts:[["Approve sample","approve"],["Request a change","change"]]},
+ approve:{me:"Approve sample",bot:[{t:"Approved ✅ Production starts tomorrow. I'll send you photos every week."}],opts:[["Where is my shipment?","track"],["Send my invoice","invoice"]]},
+ change:{me:"Request a change",bot:[{t:"Of course. Tell me what to change and your designer will send a new version within 24 hours."}],opts:[["Approve sample","approve"]]},
+ track:{me:"Where is my shipment?",bot:[{t:"Your order PR-2417 left Sokhna port and arrives in Jeddah on 29 Oct.",trk:1}],opts:[["Reorder 3,000 T-shirts","reorder"],["Send my invoice","invoice"]]},
+ invoice:{me:"Send my invoice",bot:[{doc:"Invoice INV-1043.pdf",t:"Your invoice and quality report are also in your dashboard."}],opts:[["Reorder 3,000 T-shirts","reorder"],["Start again","start"]]},
+ reorder:{me:"Reorder 3,000 T-shirts",bot:[{t:"Done. Same specs and the same locked price from your supply contract. Delivery in 21 days."}],opts:[["Start again","start"]]}
+};
+let busy=false,auto=!reduce,aT=null,clock=9*60+41;
+const tm=()=>{clock+=1;const h=Math.floor(clock/60),m=clock%60;return `${h}:${String(m).padStart(2,"0")}`};
+function bubble(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html+`<time>${tm()}</time>`;body.appendChild(d);body.scrollTop=body.scrollHeight}
+function run(key,fromUser){
+  if(busy)return;busy=true;const s=S[key];acts.innerHTML="";
+  if(key==="start")body.innerHTML="";
+  if(s.me)bubble("out",T(s.me));
+  let i=0;const next=()=>{
+    if(i>=s.bot.length){busy=false;acts.innerHTML=s.opts.map(([l,k])=>`<button type="button" data-k="${k}">${T(l)}</button>`).join("");
+      acts.querySelectorAll("button").forEach(b=>b.onclick=()=>{auto=false;clearTimeout(aT);run(b.dataset.k,true)});
+      if(auto){aT=setTimeout(()=>{const b=acts.querySelector("button");if(b&&auto)run(b.dataset.k)},3200)}return}
+    const m=s.bot[i++];const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";body.appendChild(ty);body.scrollTop=body.scrollHeight;
+    setTimeout(()=>{ty.remove();bubble("in",(m.img?`<img src="${m.img}" alt="">`:"")+(m.doc?`<div class="doc"><i>PDF</i>${T(m.doc)}</div>`:"")+T(m.t)+(m.trk?`<div class="trk"><i></i></div>`:""));next()},reduce?0:900);
+  };next();
+}
+let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;run("start")}},{threshold:.3}).observe($(".phone"));
+window.addEventListener("pt:lang",()=>{if(started){busy=false;clearTimeout(aT);run("start")}});
+})();
+</script>
+<script src="ar.js"></script>
 <script src="i18n.js"></script>
 </body></html>

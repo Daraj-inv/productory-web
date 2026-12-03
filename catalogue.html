@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Productory Catalogue</title>
+<meta name="description" content="Browse 9 industries and more than 500 products Productory manufactures under your brand in Egypt, and send one request.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--white:#fff;--mist:#F5F6FB;--sky:#D9EBFF;--lilac:#E9E2FF;--ink:#141238;--muted:#5D5B7A;--line:#E6E6F0;--purple:#5A2BE8;--purple-2:#7B4DFF;--blue:#2F7BFF;--green:#16784A;--f:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--white)}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ar] body{font-family:"Cairo",var(--f)}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--purple-2);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.grad{background:linear-gradient(100deg,var(--purple) 10%,var(--blue) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:14px;padding:.8em 1.2em;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .3s var(--ease)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 10px 24px -10px rgba(90,43,232,.6)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--white);border:1px solid var(--line)}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,230,240,.7)}
+.nav{display:flex;align-items:center;gap:20px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.logo b{display:block;font-weight:800;font-size:21px;letter-spacing:-.04em;line-height:1}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.links{display:flex;gap:22px;margin-inline-start:auto;font-size:14px;font-weight:600}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.links a.cur{color:var(--purple);box-shadow:inset 0 -2px 0 var(--purple);padding-bottom:4px}
+.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.5em .9em;font-weight:800;font-size:13px;cursor:pointer}
+.cartbtn{position:relative}
+.cartbtn em{font-style:normal;background:#fff;color:var(--purple);border-radius:999px;padding:0 .5em;font-size:12px;margin-inline-start:4px}
+@media (max-width:1050px){.links{display:none}.lang{margin-inline-start:auto}}
+@media (max-width:480px){.logo small{display:none}.nav{gap:8px}.cartbtn{padding:.7em .8em;font-size:13px}}
+/* hero */
+.hero{position:relative;padding-block:40px 24px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-40px 0 0;z-index:-1;background:radial-gradient(40% 60% at 85% 10%,var(--sky),transparent 70%),radial-gradient(35% 50% at 55% 0%,var(--lilac),transparent 70%)}
+.kick{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+html[lang=ar] .kick{letter-spacing:0}
+.hero h1{font-size:clamp(36px,4.6vw,60px);font-weight:800;margin-top:12px}
+.lead{color:var(--muted);font-size:clamp(15px,1.2vw,17px);max-width:40em;margin-top:12px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 8px 8px 16px;margin-top:22px;max-width:640px;box-shadow:0 24px 60px -30px rgba(20,18,56,.3)}
+html[dir=rtl] .search{padding:8px 16px 8px 8px}
+.search svg{flex:none;color:var(--purple)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;font-weight:600;padding:.6em 0}
+.search button{border:0;background:var(--mist);border-radius:10px;padding:.5em .8em;font-weight:700;cursor:pointer}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;font-weight:700;color:var(--muted)}
+.stats b{color:var(--ink);font-size:18px;margin-inline-end:4px}
+/* category strip */
+.cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:26px}
+.cat{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1.05;background:var(--mist);isolation:isolate;border:2px solid transparent;transition:transform .3s var(--ease),border-color .2s}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,18,56,0) 35%,rgba(20,18,56,.78))}
+.cat span{position:absolute;inset-inline:10px;bottom:10px;color:#fff;font-size:13px;font-weight:800;line-height:1.2}
+.cat.all{background:linear-gradient(135deg,var(--purple),var(--blue))}
+.cat.all::after{display:none}
+.cat.all span{bottom:auto;top:50%;transform:translateY(-50%);font-size:15px;text-align:center}
+.cat:hover{transform:translateY(-3px)}
+.cat[aria-pressed=true]{border-color:var(--purple);box-shadow:0 0 0 3px rgba(90,43,232,.25)}
+.cat:focus-visible{outline:3px solid var(--purple-2)}
+@media (max-width:1100px){.cats{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;padding-bottom:4px}.cats::-webkit-scrollbar{display:none}.cat{flex:none;width:118px}}
+/* layout */
+.body{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
+.side{position:sticky;top:90px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 110px);overflow:auto;padding-bottom:20px}
+.side h3{font-size:15px;font-weight:800;margin:0 0 8px;padding-inline:12px}
+.side a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;padding:.55em .8em;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.side a:hover{background:var(--mist);color:var(--ink)}
+.side a.on{background:var(--lilac);color:var(--purple)}
+.side a em{font-style:normal;font-size:12px;opacity:.8}
+.legend{margin-top:14px;padding:12px;border-radius:14px;background:var(--mist);font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){.body{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto;max-height:none;scrollbar-width:none;margin-inline:-20px;padding:0 20px 6px}.side h3,.legend{display:none}.side a{flex:none;white-space:nowrap;border:1px solid var(--line)}}
+.group{margin-bottom:34px;scroll-margin-top:90px}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.gh h2{font-size:22px;font-weight:800}
+.gh small{color:var(--muted);font-weight:600}
+.gh .ct{font-size:12px;font-weight:800;color:var(--green);background:#E4F6EC;border-radius:999px;padding:.2em .7em}
+.cath{display:flex;align-items:center;gap:16px;margin:8px 0 18px;padding:14px;border-radius:20px;background:var(--mist)}
+.cath img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.cath h2{font-size:clamp(22px,2.2vw,30px);font-weight:800}
+.cath p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;min-height:92px;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
+.card:hover{border-color:var(--purple-2);box-shadow:0 16px 30px -20px rgba(90,43,232,.55);transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid var(--purple-2)}
+.card b{font-size:15px;font-weight:800;line-height:1.3}
+.card small{font-size:12.5px;color:var(--muted)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.card .req{font-size:12.5px;font-weight:800;color:var(--purple)}
+.card .sc{font-size:11.5px;font-weight:800;color:var(--green)}
+.card.other{border-style:dashed;background:var(--mist)}
+.card.other b{color:var(--muted)}
+.none{padding:40px;text-align:center;color:var(--muted);font-weight:600;background:var(--mist);border-radius:18px}
+mark{background:#FFF0A8;border-radius:3px;padding:0 1px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,18,56,.32);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(560px,100%);background:#fff;z-index:41;transform:translateX(105%);transition:transform .45s var(--ease);display:flex;flex-direction:column;box-shadow:-30px 0 80px -40px rgba(20,18,56,.5)}
+html[dir=rtl] .drawer{transform:translateX(-105%)}
+.drawer.on{transform:none!important}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.dh .crumb{font-size:12.5px;font-weight:700;color:var(--muted)}
+.dh h3{font-size:22px;font-weight:800;margin-top:2px}
+.dh .x{margin-inline-start:auto;border:0;background:var(--mist);width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
+.db{flex:1;overflow:auto;padding:18px 22px 26px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin:18px 0 10px}
+html[lang=ar] .sec{letter-spacing:0}
+.fld{margin-bottom:14px}
+.fld>label,.fld>.lb{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.38em .85em;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.chips button:hover{border-color:var(--purple-2)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.7em .9em;background:#fff;outline:none}
+.in:focus{border-color:var(--purple-2)}
+textarea.in{min-height:80px;resize:vertical}
+.other-in{margin-top:6px}
+.radio{display:flex;flex-direction:column;gap:6px}
+.radio label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:.7em .9em;cursor:pointer;font-size:14px;font-weight:600}
+.radio label:has(input:checked){border-color:var(--purple);background:#F6F3FF}
+.radio input{accent-color:var(--purple);margin-top:3px}
+.radio small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.chk input{accent-color:var(--purple);width:18px;height:18px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.df .note{font-size:12.5px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:14px;padding:.8em 1.2em;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:all .35s var(--ease);z-index:60;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.list{display:flex;flex-direction:column;gap:10px}
+.li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.li b{display:block;font-size:15px}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.li button{border:0;background:none;color:var(--purple);font-weight:800;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a class="cur" href="catalogue.html" aria-current="page">Catalogue</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#whatsapp">WhatsApp</a>
+      <a href="hub.html">Productory Hub</a>
+    </nav>
+    <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
+    <button type="button" class="btn btn-primary cartbtn" id="cartbtn">My request <em id="cartn">0</em></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kick">Productory catalogue</span>
+    <h1>Find your product. <span class="grad">Send one request.</span></h1>
+    <p class="lead">Choose an industry, pick a product and fill in its short form. Add as many products as you like to one request. Can't find it? Every list has an "Other" option.</p>
+    <form class="search" id="sform" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <label for="sq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search products</label>
+      <input id="sq" type="search" placeholder="Search products, for example polo shirts" autocomplete="off">
+      <button type="button" id="sclear" hidden>Clear</button>
+    </form>
+    <div class="stats"><span><b>9</b>industries</span><span><b id="st-sub">92</b>product types</span><span><b id="st-p">525</b>products</span><span><b>1</b>request for everything</span></div>
+    <div class="cats" id="cats" role="group" aria-label="Industries"></div>
+  </section>
+
+  <div class="body">
+    <nav class="side" id="side" aria-label="Product types"></nav>
+    <div id="results" aria-live="polite"></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Productory · Made in Egypt</span><span>Prices and lead times are confirmed in your quote. Factory names are never shown.</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <div class="dh"><div><div class="crumb" id="d-crumb"></div><h3 id="d-title">Product</h3></div><button type="button" class="x" id="d-x" aria-label="Close">✕</button></div>
+  <form class="db" id="d-form" novalidate></form>
+  <div class="df" id="d-foot"><span class="note">Preview only. Nothing is sent yet.</span><button type="submit" form="d-form" class="btn btn-primary" id="d-submit">Add to my request</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="ar.js"></script>
+<script src="catalogue-data.js"></script>
+<script>
+(()=>{
+const D=window.PT_CAT,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=s=>window.PT?window.PT(s):s;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+let cat=-1,q="",cart=[];
+const qp=new URLSearchParams(location.search);if(qp.has("cat"))cat=Math.max(-1,Math.min(8,+qp.get("cat")));
+const total=D.cats.reduce((a,c)=>a+c.subs.reduce((b,s)=>b+s.p.length,0),0);
+$("#st-p").textContent=total;$("#st-sub").textContent=D.cats.reduce((a,c)=>a+c.subs.length,0);
+
+/* category strip */
+function drawCats(){
+  $("#cats").innerHTML=`<button type="button" class="cat all" data-c="-1" aria-pressed="${cat===-1}"><span>${esc(T("All industries"))}</span></button>`+D.cats.map((c,i)=>`<button type="button" class="cat" data-c="${i}" aria-pressed="${cat===i}"><img src="${c.img}" alt="" loading="lazy"><span>${esc(T(c.n))}</span></button>`).join("");
+  $$("#cats .cat").forEach(b=>b.onclick=()=>{cat=+b.dataset.c;history.replaceState(null,"",cat>=0?"?cat="+cat:location.pathname);render();document.querySelector(".body").scrollIntoView({behavior:"smooth",block:"start"})});
+}
+const norm=s=>s.toLowerCase();
+function hl(s){if(!q)return esc(s);const i=norm(s).indexOf(norm(q));return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
+function render(){
+  drawCats();
+  const out=[],side=[];let n=0;
+  D.cats.forEach((c,ci)=>{
+    if(cat>=0&&ci!==cat)return;
+    const groups=[];
+    c.subs.forEach((s,si)=>{
+      const ps=s.p.filter(p=>!q||norm(p).includes(norm(q))||norm(T(p)).includes(norm(q))||norm(s.n).includes(norm(q))||norm(T(s.n)).includes(norm(q)));
+      if(!ps.length)return;n+=ps.length;const id=`s${ci}-${si}`;
+      side.push(`<a href="#${id}" data-id="${id}">${esc(T(s.n))}<em>${ps.length}</em></a>`);
+      groups.push(`<div class="group" id="${id}"><div class="gh"><h2>${esc(T(s.n))}</h2><small>${esc(T("{n} form").replace("{n}",T(D.tpl[s.t].n)))}</small>${s.f==="Yes"?`<span class="ct">🔁 ${esc(T("Fits a supply contract"))}</span>`:""}</div><div class="grid">`+
+        ps.map(p=>`<button type="button" class="card" data-c="${ci}" data-s="${si}" data-p="${esc(p)}"><b>${hl(T(p))}</b><span class="row"><span class="req">${esc(T("Request"))} →</span>${s.f==="Yes"?`<span class="sc">🔁</span>`:""}</span></button>`).join("")+
+        (q?"":`<button type="button" class="card other" data-c="${ci}" data-s="${si}" data-p=""><b>${esc(T("Other (describe)"))}</b><small>${esc(T("Not listed? Describe it"))}</small></button>`)+`</div></div>`);
+    });
+    if(groups.length)out.push(`<div class="cath"><img src="${c.img}" alt=""><div><h2>${esc(T(c.n))}</h2><p>${esc(T("{0} product types").replace("{0}",c.subs.length))}</p></div></div>`+groups.join("")+
+      (q?"":`<div class="group"><div class="grid"><button type="button" class="card other" data-c="${ci}" data-s="-1" data-p=""><b>${esc(T("Other product type (describe)"))}</b><small>${esc(T("Something else in this industry"))}</small></button></div></div>`));
+  });
+  if(!q&&cat===-1)out.push(`<div class="group"><div class="grid"><button type="button" class="card other" data-c="-1" data-s="-1" data-p=""><b>${esc(T("Other industry (describe)"))}</b><small>${esc(T("Tell us what you want to make"))}</small></button></div></div>`);
+  $("#results").innerHTML=out.length?out.join(""):`<div class="none">${esc(T("No products match your search. Use \"Other (describe)\" and we will find it for you."))}<br><br><button type="button" class="btn btn-primary" id="askother">${esc(T("Describe my product"))}</button></div>`;
+  $("#side").innerHTML=`<h3>${esc(T("Product types"))}</h3>`+side.join("")+`<div class="legend">🔁 ${esc(T("= good fit for a Fixed-Rate Supply Contract: fixed quantity, price locked for the term."))}</div>`;
+  $$("#results .card").forEach(b=>b.onclick=()=>openForm(+b.dataset.c,+b.dataset.s,b.dataset.p));
+  const ao=$("#askother");if(ao)ao.onclick=()=>openForm(-1,-1,"");
+  spy();
+}
+/* scroll spy for side nav */
+let io;function spy(){if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$("#side a").forEach(a=>a.classList.toggle("on",a.dataset.id===e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});$$("#results .group[id]").forEach(g=>io.observe(g))}
+let deb;$("#sq").addEventListener("input",e=>{clearTimeout(deb);deb=setTimeout(()=>{q=e.target.value.trim();$("#sclear").hidden=!q;render()},180)});
+$("#sform").addEventListener("submit",e=>e.preventDefault());
+$("#sclear").onclick=()=>{$("#sq").value="";q="";$("#sclear").hidden=true;render()};
+
+/* request form */
+const RADIO={"Design":1,"Supply plan":1};
+let current=null;
+function field(name,opts,idx){
+  const toks=opts.split(" / ").map(s=>s.trim());const id="f"+idx;
+  if(name==="Sample")return `<div class="fld"><label class="chk"><input type="checkbox" name="${esc(name)}" value="yes"> ${esc(T(toks[0]))}</label></div>`;
+  if(name==="Needed by")return `<div class="fld"><label for="${id}">${esc(T(name))}</label><input class="in" id="${id}" name="${esc(name)}" type="date"></div>`;
+  if(name==="Your logo"||name==="Drawings"||name==="Drawings or sample"||name==="Artwork")return `<div class="fld"><label for="${id}">${esc(T(name))}</label><input class="in" id="${id}" name="${esc(name)}" type="file" multiple><small style="color:var(--muted);font-size:12px">${esc(T(opts))}</small></div>`;
+  if(name==="Notes")return `<div class="fld"><label for="${id}">${esc(T(name))}</label><textarea class="in" id="${id}" name="${esc(name)}" placeholder="${esc(T(opts))}"></textarea></div>`;
+  if(RADIO[name])return `<div class="fld"><span class="lb">${esc(T(name))}</span><div class="radio">`+toks.map((t,k)=>{const m=t.match(/^(.*?)\s*\((.*)\)$/);return `<label><input type="radio" name="${esc(name)}" value="${esc(t)}" ${k===0?"checked":""}><span>${esc(T(m?m[1]:t))}${m?`<small>${esc(T(m[2]))}</small>`:""}</span></label>`}).join("")+`</div></div>`;
+  if(toks.length<2)return `<div class="fld"><label for="${id}">${esc(T(name))}</label><input class="in" id="${id}" name="${esc(name)}" placeholder="${esc(T(opts))}"></div>`;
+  return `<div class="fld" data-name="${esc(name)}"><span class="lb">${esc(T(name))}</span><div class="chips">`+toks.map(t=>`<button type="button" aria-pressed="false" data-v="${esc(t)}">${esc(T(t))}</button>`).join("")+`<button type="button" aria-pressed="false" data-v="__other">${esc(T("Other"))}</button></div><input class="in other-in" name="${esc(name)} (other)" placeholder="${esc(T("Describe"))}" hidden></div>`;
+}
+function openForm(ci,si,p){
+  const c=D.cats[ci],s=c&&si>=0?c.subs[si]:null;const tp=s?D.tpl[s.t]:null;current={ci,si,p};
+  $("#d-crumb").textContent=c?(T(c.n)+(s?" › "+T(s.n):"")):T("Custom request");
+  $("#d-title").textContent=p?T(p):T("Other (describe)");
+  let h="";let i=0;
+  if(!p)h+=`<div class="fld"><label for="f-desc">${esc(T("Describe the product"))}</label><textarea class="in" id="f-desc" name="Description" placeholder="${esc(T("What is it, what is it made of, what is it for?"))}" required></textarea></div>`;
+  if(tp){h+=`<div class="sec">${esc(T("Product specification"))}</div>`;tp.f.forEach(([n,o])=>h+=field(n,o,i++))}
+  h+=`<div class="sec">${esc(T("Your order"))}</div>`;D.common.forEach(([n,o])=>h+=field(n,o,i++));
+  $("#d-form").innerHTML=h;
+  $$("#d-form .chips button").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);if(b.dataset.v==="__other"){const inp=b.closest(".fld").querySelector(".other-in");inp.hidden=!on;if(on)inp.focus()}});
+  $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#d-submit").textContent=T("Add to my request");$("#d-foot").hidden=false;
+  setTimeout(()=>$("#d-x").focus(),50);
+}
+function close(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
+$("#d-x").onclick=close;$("#scrim").onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+$("#d-form").addEventListener("submit",e=>{
+  e.preventDefault();if(!current){close();return}
+  const desc=$("#f-desc");if(desc&&!desc.value.trim()){desc.focus();toast(T("Please describe the product."));return}
+  const picks=$$("#d-form .chips button[aria-pressed=true]").length;
+  const plan=($("#d-form input[name='Supply plan']:checked")||{}).value||"";
+  const c=D.cats[current.ci],s=c&&current.si>=0?c.subs[current.si]:null;
+  cart.push({p:current.p||(desc?desc.value.trim():"Other"),crumb:c?c.n+(s?" › "+s.n:""):"Custom request",picks,contract:/Fixed-Rate/.test(plan)});
+  $("#cartn").textContent=cart.length;close();toast(T("Added to your request. Add more products or open My request."));
+});
+$("#cartbtn").onclick=()=>{
+  current=null;$("#d-crumb").textContent=T("Productory");$("#d-title").textContent=T("My request");
+  $("#d-form").innerHTML=cart.length?`<div class="list">`+cart.map((x,k)=>`<div class="li"><div><b>${esc(T(x.p))}</b><small>${esc(x.crumb.split(" › ").map(T).join(" › "))} · ${esc(T("{0} options chosen").replace("{0}",x.picks))}${x.contract?" · 🔁 "+esc(T("Supply contract")):""}</small></div><button type="button" data-k="${k}">${esc(T("Remove"))}</button></div>`).join("")+`</div><p style="margin-top:16px;color:var(--muted);font-size:13.5px">${esc(T("Your account manager replies within 24 hours by email or WhatsApp with prices and next steps."))}</p>`:`<div class="none">${esc(T("Your request is empty. Pick a product to start."))}</div>`;
+  $$("#d-form .li button").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.k,1);$("#cartn").textContent=cart.length;$("#cartbtn").click()});
+  $("#d-submit").textContent=cart.length?T("Send my request"):T("Close");$("#drawer").classList.add("on");$("#scrim").classList.add("on");
+  $("#d-form").onsubmit=null;
+};
+// the submit button acts differently when the list is open
+$("#d-submit").addEventListener("click",e=>{if(current===null){e.preventDefault();if(cart.length){toast(T("Preview only: your request was not sent."));}close()}});
+window.addEventListener("pt:lang",render);
+render();
+})();
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

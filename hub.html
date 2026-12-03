@@ -370,8 +370,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
     </section>
     <section class="card sim" id="sim" aria-labelledby="s-h">
       <div class="ch"><span class="ic">⇆</span><h3 id="s-h">Egypt Advantage Simulator</h3><span class="sub"><span class="tagp tagg" id="sv">Saves $0</span></span></div>
-      <label>Product <b id="sp">Upholstered hotel chair</b></label>
-      <label for="sq">Quantity <b id="sqv">2,000 units</b></label>
+      <label><span>Product</span> <b id="sp">Upholstered hotel chair</b></label>
+      <label for="sq"><span>Quantity</span> <b id="sqv">2,000 units</b></label>
       <input type="range" id="sq" min="100" max="20000" step="100" value="2000">
       <label for="sd">Destination</label>
       <select id="sd"></select>
@@ -396,8 +396,10 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const money=v=>v>=1?`$${v.toFixed(1)}B`:`$${v.toFixed(2)}B`;
-const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+const T=x=>(window.PT?window.PT(x):x),AR=()=>window.PT_lang&&window.PT_lang()==="ar";
+const F=(k,o)=>T(k).replace(/\{([a-z]+)\}/gi,(_,n)=>o[n]!=null?o[n]:"{"+n+"}");
+const money=v=>{const n=v>=1?v.toFixed(1):v.toFixed(2);return AR()?`${n} مليار $`:`$${n}B`};
+const toast=t=>{const e=$("#toast");e.textContent=T(t);e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
 
 /* ---------- data (illustrative) ---------- */
 const PRODUCTS=[
@@ -480,10 +482,10 @@ function draw(){
   rows.forEach(m=>{
     if(!visibleP([m.lon,m.lat]))return;const [x,y]=proj([m.lon,m.lat]);const sel=S.sel&&S.sel.c===m.c;
     const side=LBL[m.c]||"r";const lx=side==="l"?x-9:side==="b"?x+6:x+9,ly=side==="b"?y+19:side==="u"?y-8:y+4,an=side==="l"?"end":"start";
-    h+=`<g class="cityg" data-c="${m.c}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${sel?7:5}" fill="#fff" stroke="${sel?"#2F7BFF":"#5A2BE8"}" stroke-width="2.5"/><text class="city" x="${lx}" y="${ly}" text-anchor="${an}">${m.city} <tspan>+${m.g}%</tspan></text></g>`;
+    h+=`<g class="cityg" data-c="${m.c}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${sel?7:5}" fill="#fff" stroke="${sel?"#2F7BFF":"#5A2BE8"}" stroke-width="2.5"/><text class="city" x="${lx}" y="${ly}" text-anchor="${an}">${T(m.city)} <tspan>+${m.g}%</tspan></text></g>`;
   });
   if(visibleP(EGYPT)){const [x,y]=proj(EGYPT);
-    h+=`<circle cx="${x}" cy="${y}" r="13" fill="#5A2BE8" opacity=".18"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="7" fill="#5A2BE8" stroke="#fff" stroke-width="2.5"/><g transform="translate(${x-52},${y+14})"><rect width="104" height="24" rx="12" fill="#141238"/><text x="52" y="16" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">🇪🇬 Made in Egypt</text></g>`}
+    h+=`<circle cx="${x}" cy="${y}" r="13" fill="#5A2BE8" opacity=".18"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="7" fill="#5A2BE8" stroke="#fff" stroke-width="2.5"/><g transform="translate(${x-52},${y+14})"><rect width="104" height="24" rx="12" fill="#141238"/><text x="52" y="16" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${T("🇪🇬 Made in Egypt")}</text></g>`}
   svg.innerHTML=h;
 }
 svg.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,r:[...rot]};svg.setPointerCapture(e.pointerId)});
@@ -499,44 +501,45 @@ function render(){
   if(!S.sel||!rows.find(m=>m.c===S.sel.c))S.sel=rows.slice().sort((a,b)=>b.score-a.score)[0]||null;
   // stats
   const tot=rows.reduce((a,m)=>a+m.imp,0);const cagr=rows.length?(rows.reduce((a,m)=>a+m.g*m.imp,0)/tot):0;
-  $("#s-imp").textContent=money(tot);$("#s-cagr").textContent=`▲ ${cagr.toFixed(1)}% CAGR`;
+  $("#s-imp").textContent=money(tot);$("#s-cagr").textContent=T(`▲ ${cagr.toFixed(1)}% CAGR`);
   $("#s-share").textContent=(rows.reduce((a,m)=>a+m.share*m.imp,0)/(tot||1)).toFixed(1)+"%";
   $("#s-zero").textContent=rows.filter(m=>m.du===0).length;
-  $("#g-tag").textContent=`Exports from Egypt · HS ${S.p.hs}`;
-  $("#flows").innerHTML="<b>Top flows from Egypt</b>"+rows.slice().sort((a,b)=>b.g-a.g).slice(0,4).map(m=>`<div><span>${m.f} ${m.n}</span><em>+${m.g}%</em></div>`).join("");
+  $("#g-tag").textContent=T(`Exports from Egypt · HS ${S.p.hs}`);
+  $("#flows").innerHTML="<b>"+T("Top flows from Egypt")+"</b>"+rows.slice().sort((a,b)=>b.g-a.g).slice(0,4).map(m=>`<div><span>${m.f} ${T(m.n)}</span><em>+${m.g}%</em></div>`).join("");
   // table
-  $("#t-sub").textContent=`${S.years}-year view · USD · sorted by ${S.preset==="growth"?"growth":S.sort?{imp:"imports",gr:"growth",du:"duty",sh:"shipping"}[S.sort]:"opportunity"}`;
+  $("#t-sub").textContent=F("{y}-year view · USD · sorted by {k}",{y:S.years,k:T(S.preset==="growth"?"growth":S.sort?{imp:"imports",gr:"growth",du:"duty",sh:"shipping"}[S.sort]:"opportunity")});
   const mx=Math.max(...rows.map(m=>m.imp),1);
-  $("#tb").innerHTML=rows.length?rows.map(m=>`<tr class="r${S.sel&&S.sel.c===m.c?" sel":""}" data-c="${m.c}" tabindex="0"><td>${m.f} ${m.n}</td><td>${money(m.imp)}</td><td class="hi">▲ ${m.g}%</td><td><div class="sz"><i style="width:${(m.imp/mx*100).toFixed(0)}%"></i></div></td><td class="${m.du?"md":"hi"}">${m.du}%${m.du?" ↓":""}</td><td><span class="ag ${m.cls}">${m.ag}</span></td><td>${m.sh} days</td></tr>`).join(""):`<tr><td colspan="7" class="empty">No markets match these filters.</td></tr>`;
+  $("#tb").innerHTML=rows.length?rows.map(m=>`<tr class="r${S.sel&&S.sel.c===m.c?" sel":""}" data-c="${m.c}" tabindex="0"><td>${m.f} ${T(m.n)}</td><td>${money(m.imp)}</td><td class="hi">▲ ${m.g}%</td><td><div class="sz"><i style="width:${(m.imp/mx*100).toFixed(0)}%"></i></div></td><td class="${m.du?"md":"hi"}">${m.du}%${m.du?" ↓":""}</td><td><span class="ag ${m.cls}">${T(m.ag)}</span></td><td>${F("{d} days",{d:m.sh})}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">${T("No markets match these filters.")}</td></tr>`;
   $$("#tb tr.r").forEach(tr=>{tr.onclick=()=>select(tr.dataset.c,true);tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(tr.dataset.c,true)}}});
   // simulator destinations
-  const sd=$("#sd");sd.innerHTML=MARKETS.map(m=>`<option value="${m.c}">${m.f} ${m.city}, ${m.n}</option>`).join("");
+  const sd=$("#sd");sd.innerHTML=MARKETS.map(m=>`<option value="${m.c}">${m.f} ${T(m.city)}, ${T(m.n)}</option>`).join("");
   renderSel();tenders();radar();draw();
 }
 function select(c,user){S.sel=S.rows.find(m=>m.c===c);$$("#tb tr.r").forEach(tr=>tr.classList.toggle("sel",tr.dataset.c===c));renderSel(user);draw()}
 function renderSel(user){
   const m=S.sel;if(!m)return;
   const best=visible().slice().sort((a,b)=>b.score-a.score)[0];
-  $("#o-lab").textContent=m===best?"Best entry market for this product":"Selected market";
-  $("#o-mk").textContent=`${m.f} ${m.n}`;
-  $("#o-gr").innerHTML=m.g>=12?`<span class="hi">High</span>`:m.g>=6?`<span class="md">Medium</span>`:"Steady";
-  $("#o-du").innerHTML=`<span class="${m.du?"md":"hi"}">${m.du}% · ${m.ag}</span>`;
-  $("#o-sh").textContent=m.sh+" days";
-  $("#o-co").innerHTML=`<span class="${m.comp==="High"?"md":m.comp==="Low"?"hi":"md"}">${m.comp}</span>`;
-  $("#o-tag").textContent=m.score>=80?"Strong market":m.score>=65?"Good market":"Watch";
+  $("#o-lab").textContent=T(m===best?"Best entry market for this product":"Selected market");
+  $("#o-mk").textContent=`${m.f} ${T(m.n)}`;
+  $("#o-gr").innerHTML=m.g>=12?`<span class="hi">${T("High")}</span>`:m.g>=6?`<span class="md">${T("Medium")}</span>`:T("Steady");
+  $("#o-du").innerHTML=`<span class="${m.du?"md":"hi"}">${m.du}% · ${T(m.ag)}</span>`;
+  $("#o-sh").textContent=F("{d} days",{d:m.sh});
+  $("#o-co").innerHTML=`<span class="${m.comp==="High"?"md":m.comp==="Low"?"hi":"md"}">${T(m.comp)}</span>`;
+  $("#o-tag").textContent=T(m.score>=80?"Strong market":m.score>=65?"Good market":"Watch");
   const ring=$("#ring");ring.style.strokeDashoffset=(314*(1-m.score/100)).toFixed(1);
   countTo($("#o-score"),m.score);
   // summary
   const days=Math.max(8,34-m.shMin);
   const lc=landed(m,2000);
-  const txt=`${m.n} imports of ${S.p.short} grew <b>${m.g}% a year</b>${m.r==="gulf"?", driven by hotel and Vision 2030 projects":m.r==="af"?", driven by new hotels, offices and retail":", with buyers moving supply closer to Europe"}. Egypt ships ${m.du===0?"duty-free":`at ${m.du}% duty`} in <b>${m.sh} days</b>, about <b>${days} days faster</b> than China. Best entry: <b>${best.n}</b>${best!==m?"":", then "+(visible().filter(x=>x!==best).sort((a,b)=>b.score-a.score)[0]||{n:"UAE"}).n}. Estimated landed cost from Egypt: <b>$${lc.eg.toFixed(2)} per ${S.p.unit}</b>.`;
-  const el=$("#a-text");el.classList.remove("fade");void el.offsetWidth;el.innerHTML=txt;el.classList.add("fade");$("#a-gen").textContent="Generated just now";
+  const nxt=(visible().filter(x=>x!==best).sort((a,b)=>b.score-a.score)[0]||{n:"UAE"}).n;
+  const txt=F("{m} imports of {p} grew <b>{g}% a year</b>{why}. Egypt ships {duty} in <b>{sh} days</b>, about <b>{days} days faster</b> than China. Best entry: <b>{best}</b>{then}. Estimated landed cost from Egypt: <b>${cost} per {unit}</b>.",{m:T(m.n),p:T(S.p.short),g:m.g,why:T(m.r==="gulf"?", driven by hotel and Vision 2030 projects":m.r==="af"?", driven by new hotels, offices and retail":", with buyers moving supply closer to Europe"),duty:m.du===0?T("duty-free"):F("at {d}% duty",{d:m.du}),sh:m.sh,days,best:T(best.n),then:best!==m?"":F(", then {n}",{n:T(nxt)}),cost:lc.eg.toFixed(2),unit:T(S.p.unit)});
+  const el=$("#a-text");el.classList.remove("fade");void el.offsetWidth;el.innerHTML=txt;el.classList.add("fade");$("#a-gen").textContent=T("Generated just now");
   // trend
   trend(m);
   // CTA + sim
-  $("#cta-h").textContent=`Ready to sell in ${m.n}?`;
-  $("#c-sub").textContent=`${m.n} · share of imports`;
-  $("#sd").value=m.c;$("#sp").textContent=S.p.name.split(" & ")[0];sim();
+  $("#cta-h").textContent=F("Ready to sell in {n}?",{n:T(m.n)});
+  $("#c-sub").textContent=F("{n} · share of imports",{n:T(m.n)});
+  $("#sd").value=m.c;$("#sp").textContent=T(S.p.name.split(" & ")[0]);sim();
   if(user)$("#mk").href="index.html#quote";
 }
 function countTo(el,n){if(reduce){el.textContent=n;return}const from=+el.textContent||0,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(from+(n-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
@@ -552,18 +555,18 @@ function trend(m){
    {c:"#E8C27A",v:Y.map((_,i)=>7+i*.3+rnd())},
    {c:"#5A2BE8",v:Y.map((_,i)=>(eg0+(eg1-eg0)*i/(n-1))*3+rnd()*.6),eg:true}
   ];
-  const L=40,Rr=20,T=14,B=34,w=520,h=300;const X=i=>L+(w-L-Rr)*i/(n-1),Yv=v=>T+(h-T-B)*(1-v/50);
+  const L=40,Rr=20,TT=14,B=34,w=520,h=300;const X=i=>L+(w-L-Rr)*i/(n-1),Yv=v=>TT+(h-TT-B)*(1-v/50);
   let s="";for(let g=0;g<=50;g+=10)s+=`<line x1="${L}" x2="${w-Rr}" y1="${Yv(g)}" y2="${Yv(g)}" stroke="#EFEEF6"/><text x="${L-8}" y="${Yv(g)+4}" text-anchor="end" font-size="10.5" fill="#8F8DA8">${g}%</text>`;
   Y.forEach((y,i)=>s+=`<text x="${X(i)}" y="${h-12}" text-anchor="middle" font-size="10.5" fill="#8F8DA8">${y}</text>`);
   series.forEach(se=>{const d=se.v.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Yv(v).toFixed(1)}`).join("");
     if(se.eg)s+=`<path d="${d}L${X(n-1)},${Yv(0)}L${X(0)},${Yv(0)}Z" fill="#5A2BE8" opacity=".08"/>`;
     s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.eg?3.5:2}" stroke-linecap="round" ${se.eg?'class="drawl"':''}/>`;
     const lv=se.v[n-1];s+=`<circle cx="${X(n-1)}" cy="${Yv(lv)}" r="${se.eg?5:3.5}" fill="#fff" stroke="${se.c}" stroke-width="2.5"/>`;
-    if(se.eg)s+=`<text x="${X(n-1)-8}" y="${Yv(lv)-12}" text-anchor="end" font-size="11" font-weight="800" fill="#5A2BE8">Egypt ${(lv/3).toFixed(1)}% (scaled ×3)</text>`;
+    if(se.eg)s+=`<text x="${X(n-1)-8}" y="${Yv(lv)-12}" text-anchor="end" font-size="11" font-weight="800" fill="#5A2BE8">${T(`Egypt ${(lv/3).toFixed(1)}% (scaled ×3)`)}</text>`;
   });
   $("#trend").innerHTML=s;
   const p=$("#trend .drawl");if(p&&!reduce){const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s ease";p.style.strokeDashoffset=0}
-  $("#c-eg").textContent=`Egypt share ▲ ${(series[3].v[0]/3).toFixed(1)} → ${(series[3].v[n-1]/3).toFixed(1)}%`;
+  $("#c-eg").textContent=T(`Egypt share ▲ ${(series[3].v[0]/3).toFixed(1)} → ${(series[3].v[n-1]/3).toFixed(1)}%`);
 }
 
 /* radar */
@@ -578,9 +581,11 @@ function radar(){
   const SIG=[];
   pick.forEach((m,i)=>{const a=(i/pick.length)*Math.PI*2+rnd(),r=40+rnd()*80;const x=150+Math.cos(a)*r,y=150+Math.sin(a)*r;const tg=tags[Math.floor(rnd()*tags.length)];const col=["#1FB673","#5A2BE8","#2F7BFF","#E39A1F"][i%4];
     SIG.push({m,tg});
-    s+=`<g class="blip" data-i="${i}" tabindex="0" role="button" aria-label="${m.n}: ${tg}"><circle class="p" cx="${x}" cy="${y}" r="5" fill="${col}"/><circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="${col}" stroke-width="3"/><text x="${x+(x<110?9:-9)}" y="${y+4}" text-anchor="${x<110?"start":"end"}">${m.n.split(" ")[0]} · ${tg}</text></g>`});
+    s+=`<g class="blip" data-i="${i}" tabindex="0" role="button" aria-label="${T(m.n)}: ${T(tg)}"><circle class="p" cx="${x}" cy="${y}" r="5" fill="${col}"/><circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="${col}" stroke-width="3"/><text x="${x+(x<110?9:-9)}" y="${y+4}" text-anchor="${x<110?"start":"end"}">${AR()?T(m.n):m.n.split(" ")[0]} · ${T(tg)}</text></g>`});
   $("#radar").innerHTML=s;
-  const msg=({m,tg})=>`${m.f} <b>${m.n}, ${tg.replace("↑","rising")}.</b> ${tg.includes("tender")?`New public tender for ${S.p.short}; Productory can bid for you.`:tg.includes("duty")?`Egypt enters ${m.du===0?"duty-free":"at lower duty"} under ${m.ag}.`:tg.includes("hotel")?`Hotel openings in ${m.city} up ${10+Math.round(rnd()*25)}% this year.`:`Imports up ${m.g}% a year; Egypt enters ${m.du===0?"duty-free":"at "+m.du+"% duty"} under ${m.ag}.`}`;
+  const msg=({m,tg})=>{const du=m.du===0?T("duty-free"):F("at {d}% duty",{d:m.du});const ag=T(m.ag);
+    const head=`${m.f} <b>${F("{n}, {t}.",{n:T(m.n),t:T(tg.replace("↑","rising"))})}</b> `;
+    return head+(tg.includes("tender")?F("New public tender for {p}; Productory can bid for you.",{p:T(S.p.short)}):tg.includes("duty")?F("Egypt enters {d} under {a}.",{d:m.du===0?T("duty-free"):T("at lower duty"),a:ag}):tg.includes("hotel")?F("Hotel openings in {c} up {x}% this year.",{c:T(m.city),x:10+Math.round(rnd()*25)}):F("Imports up {g}% a year; Egypt enters {d} under {a}.",{g:m.g,d:du,a:ag}))};
   if(SIG.length)$("#sig").innerHTML=msg(SIG[0]);
   $$("#radar .blip").forEach(b=>{const f=()=>$("#sig").innerHTML=msg(SIG[+b.dataset.i]);b.addEventListener("click",f);b.addEventListener("focus",f);b.addEventListener("mouseenter",f)});
 }
@@ -588,10 +593,10 @@ function radar(){
 /* tenders */
 function tenders(){
   const rows=visible();seed(S.p.id+"t"+S.reg);
-  const T=[["Hotel guest-room "+S.p.short+", 420 rooms","Government hospitality project"],["School & university "+S.p.short+", 3-year framework","Ministry tender"],["Public procurement: "+S.p.short,"TED public procurement"],["Airport and retail fit-out: "+S.p.short,"Infrastructure authority"],["Hospital & office supply: "+S.p.short,"Facilities management tender"]];
-  const mon=["DEC","DEC","JAN","JAN","FEB"];const list=T.slice(0,4).map((t,i)=>{const m=rows[i%Math.max(1,rows.length)]||MARKETS[0];return {d:[18,22,9,15][i],mo:mon[i],t:t[0],w:`${m.f} ${m.city} · ${t[1]}`,v:(m.r==="eu"?"€":"$")+(rnd()*2.2+.3).toFixed(1)+"M"}});
-  $("#tl").innerHTML=list.map(x=>`<div class="tn"><div class="d"><b>${x.d}</b><small>${x.mo}</small></div><div class="t"><b>${x.t.charAt(0).toUpperCase()+x.t.slice(1)}</b><small>${x.w}</small></div><div class="v"><b>${x.v}</b><small>est. value</small></div></div>`).join("");
-  $("#n-sub").textContent=`${8+Math.round(rnd()*9)} open · ${{all:"Europe, Gulf & Africa",gulf:"Gulf",eu:"Europe",af:"Africa"}[S.reg]}`;
+  const sp=T(S.p.short);const TN=[[F("Hotel guest-room {p}, {r} rooms",{p:sp,r:420}),"Government hospitality project"],[F("School & university {p}, {y}-year framework",{p:sp,y:3}),"Ministry tender"],[F("Public procurement: {p}",{p:sp}),"TED public procurement"],[F("Airport and retail fit-out: {p}",{p:sp}),"Infrastructure authority"],[F("Hospital & office supply: {p}",{p:sp}),"Facilities management tender"]];
+  const mon=["DEC","DEC","JAN","JAN","FEB"];const list=TN.slice(0,4).map((t,i)=>{const m=rows[i%Math.max(1,rows.length)]||MARKETS[0];return {d:[18,22,9,15][i],mo:T(mon[i]),t:t[0],w:`${m.f} ${T(m.city)} · ${T(t[1])}`,v:(m.r==="eu"?"€":"$")+(rnd()*2.2+.3).toFixed(1)+"M"}});
+  $("#tl").innerHTML=list.map(x=>`<div class="tn"><div class="d"><b>${x.d}</b><small>${x.mo}</small></div><div class="t"><b>${x.t.charAt(0).toUpperCase()+x.t.slice(1)}</b><small>${x.w}</small></div><div class="v"><b>${x.v}</b><small>${T("est. value")}</small></div></div>`).join("");
+  $("#n-sub").textContent=F("{n} open · {r}",{n:8+Math.round(rnd()*9),r:T({all:"Europe, Gulf & Africa",gulf:"Gulf",eu:"Europe",af:"Africa"}[S.reg])});
 }
 
 /* simulator */
@@ -607,25 +612,25 @@ function landed(m,q){
   return {eg,ch,tk,chDu,tkDu,chDays,tkDays:m.shMin+3};
 }
 function sim(){
-  const q=+$("#sq").value;$("#sq").style.setProperty("--fill",((q-100)/(19900)*100)+"%");$("#sqv").textContent=q.toLocaleString("en-US")+" units";
+  const q=+$("#sq").value;$("#sq").style.setProperty("--fill",((q-100)/(19900)*100)+"%");$("#sqv").textContent=F("{q} units",{q:q.toLocaleString("en-US")});
   const m=MARKETS.find(x=>x.c===$("#sd").value)||MARKETS[0];const l=landed(m,q);const mx=Math.max(l.eg,l.ch,l.tk)*1.06;
-  const row=(f,n,v,c,lab,d)=>`<div class="lcr"><span>${f} ${n}</span><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}">$${v.toFixed(2)} · ${lab}</i></div><small>${d} days</small></div>`;
-  $("#lc").innerHTML=row("🇪🇬","Egypt",l.eg,"linear-gradient(90deg,#5A2BE8,#2F7BFF)",`${m.du}% duty`,m.shMin)+row("🇨🇳","China",l.ch,"#A9A6C2",`${Math.round(l.chDu*100)}% duty`,l.chDays)+row("🇹🇷","Turkey",l.tk,"#BDB9D3",`${Math.round(l.tkDu*100)}% duty`,l.tkDays);
-  const save=(Math.min(l.ch,l.tk)-l.eg)*q;$("#sv").textContent=save>0?`Saves $${Math.round(save).toLocaleString("en-US")}`:"Similar cost";
+  const row=(f,n,v,c,lab,d)=>`<div class="lcr"><span>${f} ${T(n)}</span><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}">$${v.toFixed(2)} · ${lab}</i></div><small>${F("{d} days",{d})}</small></div>`;
+  $("#lc").innerHTML=row("🇪🇬","Egypt",l.eg,"linear-gradient(90deg,#5A2BE8,#2F7BFF)",F("{d}% duty",{d:m.du}),m.shMin)+row("🇨🇳","China",l.ch,"#A9A6C2",F("{d}% duty",{d:Math.round(l.chDu*100)}),l.chDays)+row("🇹🇷","Turkey",l.tk,"#BDB9D3",F("{d}% duty",{d:Math.round(l.tkDu*100)}),l.tkDays);
+  const save=(Math.min(l.ch,l.tk)-l.eg)*q;$("#sv").textContent=save>0?F("Saves ${v}",{v:Math.round(save).toLocaleString("en-US")}):T("Similar cost");
 }
 $("#sq").addEventListener("input",sim);$("#sd").addEventListener("change",sim);
 
 /* ---------- controls ---------- */
-const indSel=$("#ind");[...new Set(PRODUCTS.map(p=>p.ind))].forEach(i=>indSel.add(new Option(i,i)));
-const chips=$("#chips");PRODUCTS.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p.chip;b.dataset.id=p.id;b.setAttribute("aria-pressed",p===S.p);b.onclick=()=>setProduct(p);chips.appendChild(b)});
-function setProduct(p,query){S.p=p;S.sel=null;$("#pq").value=query||p.name;$("#hs").textContent="HS "+p.hs;indSel.value=p.ind;$$("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===p.id));build();render()}
+const indSel=$("#ind");[...new Set(PRODUCTS.map(p=>p.ind))].forEach(i=>indSel.add(new Option(T(i),i)));
+const chips=$("#chips");PRODUCTS.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=T(p.chip);b.dataset.id=p.id;b.setAttribute("aria-pressed",p===S.p);b.onclick=()=>setProduct(p);chips.appendChild(b)});
+function setProduct(p,query){S.p=p;S.sel=null;$("#pq").value=query||T(p.name);$("#hs").textContent="HS "+p.hs;indSel.value=p.ind;$$("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===p.id));build();render()}
 indSel.addEventListener("change",()=>setProduct(PRODUCTS.find(p=>p.ind===indSel.value)));
 $("#reg").addEventListener("change",e=>{S.reg=e.target.value;S.sel=null;render()});
 $$("#per button").forEach(b=>b.onclick=()=>{$$("#per button").forEach(x=>x.setAttribute("aria-pressed",x===b));S.years=+b.dataset.y;build();render()});
 function matchP(q){q=q.toLowerCase();return PRODUCTS.find(p=>p.kw.some(k=>q.includes(k)))}
 $("#bar").addEventListener("submit",e=>{e.preventDefault();const q=$("#pq").value.trim();const p=matchP(q);
-  const btn=$("#analyse");btn.textContent="✦ Analysing…";$("#a-gen").textContent="Analysing…";
-  setTimeout(()=>{btn.textContent="✦ Analyse with AI";if(p)setProduct(p,q);else{toast("We'll research this product for you. Showing the closest match.");setProduct(S.p,q)}},reduce?0:700)});
+  const btn=$("#analyse");btn.textContent=T("✦ Analysing…");$("#a-gen").textContent=T("Analysing…");
+  setTimeout(()=>{btn.textContent=T("✦ Analyse with AI");if(p)setProduct(p,q);else{toast("We'll research this product for you. Showing the closest match.");setProduct(S.p,q)}},reduce?0:700)});
 $$("#presets .pre").forEach(b=>b.onclick=()=>{
   const on=b.getAttribute("aria-pressed")!=="true";$$("#presets .pre").forEach(x=>x.setAttribute("aria-pressed",false));
   if(b.dataset.p==="tenders"){$("#tenders").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});$("#tenders").animate([{boxShadow:"0 0 0 4px #7B4DFF"},{boxShadow:"0 0 0 0 transparent"}],{duration:1600});S.preset=null}
@@ -634,7 +639,7 @@ $$("#presets .pre").forEach(b=>b.onclick=()=>{
 $$(".tbl th button").forEach(b=>b.onclick=()=>{S.sort=S.sort===b.dataset.s?null:b.dataset.s;S.preset=null;$$("#presets .pre").forEach(x=>x.setAttribute("aria-pressed",false));render()});
 $("#mf").onclick=()=>toast("More filters: order size, certifications, payment terms. Coming in the full version.");
 $("#cmp").onclick=()=>{S.cmp=!S.cmp;$("#cmp").setAttribute("aria-pressed",S.cmp);toast(S.cmp?"Compare on: tap two markets in the table.":"Compare off.")};
-const saveAlert=()=>toast(`Saved. We'll alert you when ${S.p.short} demand or tenders change in ${S.sel?S.sel.n:"your markets"}.`);
+const saveAlert=()=>toast(F("Saved. We'll alert you when {p} demand or tenders change in {m}.",{p:T(S.p.short),m:T(S.sel?S.sel.n:"your markets")}));
 $("#alert").onclick=saveAlert;$("#alert2").onclick=saveAlert;
 $("#pdf").onclick=()=>window.print();
 $("#bid").onclick=()=>toast("Your account manager will prepare the bid documents. Factory details stay confidential.");
@@ -642,10 +647,11 @@ $("#bid").onclick=()=>toast("Your account manager will prepare the bid documents
 /* AI ask (demo, answers from the data on screen) */
 function answerQ(q){
   const m=S.sel,best=visible().slice().sort((a,b)=>b.score-a.score)[0],l=landed(m,2000);const s=q.toLowerCase();
-  if(/duty|رسوم|جمارك|tax/.test(s))return `${m.n} charges ${m.du}% on ${S.p.short} from Egypt under ${m.ag}. From China you'd pay about ${Math.round(l.chDu*100)}%.`;
-  if(/tender|مناقص|bid/.test(s))return `There are open tenders for ${S.p.short} this month; the largest is listed under Matching tenders. Productory can prepare and submit the bid for you.`;
-  if(/price|cost|سعر|تكلفة|piece/.test(s))return `Estimated landed cost in ${m.city}: $${l.eg.toFixed(2)} per ${S.p.unit} from Egypt, vs $${l.ch.toFixed(2)} from China, for 2,000 units.`;
-  return `Best entry market for ${S.p.short}: ${best.f} ${best.n} (score ${best.score}/100). Imports grow ${best.g}% a year, duty from Egypt is ${best.du}%, and shipping takes ${best.sh} days.`;
+  const P=T(S.p.short);
+  if(/duty|رسوم|جمارك|tax/.test(s))return F("{m} charges {d}% on {p} from Egypt under {a}. From China you'd pay about {c}%.",{m:T(m.n),d:m.du,p:P,a:T(m.ag),c:Math.round(l.chDu*100)});
+  if(/tender|مناقص|bid/.test(s))return F("There are open tenders for {p} this month; the largest is listed under Matching tenders. Productory can prepare and submit the bid for you.",{p:P});
+  if(/price|cost|سعر|تكلفة|piece/.test(s))return F("Estimated landed cost in {c}: ${e} per {u} from Egypt, vs ${h} from China, for 2,000 units.",{c:T(m.city),e:l.eg.toFixed(2),u:T(S.p.unit),h:l.ch.toFixed(2)});
+  return F("Best entry market for {p}: {f} {n} (score {s}/100). Imports grow {g}% a year, duty from Egypt is {d}%, and shipping takes {sh} days.",{p:P,f:best.f,n:T(best.n),s:best.score,g:best.g,d:best.du,sh:best.sh});
 }
 function ask(q){if(!q)return;const box=$("#answer"),el=$("#ans");box.hidden=false;const a=answerQ(q);el.textContent="";let i=0;clearInterval(ask._t);
   if(reduce){el.textContent=a;return}ask._t=setInterval(()=>{i+=3;el.textContent=a.slice(0,i);if(i>=a.length)clearInterval(ask._t)},18)}
@@ -653,8 +659,10 @@ $("#askf").addEventListener("submit",e=>{e.preventDefault();ask($("#askq").value
 $$("#qs button").forEach(b=>b.onclick=()=>{$("#askq").value=b.textContent;ask(b.textContent)});
 
 build();render();
+window.addEventListener("pt:lang",()=>{[...indSel.options].forEach(o=>o.text=T(o.value));$$("#chips .chip").forEach(c=>{const p=PRODUCTS.find(x=>x.id===c.dataset.id);c.textContent=T(p.chip)});$("#pq").value=T(S.p.name);$("#analyse").textContent=T("✦ Analyse with AI");$("#answer").hidden=true;render()});
 })();
 </script>
+<script src="ar.js"></script>
 <script src="i18n.js"></script>
 </body>
 </html>
