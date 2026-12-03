@@ -177,16 +177,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer}
 .rticks{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:8px;direction:ltr}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
+.destrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0}.destrow .lbl{margin:0}.destrow.in{margin:0;display:block}.destrow.in .lbl{display:block;margin-bottom:8px}
+.curnote{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .seg button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.45em .95em;font-size:13.5px;font-weight:700;cursor:pointer}
 .seg button:hover{border-color:var(--purple-2)}
 .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .out{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:20px}
-.kpis{display:grid;grid-template-columns:1.15fr 1.25fr .8fr;gap:10px}
+.kpis{display:grid;grid-template-columns:1fr 1.35fr .85fr;gap:10px}
+#e-pp,#e-tot{white-space:nowrap;overflow-wrap:normal}
+#e-tot{font-size:19px}
 .kpi{border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
 .kpi small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
 .kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kpi b{unicode-bidi:isolate;direction:ltr}
-html[dir=rtl] .kpi b{text-align:right}
+html[dir=rtl] .kpi b{text-align:right;direction:rtl}
 html[lang=ar] .hero h1{font-size:clamp(40px,4.6vw,66px)}
 .kpi.main{background:linear-gradient(135deg,#F1ECFF,#E7F1FF);border-color:transparent}
 .kpi.main b{font-size:26px;color:var(--purple)}
@@ -201,7 +205,7 @@ html[lang=ar] .hero h1{font-size:clamp(40px,4.6vw,66px)}
 .out .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto}
 .out .row p{font-size:13px;color:var(--muted);max-width:34em}
 @media (max-width:900px){.est{grid-template-columns:1fr}}
-@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:span 2}.tl{grid-template-columns:1fr 1fr;row-gap:18px}}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:span 2}.kpis .kpi{grid-column:1/-1}.tl{grid-template-columns:1fr 1fr;row-gap:18px}}
 
 /* 5 TRUST */
 .trust{background:linear-gradient(180deg,var(--white),#F3F0FF)}
@@ -342,6 +346,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
       <button type="button" class="pick" data-p="1" aria-pressed="false"><img src="img/woodchair.jpg" alt="">Furniture</button>
       <button type="button" class="pick" data-p="2" aria-pressed="false"><img src="img/b-serums.jpg" alt="">Skincare</button>
     </div>
+    <div class="destrow"><span class="lbl">Deliver to</span><div class="seg dest" role="group" aria-label="Deliver to"><button type="button" data-v="0" aria-pressed="true">Inside Egypt</button><button type="button" data-v="1" aria-pressed="false">Outside Egypt</button></div></div>
     <div class="lanes">
       <div class="lane alone">
         <div class="lane-h"><div><h3>On your own</h3><small id="al-sub"></small></div><div class="dur"><b id="al-dur"></b><span>to first delivery</span></div></div>
@@ -404,6 +409,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
           <div class="qrow"><b id="e-qv">500</b><span id="e-unit">pieces</span></div>
           <input type="range" id="e-q" min="0" max="100" value="30" aria-label="Quantity">
           <div class="rticks"><span id="e-min"></span><span id="e-max"></span></div></div>
+        <div class="destrow in"><span class="lbl">Deliver to</span><div class="seg dest" role="group" aria-label="Deliver to"><button type="button" data-v="0" aria-pressed="true">Inside Egypt</button><button type="button" data-v="1" aria-pressed="false">Outside Egypt</button></div></div>
         <div><span class="lbl">Packaging</span>
           <div class="seg" id="e-pk"><button type="button" data-v="0" aria-pressed="false">Simple label</button><button type="button" data-v="1" aria-pressed="true">Branded packaging</button><button type="button" data-v="2" aria-pressed="false">Premium gift box</button></div></div>
       </div>
@@ -417,7 +423,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
           <span class="lbl">Your journey and when you pay</span>
           <ol class="tl" id="e-tl"></ol>
         </div>
-        <div class="row"><p>Starting range from our price table, delivered in Egypt. Shipping abroad and taxes are added in your plan. No payment until you approve the sample.</p><a class="btn btn-primary" href="#start">Start Your Project</a></div>
+        <div class="row"><p id="e-note" data-noi18n>Starting range from our price table, delivered in Egypt. Shipping abroad and taxes are added in your plan. Production starts only after you approve the sample.</p><a class="btn btn-primary" href="#start">Start Your Project</a></div>
       </div>
     </div>
   </div>
@@ -496,6 +502,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 <div class="mbar" id="mbar"><a class="btn btn-primary" href="#start">Start Your Project</a></div>
 
 <script src="ar.js"></script>
+<script src="currency.js"></script>
 <script>
 (()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
 const dds=[...nav.querySelectorAll(".dd")];
@@ -510,38 +517,52 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classLi
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=s=>window.PT?PT(s):s;
-const AR=()=>window.PT_lang&&PT_lang()==="ar";
+const isAr=()=>window.PT_lang&&PT_lang()==="ar";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=n=>Math.round(n).toLocaleString("en-US");
 
 /* ---------- 2 journey data ---------- */
 const J=[
- {name:"hoodies",alone:"6 to 8 months",with:"10 weeks",save:"about 5 months",
+ {name:"hoodies",alone:"6 to 8 months",aw:30,sd:[7,10],pw:5,
   sub:"Around 9 steps, all on you",
   A:[["Search for factories","Visit, call and compare dozens of workshops","3 weeks"],["Ask for prices","Every answer comes in a different format","2 weeks"],["Find the fabric","Fleece weight, colour and stock, from separate suppliers","3 weeks"],["Negotiate","Without knowing what a fair price is","1 week"],["Chase samples","Wrong size, wrong colour, start again","6 weeks"],["Labels and printing","A separate supplier for logo, tags and labels","3 weeks"],["Manage the workers","Visit the floor to keep quality and dates on track","8 weeks"],["Packaging","Bags, boxes and inserts from yet another supplier","2 weeks"],["Shipping and paperwork","Book transport and handle documents yourself","2 weeks"]],
   risk:"Typical risks: paying twice for bad samples, missed dates, and quality that changes from batch to batch."},
- {name:"furniture",alone:"8 to 10 months",with:"14 weeks",save:"about 6 months",
+ {name:"furniture",alone:"8 to 10 months",aw:41,sd:[10,14],pw:8,
   sub:"Around 9 steps, all on you",
   A:[["Search for workshops","Visit carpenters and compare their quality","4 weeks"],["Choose the wood","Grade, drying and finish, from separate suppliers","3 weeks"],["Technical drawings","Turn your idea into drawings workshops can follow","3 weeks"],["Negotiate","Every quote is built differently","2 weeks"],["Chase prototypes","Changes and remakes until it feels right","8 weeks"],["Fabric and hardware","Upholstery, screws and fittings from other suppliers","3 weeks"],["Manage the workers","Visit the workshop to check joints and finish","10 weeks"],["Protective packaging","Cartons and corners so nothing breaks","2 weeks"],["Delivery and paperwork","Book trucks or containers and handle documents","3 weeks"]],
   risk:"Typical risks: wet wood that cracks later, finishes that do not match, and damage on the way."},
- {name:"skincare",alone:"9 to 12 months",with:"12 weeks",save:"about 7 months",
+ {name:"skincare",alone:"9 to 12 months",aw:42,sd:[10,14],pw:6,
   sub:"Around 9 steps, all on you",
   A:[["Find a licensed lab","Only certified labs can make cosmetics","4 weeks"],["Develop the formula","Many test rounds for texture and scent","8 weeks"],["Stability tests","Make sure the product stays safe on the shelf","6 weeks"],["Registration","Approvals and documents for where you sell","6 weeks"],["Bottles and pumps","Minimums and stock from separate suppliers","3 weeks"],["Labels and boxes","Design rules, printing and colour proofs","3 weeks"],["Negotiate","Small orders often get high prices","2 weeks"],["Follow the filling","Check every batch for quality","4 weeks"],["Shipping and paperwork","Documents, storage and delivery","2 weeks"]],
   risk:"Typical risks: formulas that separate, rejected registrations, and packaging that leaks."}
 ];
 const W=[["You tell us once","Your idea, budget, quantity and where you will sell",1],["We find the right partner","From our network of vetted manufacturers",0],["Best price and materials","We negotiate and compare for you",0],["Samples to your door","You approve, or we adjust",0],["Production and quality checks","Our team inspects every batch",0],["Packaging and delivery","Branded, packed and delivered",0],["You follow from your dashboard","Photos, dates and documents in one place",1]];
-const WK=[["Day 1","Week 1","Week 2","Weeks 3 to 5","Weeks 6 to 9","Week 10","Every day"],["Day 1","Week 1","Week 2","Weeks 3 to 6","Weeks 7 to 13","Week 14","Every day"],["Day 1","Week 1","Week 2","Weeks 3 to 6","Weeks 7 to 11","Week 12","Every day"]];
+/* sample: days at the partner; delivery to you: 1-2 days in Egypt, 3-5 days abroad by express courier.
+   final shipping abroad: 1 to 5 weeks by air or sea. */
+let DEST=0;
+const SDEL=[[1,2],[3,5]];
+function plan(sd,pw){
+ const dl=SDEL[DEST],a=7+sd[0]+dl[0],b=7+sd[1]+dl[1];
+ const ps=Math.ceil((b+2)/7)+1,pe=ps+pw-1;
+ return {a,b,ps,pe,del:DEST?[pe+1,pe+5]:[pe+1,pe+1]};
+}
+/* Arabic counts: 3-10 take a plural noun, 11+ a singular one, so long ranges use their own key */
+function rngT(lo,hi,u){return T(lo+" to "+hi+" "+u+(isAr()&&hi>10?", long":""))}
+function wks(r){return (r[0]===r[1]?r[0]+" weeks":r[0]+" to "+r[1]+" weeks")+(isAr()&&r[1]>10?", long":"")}
 let jp=0;
 function renderJ(){
  const d=J[jp];
  $("#al-sub").textContent=T(d.sub);
  $("#al-dur").textContent=T(d.alone);
- $("#wi-dur").textContent=T(d.with);
+ const P=plan(d.sd,d.pw);
+ $("#wi-dur").textContent=T(wks(P.del));
+ const WKL=["Day 1","Week 1","Week 1","Days "+P.a+" to "+P.b,"Weeks "+P.ps+" to "+P.pe,DEST?"Weeks "+P.del[0]+" to "+P.del[1]:"Week "+P.del[0],"Every day"];
  $("#wi-sub").textContent=T("You decide, we do the work");
  $("#al-steps").innerHTML=d.A.map((s,i)=>`<li style="animation-delay:${i*40}ms"><i>${i+1}</i><div><b>${esc(T(s[0]))}</b><span>${esc(T(s[1]))}</span></div><em>${esc(T(s[2]))}</em></li>`).join("");
- $("#wi-steps").innerHTML=W.map((s,i)=>`<li class="${s[2]?"you":""}" style="animation-delay:${i*40}ms"><i>${i+1}</i><div><b>${esc(T(s[0]))}</b><span>${esc(T(s[1]))}</span></div><em>${esc(T(WK[jp][i]))}</em></li>`).join("");
+ $("#wi-steps").innerHTML=W.map((s,i)=>`<li class="${s[2]?"you":""}" style="animation-delay:${i*40}ms"><i>${i+1}</i><div><b>${esc(T(s[0]))}</b><span>${esc(T(s[1]))}</span></div><em>${esc(T(WKL[i]))}</em></li>`).join("");
  $("#al-risk").textContent=T(d.risk);
- $("#saved").innerHTML=T("You save <b>"+d.save+"</b>, and you never deal with a factory yourself.");
+ const sv=Math.max(1,Math.round((d.aw-(P.del[0]+P.del[1])/2)/4.3));
+ $("#saved").innerHTML=T("You save <b>about "+sv+" months</b>, and you never deal with a factory yourself.");
 }
 $$(".pick").forEach(b=>b.addEventListener("click",()=>{jp=+b.dataset.p;$$(".pick").forEach(x=>x.setAttribute("aria-pressed",x===b));renderJ()}));
 
@@ -566,31 +587,38 @@ function renderS(){
 $$(".opt").forEach(b=>b.addEventListener("click",()=>{sp=+b.dataset.s;$$(".opt").forEach(x=>x.setAttribute("aria-checked",x===b));renderS();$("#f-stage").selectedIndex=sp}));
 
 /* ---------- 4 cost and time ---------- */
-// [min qty, max qty, low price at min, high price at min, sample weeks, production weeks base, unit]
-const C=[[100,5000,9,15,3,5,"pieces"],[100,10000,3.2,6,2,4,"pieces"],[300,10000,2.4,4.8,4,5,"bottles"],[200,10000,2.6,4.6,2,3,"bags"],[200,10000,2.2,4.4,2,4,"candles"],[20,1000,48,110,4,7,"chairs"]];
+// prices are stored in Egyptian pounds (EGP) and shown in the visitor's currency by currency.js
+// [min qty, max qty, low EGP price at min, high EGP price at min, sample days [from,to], production weeks base, unit]
+// PLACEHOLDER prices until Productory's real price table is added.
+const C=[[100,5000,490,820,[7,10],5,"pieces"],[100,10000,175,330,[5,7],4,"pieces"],[300,10000,130,265,[10,14],5,"bottles"],[200,10000,145,250,[5,7],3,"bags"],[200,10000,120,240,[5,7],4,"candles"],[20,1000,2600,6000,[10,14],7,"chairs"]];
 const PK=[0,.06,.18];
 function qty(c){const v=+$("#e-q").value/100;const q=c[0]*Math.pow(c[1]/c[0],v);const st=q<1000?(q<200?10:50):(q<5000?250:500);return Math.max(c[0],Math.round(q/st)*st)}
 function renderE(){
  const c=C[+$("#e-cat").value],q=qty(c),pk=PK[+($("#e-pk [aria-pressed=true]")||{dataset:{v:1}}).dataset.v];
  const f=Math.pow(q/c[0],-.13);
  const lo=c[2]*f*(1+pk),hi=c[3]*f*(1+pk);
- const fmt=v=>hi<20?v.toFixed(2):num(v);
  $("#e-qv").textContent=num(q);$("#e-unit").textContent=T(c[6]);
  $("#e-min").textContent=num(c[0]);$("#e-max").textContent=num(c[1]);
  $("#e-q").style.setProperty("--fill",$("#e-q").value+"%");
- $("#e-pp").textContent="$"+fmt(lo)+" – $"+fmt(hi);
- $("#e-tot").textContent="$"+num(Math.round(lo*q/100)*100)+" – $"+num(Math.round(hi*q/100)*100);
- const prod=c[5]+Math.round(Math.log10(q/c[0])*2),total=1+c[4]+prod+1;
- $("#e-wk").textContent=T(total+" weeks");
- const tl=[["Paid sample","Credited to your order",T(c[4]+" weeks"),"Sample fee"],["Your approval","Nothing is made before your yes",T("Day "+(c[4]*7+1)),""],["Production","With quality checks on every batch",T(prod+" weeks"),"Milestone payment"],["Delivery","Packed and delivered to you",T("Week "+total),"Final payment"]];
- $("#e-tl").innerHTML=tl.map(s=>`<li><b>${esc(T(s[0]))}</b><span class="wk">${esc(s[2])}</span><span>${esc(T(s[1]))}</span>${s[3]?`<em>${esc(T(s[3]))}</em>`:""}</li>`).join("");
+ $("#e-pp").textContent=PTC.range(lo,hi);
+ $("#e-tot").textContent=PTC.range(lo*q,hi*q);
+ const prod=c[5]+Math.round(Math.log10(q/c[0])*2),dl=SDEL[DEST],sb=c[4][1]+dl[1],ps=Math.ceil((sb+2)/7),pe=ps+prod;
+ const del=DEST?[pe+1,pe+5]:[pe+1,pe+1];
+ $("#e-wk").textContent=T(wks(del));
+ const tl=[["Paid sample",T("Reaches you in "+dl[0]+" to "+dl[1]+" days, credited to your order"),rngT(c[4][0],c[4][1],"days"),"Sample fee"],["Your approval",T("Nothing is made before your yes"),T("Day "+(sb+1)),""],["Production",T("With quality checks on every batch"),T(wks([prod,prod])),"Milestone payment"],["Delivery",T(DEST?"Shipped by air or sea, with export papers":"Packed and delivered to you within days"),T(DEST?"Weeks "+del[0]+" to "+del[1]:"Week "+del[0]),"Final payment"]];
+ $("#e-tl").innerHTML=tl.map(s=>`<li><b>${esc(T(s[0]))}</b><span class="wk">${esc(s[2])}</span><span>${esc(s[1])}</span>${s[3]?`<em>${esc(T(s[3]))}</em>`:""}</li>`).join("");
+ const n=PTC.note();
+ $("#e-note").innerHTML=esc(T(DEST?"Starting range from our price table, before shipping and import taxes, which are added in your plan. Production starts only after you approve the sample.":"Starting range from our price table, delivered in Egypt. Production starts only after you approve the sample."))+(n?`<span class="curnote">${esc(n)}</span>`:"");
 }
 $("#e-cat").addEventListener("change",renderE);$("#e-q").addEventListener("input",renderE);
 $$("#e-pk button").forEach(b=>b.addEventListener("click",()=>{$$("#e-pk button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderE()}));
 
 const ta=$("#f-msg"),taP=ta.getAttribute("placeholder");
 function all(){renderJ();renderS();renderE();ta.setAttribute("placeholder",T(taP))}
-all();window.addEventListener("pt:lang",all);
+function setDest(v){DEST=v;$$(".dest button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===v));renderJ();renderE()}
+$$(".dest button").forEach(b=>b.addEventListener("click",()=>setDest(+b.dataset.v)));
+DEST=PTC.cur==="EGP"?0:1;$$(".dest button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===DEST));
+all();window.addEventListener("pt:lang",all);window.addEventListener("pt:cur",renderE);
 
 /* ---------- 6 form + sign-in on submit ---------- */
 const form=$("#form"),dlg=$("#sign");

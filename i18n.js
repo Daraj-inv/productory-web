@@ -24,7 +24,7 @@ function isUnit(el){
   var hasText=false;
   for(var c=el.firstChild;c;c=c.nextSibling){
     if(c.nodeType===3){if(c.nodeValue.trim())hasText=true}
-    else if(c.nodeType===1){if(!INLINE[c.tagName]||c.children.length&&!allInline(c))return false}
+    else if(c.nodeType===1){if(!INLINE[c.tagName]||c.hasAttribute("data-noi18n")||c.children.length&&!allInline(c))return false}
   }
   return hasText;
 }
