@@ -1,0 +1,1505 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Productory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Productory designs, sources and manufactures products under your brand in Egypt, and ships them worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=Cairo:wght@600;800&family=Oswald:wght@600&display=swap">
+<style>
+/* Layout: an "ask anything" hero that answers live with a real product card, then a two-row moving wall of industries.
+   Single bright theme on pure white with sky and lilac light, Productory purple as the one strong colour. */
+:root{
+  color-scheme:light;
+  --white:#FFFFFF;
+  --mist:#F5F6FB;        /* cool off-white panels, never beige */
+  --sky:#D9EBFF;
+  --lilac:#E9E2FF;
+  --ink:#141238;         /* deep indigo ink */
+  --muted:#5D5B7A;
+  --line:#E6E6F0;
+  --purple:#5A2BE8;
+  --purple-2:#7B4DFF;
+  --blue:#2F7BFF;
+  --f:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{background:var(--white)}
+body{background:var(--white);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--purple-2);outline-offset:3px;border-radius:12px}
+.wrap{max-width:1280px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.9em 1.4em;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 10px 24px -10px rgba(90,43,232,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(90,43,232,.7)}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--white)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(255,255,255,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;box-shadow:0 8px 18px -8px rgba(90,43,232,.7)}
+.logo b{display:block;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.links{display:flex;gap:28px;margin-inline-start:auto;font-size:14.5px;font-weight:600}
+.links a{text-decoration:none;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.nav .btn{padding:.75em 1.25em;font-size:14px}
+.links{gap:22px!important}
+@media (max-width:1220px){.links{display:none!important}.nav .lang{margin-inline-start:auto}}
+@media (max-width:520px){.nav{gap:10px}.nav .btn{padding:.7em 1em;font-size:13px}.lang{padding:.5em .8em}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(28px,5vw,64px) clamp(56px,7vw,96px)}
+.sky{position:absolute;inset:-20% -10% 0;z-index:-1;pointer-events:none}
+.sky i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.9;animation:drift 18s ease-in-out infinite alternate}
+.sky i:nth-child(1){width:46vw;height:46vw;background:var(--sky);top:-8%;right:-6%}
+.sky i:nth-child(2){width:38vw;height:38vw;background:var(--lilac);top:28%;right:24%;animation-duration:22s;animation-delay:-6s}
+.sky i:nth-child(3){width:30vw;height:30vw;background:#E3F7F1;bottom:-12%;left:-8%;animation-duration:26s;animation-delay:-3s}
+@keyframes drift{to{transform:translate3d(-4vw,3vw,0) scale(1.08)}}
+.hero-grid>*{min-width:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:.45em 1em .45em .5em;font-size:13.5px;font-weight:700;color:var(--purple)}
+.badge span{background:var(--lilac);border-radius:999px;padding:.2em .6em;font-size:12px}
+.hero h1{font-size:clamp(46px,6.6vw,96px);font-weight:800;margin-block:22px 20px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--purple) 10%,var(--blue) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16.5px,1.35vw,19px);color:var(--muted);max-width:33em}
+.lead b{color:var(--ink)}
+
+/* Ask box */
+.ask{margin-top:30px;position:relative;max-width:620px}
+.askbox{display:flex;align-items:center;gap:10px;background:var(--white);border:2px solid transparent;border-radius:22px;padding:10px 10px 10px 20px;box-shadow:0 24px 60px -24px rgba(20,18,56,.28),0 0 0 1px var(--line);transition:border-color .25s,box-shadow .3s}
+.askbox:focus-within{border-color:var(--purple-2);box-shadow:0 24px 60px -20px rgba(90,43,232,.35)}
+.askbox svg{flex:none;color:var(--purple)}
+.askbox label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.askbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:clamp(16px,1.5vw,19px);font-weight:600;padding:.6em 0}
+.askbox input::placeholder{color:#8F8DA8;font-weight:500}
+.askbox .btn{padding:.95em 1.3em}
+.try{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.try>span{font-size:13px;font-weight:700;color:var(--muted);margin-inline-end:2px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.85);border-radius:999px;padding:.42em .9em;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+.chip:hover{border-color:var(--purple-2);color:var(--purple)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.proof span{display:flex;align-items:center;gap:8px}
+.proof span::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* Answer card */
+.stagewrap{position:relative;padding:18px 18px 0 0}
+.deck{position:absolute;inset:0 0 18px 18px;border-radius:32px;background:linear-gradient(135deg,#fff,var(--lilac));box-shadow:0 30px 60px -40px rgba(20,18,56,.4);transform:rotate(3deg)}
+.deck.d2{background:linear-gradient(135deg,#fff,var(--sky));transform:rotate(-2.5deg)}
+.card{position:relative;border-radius:32px;overflow:hidden;background:var(--mist);aspect-ratio:4/4.3;max-height:640px;width:100%;box-shadow:0 40px 80px -40px rgba(20,18,56,.45)}
+.ph{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .7s ease,transform 1.4s var(--ease)}
+.ph.on{opacity:1;transform:scale(1)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:18px;left:18px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:999px;padding:.45em .95em;font-size:13px;font-weight:700}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--purple)}
+.live{position:absolute;top:18px;right:18px;z-index:2;background:rgba(20,18,56,.78);color:#fff;border-radius:999px;padding:.45em .9em;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px}
+.live i{width:7px;height:7px;border-radius:50%;background:#3BE39A;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.answer{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:18px 20px 18px}
+.answer .q{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.answer h3{font-size:clamp(22px,2vw,28px);font-weight:800;margin-top:4px;overflow-wrap:anywhere}
+.svc{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--lilac);color:var(--purple);border-radius:999px;padding:.35em .85em;font-size:13px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.facts div{background:var(--mist);border-radius:14px;padding:10px 12px;min-width:0}
+.facts small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.facts b{display:block;font-size:15px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+.answer .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.answer .note{font-size:12px;color:var(--muted)}
+.answer .btn{padding:.75em 1.2em;font-size:14px}
+.swap{transition:opacity .35s ease,transform .5s var(--ease)}
+.swapping .swap{opacity:0;transform:translateY(8px)}
+.answer .swap:nth-child(2){transition-delay:.04s}.answer .swap:nth-child(3){transition-delay:.08s}.answer .swap:nth-child(4){transition-delay:.12s}
+.progress{position:absolute;left:0;right:0;top:0;height:3px;background:transparent;z-index:3}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue))}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .stagewrap{max-width:560px;width:100%;margin-inline:auto}
+}
+@media (max-width:600px){
+  .hero h1{margin-block:16px 14px}
+  .askbox{padding:8px 8px 8px 14px;border-radius:18px}
+  .askbox .btn span{display:none}
+  .try{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;padding-bottom:4px}
+  .try::-webkit-scrollbar{display:none}
+  .card{aspect-ratio:auto;max-height:none;background:var(--white)}
+  #phs{position:relative;height:min(80vw,340px);overflow:hidden}
+  .answer{position:relative;left:auto;right:auto;bottom:auto;margin:-36px 10px 10px;box-shadow:0 10px 30px -16px rgba(20,18,56,.35)}
+  .badge span{white-space:nowrap}
+  .proof{display:none}
+  .logo small{display:none}
+  .badge{font-size:12.5px}
+  .ask{margin-top:22px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:last-child{grid-column:span 2}
+  .stagewrap{padding:12px 12px 0 0}
+  .deck{inset:0 0 12px 12px}
+}
+
+/* ---------- INDUSTRIES ---------- */
+.ind{padding-block:clamp(72px,9vw,120px);background:linear-gradient(180deg,var(--white),var(--mist))}
+.ind-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:44px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+.ind h2{font-size:clamp(36px,4.8vw,68px);font-weight:800;margin-top:14px}
+.ind h2 .grad{background:linear-gradient(100deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ind-head p{color:var(--muted);font-size:17px}
+@media (max-width:860px){.ind-head{grid-template-columns:1fr;gap:14px;margin-bottom:30px}}
+.rows{display:flex;flex-direction:column;gap:18px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.row-m{overflow:hidden}
+.track{display:flex;gap:18px;width:max-content;animation:slide var(--dur,60s) linear infinite}
+.row-m.rev .track{animation-direction:reverse}
+.row-m:hover .track,.row-m:focus-within .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 9px))}}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:clamp(240px,22vw,310px);aspect-ratio:1/1;border-radius:26px;overflow:hidden;background:var(--white);flex:none;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,18,56,0) 45%,rgba(20,18,56,.72) 100%)}
+.tile:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(20,18,56,.55)}
+.tile:hover img{transform:scale(1.07)}
+.tile:focus-visible{outline:3px solid var(--purple-2);outline-offset:3px}
+.tile .tb{position:absolute;left:16px;right:16px;bottom:16px;color:#fff}
+.tile b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.tile small{display:block;font-size:13px;font-weight:600;opacity:.88;margin-top:4px}
+.tile .go{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;font-weight:800;transform:scale(.8);opacity:0;transition:all .35s var(--ease)}
+.tile:hover .go,.tile:focus-visible .go{opacity:1;transform:none}
+.ind-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px}
+.ind-foot p{font-size:15px;color:var(--muted);font-weight:600}
+.ind-foot p b{color:var(--ink)}
+
+/* shared section head */
+section.s{padding-block:clamp(72px,9vw,120px)}
+.shead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:44px}
+.shead h2{font-size:clamp(36px,4.8vw,68px);font-weight:800;margin-top:14px}
+.shead h2 .grad,.grad{background:linear-gradient(100deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.shead p{color:var(--muted);font-size:17px}
+@media (max-width:860px){.shead{grid-template-columns:1fr;gap:14px;margin-bottom:30px}}
+
+/* ---------- BRAND PREVIEW ---------- */
+.brand{background:var(--white)}
+.studio{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start}
+.controls{position:sticky;top:96px;background:var(--mist);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:20px}
+.controls label.k{display:block;font-size:13px;font-weight:800;margin-bottom:8px}
+.namein{width:100%;border:2px solid var(--line);background:var(--white);border-radius:16px;padding:.75em 1em;font-size:20px;font-weight:800;outline:none;transition:border-color .2s}
+.namein:focus{border-color:var(--purple-2)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.45em .95em;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .2s}
+.opt:hover{border-color:var(--purple-2)}
+.opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.inks{display:flex;gap:10px}
+.ink{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0;transition:transform .2s}
+.ink:hover{transform:scale(1.08)}
+.ink[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--ink)}
+.upload{display:flex;align-items:center;gap:12px;border:2px dashed #CFCDE0;border-radius:16px;padding:12px 14px;cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);transition:border-color .2s,color .2s;background:var(--white)}
+.upload:hover{border-color:var(--purple-2);color:var(--purple)}
+.upload input{position:absolute;width:1px;height:1px;opacity:0}
+.upload .clear{margin-inline-start:auto;border:0;background:none;color:var(--purple);font-weight:800;cursor:pointer}
+.controls .small{font-size:12.5px;color:var(--muted)}
+.mocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mock{position:relative;margin:0;border-radius:24px;overflow:hidden;background:var(--mist);container-type:inline-size}
+.mock .ratio{position:relative}
+.mock img.base{width:100%;height:auto;display:block}
+.mock figcaption{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:.35em .85em;font-size:12.5px;font-weight:700}
+.lbl{position:absolute;transform:translate(-50%,-50%) rotate(var(--rot,0deg));display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;mix-blend-mode:multiply;transition:color .3s}
+.lbl span{display:block;line-height:1;white-space:nowrap;font-weight:800;letter-spacing:-.02em;max-width:100%;overflow:hidden;text-overflow:clip}
+.lbl small{display:block;font-size:.34em;letter-spacing:.24em;text-transform:uppercase;font-weight:700;margin-top:.5em;opacity:.8}
+.lbl img{max-width:100%;max-height:100%;object-fit:contain}
+.lbl.light{mix-blend-mode:normal}
+.st-classic .lbl span{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0}
+.st-arabic .lbl span{font-family:"Cairo",Tahoma,sans-serif;letter-spacing:0}
+.st-mono .lbl span{text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+@media (max-width:900px){.studio{grid-template-columns:1fr}.controls{position:static}}
+@media (max-width:520px){.mocks{grid-template-columns:1fr}}
+.mock.crop{aspect-ratio:3/2}.mock.crop .ratio{position:absolute;left:0;right:0;top:-60%}
+
+/* ---------- JOURNEY ---------- */
+.journey{position:relative;height:640svh;background:var(--mist)}
+.jstage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px);height:calc(100svh - 74px - env(safe-area-inset-top,0px));min-height:560px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center;padding-block:18px 24px}
+.jcopy{position:relative;min-height:420px}
+.jc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .8s var(--ease);pointer-events:none}
+.jc.on{opacity:1;transform:none;pointer-events:auto}
+.jc .num{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--purple);letter-spacing:.08em;text-transform:uppercase}
+.jc .num b{width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:15px;letter-spacing:0}
+.jc h2{font-size:clamp(34px,4.2vw,60px);font-weight:800}
+.jc p{color:var(--muted);font-size:clamp(16px,1.25vw,18px);max-width:31em}
+.jframe{position:relative;height:100%;max-height:800px;border-radius:30px;overflow:hidden;background:var(--white);box-shadow:0 40px 80px -50px rgba(20,18,56,.5)}
+.js{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.js.on{opacity:1;z-index:1}
+.js img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.08));transition:transform .3s linear}
+.js figcaption{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.92);border-radius:999px;padding:.4em .9em;font-size:12.5px;font-weight:700}
+.order{position:absolute;z-index:5;right:16px;bottom:16px;width:min(380px,calc(100% - 32px));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:16px 18px 14px;box-shadow:0 24px 60px -24px rgba(20,18,56,.4)}
+.order .top{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.order .pn{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:6px;line-height:1.2;overflow-wrap:anywhere}
+.order .st{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:14px}
+.order .st i{width:9px;height:9px;border-radius:50%;background:#1FB673;box-shadow:0 0 0 4px rgba(31,182,115,.16);flex:none}
+.otrack{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:12px}
+.otrack button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.otrack button span{height:4px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.otrack button span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--purple),var(--blue));transform:scaleX(var(--f,0));transform-origin:left;transition:transform .3s}
+.otrack button.done,.otrack button.on{color:var(--ink)}
+.otrack button:focus-visible{outline:2px solid var(--purple-2);outline-offset:2px;border-radius:4px}
+@media (max-width:900px){
+  .journey{height:600svh}
+  .jstage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding-block:10px 14px;min-height:0}
+  .jframe{grid-row:1;max-height:none;border-radius:22px}
+  .jcopy{grid-row:2;min-height:200px}
+  .jc{justify-content:flex-start;gap:10px}
+  .jc h2{font-size:clamp(26px,7.4vw,38px)}
+  .jc p{font-size:15px}
+  .order{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}
+  .order .pn{font-size:17px}
+  .otrack button{font-size:0;gap:0}
+}
+
+/* ---------- SERVICES ---------- */
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svcard{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.svcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(20,18,56,.35)}
+.svcard .im{aspect-ratio:4/3.2;overflow:hidden;background:var(--mist)}
+.svcard .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.svcard:hover .im img{transform:scale(1.06)}
+.svcard .bd{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.svcard .who{font-size:13px;font-weight:800;color:var(--purple)}
+.svcard h3{font-size:22px;font-weight:800;line-height:1.15}
+.svcard ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:14.5px}
+.svcard li{display:flex;gap:10px;align-items:baseline}
+.svcard li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--purple);flex:none;translate:0 -2px}
+.svcard .go{margin-top:auto;padding-top:6px;font-weight:800;font-size:14.5px;color:var(--purple)}
+@media (max-width:1100px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.services{grid-template-columns:1fr}}
+
+/* ---------- WHY EGYPT ---------- */
+.egypt{background:linear-gradient(180deg,var(--white),#EEF4FF)}
+.eg-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px;align-items:stretch}
+.eg-photo{position:relative;border-radius:28px;overflow:hidden;min-height:560px;background:var(--mist)}
+.eg-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eg-photo .pins{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.eg-photo .pins div{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:18px;padding:14px}
+.eg-photo .pins b{display:block;font-size:16px;font-weight:800}
+.eg-photo .pins span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.nums div{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px}
+.nums b{display:block;font-size:clamp(34px,3.6vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:6px}
+.deals{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:6px 22px}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline;opacity:.45;transition:opacity .5s}
+.deal.lit{opacity:1}
+.deal:last-child{border-bottom:0}
+.deal b{font-size:16px;font-weight:800}
+.deal .to{font-size:12.5px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.2em .7em;white-space:nowrap}
+.deal p{grid-column:1/-1;color:var(--muted);font-size:14px}
+.fine{color:var(--muted);font-size:13px;margin-top:16px}
+@media (max-width:900px){.eg-grid{grid-template-columns:1fr}.eg-photo{min-height:460px}.eg-photo .pins{grid-template-columns:1fr}}
+@media (max-width:520px){.nums{grid-template-columns:1fr}}
+
+/* ---------- QUOTE ---------- */
+.quote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);border-radius:34px;padding:clamp(24px,4.5vw,64px);align-items:start;background:linear-gradient(135deg,#F3EEFF,#E8F2FF);position:relative;overflow:hidden}
+.quote .side{display:flex;flex-direction:column;gap:16px}
+.quote h2{font-size:clamp(34px,4.2vw,56px);font-weight:800}
+.quote .side p{color:var(--muted);font-size:17px}
+.quote .side ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-weight:700}
+.quote .side li{display:flex;gap:10px;align-items:center}
+.quote .side li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--white);color:var(--purple);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.qform{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--white);border-radius:26px;padding:clamp(18px,2.5vw,30px);box-shadow:0 30px 60px -40px rgba(20,18,56,.4)}
+.qform .full{grid-column:1/-1}
+.qform label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.qform input,.qform select,.qform textarea{width:100%;background:var(--mist);border:1.5px solid transparent;border-radius:14px;padding:.85em 1em;outline:none;transition:border-color .2s,background .2s}
+.qform input:focus,.qform select:focus,.qform textarea:focus{border-color:var(--purple-2);background:var(--white)}
+.qform textarea{min-height:90px;resize:vertical}
+.qform .btn{width:100%;padding-block:1.05em;font-size:16px}
+.formmsg{grid-column:1/-1;font-size:14.5px;font-weight:700;min-height:1.4em}
+@media (max-width:900px){.quote{grid-template-columns:1fr}.qform{grid-template-columns:1fr}}
+
+footer{padding-block:48px 56px;border-top:1px solid var(--line);margin-top:clamp(72px,9vw,120px)}
+.foot{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:28px;font-size:14px;color:var(--muted)}
+.foot h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.foot a{display:block;text-decoration:none;padding:3px 0}
+.foot a:hover{color:var(--purple)}
+.foot .base{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;font-size:13px}
+@media (max-width:800px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+
+
+/* ---------- HERO CARD: details below the photo ---------- */
+.card{aspect-ratio:auto!important;max-height:none!important;background:var(--white)}
+#phs{position:relative;height:clamp(300px,33vw,440px);overflow:hidden}
+.answer{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;border-radius:0;background:var(--white)!important;backdrop-filter:none!important;padding:16px 20px 18px;box-shadow:none!important}
+.answer h3{font-size:clamp(20px,1.7vw,24px)}
+.answer .facts{margin-top:12px}
+.answer .facts b{font-size:14px}
+.answer .row{margin-top:12px}
+@media (max-width:600px){#phs{height:min(78vw,320px)}}
+
+/* label transform supports skew */
+.lbl{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) skewY(var(--sk,0deg))}
+
+/* ---------- DASHBOARD ---------- */
+.dash{background:linear-gradient(180deg,var(--mist),var(--white))}
+.app{background:var(--white);border:1px solid var(--line);border-radius:26px;box-shadow:0 50px 100px -60px rgba(20,18,56,.45);overflow:hidden}
+.appbar{display:flex;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);background:#FAFAFD;font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#E3E1EE}
+.url{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.3em .9em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.url b{color:var(--ink)}
+.acct{margin-inline-start:auto;font-weight:700;white-space:nowrap}
+.appbody{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:560px}
+.side{display:flex;flex-direction:column;gap:4px;padding:16px 12px;border-right:1px solid var(--line);background:#FBFBFE}
+.side button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:.7em .9em;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--muted);transition:background .2s,color .2s}
+.side button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side button:hover{background:var(--mist);color:var(--ink)}
+.side button[aria-selected="true"]{background:var(--lilac);color:var(--purple)}
+.side button:focus-visible{outline:2px solid var(--purple-2)}
+.pane{display:none;padding:24px;min-width:0;animation:paneIn .45s var(--ease)}
+.pane.on{display:block}
+@keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.k{display:block;font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+/* estimate */
+.estgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+.ctl{display:flex;flex-direction:column;gap:22px;background:var(--mist);border-radius:20px;padding:20px}
+.ctl select{width:100%;border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:.7em .9em;font-weight:700;outline:none}
+.ctl select:focus{border-color:var(--purple-2)}
+.qrow{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.qrow b{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.qrow span{color:var(--muted);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--purple) var(--fill,40%),#DDDAEA var(--fill,40%));outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer;box-shadow:0 4px 12px rgba(90,43,232,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-top:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.45em .9em;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .2s}
+.seg button:hover{border-color:var(--purple-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.out{display:flex;flex-direction:column;gap:18px;min-width:0}
+.kpis{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.kpi small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi.hero{background:linear-gradient(135deg,#F1ECFF,#E7F1FF);border-color:transparent}
+.kpi.hero b{font-size:26px;color:var(--purple)}
+.kpi.hero span{display:block;font-size:12.5px;font-weight:700;color:#1F8A5B;margin-top:4px}
+.brk .r{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;align-items:center;gap:12px;padding:5px 0;font-size:14px;font-weight:600}
+.brk .r .t{height:10px;border-radius:0 5px 5px 0;background:var(--mist);overflow:hidden}
+.brk .r .t i{display:block;height:100%;background:var(--purple);border-radius:0 5px 5px 0;transition:width .5s var(--ease)}
+.brk .r b{text-align:right;font-variant-numeric:tabular-nums}
+.tlbar{display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden}
+.tlbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;transition:flex-grow .5s var(--ease)}
+.tlbar div:nth-child(1){background:#B9A5FF;color:var(--ink)}.tlbar div:nth-child(2){background:#7B4DFF}.tlbar div:nth-child(3){background:#4A1FCF}
+.tlleg{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.tlleg span{display:flex;align-items:center;gap:6px}.tlleg i{width:10px;height:10px;border-radius:3px}
+.estcta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;font-size:12.5px;color:var(--muted)}
+/* orders */
+.orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ocard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;border:1.5px solid var(--line);border-radius:18px;padding:12px;transition:border-color .2s,box-shadow .2s;min-width:0}
+.ocard img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.ocard .m{min-width:0;flex:1}
+.ocard small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.ocard b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ocard .m,.ocard .bar{display:block}.ocard .bar{height:6px;border-radius:6px;background:var(--mist);margin-top:8px;overflow:hidden}
+.ocard .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue))}
+.ocard .s{display:block;font-size:12.5px;font-weight:700;color:var(--purple);margin-top:6px}
+.ocard[aria-pressed="true"]{border-color:var(--purple-2);box-shadow:0 10px 24px -16px rgba(90,43,232,.6)}
+.ocard:focus-visible{outline:2px solid var(--purple-2)}
+.miles{margin-top:20px;border:1px solid var(--line);border-radius:20px;padding:20px}
+.miles h4{margin:0 0 14px;font-size:17px;font-weight:800}
+.mile{display:grid;grid-template-columns:22px 110px minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;position:relative}
+.mile i{width:14px;height:14px;border-radius:50%;margin-top:4px;border:3px solid var(--line);background:var(--white);position:relative;z-index:1}
+.mile.done i{background:var(--purple);border-color:var(--purple)}
+.mile.now i{border-color:var(--purple);box-shadow:0 0 0 5px rgba(90,43,232,.15)}
+.mile::before{content:"";position:absolute;left:6px;top:22px;bottom:-10px;width:2px;background:var(--line)}
+.mile:last-child::before{display:none}
+.mile time{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.mile b{display:block;font-size:14.5px}
+.mile span{display:block;font-size:13px;color:var(--muted)}
+/* quality */
+.qcgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px}
+.qcard{border:1px solid var(--line);border-radius:20px;padding:20px}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.qhead small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.qhead b{display:block;font-size:17px;font-weight:800}
+.pass{background:#E4F6EC;color:#16784A;border-radius:999px;padding:.3em .8em;font-size:13px;font-weight:800;white-space:nowrap}
+.gauge{display:flex;align-items:center;gap:16px;margin:16px 0}
+.gauge svg{width:96px;height:96px;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:12}
+.g0{stroke:var(--mist)}.g1{stroke:var(--purple);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.2s var(--ease)}
+.gauge b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.gauge small{font-size:13px;font-weight:600;color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.checks li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.checks li span{font-size:12.5px;font-weight:800;border-radius:999px;padding:.15em .7em}
+.checks li.ok span{background:#E4F6EC;color:#16784A}
+.checks li.ok span::before{content:"✓ "}
+.checks li.warn span{background:#FFF3DC;color:#8A5A00}
+.checks li.warn span::before{content:"! "}
+.qphotos{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:380px}
+.qphotos figure{margin:0;position:relative;border-radius:18px;overflow:hidden}
+.qphotos figure:first-child{grid-row:span 2}
+.qphotos img{width:100%;height:100%;object-fit:cover}
+.qphotos figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);border-radius:999px;padding:.3em .8em;font-size:12.5px;font-weight:700}
+/* shipments */
+.ships{display:flex;flex-direction:column;gap:14px}
+.shp{border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.shp .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.shp .top b{font-size:16px;font-weight:800}
+.shp .top small{font-size:13px;font-weight:700;color:var(--muted)}
+.shp .eta{font-size:13px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.25em .8em}
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:14px;font-size:14px;font-weight:700}
+.route .line{position:relative;height:4px;border-radius:4px;background:var(--mist)}
+.route .line i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--purple),var(--blue));width:0;transition:width 1.4s var(--ease)}
+.route .line em{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--white);box-shadow:0 4px 14px rgba(20,18,56,.25);display:grid;place-items:center;font-style:normal;font-size:13px;left:0;transition:left 1.4s var(--ease)}
+.shp .docs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.shp .docs span{font-size:12.5px;font-weight:700;background:var(--mist);border-radius:999px;padding:.3em .8em}
+.shp .docs span.ok::before{content:"✓ ";color:#16784A}
+/* insights */
+.insgrid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:16px}
+.chartcard{position:relative;border:1px solid var(--line);border-radius:20px;padding:20px}
+.chead small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chead b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.chead b span{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.bars{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;align-items:end;height:240px;margin-top:20px;border-bottom:1px solid var(--line);position:relative;background:repeating-linear-gradient(0deg,transparent 0 59px,#F0EFF6 59px 60px)}
+.bars .bc{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.bars .bc i{display:block;width:70%;max-width:28px;background:#C9BBFF;border-radius:4px 4px 0 0;height:0;transition:height .8s var(--ease),background .2s}
+.bars .bc.last i{background:var(--purple)}
+.bars .bc:hover i,.bars .bc:focus-visible i{background:var(--purple-2)}
+.bars .bc span{position:absolute;bottom:-22px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.bars .bc:focus-visible{outline:2px solid var(--purple-2);border-radius:6px}
+.ctip{position:absolute;background:var(--ink);color:#fff;border-radius:10px;padding:.4em .7em;font-size:12.5px;font-weight:700;pointer-events:none;transform:translate(-50%,-110%);white-space:nowrap}
+.chartcard{padding-bottom:36px}
+.sidecards{display:flex;flex-direction:column;gap:12px}
+.mini{border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.mini small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.mini b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.mini span{font-size:13px;color:var(--muted);font-weight:600}
+.alert{border-radius:18px;padding:16px;background:linear-gradient(135deg,#F1ECFF,#E7F1FF)}
+.alert b{display:block;font-size:15px;font-weight:800;color:var(--purple)}
+.alert p{font-size:13.5px;color:var(--ink);margin:6px 0 12px}
+.alert .btn{padding:.65em 1.1em;font-size:13.5px}
+.alert .done{display:block;font-size:13.5px;font-weight:800;color:#16784A}
+@media (max-width:1000px){
+  .appbody{grid-template-columns:1fr}
+  .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px;scrollbar-width:none}
+  .side button{white-space:nowrap}
+  .estgrid,.qcgrid,.insgrid{grid-template-columns:1fr}
+  .orders{grid-template-columns:1fr}
+  .acct{display:none}
+}
+@media (max-width:600px){
+  .pane{padding:16px}
+  .kpis{grid-template-columns:1fr 1fr}.kpi.hero{grid-column:span 2}
+  .brk .r{grid-template-columns:110px minmax(0,1fr) 60px;font-size:13px}
+  .qphotos{min-height:280px}
+  .route{font-size:12.5px;gap:8px}
+}
+
+/* printed-look fonts that match each product */
+.st-modern .lbl.f-serif span{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:.03em}
+.st-modern .lbl.f-tee span{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.lbl.f-tee{opacity:.9}
+
+
+/* ---------- LANG TOGGLE ---------- */
+.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.55em .95em;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--purple-2);color:var(--purple)}
+html[lang=ar] body{font-family:"Cairo",var(--f)}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.25}
+.nav .links a.hubl{color:var(--purple)}
+
+/* ---------- HUB TEASER ---------- */
+.hubt{background:linear-gradient(180deg,var(--white),#F1EEFF 60%,var(--white))}
+.hubt-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hubt h2{font-size:clamp(34px,4.4vw,62px);font-weight:800;margin-top:14px}
+.hubt-lead{color:var(--muted);font-size:17px;margin-top:18px}
+.hubt-list{list-style:none;padding:0;margin:22px 0 28px;display:flex;flex-direction:column;gap:10px;font-size:15.5px;color:var(--muted)}
+.hubt-list li{display:block}
+.hubt-list li::before{content:"✦";color:var(--purple);margin-inline-end:10px}
+.hubt-list b{color:var(--ink)}
+.hubt-card{display:flex;flex-direction:column;gap:16px;text-decoration:none;background:var(--white);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 50px 100px -60px rgba(20,18,56,.5);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.hubt-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 60px 110px -60px rgba(90,43,232,.55)}
+.hc-top{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:700}
+.hc-ai{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;border-radius:999px;padding:.3em .8em;font-size:13px}
+.hc-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.hc-score{position:relative;width:120px;height:120px}
+.hc-score svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hc-score circle{fill:none;stroke-width:11}
+.hc-score .g1{stroke:url(#none);stroke:var(--purple)}
+.hc-score div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.hc-score b{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.hc-score small{font-size:11.5px;color:var(--muted);font-weight:600}
+.hc-meta{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.hc-meta small{color:var(--muted);font-weight:700;font-size:12px}
+.hc-meta b{font-size:19px;font-weight:800;margin-bottom:4px}
+.hc-meta span{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.hc-meta em,.hc-table em{font-style:normal;font-weight:800;color:var(--ink)}
+em.up,.up{color:#16784A!important}
+.hc-table{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.hc-table div{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr .6fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.hc-table i{font-style:normal;font-weight:800;color:#16784A;text-align:right}
+.hc-ai-box{background:linear-gradient(135deg,#F1ECFF,#E7F1FF);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5}
+.hc-ai-box b{display:block;color:var(--purple);font-size:13px;margin-bottom:2px}
+.hc-go{font-weight:800;color:var(--purple);font-size:14.5px}
+@media (max-width:900px){.hubt-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.hc-row{grid-template-columns:1fr}.hc-table div{grid-template-columns:minmax(0,1.6fr) 1fr 1fr}.hc-table i{display:none}}
+
+/* ---------- SIGNATURE FEATURES ---------- */
+.sig{background:var(--white)}
+.sig-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:22px;align-items:start}
+.sig-list{display:flex;flex-direction:column;gap:6px}
+.sig-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;border:1.5px solid transparent;transition:background .25s,border-color .25s}
+.sig-list button i{flex:none;width:42px;height:42px;border-radius:13px;background:var(--mist);display:grid;place-items:center;font-style:normal;font-size:19px;color:var(--purple);transition:background .25s,color .25s}
+.sig-list b{display:block;font-size:16px;font-weight:800}
+.sig-list small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.sig-list button:hover{background:var(--mist)}
+.sig-list button[aria-selected="true"]{background:var(--white);border-color:var(--line);box-shadow:0 20px 40px -28px rgba(20,18,56,.4)}
+.sig-list button[aria-selected="true"] i{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff}
+.sig-list button:focus-visible{outline:2px solid var(--purple-2)}
+.sig-stage{position:relative;background:linear-gradient(135deg,#F6F3FF,#EEF5FF);border-radius:28px;padding:clamp(18px,2.6vw,30px);min-height:540px}
+.fp{display:none;flex-direction:column;gap:16px;animation:paneIn .45s var(--ease)}
+.fp.on{display:flex}
+.fp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fp-head b{font-size:clamp(19px,1.8vw,24px);font-weight:800;letter-spacing:-.02em}
+.pill{background:var(--white);border-radius:999px;padding:.35em .9em;font-size:13px;font-weight:800;white-space:nowrap}
+.fp-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fp-link{font-weight:800;color:var(--purple);text-decoration:none;font-size:14.5px}
+.fp-note{font-size:13.5px;color:var(--muted)}
+.clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--purple)}
+.i2s{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.i2s li{background:var(--white);border-radius:16px;padding:12px 14px;opacity:.4;transform:translateY(6px);transition:opacity .5s,transform .5s var(--ease),box-shadow .5s}
+.i2s li.on{opacity:1;transform:none;box-shadow:0 14px 30px -20px rgba(90,43,232,.6)}
+.i2s b{display:block;font-size:13px;color:var(--purple)}
+.i2s span{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
+.i2s-photo{position:relative;border-radius:20px;overflow:hidden;height:240px;background:var(--white)}
+.i2s-photo img{width:100%;height:100%;object-fit:cover}
+.i2s-brand{position:absolute;left:41.5%;top:50%;transform:translate(-50%,-50%);font-family:"Playfair Display",serif;font-size:26px;font-weight:600;color:#1B1A2E;mix-blend-mode:multiply;opacity:0;transition:opacity .8s}
+.i2s-brand.on{opacity:1}
+.pass-card{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--white);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(20,18,56,.5)}
+.pass-card>img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.pass-body{padding:20px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.pass-body small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--purple)}
+.pass-body b{font-size:18px;font-weight:800;padding-right:84px}
+.pass-body dl{margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pass-body dt{font-size:12px;color:var(--muted);font-weight:700}
+.pass-body dd{margin:0;font-size:14px;font-weight:700}
+.pass-steps{display:flex;gap:4px;margin-top:10px}
+.pass-steps span{flex:1;text-align:center;font-size:11.5px;font-weight:800;color:var(--muted);padding-top:8px;border-top:4px solid var(--line);transition:border-color .3s,color .3s}
+.pass-steps span.on{border-color:var(--purple);color:var(--ink)}
+.qr{position:absolute;top:16px;right:16px;width:72px;height:72px;display:grid;grid-template-columns:repeat(11,1fr);gap:1px;padding:6px;background:#fff;border-radius:10px;box-shadow:0 6px 16px rgba(20,18,56,.18)}
+.qr i{background:var(--ink);border-radius:1px}
+.qr i.o{background:transparent}
+.lc-bars{display:flex;flex-direction:column;gap:12px}
+.lcb{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:12px;align-items:center;font-weight:700;font-size:14px}
+.lcb .t{height:38px;background:var(--white);border-radius:10px;overflow:hidden}
+.lcb .t i{display:flex;align-items:center;height:100%;padding:0 12px;color:#fff;font-style:normal;font-size:13px;font-weight:800;white-space:nowrap;border-radius:10px;transition:width .5s var(--ease)}
+.lcb small{color:var(--muted);text-align:right}
+#lc-q{margin:4px 0 6px}
+.pl-chart{width:100%;height:auto;background:var(--white);border-radius:18px}
+.pl-leg{display:flex;gap:18px;font-size:13px;font-weight:700;color:var(--muted)}
+.pl-leg span{display:flex;align-items:center;gap:6px}.pl-leg i{width:14px;height:4px;border-radius:2px}
+.mp-rows{display:flex;flex-direction:column;gap:8px;background:var(--white);border-radius:18px;padding:16px}
+.mpr{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:14px;font-weight:700}
+.mpr .t{height:12px;background:var(--mist);border-radius:6px;overflow:hidden}
+.mpr .t i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:6px;transition:width .6s var(--ease)}
+.mpr b{text-align:right;font-variant-numeric:tabular-nums}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.msi{background:var(--white);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;transition:border-color .4s,box-shadow .4s}
+.msi i{width:34px;height:34px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--muted);transition:background .4s,color .4s}
+.msi b{font-size:15px}
+.msi span{font-size:13px;color:var(--muted)}
+.msi.done i{background:#1FB673;color:#fff}
+.msi.next{border-color:var(--purple-2);box-shadow:0 14px 30px -18px rgba(90,43,232,.6)}
+.bib{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.bib>img{width:100%;border-radius:20px;aspect-ratio:3/4;object-fit:cover}
+.bib>div{display:flex;flex-direction:column;gap:14px}
+.cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cal span{aspect-ratio:1;border-radius:6px;background:var(--white);font-size:10px;font-weight:800;display:grid;place-items:center;color:var(--muted);transition:background .3s,color .3s}
+.cal span.a{background:#C9BBFF;color:var(--ink)}.cal span.b{background:var(--purple-2);color:#fff}.cal span.c{background:#4A1FCF;color:#fff}.cal span.d{background:#1FB673;color:#fff}
+.bib-l{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14.5px}
+.bib-l li::before{content:"✓ ";color:#16784A}
+@media (max-width:960px){.sig-grid{grid-template-columns:1fr}.sig-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}.sig-list button{flex:none;width:250px}.sig-stage{min-height:0}}
+@media (max-width:600px){.i2s{grid-template-columns:1fr}.pass-card,.bib{grid-template-columns:1fr}.pass-card>img{min-height:180px;max-height:200px}.ms{grid-template-columns:1fr 1fr}.mpr{grid-template-columns:110px minmax(0,1fr) 60px}.lcb{grid-template-columns:70px minmax(0,1fr) 54px}}
+
+@media (prefers-reduced-motion: reduce){
+  .sky i,.track,.live i{animation:none!important}
+  .row-m{overflow-x:auto}
+  *{transition-duration:.01ms!important}
+}
+</style>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#industries">Industries</a>
+      <a href="#brand">Your brand</a>
+      <a href="#journey">How it works</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#services">Services</a>
+      <a href="#egypt">Why Egypt</a>
+      <a class="hubl" href="hub.html">Productory Hub</a>
+    </nav>
+    <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
+    <a class="btn btn-primary" href="#quote" id="navquote">Get your quote</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span>Made in Egypt</span>Your product partner, from idea to delivery</span>
+      <h1>Dream it.<br><span class="grad">We'll make it.</span></h1>
+      <p class="lead">Furniture, clothing, electronics, packaging, beauty, food and more. <b>Tell us the product.</b> We find the right factory, make it under your brand and ship it to your door.</p>
+
+      <form class="ask" id="ask" autocomplete="off">
+        <div class="askbox">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <label for="q">What do you want to make?</label>
+          <input id="q" type="text" maxlength="60" placeholder="What do you want to make?" enterkeyhint="search">
+          <button class="btn btn-primary" type="submit">Show me <span>how</span> →</button>
+        </div>
+        <div class="try" id="try"><span>Try:</span></div>
+      </form>
+
+      <div class="proof"><span>Vetted partner factories</span><span>Quality checked before shipping</span><span>Export paperwork handled</span></div>
+    </div>
+
+    <div class="stagewrap" aria-live="polite">
+      <div class="deck"></div><div class="deck d2"></div>
+      <div class="card" id="card">
+        <div class="progress"><i id="bar"></i></div>
+        <div id="phs"></div>
+        <span class="tag"><i></i><span id="ind">Furniture</span></span>
+        <span class="live"><i></i>Live match</span>
+        <div class="answer">
+          <div class="swap q" id="qline">You asked for</div>
+          <h3 class="swap" id="pname">Designer wooden chairs</h3>
+          <div class="swap"><span class="svc" id="svc">Launch Your Own Brand</span></div>
+          <div class="swap facts">
+            <div><small>Typical first order</small><b id="moq">from 50 pcs</b></div>
+            <div><small>Sample in</small><b id="sample">2–3 weeks</b></div>
+            <div><small>Made in</small><b id="where">Egypt</b></div>
+          </div>
+          <div class="row"><span class="note">Indicative. Your quote confirms the details.</span><a class="btn btn-primary" href="#quote" id="cta" data-quote>Get a quote for this →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDUSTRIES ================= -->
+<section class="ind" id="industries">
+  <div class="wrap ind-head">
+    <div><span class="kicker">Industries</span><h2>Whatever you sell, <span class="grad">we can make it.</span></h2></div>
+    <p>From a single chair design to full container loads. Tap any industry to see how Productory would make it for you.</p>
+  </div>
+  <div class="rows">
+    <div class="row-m" style="--dur:70s"><div class="track" id="r1"></div></div>
+    <div class="row-m rev" style="--dur:80s"><div class="track" id="r2"></div></div>
+  </div>
+  <div class="wrap ind-foot">
+    <p>Don't see your product? <b>Type it in the box above.</b> If it can be manufactured, we can source it.</p>
+    <a class="btn btn-primary" href="#top" id="toask">Ask about your product ↑</a>
+  </div>
+</section>
+
+<!-- ================= BRAND PREVIEW ================= -->
+<section class="s brand" id="brand">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">See your brand on it</span><h2>Type your name. <span class="grad">Watch it go on the product.</span></h2></div>
+      <p>This is how private label works: our product, your brand. Try your name or upload your logo, choose a style, and see it on real products.</p>
+    </div>
+    <div class="studio">
+      <div class="controls">
+        <div><label class="k" for="bname">Your brand name</label><input class="namein" id="bname" type="text" maxlength="16" value="NILA" autocomplete="off" spellcheck="false"></div>
+        <div><span class="k" style="display:block;font-size:13px;font-weight:800;margin-bottom:8px">Style</span>
+          <div class="opts" id="styles" role="group" aria-label="Label style">
+            <button type="button" class="opt" data-st="modern" aria-pressed="true">Modern</button>
+            <button type="button" class="opt" data-st="classic" aria-pressed="false">Classic</button>
+            <button type="button" class="opt" data-st="mono" aria-pressed="false">Bold caps</button>
+            <button type="button" class="opt" data-st="arabic" aria-pressed="false">عربي</button>
+          </div></div>
+        <div><span class="k" style="display:block;font-size:13px;font-weight:800;margin-bottom:8px">Print colour</span>
+          <div class="inks" id="inks" role="group" aria-label="Print colour">
+            <button type="button" class="ink" data-c="#1B1A2E" style="background:#1B1A2E" aria-label="Black ink" aria-pressed="true"></button>
+            <button type="button" class="ink" data-c="#5A2BE8" style="background:#5A2BE8" aria-label="Purple ink" aria-pressed="false"></button>
+            <button type="button" class="ink" data-c="#1E5B4A" style="background:#1E5B4A" aria-label="Green ink" aria-pressed="false"></button>
+            <button type="button" class="ink" data-c="#A5432B" style="background:#A5432B" aria-label="Terracotta ink" aria-pressed="false"></button>
+            <button type="button" class="ink" data-c="#8A6A2F" style="background:#8A6A2F" aria-label="Gold ink" aria-pressed="false"></button>
+          </div></div>
+        <label class="upload" for="logo"><input id="logo" type="file" accept="image/*"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="logotxt">Upload your logo (PNG or JPG)</span><button type="button" class="clear" id="logoclr" hidden>Remove</button></label>
+        <p class="small">Your logo stays in your browser. Nothing is uploaded to us.</p>
+        <a class="btn btn-primary" href="#quote" data-quote>Make these with my brand →</a>
+      </div>
+      <div class="mocks st-modern" id="mocks">
+        <figure class="mock"><div class="ratio"><img class="base" src="img/j-product.jpg" alt="Amber glass serum bottle with your label"><div class="lbl" style="left:50%;top:63.5%;width:15%;height:20%;font-size:4.2cqw" data-sub="Face serum"></div></div><figcaption>Beauty · serum bottle</figcaption></figure>
+        <figure class="mock"><div class="ratio"><img class="base" src="img/f-coffee.jpg" alt="Kraft coffee pouch with your brand printed"><div class="lbl" style="left:41.5%;top:50%;width:13%;height:22%;font-size:4.2cqw;--rot:-1deg" data-sub="Coffee"></div></div><figcaption>Food · coffee pouch</figcaption></figure>
+        <figure class="mock"><div class="ratio"><img class="base" src="img/p-pinkbox.jpg" alt="Printed box and tube with your brand"><div class="lbl f-serif" style="left:44%;top:48%;width:20%;height:20%;font-size:5.2cqw;--sk:-5deg" data-sub="Body cream"></div><div class="lbl f-serif" style="left:69.5%;top:42%;width:12%;height:14%;font-size:3.4cqw;--rot:0deg" data-sub=""></div></div><figcaption>Packaging · box and tube</figcaption></figure>
+        <figure class="mock crop"><div class="ratio"><img class="base" src="img/tshirts.jpg" alt="Folded T-shirts with your brand printed on the chest"><div class="lbl f-tee" style="left:43%;top:62%;width:22%;height:10%;font-size:6cqw;--rot:-29deg" data-sub=""></div></div><figcaption>Apparel · T-shirts</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<div class="journey" id="journey">
+  <div class="wrap jstage">
+    <div class="jcopy">
+      <div class="jc on" data-i="0"><span class="num"><b>1</b>Your idea</span><h2>Start with a sketch, a sample or a photo.</h2><p>Send us anything: a drawing, a product you like, a technical file, or just a voice note. We turn it into a clear specification.</p></div>
+      <div class="jc" data-i="1"><span class="num"><b>2</b>Design &amp; sample</span><h2>Hold your <span class="grad" id="jprod">product</span> before you order.</h2><p>We design your label and packaging, then make a real sample for you to approve. Nothing goes into production without your OK.</p></div>
+      <div class="jc" data-i="2"><span class="num"><b>3</b>The factory</span><h2>The right factory for your product.</h2><p>We match your order to a vetted partner factory that fits your product, quantity and budget, and we manage it day to day.</p></div>
+      <div class="jc" data-i="3"><span class="num"><b>4</b>Quality check</span><h2>Checked before it leaves.</h2><p>Inspections during production and before packing, with photos and a report you can see from anywhere.</p></div>
+      <div class="jc" data-i="4"><span class="num"><b>5</b>Shipping</span><h2>Shipped from Egypt to the world.</h2><p>Sea, air or road freight, customs files and certificates of origin, all prepared by us.</p></div>
+      <div class="jc" data-i="5"><span class="num"><b>6</b>Delivered</span><h2>At your door, ready to sell.</h2><p>Delivered to your warehouse or store. Reordering takes one message.</p><div><a class="btn btn-primary" href="#quote" data-quote>Start my order →</a></div></div>
+    </div>
+    <div class="jframe">
+      <figure class="js on" data-i="0" style="margin:0"><img src="img/parts.jpg" alt="Metal part resting on engineering drawings"><figcaption>Idea</figcaption></figure>
+      <figure class="js" data-i="1" style="margin:0"><img id="js1" src="img/woodchair.jpg" alt="Product sample"><figcaption>Sample</figcaption></figure>
+      <figure class="js" data-i="2" style="margin:0"><img id="js2" src="img/cncshop.jpg" alt="Bright factory floor"><figcaption>Factory</figcaption></figure>
+      <figure class="js" data-i="3" style="margin:0"><img src="img/s-make.jpg" alt="Inspector checking bottles on a production line"><figcaption>Quality check</figcaption></figure>
+      <figure class="js" data-i="4" style="margin:0"><img src="img/s-export.jpg" alt="Container ship loading at a port, seen from above"><figcaption>Shipping</figcaption></figure>
+      <figure class="js" data-i="5" style="margin:0"><img src="img/warehouse.jpg" alt="Boxes being moved through a warehouse"><figcaption>Delivered</figcaption></figure>
+      <div class="order" aria-live="polite">
+        <div class="top"><span>Example order</span><span id="oqty">PR-2417</span></div>
+        <div class="pn" id="opn">Designer wooden chairs</div>
+        <div class="st"><i></i><span id="ost">Idea received</span></div>
+        <div class="otrack" id="otrack" role="group" aria-label="Order stages">
+          <button type="button" data-go="0"><span></span>Idea</button>
+          <button type="button" data-go="1"><span></span>Sample</button>
+          <button type="button" data-go="2"><span></span>Factory</button>
+          <button type="button" data-go="3"><span></span>Check</button>
+          <button type="button" data-go="4"><span></span>Ship</button>
+          <button type="button" data-go="5"><span></span>Delivered</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="s dash" id="dashboard">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Your Productory dashboard</span><h2>Every order, every cost, <span class="grad">in one place.</span></h2></div>
+      <p>Each client gets a dashboard that estimates costs, tracks production, shares quality reports and follows every shipment. Try it below with an example account.</p>
+    </div>
+    <div class="app" id="app">
+      <div class="appbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.productory.com / <b id="appcrumb">Estimate</b></span><span class="acct">Example account · Nila Home Co.</span></div>
+      <div class="appbody">
+        <nav class="side" role="tablist" aria-label="Dashboard">
+          <button role="tab" aria-selected="true" data-tab="est"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 18h2m3 0h3"/></svg>Estimate</button>
+          <button role="tab" aria-selected="false" data-tab="ord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg>Orders</button>
+          <button role="tab" aria-selected="false" data-tab="qc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12l2 2 4-4"/></svg>Quality</button>
+          <button role="tab" aria-selected="false" data-tab="ship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18l-2 4H5zM5 17V9h14v8M9 9V5h6v4"/></svg>Shipments</button>
+          <button role="tab" aria-selected="false" data-tab="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
+        </nav>
+
+        <!-- Estimate -->
+        <div class="pane on" data-pane="est" role="tabpanel">
+          <div class="estgrid">
+            <div class="ctl">
+              <div><label class="k" for="e-prod">Product</label>
+                <select id="e-prod"></select></div>
+              <div><div class="k" id="e-qlab">Quantity</div>
+                <div class="qrow"><b id="e-qv">1,000</b><span>pieces</span></div>
+                <input type="range" id="e-q" min="0" max="100" value="40" aria-labelledby="e-qlab">
+                <div class="ticks"><span>100</span><span>1k</span><span>10k</span><span>50k</span></div></div>
+              <div><div class="k">Branding</div>
+                <div class="seg" id="e-brand" role="group" aria-label="Branding level">
+                  <button type="button" data-v="1" aria-pressed="false">Logo only</button>
+                  <button type="button" data-v="1.12" aria-pressed="true">Custom label</button>
+                  <button type="button" data-v="1.28" aria-pressed="false">Full custom packaging</button>
+                </div></div>
+              <div><div class="k">Deliver to</div>
+                <div class="seg" id="e-dest" role="group" aria-label="Destination">
+                  <button type="button" data-v="0.015" data-d="3" aria-pressed="true">Egypt</button>
+                  <button type="button" data-v="0.05" data-d="12" aria-pressed="false">Gulf</button>
+                  <button type="button" data-v="0.08" data-d="20" aria-pressed="false">Africa</button>
+                  <button type="button" data-v="0.07" data-d="16" aria-pressed="false">Europe</button>
+                </div></div>
+            </div>
+            <div class="out">
+              <div class="kpis">
+                <div class="kpi hero"><small>Estimated price per piece</small><b id="o-unit">$4.80 – $5.60</b><span id="o-save">Volume saving: 18% vs. 100 pieces</span></div>
+                <div class="kpi"><small>Order total</small><b id="o-total">$5,200</b></div>
+                <div class="kpi"><small>Ready at your door</small><b id="o-days">47 days</b></div>
+              </div>
+              <div class="brk">
+                <div class="k">Where your money goes</div>
+                <div id="o-brk"></div>
+              </div>
+              <div class="tl">
+                <div class="k">Timeline</div>
+                <div class="tlbar" id="o-tl"></div>
+                <div class="tlleg" id="o-tll"></div>
+              </div>
+              <div class="estcta"><span>Illustrative estimate. Your quote confirms the real price.</span><a class="btn btn-primary" href="#quote" id="e-go">Get the exact quote →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="pane" data-pane="ord" role="tabpanel">
+          <div class="orders" id="orders"></div>
+          <div class="miles" id="miles"></div>
+        </div>
+
+        <!-- Quality -->
+        <div class="pane" data-pane="qc" role="tabpanel">
+          <div class="qcgrid">
+            <div class="qcard">
+              <div class="qhead"><div><small>Inspection report · PR-2417</small><b>Cotton T-shirts · 3,000 pcs</b></div><span class="pass">✓ Passed</span></div>
+              <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="g0"/><circle cx="60" cy="60" r="50" class="g1" id="g1"/></svg><div><b id="gval">98.6%</b><small>pieces passed</small></div></div>
+              <ul class="checks">
+                <li class="ok">Fabric weight 180 gsm<span>Pass</span></li>
+                <li class="ok">Print position and colour<span>Pass</span></li>
+                <li class="ok">Size chart, 5 sizes measured<span>Pass</span></li>
+                <li class="warn">Loose threads, 42 pcs reworked<span>Fixed</span></li>
+                <li class="ok">Packing and carton labels<span>Pass</span></li>
+              </ul>
+            </div>
+            <div class="qphotos">
+              <figure><img src="img/tshirts.jpg" alt="Inspected T-shirts laid out" loading="lazy"><figcaption>Finished goods</figcaption></figure>
+              <figure><img src="img/s-make.jpg" alt="Inspector on the production line" loading="lazy"><figcaption>Line inspection</figcaption></figure>
+              <figure><img src="img/p-kraftbox.jpg" alt="Packed carton" loading="lazy"><figcaption>Packing check</figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipments -->
+        <div class="pane" data-pane="ship" role="tabpanel">
+          <div class="ships" id="ships"></div>
+        </div>
+
+        <!-- Insights -->
+        <div class="pane" data-pane="ins" role="tabpanel">
+          <div class="insgrid">
+            <div class="chartcard">
+              <div class="chead"><div><small>Monthly spend with Productory</small><b>$184,300 <span>this year</span></b></div></div>
+              <div class="bars" id="bars" role="img" aria-label="Monthly spend, January to November"></div>
+              <div class="ctip" id="ctip" hidden></div>
+            </div>
+            <div class="sidecards">
+              <div class="mini"><small>On-time delivery</small><b>96%</b><span>23 of 24 orders</span></div>
+              <div class="mini"><small>Average price per piece</small><b>−11%</b><span>since your first order</span></div>
+              <div class="alert"><b>Reorder soon</b><p>At your current sales, cotton T-shirt stock runs out in about 18 days. Production takes 21 days.</p><button type="button" class="btn btn-primary" id="reorder">Reorder 3,000 pcs</button><span class="done" id="redone" hidden>✓ Reorder request created</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTORY HUB TEASER ================= -->
+<section class="s hubt" id="hub">
+  <div class="wrap hubt-grid">
+    <div class="hubt-copy">
+      <span class="kicker" data-i18n="hub.k">Productory Hub · Market intelligence</span>
+      <h2 data-i18n-html="hub.h">See where your product sells. <span class="grad">Then make it in Egypt.</span></h2>
+      <p class="hubt-lead" data-i18n="hub.p">Import demand, growth, duties and open tenders for any product, with an AI summary and a landed-cost comparison from Egypt. Free for every client.</p>
+      <ul class="hubt-list">
+        <li><b>Opportunity score</b> for every market</li>
+        <li><b>Zero-duty markets</b> under AfCFTA, GAFTA, EU and COMESA</li>
+        <li><b>Open tenders</b> we can bid on for you</li>
+        <li><b>Ask in Arabic or English</b> and get an answer in seconds</li>
+      </ul>
+      <a class="btn btn-primary" href="hub.html" data-i18n="hub.cta">Open Productory Hub →</a>
+    </div>
+    <a class="hubt-card" href="hub.html" aria-label="Open Productory Hub">
+      <div class="hc-top"><span class="hc-q">🔎 Upholstered chairs &amp; hotel seating</span><span class="hc-ai">✦ AI</span></div>
+      <div class="hc-row">
+        <div class="hc-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="g0"/><circle cx="60" cy="60" r="50" class="g1" id="hcg"/></svg><div><b id="hcs">0</b><small>out of 100</small></div></div>
+        <div class="hc-meta"><small>Best entry market</small><b>🇸🇦 Saudi Arabia</b><span>Growth <em class="up">High</em></span><span>Duty from Egypt <em class="up">0% · GAFTA</em></span><span>Shipping <em>4–6 days</em></span></div>
+      </div>
+      <div class="hc-table">
+        <div><span>🇸🇦 Saudi Arabia</span><b>$2.9B</b><em class="up">▲ 18%</em><i>0%</i></div>
+        <div><span>🇦🇪 UAE</span><b>$2.1B</b><em class="up">▲ 12%</em><i>0%</i></div>
+        <div><span>🇰🇪 Kenya</span><b>$0.31B</b><em class="up">▲ 22%</em><i>0%</i></div>
+      </div>
+      <div class="hc-ai-box"><b>AI summary</b> Saudi imports of upholstered seating grew 18% a year. Egypt ships duty-free in under a week, about 28 days faster than China.</div>
+      <span class="hc-go">Explore the full hub →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= SIGNATURE FEATURES ================= -->
+<section class="s sig" id="features">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker" data-i18n="sig.k">Only at Productory</span><h2 data-i18n-html="sig.h">Seven things <span class="grad">no factory gives you.</span></h2></div>
+      <p data-i18n="sig.p">Built into every order and every client account. Pick one to try it.</p>
+    </div>
+    <div class="sig-grid">
+      <div class="sig-list" role="tablist" aria-label="Signature features" id="sigtabs">
+        <button role="tab" aria-selected="true" data-f="0"><i>⚡</i><span><b>Idea-to-Shelf in 60 seconds</b><small>Brief, match, estimate and mockup in one minute</small></span></button>
+        <button role="tab" aria-selected="false" data-f="1"><i>▦</i><span><b>Digital Product Passport</b><small>A QR code on every product tells its story</small></span></button>
+        <button role="tab" aria-selected="false" data-f="2"><i>⚖</i><span><b>Landed Cost Simulator</b><small>Egypt vs China vs Turkey, door to door</small></span></button>
+        <button role="tab" aria-selected="false" data-f="3"><i>🔒</i><span><b>Price Lock contract</b><small>Fixed price and quantity for the whole term</small></span></button>
+        <button role="tab" aria-selected="false" data-f="4"><i>⌖</i><span><b>Egypt Manufacturing Map</b><small>Capacity by industry and region, in totals</small></span></button>
+        <button role="tab" aria-selected="false" data-f="5"><i>⛨</i><span><b>Milestone payments</b><small>Escrow-style: money moves when work is done</small></span></button>
+        <button role="tab" aria-selected="false" data-f="6"><i>🎁</i><span><b>Brand-in-a-Box</b><small>Ready products, your brand, live in 30 days</small></span></button>
+      </div>
+      <div class="sig-stage">
+        <!-- 0 idea to shelf -->
+        <div class="fp on" data-f="0">
+          <div class="fp-head"><b>Idea-to-Shelf in 60 seconds</b><span class="clock" id="i2s-clock">0:60</span></div>
+          <ol class="i2s" id="i2s">
+            <li><b>1 · Your brief</b><span>“Organic coffee for cafés in Dubai, 500 bags a month”</span></li>
+            <li><b>2 · Factory match</b><span>3 vetted partners fit your product and quantity</span></li>
+            <li><b>3 · Estimate</b><span>$5.40 – $6.20 per bag, landed in Dubai</span></li>
+            <li><b>4 · Your mockup</b><span>Your name on the real pouch, ready to approve</span></li>
+          </ol>
+          <div class="i2s-photo"><img src="img/coffeebag.jpg" alt="Coffee pouch" loading="lazy"><span class="i2s-brand" id="i2s-brand">NILA</span></div>
+          <div class="fp-foot"><button type="button" class="btn btn-primary" id="i2s-run">Run the demo</button><a href="#top" class="fp-link">Try with your product ↑</a></div>
+        </div>
+        <!-- 1 passport -->
+        <div class="fp" data-f="1">
+          <div class="pass-card">
+            <img src="img/ceramics.jpg" alt="Ceramic tableware" loading="lazy">
+            <div class="pass-body">
+              <small>Digital Product Passport</small>
+              <b>Ceramic dinner set · Batch PR-2391</b>
+              <dl>
+                <div><dt>Made in</dt><dd>Egypt</dd></div>
+                <div><dt>Material</dt><dd>Stoneware, lead-free glaze</dd></div>
+                <div><dt>Quality check</dt><dd class="up">✓ Passed, 99.1%</dd></div>
+                <div><dt>Shipped</dt><dd>Alexandria → Hamburg</dd></div>
+              </dl>
+              <div class="pass-steps" id="pass-steps"><span>Clay</span><span>Shaped</span><span>Fired</span><span>Checked</span><span>Shipped</span></div>
+            </div>
+            <div class="qr" id="qr" aria-hidden="true"></div>
+          </div>
+          <p class="fp-note">Your customers scan the code on the box and see where it was made, what it's made of and that it passed inspection. Factory names are never shown.</p>
+        </div>
+        <!-- 2 landed cost -->
+        <div class="fp" data-f="2">
+          <div class="fp-head"><b>Landed cost per chair, delivered to Riyadh</b><span class="pill up">Egypt saves <span id="lc-save">$11,000</span></span></div>
+          <label class="k" for="lc-q">Quantity: <b id="lc-qv">2,000</b> chairs</label>
+          <input type="range" id="lc-q" min="200" max="10000" step="100" value="2000">
+          <div class="lc-bars" id="lc-bars"></div>
+          <a href="hub.html#sim" class="fp-link">Open the full simulator in Productory Hub →</a>
+        </div>
+        <!-- 3 price lock -->
+        <div class="fp" data-f="3">
+          <div class="fp-head"><b>Your price stays the same for <span id="pl-mv">12</span> months</b><span class="pill up">You save <span id="pl-save">$0</span></span></div>
+          <svg class="pl-chart" id="pl-chart" viewBox="0 0 600 220" role="img" aria-label="Market price rising while your locked price stays flat"></svg>
+          <div class="pl-leg"><span><i style="background:#C9BBFF"></i>Market price</span><span><i style="background:var(--purple)"></i>Your locked price</span></div>
+          <label class="k" for="pl-m">Contract term</label>
+          <div class="seg" id="pl-m"><button type="button" data-v="6" aria-pressed="false">6 months</button><button type="button" data-v="12" aria-pressed="true">12 months</button><button type="button" data-v="24" aria-pressed="false">24 months</button></div>
+          <p class="fp-note">A Fixed-Rate Supply Contract: fixed quantity, fixed price, deliveries on schedule. Example: 3,000 T-shirts a month.</p>
+        </div>
+        <!-- 4 map -->
+        <div class="fp" data-f="4">
+          <div class="fp-head"><b>Partner capacity in Egypt</b><span class="pill">Totals only</span></div>
+          <div class="seg" id="mp-ind"><button type="button" data-k="all" aria-pressed="true">All industries</button><button type="button" data-k="fur" aria-pressed="false">Furniture</button><button type="button" data-k="tex" aria-pressed="false">Textiles</button><button type="button" data-k="food" aria-pressed="false">Food</button><button type="button" data-k="chem" aria-pressed="false">Beauty &amp; chemicals</button></div>
+          <div class="mp-rows" id="mp-rows"></div>
+          <p class="fp-note">We never publish factory names. You deal with one company: us. Illustrative totals.</p>
+        </div>
+        <!-- 5 milestones -->
+        <div class="fp" data-f="5">
+          <div class="fp-head"><b>Order PR-2421 · Wooden chairs</b><span class="pill" id="ms-state">Funds held safely</span></div>
+          <div class="ms" id="ms">
+            <div class="msi done"><i>✓</i><b>Deposit held</b><span>Held until work starts</span></div>
+            <div class="msi"><i>2</i><b>Sample approved</b><span>You approve, then we release</span></div>
+            <div class="msi"><i>3</i><b>Inspection passed</b><span>Report and photos first</span></div>
+            <div class="msi"><i>4</i><b>Delivered</b><span>Final release on arrival</span></div>
+          </div>
+          <div class="fp-foot"><button type="button" class="btn btn-primary" id="ms-next">Approve next milestone</button><span class="fp-note" style="margin:0">Payment terms are agreed per client and product.</span></div>
+        </div>
+        <!-- 6 brand in a box -->
+        <div class="fp" data-f="6">
+          <div class="bib">
+            <img src="img/b-serums.jpg" alt="Ready skincare range" loading="lazy">
+            <div>
+              <div class="fp-head"><b>Launch a skincare brand in 30 days</b></div>
+              <div class="cal" id="cal"></div>
+              <ul class="bib-l"><li>Ready, tested formulas</li><li>Label and box designed for you</li><li>Small first order, from 500 units</li></ul>
+              <a href="#brand" class="fp-link">See your name on it →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="s" id="services">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Services</span><h2>Four ways to <span class="grad">work with us.</span></h2></div>
+      <p>Choose the one that sounds like you. Each comes with one account manager from the first message to delivery.</p>
+    </div>
+    <div class="services">
+      <a class="svcard" href="#quote" data-svc="Launch Your Own Brand"><div class="im"><img src="img/b-pink.jpg" alt="Skincare range with blank pink packaging" loading="lazy"></div><div class="bd"><span class="who">For entrepreneurs, online sellers and retailers</span><h3>Launch Your Own Brand</h3><ul><li>Choose ready products from our catalog</li><li>We design your label and packaging</li><li>Start with a small first order</li></ul><span class="go">Start my brand →</span></div></a>
+      <a class="svcard" href="#quote" data-svc="Manufacture Your Product"><div class="im"><img src="img/cncshop.jpg" alt="Bright CNC machining workshop" loading="lazy"></div><div class="bd"><span class="who">For brands and companies with their own design</span><h3>Manufacture Your Product</h3><ul><li>Send a design, sample or technical file</li><li>We find the factory and negotiate the price</li><li>We manage production and quality</li></ul><span class="go">Send my design →</span></div></a>
+      <a class="svcard" href="#quote" data-svc="Branded Supplies for Hotels &amp; Businesses"><div class="im"><img src="img/s-hotel.jpg" alt="Rolled white hotel towels" loading="lazy"></div><div class="bd"><span class="who">For hotels, resorts, offices and clinics</span><h3>Branded Supplies for Hotels &amp; Businesses</h3><ul><li>Amenities, towels, uniforms, cleaning products</li><li>Your logo on every item</li><li>Scheduled restocks, one supplier</li></ul><span class="go">Plan my supplies →</span></div></a>
+      <a class="svcard" href="#egypt" data-svc="Manufacture in Egypt, Export to Africa"><div class="im"><img src="img/j-ship.jpg" alt="Cargo ship at sea" loading="lazy"></div><div class="bd"><span class="who">For manufacturers and brands outside Egypt</span><h3>Manufacture in Egypt, Export to Africa</h3><ul><li>Toll manufacturing or factory partners</li><li>Company setup and product registration</li><li>Distributors across Africa</li></ul><span class="go">Why Egypt →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY EGYPT ================= -->
+<section class="s egypt" id="egypt">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Why Egypt</span><h2>Make it in Egypt. <span class="grad">Sell it on three continents.</span></h2></div>
+      <p>Egypt sits on the Suez Canal and has trade agreements with Africa, the Arab world, Europe and the Americas.</p>
+    </div>
+    <div class="eg-grid">
+      <div class="eg-photo">
+        <img src="img/s-export.jpg" alt="Containers being loaded onto a ship, seen from above" loading="lazy">
+        <div class="pins">
+          <div><b>Suez Canal</b><span>On the shipping route between Europe, the Gulf and Asia</span></div>
+          <div><b>SCZone</b><span>Tax and customs incentives for foreign factories</span></div>
+          <div><b>Costs</b><span>Competitive labour and energy for exporters</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="nums" id="nums">
+          <div><b data-n="54">0</b><span>African countries signed AfCFTA</span></div>
+          <div><b data-n="21">0</b><span>COMESA member states</span></div>
+          <div><b data-n="27">0</b><span>EU countries under the Association Agreement</span></div>
+        </div>
+        <div class="deals" id="deals">
+          <div class="deal"><b>AfCFTA</b><span class="to">Africa</span><p>The African Continental Free Trade Area, removing tariffs across the continent step by step.</p></div>
+          <div class="deal"><b>COMESA</b><span class="to">East &amp; Southern Africa</span><p>Free trade with member states from Egypt to Zambia.</p></div>
+          <div class="deal"><b>EU Association Agreement</b><span class="to">Europe</span><p>Duty-free access to the EU for most Egyptian industrial goods.</p></div>
+          <div class="deal"><b>GAFTA and Agadir</b><span class="to">Arab world</span><p>Arab free trade, including the Gulf and North Africa.</p></div>
+          <div class="deal"><b>QIZ</b><span class="to">United States</span><p>Duty-free entry to the US for goods made in Qualifying Industrial Zones.</p></div>
+          <div class="deal"><b>EFTA and Mercosur</b><span class="to">Europe &amp; South America</span><p>Agreements with Switzerland, Norway, Iceland, Liechtenstein and the Mercosur bloc.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Duty benefits depend on the product and its rules of origin. We confirm what applies to your order before you ship.</p>
+  </div>
+</section>
+
+<!-- ================= QUOTE ================= -->
+<section class="s" id="quote" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="quote">
+      <div class="side">
+        <span class="kicker">Get your quote</span>
+        <h2>Tell us what you want to make.</h2>
+        <p>You'll get a price range and next steps within one working day.</p>
+        <ul><li>Free to ask, no commitment</li><li>Arabic or English, by email or WhatsApp</li><li>One account manager from start to delivery</li></ul>
+      </div>
+      <form class="qform" id="qform" novalidate>
+        <div class="full"><label for="f-prod">Product</label><input id="f-prod" type="text" placeholder="For example: ergonomic office chairs"></div>
+        <div><label for="f-qty">Quantity</label><input id="f-qty" type="text" inputmode="numeric" placeholder="For example: 500 pieces"></div>
+        <div><label for="f-svc">Service</label><select id="f-svc"><option>Launch Your Own Brand</option><option>Manufacture Your Product</option><option>Branded Supplies for Hotels &amp; Businesses</option><option>Manufacture in Egypt, Export to Africa</option></select></div>
+        <div><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name" placeholder="Mohamed Ali"></div>
+        <div><label for="f-contact">Email or WhatsApp</label><input id="f-contact" type="text" autocomplete="email" placeholder="+20 100 000 0000"></div>
+        <div class="full"><label for="f-msg">Anything else? (optional)</label><textarea id="f-msg" placeholder="Target price, deadline, country you ship to…"></textarea></div>
+        <div class="full"><button class="btn btn-primary" type="submit">Send my request →</button></div>
+        <div class="formmsg" id="formmsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="#top" aria-label="Productory home" style="padding:0;margin-bottom:12px"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a><p>Your product partner in Egypt. We design, source and manufacture products under your brand, and ship them worldwide.</p></div>
+    <div><h4>Services</h4><a href="#services">Launch Your Own Brand</a><a href="#services">Manufacture Your Product</a><a href="#services">Hotels &amp; Businesses</a><a href="#egypt">Manufacture in Egypt</a></div>
+    <div><h4>Explore</h4><a href="#industries">Industries</a><a href="#brand">See your brand</a><a href="#journey">How it works</a><a href="#dashboard">Client dashboard</a><a href="#features">Signature features</a><a href="hub.html">Productory Hub</a><a href="#egypt">Why Egypt</a></div>
+    <div><h4>Contact</h4><a href="#quote">Get a quote</a><span style="display:block;padding:3px 0">Cairo, Egypt</span></div>
+    <div class="base"><span>© 2026 Productory</span><span>Preview build · photography from Unsplash</span></div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+/* Product answers. Figures are indicative ranges, labelled as such on the card. */
+const P=[
+ {id:"office",name:"Ergonomic office chairs",ind:"Office Furniture",img:"img/chair.jpg",svc:"Manufacture Your Product",moq:"from 50 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["office","ergonomic","desk","workstation"]},
+ {id:"chair",name:"Designer wooden chairs",ind:"Furniture",img:"img/woodchair.jpg",svc:"Launch Your Own Brand",moq:"from 50 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["chair","seat","stool","wooden"]},
+ {id:"tshirt",name:"Cotton T-shirts with your logo",ind:"Textiles & Apparel",img:"img/tshirts.jpg",svc:"Launch Your Own Brand",moq:"from 300 pcs",sample:"2 weeks",where:"Egypt · Mahalla",kw:["shirt","t-shirt","tshirt","tee","hoodie","clothing","clothes","apparel","uniform","textile","fabric","polo"]},
+ {id:"bulb",name:"LED bulbs and lighting",ind:"Electronics & Lighting",img:"img/bulb.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"3–4 weeks",where:"Partner network",kw:["led","bulb","light","lamp","lighting"]},
+ {id:"serum",name:"Face serums under your brand",ind:"Beauty & Personal Care",img:"img/j-product.jpg",svc:"Launch Your Own Brand",moq:"from 500 units",sample:"2–3 weeks",where:"Egypt",kw:["serum","cream","skin","beauty","cosmetic","shampoo","lotion","perfume","soap","hair"]},
+ {id:"parts",name:"Machined metal parts",ind:"Industrial Parts",img:"img/parts.jpg",svc:"Manufacture Your Product",moq:"from 100 pcs",sample:"2–4 weeks",where:"Egypt · 10th of Ramadan",kw:["metal","part","bracket","steel","cnc","machin","aluminium","aluminum","bolt","industrial","spare"]},
+ {id:"slippers",name:"Hotel towels and amenities",ind:"Hotels & Hospitality",img:"img/s-hotel.jpg",svc:"Branded Supplies for Hotels & Businesses",moq:"from 1,000 sets",sample:"2 weeks",where:"Egypt",kw:["hotel","towel","slipper","amenit","robe","resort","guest"]},
+ {id:"coffee",name:"Specialty coffee in your bag",ind:"Food & Beverage",img:"img/coffeebag.jpg",svc:"Launch Your Own Brand",moq:"from 500 bags",sample:"1–2 weeks",where:"Egypt",kw:["coffee","date","food","snack","honey","spice","tea","juice","drink","beverage"]},
+ {id:"boxes",name:"Printed boxes and packaging",ind:"Packaging",img:"img/p-kraftbox.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"1–2 weeks",where:"Egypt",kw:["box","packag","carton","bag","label","pouch","mailer","bottle","jar","tube"]},
+ {id:"oil",name:"Olive oil in your bottles",ind:"Food & Beverage",img:"img/oliveoil.jpg",svc:"Manufacture in Egypt, Export to Africa",moq:"from 2,000 bottles",sample:"2 weeks",where:"Egypt",kw:["olive","oil"]},
+ {id:"boards",name:"Electronic boards and kits",ind:"Electronics & Lighting",img:"img/boards.jpg",svc:"Manufacture Your Product",moq:"from 500 pcs",sample:"4–6 weeks",where:"Partner network",kw:["electronic","pcb","board","circuit","charger","cable","gadget","device","sensor"]},
+ {id:"bricks",name:"Building blocks and materials",ind:"Building Materials",img:"img/bricks.jpg",svc:"Manufacture in Egypt, Export to Africa",moq:"from 1 container",sample:"2–3 weeks",where:"Egypt",kw:["brick","block","cement","tile","marble","granite","building","construction","pipe","wood","panel"]},
+ {id:"cleaner",name:"Home cleaning products",ind:"Home & Cleaning",img:"img/c-lemon.jpg",svc:"Launch Your Own Brand",moq:"from 1,000 units",sample:"2 weeks",where:"Egypt",kw:["clean","detergent","spray","dish","laundry","disinfect"]},
+ {id:"ceramics",name:"Ceramic tableware",ind:"Home & Kitchen",img:"img/ceramics.jpg",svc:"Launch Your Own Brand",moq:"from 500 pcs",sample:"3–4 weeks",where:"Egypt",kw:["ceramic","plate","bowl","mug","cup","kitchen","tableware","cookware","glass"]},
+ {id:"armchair",name:"Upholstered armchairs",ind:"Furniture",img:"img/bluearm.jpg",svc:"Manufacture Your Product",moq:"from 20 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["sofa","armchair","furniture","table","bed","cabinet","desk","wardrobe"]}
+];
+const AUTO=["chair","tshirt","serum","parts","bulb","slippers","boxes","coffee","armchair","bricks","boards"];
+const CHIPS=["chair","tshirt","bulb","parts","slippers","boxes","armchair","coffee"];
+const CUSTOM={name:"",ind:"Custom manufacturing",img:"img/cncshop.jpg",svc:"Manufacture Your Product",moq:"Your quantity",sample:"We advise",where:"Egypt or partners"};
+const INDS=[
+ ["Furniture","Sofas · armchairs · beds","img/bluearm.jpg","armchair"],
+ ["Textiles & Apparel","T-shirts · uniforms · towels","img/threads.jpg","tshirt"],
+ ["Electronics & Lighting","LED lamps · boards · kits","img/bulb.jpg","bulb"],
+ ["Industrial Parts","CNC · metal · spare parts","img/cncshop.jpg","parts"],
+ ["Building Materials","Blocks · tiles · marble","img/bricks.jpg","bricks"],
+ ["Office Furniture","Desks · office chairs","img/chair.jpg","office"],
+ ["Beauty & Personal Care","Serums · creams · shampoo","img/b-pink.jpg","serum"],
+ ["Hotels & Hospitality","Towels · amenities · slippers","img/h-soap.jpg","slippers"],
+ ["Food & Beverage","Coffee · olive oil · snacks","img/coffeebag.jpg","coffee"],
+ ["Packaging","Boxes · tubes · bags","img/p-pinkbox.jpg","boxes"],
+ ["Home & Kitchen","Ceramics · cookware","img/ceramics.jpg","ceramics"],
+ ["Home & Cleaning","Sprays · detergents","img/c-lemon.jpg","cleaner"]
+];
+const $=s=>document.querySelector(s);
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* photo layers */
+const phs=$("#phs");const layers={};
+function layer(src){if(layers[src])return layers[src];const d=document.createElement("div");d.className="ph";d.innerHTML=`<img src="${src}" alt="">`;phs.appendChild(d);layers[src]=d;return d}
+let curSrc=null;
+const card=$("#card");
+function show(p,query){
+  const L=layer(p.img);
+  if(curSrc!==p.img){Object.values(layers).forEach(x=>x.classList.remove("on"));void L.offsetWidth;L.classList.add("on");curSrc=p.img;L.querySelector("img").alt=p.name}
+  card.classList.add("swapping");
+  setTimeout(()=>{
+    $("#qline").textContent=query?`You asked for “${query}”`:"Customers ask us for";
+    $("#pname").textContent=p.name||query;
+    $("#ind").textContent=p.ind;$("#svc").textContent=p.svc;
+    $("#moq").textContent=p.moq;$("#sample").textContent=p.sample;$("#where").textContent=p.where;
+    card.classList.remove("swapping");
+  },reduce?0:260);
+  document.querySelectorAll("#try .chip").forEach(c=>c.classList.toggle("on",c.dataset.id===p.id));
+  window.dispatchEvent(new CustomEvent("pv:pick",{detail:{p,query}}));
+}
+function match(q){
+  const s=q.toLowerCase().trim();if(!s)return null;
+  let best=null,score=0;
+  for(const p of P){for(const k of p.kw){if(s.includes(k)||(k.length>3&&k.includes(s))){const sc=k.length;if(sc>score){score=sc;best=p}}}}
+  return best;
+}
+
+/* chips */
+const tr=$("#try");
+CHIPS.forEach(id=>{const p=byId[id];const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=id;b.textContent=p.name.replace(/ with your logo| under your brand| in your bottles/,"");b.onclick=()=>{stopAuto();input.value=b.textContent;show(p,b.textContent)};tr.appendChild(b)});
+
+/* typing placeholder + auto tour */
+const input=$("#q");let auto=!reduce,ai=0,timer=null,typer=null;
+const bar=$("#bar");
+function typePlaceholder(text,done){
+  clearInterval(typer);let i=0;input.placeholder="";
+  typer=setInterval(()=>{i++;input.placeholder=text.slice(0,i);if(i>=text.length){clearInterval(typer);done&&done()}},45);
+}
+function tour(){
+  if(!auto)return;
+  const p=byId[AUTO[ai%AUTO.length]];ai++;
+  show(p,null);
+  typePlaceholder(p.name.toLowerCase().replace(/ with your logo| under your brand| in your bottles/,"")+"…");
+  bar.style.transition="none";bar.style.width="0";void bar.offsetWidth;bar.style.transition="width 3.8s linear";bar.style.width="100%";
+  timer=setTimeout(tour,4000);
+}
+function stopAuto(){if(!auto)return;auto=false;clearTimeout(timer);clearInterval(typer);input.placeholder="What do you want to make?";bar.style.transition="width .3s";bar.style.width="0"}
+input.addEventListener("focus",stopAuto);
+let deb;
+input.addEventListener("input",()=>{stopAuto();clearTimeout(deb);deb=setTimeout(answer,280)});
+$("#ask").addEventListener("submit",e=>{e.preventDefault();stopAuto();answer(true)});
+function answer(force){
+  const q=input.value.trim();if(!q)return;
+  const p=match(q);
+  if(p)show(p,q);else if(force||q.length>=4)show({...CUSTOM,name:q.charAt(0).toUpperCase()+q.slice(1)},q);
+}
+if(auto)tour();else show(byId.chair,null);
+
+/* industries wall */
+function tiles(list){return list.map(([n,s,img,id])=>`<button type="button" class="tile" data-id="${id}" aria-label="${n}: ${s}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${s}</small></span></button>`).join("")}
+const a=INDS.slice(0,6),b=INDS.slice(6);
+$("#r1").innerHTML=tiles(a)+tiles(a).replace(/class="tile"/g,'class="tile" tabindex="-1" aria-hidden="true"');
+$("#r2").innerHTML=tiles(b)+tiles(b).replace(/class="tile"/g,'class="tile" tabindex="-1" aria-hidden="true"');
+document.querySelectorAll(".tile").forEach(t=>t.addEventListener("click",()=>{const p=byId[t.dataset.id];stopAuto();input.value=p.name;show(p,p.name);scrollTo({top:0,behavior:reduce?"auto":"smooth"})}));
+$("#toask").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?"auto":"smooth"});setTimeout(()=>input.focus({preventScroll:true}),reduce?0:500)});
+})();
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pick={p:{name:"Designer wooden chairs",img:"img/woodchair.jpg",ind:"Furniture",svc:"Launch Your Own Brand"},query:null};
+
+/* ---- brand preview ---- */
+const mocks=$("#mocks"),bname=$("#bname");let logoURL=null,ink="#1B1A2E";
+const esc=t=>t.replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+function renderLabels(){
+  const name=bname.value.trim()||"Your brand";
+  $$("#mocks .lbl").forEach(l=>{
+    l.style.color=ink;
+    if(logoURL){l.innerHTML=`<img src="${logoURL}" alt="">`;return}
+    const sub=l.dataset.sub;
+    l.innerHTML=`<div><span>${esc(name)}</span>${sub?`<small>${sub}</small>`:""}</div>`;
+    const sp=l.querySelector("span");
+    let f=1;while(sp.scrollWidth>l.clientWidth&&f>0.35){f-=0.06;sp.style.fontSize=f+"em"}
+  });
+}
+bname.addEventListener("input",renderLabels);
+$$("#styles .opt").forEach(b=>b.onclick=()=>{
+  $$("#styles .opt").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  mocks.className="mocks st-"+b.dataset.st;
+  if(b.dataset.st==="arabic"&&/^[A-Za-z\s]*$/.test(bname.value))bname.value="نيلا";
+  else if(b.dataset.st!=="arabic"&&!/[A-Za-z]/.test(bname.value))bname.value="NILA";
+  renderLabels();
+});
+$$("#inks .ink").forEach(b=>b.onclick=()=>{$$("#inks .ink").forEach(x=>x.setAttribute("aria-pressed",x===b));ink=b.dataset.c;renderLabels()});
+$("#logo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(logoURL)URL.revokeObjectURL(logoURL);logoURL=URL.createObjectURL(f);$("#logotxt").textContent=f.name;$("#logoclr").hidden=false;renderLabels()});
+$("#logoclr").addEventListener("click",e=>{e.preventDefault();if(logoURL)URL.revokeObjectURL(logoURL);logoURL=null;$("#logo").value="";$("#logotxt").textContent="Upload your logo (PNG or JPG)";$("#logoclr").hidden=true;renderLabels()});
+addEventListener("resize",renderLabels);
+if(document.fonts)document.fonts.ready.then(renderLabels);
+$$("#mocks img.base").forEach(i=>i.complete?0:i.addEventListener("load",renderLabels));
+renderLabels();
+
+/* ---- journey ---- */
+const FACT={"Textiles & Apparel":"img/threads.jpg"};
+const STATUS=["Idea received · spec in progress","Sample approved by you","In production at partner factory","Inspection passed · photos sent","On the way · customs files ready","Delivered to your warehouse"];
+const J=$("#journey"),scenes=$$(".js"),copies=$$(".jc"),tb=$$("#otrack button");let cur=-1;
+function applyPick(){
+  const p=pick.p;$("#opn").textContent=p.name;$("#jprod").textContent=(p.name||"product").toLowerCase();
+  const i1=$("#js1");if(i1.getAttribute("src")!==p.img){i1.src=p.img;i1.alt=p.name}
+  const f=FACT[p.ind]||"img/cncshop.jpg";const i2=$("#js2");if(i2.getAttribute("src")!==f)i2.src=f;
+}
+window.addEventListener("pv:pick",e=>{pick=e.detail;applyPick()});
+function onScroll(){
+  const r=J.getBoundingClientRect(),total=J.offsetHeight-innerHeight;
+  const pr=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+  const f=pr*6,i=Math.min(5,Math.floor(f)),local=Math.min(1,f-i);
+  if(i!==cur){cur=i;scenes.forEach((s,j)=>s.classList.toggle("on",j===i));copies.forEach((c,j)=>c.classList.toggle("on",j===i));$("#ost").textContent=STATUS[i]}
+  if(!reduce)scenes[i].querySelector("img").style.setProperty("--z",(1.1-0.1*local).toFixed(4));
+  tb.forEach((b,j)=>{b.querySelector("span").style.setProperty("--f",j<i?1:j===i?Math.max(.08,local):0);b.classList.toggle("done",j<i);b.classList.toggle("on",j===i)});
+  const d=$("#deals"),dr=d.getBoundingClientRect();const dp=(innerHeight*.85-dr.top)/(dr.height*.9);
+  $$("#deals .deal").forEach((el,k,arr)=>el.classList.toggle("lit",reduce||dp>=k/arr.length));
+  const nb=$("#nums");
+  if(!nb.dataset.done&&nb.getBoundingClientRect().top<innerHeight*.85){
+    nb.dataset.done=1;
+    $$("#nums b").forEach(b=>{const n=+b.dataset.n;if(reduce){b.textContent=n;return}
+      const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  }
+}
+tb.forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.go,total=J.offsetHeight-innerHeight;scrollTo({top:J.offsetTop+total*(i+0.5)/6-74,behavior:reduce?"auto":"smooth"})}));
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();applyPick();
+
+/* ---- quote prefill ---- */
+function setSvc(want){const s=$("#f-svc");[...s.options].forEach((o,k)=>{if(o.text===want)s.selectedIndex=k})}
+function prefill(){$("#f-prod").value=pick.query||pick.p.name||"";setSvc(pick.p.svc)}
+$$("[data-quote]").forEach(a=>a.addEventListener("click",prefill));
+$("#navquote").addEventListener("click",prefill);
+$$(".svcard").forEach(a=>a.addEventListener("click",()=>setSvc(a.dataset.svc)));
+$("#qform").addEventListener("submit",e=>{e.preventDefault();
+  const n=$("#f-name").value.trim(),c=$("#f-contact").value.trim(),m=$("#formmsg");
+  if(!n||!c){m.style.color="#B4372F";m.textContent="Add your name and an email or WhatsApp number so we can reply.";return}
+  m.style.color="#1F8A5B";m.textContent=`Thanks, ${n}. This preview isn't connected yet, so nothing was sent.`;
+});
+})();
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+const f2=n=>"$"+n.toFixed(2);
+
+/* tabs */
+const tabs=$$("#app .side button"),panes=$$("#app .pane");
+const NAMES={est:"Estimate",ord:"Orders",qc:"Quality",ship:"Shipments",ins:"Insights"};
+const seen={};
+function go(t){
+  tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  panes.forEach(p=>p.classList.toggle("on",p.dataset.pane===t));
+  $("#appcrumb").textContent=NAMES[t];
+  if(!seen[t]){seen[t]=1;(INIT[t]||(()=>{}))()}
+}
+tabs.forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+$("#app .side").addEventListener("keydown",e=>{
+  const i=tabs.indexOf(document.activeElement);if(i<0)return;
+  let j=null;if(e.key==="ArrowDown"||e.key==="ArrowRight")j=(i+1)%tabs.length;if(e.key==="ArrowUp"||e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;
+  if(j!==null){e.preventDefault();tabs[j].focus();go(tabs[j].dataset.tab)}
+});
+
+/* ---------- estimator (illustrative numbers) ---------- */
+// base: [low, high] price per piece at 100 pcs, sample days, production days for 1k, minimum qty
+const EP=[
+ {n:"Cotton T-shirts with your logo",b:[6.2,7.4],s:14,pr:18,min:300},
+ {n:"Designer wooden chairs",b:[62,78],s:24,pr:30,min:50},
+ {n:"Upholstered armchairs",b:[140,175],s:24,pr:35,min:20},
+ {n:"Face serums under your brand",b:[3.6,4.4],s:18,pr:21,min:500},
+ {n:"Printed boxes and packaging",b:[0.9,1.2],s:10,pr:12,min:1000},
+ {n:"Specialty coffee in your bag",b:[5.8,6.9],s:10,pr:14,min:500},
+ {n:"Olive oil in your bottles",b:[4.4,5.2],s:12,pr:16,min:2000},
+ {n:"LED bulbs and lighting",b:[1.6,2.0],s:24,pr:25,min:1000},
+ {n:"Machined metal parts",b:[8.5,11],s:20,pr:24,min:100},
+ {n:"Hotel towels and amenities",b:[3.1,3.7],s:14,pr:18,min:1000},
+ {n:"Ceramic tableware",b:[4.2,5.1],s:22,pr:24,min:500}
+];
+const sel=$("#e-prod");EP.forEach((p,i)=>sel.add(new Option(p.n,i)));
+const rng=$("#e-q");
+const qOf=v=>{const q=100*Math.pow(500,v/100);const r=q<1000?50:q<10000?500:1000;return Math.max(100,Math.round(q/r)*r)};
+const vOf=q=>Math.round(100*Math.log(q/100)/Math.log(500));
+const pv=b=>+$(b+" [aria-pressed=true]").dataset.v;
+function seg(id){$$(id+" button").forEach(b=>b.addEventListener("click",()=>{$$(id+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));calc()}))}
+seg("#e-brand");seg("#e-dest");
+function calc(){
+  const p=EP[sel.value];let q=qOf(+rng.value);
+  rng.style.setProperty("--fill",rng.value+"%");
+  const brand=pv("#e-brand"),dest=$("#e-dest [aria-pressed=true]");const ship=+dest.dataset.v,sd=+dest.dataset.d;
+  const disc=Math.pow(q/100,-0.12);
+  const lo=p.b[0]*disc*brand,hi=p.b[1]*disc*brand;
+  const shipU=(lo+hi)/2*ship;
+  const uLo=lo+shipU,uHi=hi+shipU,mid=(uLo+uHi)/2;
+  $("#e-qv").textContent=q.toLocaleString("en-US");
+  $("#o-unit").textContent=(mid<10?f2(uLo)+" – "+f2(uHi):fmt(uLo)+" – "+fmt(uHi));
+  const save=Math.round((1-disc)*100);
+  $("#o-save").textContent=q<p.min?`Minimum for this product is ${p.min.toLocaleString("en-US")} pcs`:save>0?`Volume saving: ${save}% vs. 100 pieces`:"Order more to unlock volume pricing";
+  $("#o-save").style.color=q<p.min?"#8A5A00":"";
+  $("#o-total").textContent=fmt(mid*q);
+  const prod=Math.round(p.pr*Math.pow(q/1000,.28)),days=p.s+prod+sd;
+  $("#o-days").textContent=days+" days";
+  // breakdown
+  const base=(lo+hi)/2/brand;const parts=[["Making the product",base*.78],["Branding & packaging",base*(brand-1)+base*.1],["Quality control",base*.05],["Productory service",base*.07],["Shipping & customs",shipU]];
+  const tot=parts.reduce((a,b)=>a+b[1],0);
+  $("#o-brk").innerHTML=parts.map(([n,v])=>`<div class="r"><span>${n}</span><div class="t"><i style="width:${Math.max(1,v/tot*100).toFixed(1)}%"></i></div><b>${Math.round(v/tot*100)}%</b></div>`).join("");
+  const tl=[["Sample",p.s],["Production",prod],["Shipping",sd]];
+  $("#o-tl").innerHTML=tl.map(([n,d])=>`<div style="flex-grow:${d}" title="${n}: ${d} days">${d>=6?d+"d":""}</div>`).join("");
+  $("#o-tll").innerHTML=tl.map(([n,d],k)=>`<span><i style="background:${["#B9A5FF","#7B4DFF","#4A1FCF"][k]}"></i>${n} · ${d} days</span>`).join("");
+  $("#e-go").dataset.prod=p.n;$("#e-go").dataset.qty=q;
+}
+sel.addEventListener("change",()=>{const p=EP[sel.value];if(qOf(+rng.value)<p.min)rng.value=vOf(p.min);calc()});
+rng.addEventListener("input",calc);
+$("#e-go").addEventListener("click",()=>{const a=$("#e-go");$("#f-prod").value=a.dataset.prod;const fq=$("#f-qty");if(fq)fq.value=(+a.dataset.qty).toLocaleString("en-US")+" pcs"});
+window.addEventListener("pv:pick",e=>{const n=(e.detail.p.name||"").toLowerCase();const i=EP.findIndex(x=>x.n.toLowerCase()===n);if(i>=0){sel.value=i;sel.dispatchEvent(new Event("change"))}});
+calc();
+
+/* ---------- orders ---------- */
+const OR=[
+ {id:"PR-2417",n:"Cotton T-shirts",q:"3,000 pcs",img:"img/tshirts.jpg",pct:82,s:"Inspection passed",m:[["12 Sep","Brief and quote approved","Fabric 180 gsm, 5 sizes, 2 colours"],["19 Sep","Sample shipped to you","Courier to Cairo, 2 days"],["26 Sep","Sample approved","You asked for a 2 cm higher print"],["8 Oct","Production finished","Mahalla partner factory, 3 lines"],["14 Oct","Inspection passed","98.6% pass rate, report and photos shared",1],["21 Oct","Shipping to Jeddah","Booked on the 21 Oct sailing",0]]},
+ {id:"PR-2421",n:"Designer wooden chairs",q:"240 pcs",img:"img/woodchair.jpg",pct:46,s:"In production",m:[["2 Oct","Brief and quote approved","Beech wood, natural oil finish"],["20 Oct","Sample approved","Seat height changed to 46 cm"],["28 Oct","In production","Damietta workshop, 60 pcs done",1],["18 Nov","Inspection","Load test and finish check",0],["25 Nov","Shipping to Genoa","Container booked",0]]},
+ {id:"PR-2430",n:"Printed boxes",q:"10,000 pcs",img:"img/p-pinkbox.jpg",pct:18,s:"Sample on the way",m:[["30 Oct","Brief and quote approved","Rigid box, pink matte, gold foil"],["6 Nov","Sample on the way","Arrives in 2 days",1],["Nov","Your approval",""],["Dec","Production","10 working days",0],["Dec","Delivered to your warehouse","",0]]}
+];
+let oSel=0;
+function renderMiles(){
+  const o=OR[oSel];let reached=true;
+  $("#miles").innerHTML=`<h4>${o.id} · ${o.n} · ${o.q}</h4>`+o.m.map(([d,t,s,now])=>{const cls=now===1?"now":now===0?"":"done";return `<div class="mile ${cls}"><i></i><time>${d}</time><div><b>${t}</b>${s?`<span>${s}</span>`:""}</div></div>`}).join("");
+}
+function initOrders(){
+  $("#orders").innerHTML=OR.map((o,k)=>`<button type="button" class="ocard" aria-pressed="${k===oSel}" data-k="${k}"><img src="${o.img}" alt=""><span class="m"><small>${o.id} · ${o.q}</small><b>${o.n}</b><span class="bar"><i style="width:0"></i></span><span class="s">${o.s} · ${o.pct}%</span></span></button>`).join("");
+  $$("#orders .ocard").forEach(b=>b.addEventListener("click",()=>{oSel=+b.dataset.k;$$("#orders .ocard").forEach(x=>x.setAttribute("aria-pressed",x===b));renderMiles()}));
+  requestAnimationFrame(()=>setTimeout(()=>$$("#orders .bar i").forEach((i,k)=>{i.style.transition="width 1s cubic-bezier(.2,.8,.2,1)";i.style.width=OR[k].pct+"%"}),60));
+  renderMiles();
+}
+
+/* ---------- quality ---------- */
+function initQc(){const g=$("#g1");setTimeout(()=>g.style.strokeDashoffset=(314*(1-.986)).toFixed(1),80)}
+
+/* ---------- shipments ---------- */
+const SH=[
+ {n:"PR-2417 · Cotton T-shirts",c:"1 × 20ft container",a:"Sokhna",b:"Jeddah",pct:64,eta:"Arrives 29 Oct",docs:[["Commercial invoice",1],["Certificate of origin",1],["Bill of lading",1],["Saudi SABER",0]]},
+ {n:"PR-2399 · Olive oil",c:"2 × 40ft containers",a:"Alexandria",b:"Genoa",pct:88,eta:"Arrives tomorrow",docs:[["EUR.1 (EU deal, 0% duty)",1],["Bill of lading",1],["Food safety cert.",1]]},
+ {n:"PR-2402 · LED bulbs",c:"1 × 40ft container",a:"Port Said",b:"Mombasa",pct:30,eta:"Arrives 12 Nov",docs:[["COMESA certificate",1],["Bill of lading",1],["KEBS approval",0]]}
+];
+function initShip(){
+  $("#ships").innerHTML=SH.map(s=>`<div class="shp"><div class="top"><div><b>${s.n}</b> <small>${s.c}</small></div><span class="eta">${s.eta}</span></div><div class="route"><span>${s.a}</span><div class="line"><i></i><em aria-hidden="true">🚢</em></div><span>${s.b}</span></div><div class="docs">${s.docs.map(([d,ok])=>`<span class="${ok?"ok":""}">${ok?"":"◷ "}${d}</span>`).join("")}</div></div>`).join("");
+  setTimeout(()=>$$("#ships .shp").forEach((el,k)=>{el.querySelector(".line i").style.width=SH[k].pct+"%";el.querySelector(".line em").style.left=SH[k].pct+"%"}),80);
+}
+
+/* ---------- insights ---------- */
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],V=[9.8,11.2,12.6,14.1,13.4,16.8,17.5,18.9,19.7,23.4,26.9];
+function initIns(){
+  const bars=$("#bars"),tip=$("#ctip"),max=30;
+  bars.innerHTML=M.map((m,k)=>`<div class="bc${k===M.length-1?" last":""}" tabindex="0" data-k="${k}" aria-label="${m}: $${V[k]}k"><i></i><span>${m}</span></div>`).join("");
+  setTimeout(()=>$$("#bars .bc i").forEach((i,k)=>i.style.height=(V[k]/max*100)+"%"),60);
+  const show=el=>{const k=+el.dataset.k,cr=$(".chartcard").getBoundingClientRect(),r=el.querySelector("i").getBoundingClientRect();tip.hidden=false;tip.textContent=`${M[k]} · $${V[k].toFixed(1)}k`+(k?` · ${V[k]>=V[k-1]?"+":""}${Math.round((V[k]/V[k-1]-1)*100)}%`:"");tip.style.left=(r.left+r.width/2-cr.left)+"px";tip.style.top=(r.top-cr.top-4)+"px"};
+  $$("#bars .bc").forEach(el=>{el.addEventListener("mouseenter",()=>show(el));el.addEventListener("focus",()=>show(el));el.addEventListener("mouseleave",()=>tip.hidden=true);el.addEventListener("blur",()=>tip.hidden=true)});
+}
+$("#reorder").addEventListener("click",()=>{$("#reorder").hidden=true;$("#redone").hidden=false});
+
+const INIT={ord:initOrders,qc:initQc,ship:initShip,ins:initIns};
+// Auto-demo: walk through tabs once when the dashboard first comes into view
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();seen.est=1}},{threshold:.3});io.observe($("#app"));
+})();
+</script>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+
+/* hub teaser score */
+const hc=$("#hcg");
+if(hc){hc.style.strokeDasharray=314;hc.style.strokeDashoffset=314;hc.style.transition="stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)";
+ const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();hc.style.strokeDashoffset=(314*(1-.86)).toFixed(1);
+  const b=$("#hcs"),t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1300);b.textContent=Math.round(86*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)},{threshold:.4});
+ io.observe(hc)}
+
+/* feature tabs */
+const tabs=$$("#sigtabs button"),panes=$$(".fp");const INIT={};const seen={};
+function go(i){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.f==i));panes.forEach(p=>p.classList.toggle("on",p.dataset.f==i));if(!seen[i]){seen[i]=1;INIT[i]&&INIT[i]()}}
+tabs.forEach(b=>b.addEventListener("click",()=>go(+b.dataset.f)));
+
+/* 0 idea to shelf */
+let run=null;
+function i2s(){clearInterval(run);const li=$$("#i2s li"),clk=$("#i2s-clock"),br=$("#i2s-brand");li.forEach(l=>l.classList.remove("on"));br.classList.remove("on");
+ br.textContent=($("#bname")&&$("#bname").value.trim())||"NILA";
+ let s=60;clk.textContent="0:60";
+ run=setInterval(()=>{s-=1;clk.textContent="0:"+String(s).padStart(2,"0");const k=Math.floor((60-s)/14);li.forEach((l,j)=>l.classList.toggle("on",j<=k));if(k>=3)br.classList.add("on");if(s<=4){clearInterval(run);clk.textContent="Done ✓";li.forEach(l=>l.classList.add("on"));br.classList.add("on")}},reduce?10:70)}
+$("#i2s-run").addEventListener("click",i2s);
+INIT[0]=i2s;
+const sio=new IntersectionObserver(es=>{if(es[0].isIntersecting){sio.disconnect();seen[0]=1;i2s()}},{threshold:.35});sio.observe($(".sig-stage"));
+
+/* 1 passport */
+INIT[1]=()=>{
+ const q=$("#qr");let h="";let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let y=0;y<11;y++)for(let x=0;x<11;x++){const corner=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);const on=corner?!(x%10==1&&y%10==1)&&!((x==1||x==9)&&(y==1||y==9)):r()>.5;h+=`<i class="${on?"":"o"}"></i>`}
+ q.innerHTML=h;const st=$$("#pass-steps span");st.forEach((s,k)=>setTimeout(()=>s.classList.add("on"),reduce?0:250*k+200));
+};
+
+/* 2 landed cost */
+const LC=[["Egypt",48.6,"#5A2BE8","0% duty · 6 days"],["China",52.3,"#9C98B8","5% duty · 34 days"],["Turkey",54.1,"#B9B5D0","5% duty · 9 days"]];
+function lc(){const q=+$("#lc-q").value;$("#lc-qv").textContent=q.toLocaleString("en-US");
+ const adj=v=>v*Math.pow(q/2000,-0.05);const max=adj(LC[2][1])*1.08;
+ $("#lc-bars").innerHTML=LC.map(([n,v,c,d])=>`<div class="lcb"><span>${n}</span><div class="t"><i style="width:${(adj(v)/max*100).toFixed(1)}%;background:${c}">$${adj(v).toFixed(2)} · ${d}</i></div><small>per chair</small></div>`).join("");
+ $("#lc-save").textContent=fmt((adj(LC[1][1])-adj(LC[0][1]))*q)}
+$("#lc-q").addEventListener("input",lc);INIT[2]=lc;
+
+/* 3 price lock */
+let plM=12;
+function pl(){const svg=$("#pl-chart"),W=600,H=220,P=30;const n=plM;const lock=4.2;
+ let seed=3;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ const mk=[];let v=lock;for(let i=0;i<=n;i++){v+= (0.045+ (r()-.4)*.09);mk.push(Math.max(lock-.1,v))}
+ const mx=Math.max(...mk)+.2,mn=lock-.4;const X=i=>P+(W-2*P)*i/n,Y=v=>H-P-(H-2*P)*(v-mn)/(mx-mn);
+ const mp=mk.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+ const area=mp+`L${X(n)},${Y(lock)}L${X(0)},${Y(lock)}Z`;
+ svg.innerHTML=`<path d="${area}" fill="#EDE7FF"/><path d="${mp}" fill="none" stroke="#C9BBFF" stroke-width="3"/><path d="M${X(0)},${Y(lock)}H${X(n)}" stroke="#5A2BE8" stroke-width="4" stroke-linecap="round"/><text x="${X(0)}" y="${Y(lock)+20}" font-size="12" font-weight="700" fill="#5A2BE8">$${lock.toFixed(2)} locked</text><text x="${X(n)-4}" y="${Y(mk[n])-10}" text-anchor="end" font-size="12" font-weight="700" fill="#5D5B7A">Market $${mk[n].toFixed(2)}</text><text x="${X(0)}" y="${H-8}" font-size="11" fill="#5D5B7A">Month 1</text><text x="${X(n)}" y="${H-8}" text-anchor="end" font-size="11" fill="#5D5B7A">Month ${n}</text>`;
+ const save=mk.reduce((a,v)=>a+(v-lock)*3000,0);$("#pl-save").textContent=fmt(save);$("#pl-mv").textContent=n}
+$$("#pl-m button").forEach(b=>b.addEventListener("click",()=>{$$("#pl-m button").forEach(x=>x.setAttribute("aria-pressed",x===b));plM=+b.dataset.v;pl()}));INIT[3]=pl;
+
+/* 4 map (aggregate counts only) */
+const MP={all:[["Greater Cairo",6200],["10th of Ramadan",2900],["Alexandria",2700],["6th of October",2400],["Damietta",1900],["Gharbia (Mahalla)",1500],["SCZone · Sokhna",640]],
+ fur:[["Damietta",1650],["Greater Cairo",520],["6th of October",210],["Alexandria",140]],
+ tex:[["Gharbia (Mahalla)",1250],["10th of Ramadan",610],["Greater Cairo",540],["Alexandria",380]],
+ food:[["Alexandria",720],["6th of October",690],["Greater Cairo",610],["10th of Ramadan",420]],
+ chem:[["10th of Ramadan",530],["6th of October",410],["Greater Cairo",380],["SCZone · Sokhna",120]]};
+function mp(k){const rows=MP[k],max=Math.max(...rows.map(r=>r[1]));
+ $("#mp-rows").innerHTML=rows.map(([n,v])=>`<div class="mpr"><span>${n}</span><div class="t"><i style="width:0" data-w="${(v/max*100).toFixed(1)}"></i></div><b>${v.toLocaleString("en-US")}</b></div>`).join("")+`<div class="mpr" style="border-top:1px solid var(--line);padding-top:8px"><span>Total partners</span><span></span><b>${rows.reduce((a,r)=>a+r[1],0).toLocaleString("en-US")}</b></div>`;
+ requestAnimationFrame(()=>setTimeout(()=>$$("#mp-rows i").forEach(i=>i.style.width=i.dataset.w+"%"),30))}
+$$("#mp-ind button").forEach(b=>b.addEventListener("click",()=>{$$("#mp-ind button").forEach(x=>x.setAttribute("aria-pressed",x===b));mp(b.dataset.k)}));INIT[4]=()=>mp("all");
+
+/* 5 milestones */
+let msI=1;const MSS=["Funds held safely","Released for production","Released after inspection","Order complete"];
+function ms(){$$("#ms .msi").forEach((m,k)=>{m.classList.toggle("done",k<msI);m.classList.toggle("next",k===msI);m.querySelector("i").textContent=k<msI?"✓":k+1});$("#ms-state").textContent=MSS[msI-1];const b=$("#ms-next");b.textContent=msI>=4?"Start again":"Approve next milestone"}
+$("#ms-next").addEventListener("click",()=>{msI=msI>=4?1:msI+1;ms()});INIT[5]=ms;
+
+/* 6 brand in a box */
+INIT[6]=()=>{const c=$("#cal");c.innerHTML=Array.from({length:30},(_,i)=>`<span>${i+1}</span>`).join("");
+ const cls=i=>i<5?"a":i<14?"b":i<26?"c":"d";$$("#cal span").forEach((s,i)=>setTimeout(()=>s.classList.add(cls(i)),reduce?0:i*45));
+ c.insertAdjacentHTML("afterend","")};
+})();
+</script>
+<script src="i18n.js"></script>
+</body></html>

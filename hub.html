@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Productory Hub</title>
+<meta name="description" content="Productory Hub: see where your product sells, then make it in Egypt. Import demand, duties, tenders and landed cost in one view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@600;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --white:#FFFFFF;--mist:#F5F6FB;--sky:#D9EBFF;--lilac:#E9E2FF;
+  --ink:#141238;--muted:#5D5B7A;--line:#E6E6F0;
+  --purple:#5A2BE8;--purple-2:#7B4DFF;--blue:#2F7BFF;--green:#16784A;--amber:#B26A00;
+  --f:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{background:var(--white)}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ar] body{font-family:"Cairo",var(--f)}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2{letter-spacing:0;line-height:1.3}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--purple-2);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1280px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.grad{background:linear-gradient(100deg,var(--purple) 10%,var(--blue) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:14px;padding:.8em 1.2em;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 10px 24px -10px rgba(90,43,232,.6)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--white);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--purple-2);color:var(--purple)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,230,240,.6)}
+.nav{display:flex;align-items:center;gap:22px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.logo b{display:block;font-weight:800;font-size:21px;letter-spacing:-.04em;line-height:1}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.links{display:flex;gap:22px;margin-inline-start:auto;font-size:14px;font-weight:600}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.links a.hubl{color:var(--purple);box-shadow:inset 0 -2px 0 var(--purple);padding-bottom:4px}
+.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.5em .9em;font-weight:800;font-size:13px;cursor:pointer}
+@media (max-width:1100px){.links{display:none}.lang{margin-inline-start:auto}}
+@media (max-width:480px){.nav .btn{padding:.7em .9em;font-size:13px}.logo small{display:none}}
+
+/* hero */
+.mi-hero{position:relative;padding-block:40px 22px;isolation:isolate}
+.mi-hero::before{content:"";position:absolute;inset:-40px 0 0;z-index:-1;background:radial-gradient(40% 60% at 85% 10%,var(--sky),transparent 70%),radial-gradient(35% 50% at 60% 0%,var(--lilac),transparent 70%)}
+.kick{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+.kick span:last-child{color:var(--purple-2)}
+.mi-hero h1{font-size:clamp(36px,4.6vw,62px);font-weight:800;margin-top:14px}
+.mi-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.lead{color:var(--muted);font-size:clamp(15px,1.2vw,17px);max-width:38em;margin-top:14px}
+.srcs{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:var(--muted)}
+.srcs .live{display:flex;align-items:center;gap:6px}
+.srcs .live i{width:8px;height:8px;border-radius:50%;background:#1FB673;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+/* search bar */
+.bar{display:grid;grid-template-columns:minmax(0,2.2fr) auto auto auto auto auto;gap:0;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 24px 60px -30px rgba(20,18,56,.3);margin-top:26px}
+.bar>*{padding:0 14px}
+.bar>*+*{border-inline-start:1px solid var(--line)}
+.sbox{display:flex;align-items:center;gap:10px}
+.sbox svg{flex:none;color:var(--purple)}
+.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:17px;font-weight:700;padding:.5em 0}
+.hs{font-size:12px;font-weight:800;color:var(--muted);background:var(--mist);border-radius:8px;padding:.25em .6em;white-space:nowrap}
+.fld small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.fld select{border:0;background:transparent;font-weight:800;font-size:14px;padding:2px 0;cursor:pointer;outline-offset:2px}
+.per{display:flex;gap:4px;margin-top:2px}
+.per button{border:0;background:var(--mist);border-radius:8px;padding:.25em .6em;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--muted)}
+.per button[aria-pressed=true]{background:var(--lilac);color:var(--purple)}
+.bar .mf{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:.6em .9em;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.bar .mf em{font-style:normal;background:var(--lilac);color:var(--purple);border-radius:999px;padding:0 .5em;margin-inline-start:4px;font-size:12px}
+.bar .btn{margin-inline-start:4px}
+.bar>.bend{border:0;padding:0 4px;display:flex;gap:8px;align-items:center}
+@media (max-width:1100px){
+  .bar{grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+  .bar>*{padding:0}.bar>*+*{border:0}
+  .sbox{grid-column:1/-1;border-bottom:1px solid var(--line)!important;padding-bottom:8px!important}
+  .bar>.bend{grid-column:1/-1}
+  .bar>.bend .btn{flex:1}
+}
+
+/* presets */
+.rowx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.rowx>.lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-inline-end:6px;min-width:96px}
+.pre{border:1px solid #DDD5FF;background:#F6F3FF;color:var(--purple);border-radius:10px;padding:.45em .8em;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pre[aria-pressed=true]{background:var(--purple);color:#fff;border-color:var(--purple)}
+.tools{margin-inline-start:auto;display:flex;gap:8px}
+.tool{border:1px solid var(--line);background:var(--white);border-radius:10px;padding:.45em .8em;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tool:hover,.tool[aria-pressed=true]{border-color:var(--purple-2);color:var(--purple)}
+.chip{border:1px solid var(--line);background:var(--white);border-radius:12px;padding:.5em .9em;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s}
+.chip:hover{border-color:var(--purple-2)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:760px){.rowx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.rowx::-webkit-scrollbar{display:none}.tools{margin-inline-start:0}.rowx>.lab{min-width:auto}}
+
+/* cards */
+.grid1{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;margin-top:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,6.5fr) minmax(0,5.5fr);gap:18px;margin-top:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{position:relative;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 30px 60px -50px rgba(20,18,56,.4);min-width:0}
+.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ch h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.ch .ic{width:26px;height:26px;border-radius:8px;background:var(--lilac);color:var(--purple);display:grid;place-items:center;font-size:13px;font-weight:800}
+.ch .sub{margin-inline-start:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.tagp{font-size:11.5px;font-weight:800;border-radius:999px;padding:.2em .7em;background:var(--lilac);color:var(--purple)}
+.tagg{background:#E4F6EC;color:var(--green)}
+@media (max-width:1000px){.grid1,.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+
+/* globe */
+.globe-card{background:linear-gradient(160deg,#FBFAFF,#F1EEFF);min-height:520px;overflow:hidden}
+.gwrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;align-items:center}
+#globe{width:100%;height:auto;display:block;cursor:grab;touch-action:none}
+#globe:active{cursor:grabbing}
+.gstats{display:flex;flex-direction:column;gap:10px}
+.gs{background:var(--white);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px -22px rgba(20,18,56,.5)}
+.gs small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.gs b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gs span{display:block;font-size:12px;font-weight:700;color:var(--green)}
+.gs span.m{color:var(--muted)}
+.flows{background:var(--white);border-radius:16px;padding:12px 14px;min-width:190px;box-shadow:0 14px 34px -22px rgba(20,18,56,.5)}
+.flows b{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
+.flows div{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:2px 0}
+.flows em{font-style:normal;font-weight:800;color:var(--green)}
+.ghint{position:absolute;right:184px;top:0;font-size:11.5px;color:var(--muted);font-weight:600}
+.city{font-size:11px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.city tspan{fill:var(--green)}
+@media (max-width:700px){.gwrap{grid-template-columns:1fr}.gstats{flex-direction:row;overflow-x:auto}.gs{flex:1;min-width:140px}.flows{min-width:200px}.ghint{display:none}.globe-card{min-height:0}}
+
+/* opportunity */
+.opp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .r0{stroke:var(--mist)}
+.ring .r1{stroke:url(#rg);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.2s var(--ease)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ring small{font-size:11.5px;color:var(--muted);font-weight:600}
+.om small{font-size:12px;color:var(--muted);font-weight:700}
+.om .mk{font-size:20px;font-weight:800;margin:2px 0 8px}
+.om dl{margin:0;display:flex;flex-direction:column;gap:6px}
+.om dl div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.om dt{color:var(--muted)}
+.om dd{margin:0;font-weight:800}
+.hi{color:var(--green)}.md{color:var(--amber)}
+@media (max-width:420px){.opp{grid-template-columns:1fr}.ring{margin-inline:auto}}
+
+/* AI summary */
+.ai p{font-size:15px;line-height:1.65}
+.ai p b{color:var(--purple)}
+.ask{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px;margin-top:14px;transition:border-color .2s}
+.ask:focus-within{border-color:var(--purple-2)}
+.ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;padding:.5em 0}
+.ask button{width:36px;height:36px;border:0;border-radius:10px;background:var(--purple);color:#fff;font-weight:800;cursor:pointer;flex:none}
+.answer{margin-top:12px;background:linear-gradient(135deg,#F4F0FF,#EBF3FF);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6}
+.answer small{display:block;font-size:11.5px;font-weight:800;color:var(--purple);margin-bottom:2px}
+.qs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.qs button{border:0;background:var(--mist);border-radius:999px;padding:.35em .8em;font-size:12.5px;font-weight:700;cursor:pointer}
+.qs button:hover{background:var(--lilac);color:var(--purple)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:start;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th button{all:unset;cursor:pointer}
+.tbl th button:hover{color:var(--purple)}
+.tbl td{padding:11px 6px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.tbl tr.r{cursor:pointer;transition:background .2s}
+.tbl tr.r:hover{background:#FAF8FF}
+.tbl tr.sel{background:#F3EFFF}
+.tbl tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--purple)}
+.tbl .sz{width:56px;height:6px;border-radius:6px;background:var(--mist);overflow:hidden}
+.tbl .sz i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--purple-2),var(--blue))}
+.ag{font-size:11.5px;font-weight:800;border-radius:999px;padding:.2em .65em;background:#E4F6EC;color:var(--green)}
+.ag.eu{background:#E6EEFF;color:#2456C9}.ag.af{background:#FFF1DB;color:var(--amber)}
+.tscroll{overflow-x:auto;margin-inline:-6px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-weight:600}
+
+/* trend */
+#trend{width:100%;height:auto;display:block}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:6px}
+.leg span{display:flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:50%}
+.leg .r{margin-inline-start:auto}
+
+/* radar */
+.radar{position:relative;aspect-ratio:1;max-width:300px;margin:0 auto}
+.radar svg{width:100%;height:100%}
+.sweep{transform-origin:150px 150px;animation:sw 6s linear infinite}
+@keyframes sw{to{transform:rotate(360deg)}}
+.blip{cursor:pointer}
+.blip circle.p{animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+.blip text{font-size:10.5px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.sig{background:var(--mist);border-radius:14px;padding:12px 14px;font-size:13.5px;margin-top:12px;min-height:62px}
+.sig b{color:var(--purple)}
+
+/* tenders */
+.tn{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tn:last-of-type{border-bottom:0}
+.tn .d{background:var(--mist);border-radius:10px;text-align:center;padding:6px 0;line-height:1.1}
+.tn .d b{display:block;font-size:18px;font-weight:800}
+.tn .d small{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.tn .t b{display:block;font-size:14px;font-weight:800;line-height:1.3}
+.tn .t small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.tn .v{text-align:end}
+.tn .v b{display:block;font-size:15px;font-weight:800}
+.tn .v small{font-size:11px;color:var(--muted)}
+.link{display:inline-block;margin-top:10px;font-weight:800;color:var(--purple);font-size:13.5px;text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
+
+/* simulator */
+.sim label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);margin-top:10px}
+.sim label b{color:var(--ink)}
+.sim select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:.5em .7em;font-weight:700;background:var(--white);margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--purple) var(--fill,30%),#DDDAEA var(--fill,30%));margin:10px 0 4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--purple);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:5px solid var(--purple)}
+.lcr{display:grid;grid-template-columns:72px minmax(0,1fr) 54px;gap:10px;align-items:center;margin-top:10px;font-size:13px;font-weight:700}
+.lcr .t{height:30px;background:var(--mist);border-radius:8px;overflow:hidden}
+.lcr .t i{display:flex;align-items:center;height:100%;padding:0 10px;font-style:normal;font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;border-radius:8px;transition:width .5s var(--ease)}
+.lcr small{text-align:end;color:var(--muted)}
+.k{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:16px;display:block}
+.fine{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* CTA band */
+.cta-band{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px;border-radius:26px;padding:26px 30px;background:linear-gradient(110deg,var(--purple),var(--blue));color:#fff}
+.cta-band h2{font-size:clamp(22px,2.4vw,30px);font-weight:800}
+.cta-band p{opacity:.9;margin-top:4px}
+.cta-band .b{display:flex;gap:10px;flex-wrap:wrap}
+.cta-band .btn-w{background:#fff;color:var(--purple)}
+.cta-band .btn-o{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.note{text-align:center;font-size:12.5px;color:var(--muted);padding:22px 0 40px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:14px;padding:.8em 1.2em;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:all .35s var(--ease);z-index:50;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fade{animation:fd .5s var(--ease)}
+@keyframes fd{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media print{header,.bar,.rowx,.cta-band,.ask,.qs{display:none!important}.card{break-inside:avoid;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#industries">Industries</a>
+      <a class="hubl" href="hub.html" aria-current="page">Productory Hub</a>
+      <a href="index.html#dashboard">Client dashboard</a>
+      <a href="index.html#egypt">Why Egypt</a>
+    </nav>
+    <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
+    <a class="btn btn-primary" href="index.html#quote" id="navquote">Start a project</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="mi-hero">
+    <div class="kick"><span>Productory Hub · Market intelligence</span><span>AI · updated monthly</span></div>
+    <div class="mi-top">
+      <div>
+        <h1>See where your product sells.<br><span class="grad">Then make it in Egypt.</span></h1>
+        <p class="lead">Import demand, growth, duties and open tenders for any product, in one view, with an AI summary and a landed-cost comparison from Egypt.</p>
+      </div>
+      <div class="srcs"><span class="live"><i></i>Live data</span><span>UN Comtrade</span><span>WITS</span><span>TED Tenders</span><span>AfCFTA</span></div>
+    </div>
+
+    <form class="bar" id="bar" autocomplete="off">
+      <div class="sbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <label for="pq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Product</label>
+        <input id="pq" value="Upholstered chairs &amp; hotel seating" maxlength="60">
+        <span class="hs" id="hs">HS 9401</span>
+      </div>
+      <div class="fld"><small>Industry</small><select id="ind" aria-label="Industry"></select></div>
+      <div class="fld"><small>Target region</small><select id="reg" aria-label="Target region"><option value="all">Gulf + Europe + Africa</option><option value="gulf">Gulf</option><option value="eu">Europe</option><option value="af">Africa</option></select></div>
+      <div class="fld"><small>Period</small><div class="per" id="per"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="false">3Y</button><button type="button" data-y="5" aria-pressed="true">5Y</button></div></div>
+      <div class="bend"><button type="button" class="mf" id="mf">⚙ More filters <em>3</em></button><button type="submit" class="btn btn-primary" id="analyse">✦ Analyse with AI</button></div>
+    </form>
+
+    <div class="rowx" id="presets">
+      <span class="lab">Smart presets</span>
+      <button type="button" class="pre" data-p="growth" aria-pressed="false">↗ Fastest growing markets</button>
+      <button type="button" class="pre" data-p="zero" aria-pressed="false">0% Zero-duty markets for Egypt</button>
+      <button type="button" class="pre" data-p="tenders" aria-pressed="false">◎ Open tenders this week</button>
+      <button type="button" class="pre" data-p="fast" aria-pressed="false">⚓ Under 7 days</button>
+      <span class="tools"><button type="button" class="tool" id="cmp" aria-pressed="false">⇄ Compare</button><button type="button" class="tool" id="alert">🔔 Save &amp; alert</button><button type="button" class="tool" id="pdf">⤓ Export PDF report</button></span>
+    </div>
+    <div class="rowx" id="chips"><span class="lab">Try</span></div>
+  </section>
+
+  <div class="grid1">
+    <section class="card globe-card" aria-labelledby="g-h">
+      <div class="ch"><span class="ic">◎</span><h3 id="g-h">Live Trade Globe</h3><span class="tagp" id="g-tag">Exports from Egypt · HS 9401</span><span class="sub">Line width = import value · glow = growth</span></div>
+      <div class="gwrap">
+        <div style="position:relative">
+          <svg id="globe" viewBox="0 0 520 520" role="img" aria-label="Globe with trade routes from Egypt to target markets"></svg>
+        </div>
+        <div class="gstats">
+          <div class="gs"><small>Target-market imports</small><b id="s-imp">$0</b><span id="s-cagr">▲ 0% CAGR</span></div>
+          <div class="gs"><small>Egypt's current share</small><b id="s-share">0%</b><span>▲ room to grow</span></div>
+          <div class="gs"><small>Zero-duty markets</small><b id="s-zero">0</b><span class="m">via GAFTA · EU · AfCFTA</span></div>
+          <div class="flows" id="flows"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="col">
+      <section class="card" aria-labelledby="o-h">
+        <div class="ch"><span class="ic">◉</span><h3 id="o-h">Opportunity Score</h3><span class="sub"><span class="tagp tagg" id="o-tag">Strong market</span></span></div>
+        <div class="opp">
+          <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A2BE8"/><stop offset="1" stop-color="#2F7BFF"/></linearGradient></defs><circle cx="60" cy="60" r="50" class="r0"/><circle cx="60" cy="60" r="50" class="r1" id="ring"/></svg><div><b id="o-score">0</b><small>out of 100</small></div></div>
+          <div class="om">
+            <small id="o-lab">Best entry market for this product</small>
+            <div class="mk" id="o-mk">—</div>
+            <dl>
+              <div><dt>Demand growth</dt><dd id="o-gr">—</dd></div>
+              <div><dt>Duty from Egypt</dt><dd id="o-du">—</dd></div>
+              <div><dt>Shipping time</dt><dd id="o-sh">—</dd></div>
+              <div><dt>Competition</dt><dd id="o-co">—</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section class="card ai" aria-labelledby="a-h">
+        <div class="ch"><span class="ic">✦</span><h3 id="a-h">AI Summary</h3><span class="sub" id="a-gen">Generated just now</span></div>
+        <p id="a-text" aria-live="polite"></p>
+        <form class="ask" id="askf"><label for="askq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask Productory AI</label><input id="askq" placeholder="Ask Productory AI… “ما هو أفضل سوق لكراسي الفنادق؟”"><button type="submit" aria-label="Ask">→</button></form>
+        <div class="qs" id="qs"><button type="button">Best market?</button><button type="button">What duty do I pay?</button><button type="button">Any tenders?</button><button type="button">Price per piece?</button></div>
+        <div class="answer" id="answer" hidden><small>Productory AI · demo answer</small><span id="ans"></span></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="t-h">
+      <div class="ch"><span class="ic">▤</span><h3 id="t-h">Top importing markets</h3><span class="sub" id="t-sub">5-year view · USD · sorted by opportunity</span></div>
+      <div class="tscroll">
+        <table class="tbl">
+          <thead><tr><th>Market</th><th><button type="button" data-s="imp">Imports</button></th><th><button type="button" data-s="gr">Growth</button></th><th>Size</th><th><button type="button" data-s="du">Duty</button></th><th>Agreement</th><th><button type="button" data-s="sh">Shipping</button></th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="c-h">
+      <div class="ch"><span class="ic">∿</span><h3 id="c-h">Import trend &amp; competitors</h3><span class="sub" id="c-sub">Saudi Arabia · share of imports</span></div>
+      <svg id="trend" viewBox="0 0 520 300" role="img" aria-label="Share of imports by supplier country over time"></svg>
+      <div class="leg"><span><i style="background:#5A2BE8"></i>Egypt</span><span><i style="background:#B8B5CC"></i>China</span><span><i style="background:#8FB4FF"></i>Turkey</span><span><i style="background:#E8C27A"></i>India</span><span class="r" id="c-eg">Egypt share ▲</span></div>
+    </section>
+  </div>
+
+  <div class="grid3">
+    <section class="card" aria-labelledby="r-h">
+      <div class="ch"><span class="ic">◉</span><h3 id="r-h">AI Market Radar</h3><span class="sub"><span class="tagp">This week</span></span></div>
+      <div class="radar"><svg viewBox="0 0 300 300" id="radar" aria-label="Market signals radar"></svg></div>
+      <div class="sig" id="sig" aria-live="polite"></div>
+    </section>
+    <section class="card" id="tenders" aria-labelledby="n-h">
+      <div class="ch"><span class="ic">#</span><h3 id="n-h">Matching tenders</h3><span class="sub" id="n-sub">12 open</span></div>
+      <div id="tl"></div>
+      <button type="button" class="link" id="bid">Productory can bid on your behalf →</button>
+    </section>
+    <section class="card sim" id="sim" aria-labelledby="s-h">
+      <div class="ch"><span class="ic">⇆</span><h3 id="s-h">Egypt Advantage Simulator</h3><span class="sub"><span class="tagp tagg" id="sv">Saves $0</span></span></div>
+      <label>Product <b id="sp">Upholstered hotel chair</b></label>
+      <label for="sq">Quantity <b id="sqv">2,000 units</b></label>
+      <input type="range" id="sq" min="100" max="20000" step="100" value="2000">
+      <label for="sd">Destination</label>
+      <select id="sd"></select>
+      <span class="k">Landed cost per unit</span>
+      <div id="lc"></div>
+      <p class="fine">Includes production estimate, freight, insurance and duty. Final quote by your account manager.</p>
+    </section>
+  </div>
+
+  <div class="cta-band">
+    <div><h2 id="cta-h">Ready to sell in Saudi Arabia?</h2><p>Productory manufactures it in Egypt under your brand, with one fixed quote and one point of contact.</p></div>
+    <div class="b"><button type="button" class="btn btn-o" id="alert2">🔔 Save &amp; alert me</button><a class="btn btn-w" href="index.html#quote" id="mk">Manufacture this with Productory →</a></div>
+  </div>
+  <p class="note">Sample data for illustration only. Sources at launch: UN Comtrade, World Bank WITS, EU TED. Supplier and factory identities are never shown; capacity appears as totals only.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const money=v=>v>=1?`$${v.toFixed(1)}B`:`$${v.toFixed(2)}B`;
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+
+/* ---------- data (illustrative) ---------- */
+const PRODUCTS=[
+ {id:"fur",chip:"🪑 Furniture",name:"Upholstered chairs & hotel seating",short:"seating",unit:"chair",hs:"9401",ind:"Furniture",scale:1,eg:46.5,kw:["chair","sofa","seat","furniture","armchair","كرسي","أثاث"]},
+ {id:"tex",chip:"🛏 Home textiles",name:"Bed linen & towels",short:"bed linen and towels",unit:"set",hs:"6302",ind:"Home textiles",scale:.8,eg:11.2,kw:["towel","linen","sheet","textile","bed","مناشف"]},
+ {id:"til",chip:"🧱 Ceramic tiles",name:"Ceramic & porcelain tiles",short:"ceramic tiles",unit:"m²",hs:"6907",ind:"Building materials",scale:.9,eg:6.4,kw:["tile","ceramic","porcelain","floor","سيراميك"]},
+ {id:"cos",chip:"💄 Cosmetics",name:"Skincare & cosmetics",short:"skincare",unit:"unit",hs:"3304",ind:"Beauty",scale:1.3,eg:3.1,kw:["cosmetic","skin","cream","serum","beauty","تجميل"]},
+ {id:"pkg",chip:"📦 Packaging",name:"Printed boxes & packaging",short:"packaging",unit:"box",hs:"4819",ind:"Packaging",scale:.7,eg:.62,kw:["box","packag","carton","bag","تغليف"]},
+ {id:"led",chip:"💡 Lighting & electrical",name:"LED lighting & fixtures",short:"LED lighting",unit:"fixture",hs:"9405",ind:"Electrical",scale:1.1,eg:7.8,kw:["led","light","lamp","electric","إضاءة"]},
+ {id:"alu",chip:"🪟 Glass & aluminium",name:"Aluminium profiles & glass",short:"aluminium profiles",unit:"kg",hs:"7604",ind:"Building materials",scale:.85,eg:3.9,kw:["alumin","glass","window","profile","ألومنيوم"]},
+ {id:"app",chip:"👕 Apparel",name:"Cotton T-shirts & apparel",short:"cotton apparel",unit:"piece",hs:"6109",ind:"Apparel",scale:1.2,eg:3.4,kw:["shirt","apparel","cloth","cotton","uniform","ملابس"]},
+ {id:"food",chip:"☕ Food & beverage",name:"Olive oil, dates & coffee",short:"packaged food",unit:"kg",hs:"1509",ind:"Food & beverage",scale:1,eg:4.6,kw:["food","oil","olive","date","coffee","tea","طعام"]}
+];
+// code, name, flag, region, city, lon, lat, agreement, cls, duty, ship days, size factor, base growth
+const MARKETS=[
+ ["SA","Saudi Arabia","🇸🇦","gulf","Riyadh",46.7,24.7,"GAFTA","",0,"4–6",2.9,17],
+ ["AE","UAE","🇦🇪","gulf","Dubai",55.3,25.2,"GAFTA","",0,"5–7",2.1,12],
+ ["KW","Kuwait","🇰🇼","gulf","Kuwait",47.98,29.37,"GAFTA","",0,"6–8",.6,9],
+ ["DE","Germany","🇩🇪","eu","Berlin",13.4,52.5,"EU-Egypt","eu",0,"9–12",9.8,3],
+ ["GB","United Kingdom","🇬🇧","eu","London",-0.13,51.5,"UK-Egypt","eu",0,"11–14",5.6,4],
+ ["IT","Italy","🇮🇹","eu","Milan",9.19,45.46,"EU-Egypt","eu",0,"5–8",4.1,5],
+ ["MA","Morocco","🇲🇦","af","Casablanca",-7.6,33.57,"Agadir","",0,"7–10",.7,7],
+ ["KE","Kenya","🇰🇪","af","Nairobi",36.8,-1.29,"COMESA","af",0,"12–15",.31,22],
+ ["NG","Nigeria","🇳🇬","af","Lagos",3.38,6.52,"AfCFTA","af",5,"16–20",.42,15],
+ ["ZA","South Africa","🇿🇦","af","Johannesburg",28.05,-26.2,"AfCFTA","af",8,"18–22",1.4,11]
+].map(([c,n,f,r,city,lon,lat,ag,cls,du,sh,sz,gr])=>({c,n,f,r,city,lon,lat,ag,cls,du,sh,sz,gr,shMin:+sh.split("–")[0]}));
+const EGYPT=[31.24,30.04];
+
+let seedv=1;const rnd=()=>(seedv=(seedv*9301+49297)%233280)/233280;
+function seed(s){seedv=[...s].reduce((a,c)=>a*31+c.charCodeAt(0),7)%233280}
+
+const S={p:PRODUCTS[0],reg:"all",years:5,preset:null,sort:null,sel:null,rows:[],cmp:false};
+
+function build(){
+  seed(S.p.id);
+  S.rows=MARKETS.map(m=>{
+    const imp=m.sz*S.p.scale*(.75+rnd()*.5);
+    const g5=Math.max(1,Math.round(m.gr*(.7+rnd()*.6)));
+    const g=S.years===1?Math.round(g5*(.6+rnd()*.9)):S.years===3?Math.round(g5*(.85+rnd()*.3)):g5;
+    const share=+(1+rnd()*3.4).toFixed(1);
+    const score=Math.round(Math.min(97,32+Math.min(g,25)*1.4+(m.du===0?14:4)+Math.max(0,14-m.shMin)*.9+Math.min(imp,6)*1.5));
+    const comp=imp>5?"High":imp>1.5?"Medium":"Low";
+    return {...m,imp,g,share,score,comp};
+  });
+}
+function visible(){
+  let r=S.rows.filter(m=>S.reg==="all"||m.r===S.reg);
+  if(S.preset==="zero")r=r.filter(m=>m.du===0);
+  if(S.preset==="fast")r=r.filter(m=>m.shMin<7);
+  const k=S.preset==="growth"?"g":S.sort||"score";
+  const dir=(k==="du"||k==="sh")?1:-1;
+  r.sort((a,b)=>{const va=k==="sh"?a.shMin:a[k],vb=k==="sh"?b.shMin:b[k];return (va-vb)*dir||b.score-a.score});
+  return r;
+}
+
+/* ---------- globe ---------- */
+const svg=$("#globe"),W=520,R=230;
+const proj=d3.geoOrthographic().scale(R).translate([W/2,W/2]).clipAngle(90).rotate([-30,-22]);
+const path=d3.geoPath(proj);
+const grat=d3.geoGraticule10();
+let land=null;
+fetch("lib/land-110m.json").then(r=>r.json()).then(t=>{land=topojson.feature(t,t.objects.land);draw()}).catch(()=>{});
+const LBL={GB:"l",DE:"u",IT:"l",MA:"l",NG:"l",SA:"b",KW:"u",AE:"r",KE:"r",ZA:"r"};
+let rot=[-30,-22],drag=null,idle=0;
+function visibleP(lonlat){const r=proj.rotate();return d3.geoDistance(lonlat,[-r[0],-r[1]])<Math.PI/2-0.05}
+function draw(){
+  proj.rotate(rot);
+  const rows=visible();const max=Math.max(...rows.map(m=>m.imp),1);
+  let h=`<defs><radialGradient id="ocean" cx="40%" cy="35%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F4F1FF"/><stop offset="1" stop-color="#E4DCFF"/></radialGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+  h+=`<circle cx="${W/2}" cy="${W/2}" r="${R+14}" fill="#E9E2FF" opacity=".45"/><circle cx="${W/2}" cy="${W/2}" r="${R}" fill="url(#ocean)" stroke="#D6CCFF"/>`;
+  h+=`<path d="${path(grat)}" fill="none" stroke="#D9D1FF" stroke-width=".6"/>`;
+  if(land)h+=`<path d="${path(land)}" fill="#BFAFF8" stroke="#A895F2" stroke-width=".5"/>`;
+  rows.forEach(m=>{
+    const ls={type:"LineString",coordinates:[EGYPT,[(EGYPT[0]+m.lon)/2,(EGYPT[1]+m.lat)/2+6],[m.lon,m.lat]]};
+    const d=path(ls);if(!d)return;
+    const w=(1.2+3.8*Math.sqrt(m.imp/max)).toFixed(1);const sel=S.sel&&S.sel.c===m.c;
+    if(m.g>=10)h+=`<path d="${d}" fill="none" stroke="#7B4DFF" stroke-width="${(+w+5)}" opacity="${Math.min(.35,m.g/60)}" filter="url(#glow)"/>`;
+    h+=`<path d="${d}" fill="none" stroke="${sel?"#2F7BFF":"#5A2BE8"}" stroke-width="${w}" stroke-linecap="round" opacity="${sel?1:.85}" class="arc"/>`;
+  });
+  rows.forEach(m=>{
+    if(!visibleP([m.lon,m.lat]))return;const [x,y]=proj([m.lon,m.lat]);const sel=S.sel&&S.sel.c===m.c;
+    const side=LBL[m.c]||"r";const lx=side==="l"?x-9:side==="b"?x+6:x+9,ly=side==="b"?y+19:side==="u"?y-8:y+4,an=side==="l"?"end":"start";
+    h+=`<g class="cityg" data-c="${m.c}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${sel?7:5}" fill="#fff" stroke="${sel?"#2F7BFF":"#5A2BE8"}" stroke-width="2.5"/><text class="city" x="${lx}" y="${ly}" text-anchor="${an}">${m.city} <tspan>+${m.g}%</tspan></text></g>`;
+  });
+  if(visibleP(EGYPT)){const [x,y]=proj(EGYPT);
+    h+=`<circle cx="${x}" cy="${y}" r="13" fill="#5A2BE8" opacity=".18"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="7" fill="#5A2BE8" stroke="#fff" stroke-width="2.5"/><g transform="translate(${x-52},${y+14})"><rect width="104" height="24" rx="12" fill="#141238"/><text x="52" y="16" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">🇪🇬 Made in Egypt</text></g>`}
+  svg.innerHTML=h;
+}
+svg.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,r:[...rot]};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointermove",e=>{if(!drag)return;const k=.35;rot=[drag.r[0]+(e.clientX-drag.x)*k,Math.max(-60,Math.min(60,drag.r[1]-(e.clientY-drag.y)*k))];idle=performance.now();draw()});
+svg.addEventListener("pointerup",e=>{const moved=drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4;drag=null;if(!moved){const g=e.target.closest(".cityg");if(g)select(g.dataset.c,true)}});
+let t0=performance.now(),dir=1;
+function spin(t){if(!drag&&t-idle>2500&&!reduce){rot[0]+=dir*.06;if(rot[0]>-5)dir=-1;if(rot[0]<-55)dir=1;draw()}requestAnimationFrame(spin)}
+requestAnimationFrame(spin);
+
+/* ---------- render all ---------- */
+function render(){
+  const rows=visible();
+  if(!S.sel||!rows.find(m=>m.c===S.sel.c))S.sel=rows.slice().sort((a,b)=>b.score-a.score)[0]||null;
+  // stats
+  const tot=rows.reduce((a,m)=>a+m.imp,0);const cagr=rows.length?(rows.reduce((a,m)=>a+m.g*m.imp,0)/tot):0;
+  $("#s-imp").textContent=money(tot);$("#s-cagr").textContent=`▲ ${cagr.toFixed(1)}% CAGR`;
+  $("#s-share").textContent=(rows.reduce((a,m)=>a+m.share*m.imp,0)/(tot||1)).toFixed(1)+"%";
+  $("#s-zero").textContent=rows.filter(m=>m.du===0).length;
+  $("#g-tag").textContent=`Exports from Egypt · HS ${S.p.hs}`;
+  $("#flows").innerHTML="<b>Top flows from Egypt</b>"+rows.slice().sort((a,b)=>b.g-a.g).slice(0,4).map(m=>`<div><span>${m.f} ${m.n}</span><em>+${m.g}%</em></div>`).join("");
+  // table
+  $("#t-sub").textContent=`${S.years}-year view · USD · sorted by ${S.preset==="growth"?"growth":S.sort?{imp:"imports",gr:"growth",du:"duty",sh:"shipping"}[S.sort]:"opportunity"}`;
+  const mx=Math.max(...rows.map(m=>m.imp),1);
+  $("#tb").innerHTML=rows.length?rows.map(m=>`<tr class="r${S.sel&&S.sel.c===m.c?" sel":""}" data-c="${m.c}" tabindex="0"><td>${m.f} ${m.n}</td><td>${money(m.imp)}</td><td class="hi">▲ ${m.g}%</td><td><div class="sz"><i style="width:${(m.imp/mx*100).toFixed(0)}%"></i></div></td><td class="${m.du?"md":"hi"}">${m.du}%${m.du?" ↓":""}</td><td><span class="ag ${m.cls}">${m.ag}</span></td><td>${m.sh} days</td></tr>`).join(""):`<tr><td colspan="7" class="empty">No markets match these filters.</td></tr>`;
+  $$("#tb tr.r").forEach(tr=>{tr.onclick=()=>select(tr.dataset.c,true);tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(tr.dataset.c,true)}}});
+  // simulator destinations
+  const sd=$("#sd");sd.innerHTML=MARKETS.map(m=>`<option value="${m.c}">${m.f} ${m.city}, ${m.n}</option>`).join("");
+  renderSel();tenders();radar();draw();
+}
+function select(c,user){S.sel=S.rows.find(m=>m.c===c);$$("#tb tr.r").forEach(tr=>tr.classList.toggle("sel",tr.dataset.c===c));renderSel(user);draw()}
+function renderSel(user){
+  const m=S.sel;if(!m)return;
+  const best=visible().slice().sort((a,b)=>b.score-a.score)[0];
+  $("#o-lab").textContent=m===best?"Best entry market for this product":"Selected market";
+  $("#o-mk").textContent=`${m.f} ${m.n}`;
+  $("#o-gr").innerHTML=m.g>=12?`<span class="hi">High</span>`:m.g>=6?`<span class="md">Medium</span>`:"Steady";
+  $("#o-du").innerHTML=`<span class="${m.du?"md":"hi"}">${m.du}% · ${m.ag}</span>`;
+  $("#o-sh").textContent=m.sh+" days";
+  $("#o-co").innerHTML=`<span class="${m.comp==="High"?"md":m.comp==="Low"?"hi":"md"}">${m.comp}</span>`;
+  $("#o-tag").textContent=m.score>=80?"Strong market":m.score>=65?"Good market":"Watch";
+  const ring=$("#ring");ring.style.strokeDashoffset=(314*(1-m.score/100)).toFixed(1);
+  countTo($("#o-score"),m.score);
+  // summary
+  const days=Math.max(8,34-m.shMin);
+  const lc=landed(m,2000);
+  const txt=`${m.n} imports of ${S.p.short} grew <b>${m.g}% a year</b>${m.r==="gulf"?", driven by hotel and Vision 2030 projects":m.r==="af"?", driven by new hotels, offices and retail":", with buyers moving supply closer to Europe"}. Egypt ships ${m.du===0?"duty-free":`at ${m.du}% duty`} in <b>${m.sh} days</b>, about <b>${days} days faster</b> than China. Best entry: <b>${best.n}</b>${best!==m?"":", then "+(visible().filter(x=>x!==best).sort((a,b)=>b.score-a.score)[0]||{n:"UAE"}).n}. Estimated landed cost from Egypt: <b>$${lc.eg.toFixed(2)} per ${S.p.unit}</b>.`;
+  const el=$("#a-text");el.classList.remove("fade");void el.offsetWidth;el.innerHTML=txt;el.classList.add("fade");$("#a-gen").textContent="Generated just now";
+  // trend
+  trend(m);
+  // CTA + sim
+  $("#cta-h").textContent=`Ready to sell in ${m.n}?`;
+  $("#c-sub").textContent=`${m.n} · share of imports`;
+  $("#sd").value=m.c;$("#sp").textContent=S.p.name.split(" & ")[0];sim();
+  if(user)$("#mk").href="index.html#quote";
+}
+function countTo(el,n){if(reduce){el.textContent=n;return}const from=+el.textContent||0,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(from+(n-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+
+/* trend chart */
+function trend(m){
+  seed(S.p.id+m.c);
+  const Y=[2020,2021,2022,2023,2024,2025];const n=Y.length;
+  const eg0=Math.max(.8,m.share*.5),eg1=m.share*1.9;
+  const series=[
+   {c:"#B8B5CC",v:Y.map((_,i)=>42-i*1.2+rnd()*2)},
+   {c:"#8FB4FF",v:Y.map((_,i)=>18+i*.9+rnd()*1.5)},
+   {c:"#E8C27A",v:Y.map((_,i)=>7+i*.3+rnd())},
+   {c:"#5A2BE8",v:Y.map((_,i)=>(eg0+(eg1-eg0)*i/(n-1))*3+rnd()*.6),eg:true}
+  ];
+  const L=40,Rr=20,T=14,B=34,w=520,h=300;const X=i=>L+(w-L-Rr)*i/(n-1),Yv=v=>T+(h-T-B)*(1-v/50);
+  let s="";for(let g=0;g<=50;g+=10)s+=`<line x1="${L}" x2="${w-Rr}" y1="${Yv(g)}" y2="${Yv(g)}" stroke="#EFEEF6"/><text x="${L-8}" y="${Yv(g)+4}" text-anchor="end" font-size="10.5" fill="#8F8DA8">${g}%</text>`;
+  Y.forEach((y,i)=>s+=`<text x="${X(i)}" y="${h-12}" text-anchor="middle" font-size="10.5" fill="#8F8DA8">${y}</text>`);
+  series.forEach(se=>{const d=se.v.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Yv(v).toFixed(1)}`).join("");
+    if(se.eg)s+=`<path d="${d}L${X(n-1)},${Yv(0)}L${X(0)},${Yv(0)}Z" fill="#5A2BE8" opacity=".08"/>`;
+    s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.eg?3.5:2}" stroke-linecap="round" ${se.eg?'class="drawl"':''}/>`;
+    const lv=se.v[n-1];s+=`<circle cx="${X(n-1)}" cy="${Yv(lv)}" r="${se.eg?5:3.5}" fill="#fff" stroke="${se.c}" stroke-width="2.5"/>`;
+    if(se.eg)s+=`<text x="${X(n-1)-8}" y="${Yv(lv)-12}" text-anchor="end" font-size="11" font-weight="800" fill="#5A2BE8">Egypt ${(lv/3).toFixed(1)}% (scaled ×3)</text>`;
+  });
+  $("#trend").innerHTML=s;
+  const p=$("#trend .drawl");if(p&&!reduce){const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s ease";p.style.strokeDashoffset=0}
+  $("#c-eg").textContent=`Egypt share ▲ ${(series[3].v[0]/3).toFixed(1)} → ${(series[3].v[n-1]/3).toFixed(1)}%`;
+}
+
+/* radar */
+function radar(){
+  const rows=visible();seed(S.p.id+"r"+S.reg);
+  const tags=["demand ↑","prices ↑","duty cut","tender","buyers","hotel boom"];
+  const pick=rows.slice().sort(()=>rnd()-.5).slice(0,Math.min(5,rows.length));
+  let s=`<defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7B4DFF" stop-opacity="0"/><stop offset="1" stop-color="#7B4DFF" stop-opacity=".35"/></linearGradient></defs>`;
+  [130,95,60,25].forEach(r=>s+=`<circle cx="150" cy="150" r="${r}" fill="${r===130?"#F7F5FF":"none"}" stroke="#E2DCFF"/>`);
+  s+=`<line x1="20" y1="150" x2="280" y2="150" stroke="#E2DCFF"/><line x1="150" y1="20" x2="150" y2="280" stroke="#E2DCFF"/>`;
+  s+=`<g class="sweep"><path d="M150,150 L280,150 A130,130 0 0,0 242,58 Z" fill="url(#swg)"/><line x1="150" y1="150" x2="280" y2="150" stroke="#5A2BE8" stroke-width="2"/></g>`;
+  const SIG=[];
+  pick.forEach((m,i)=>{const a=(i/pick.length)*Math.PI*2+rnd(),r=40+rnd()*80;const x=150+Math.cos(a)*r,y=150+Math.sin(a)*r;const tg=tags[Math.floor(rnd()*tags.length)];const col=["#1FB673","#5A2BE8","#2F7BFF","#E39A1F"][i%4];
+    SIG.push({m,tg});
+    s+=`<g class="blip" data-i="${i}" tabindex="0" role="button" aria-label="${m.n}: ${tg}"><circle class="p" cx="${x}" cy="${y}" r="5" fill="${col}"/><circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="${col}" stroke-width="3"/><text x="${x+(x<110?9:-9)}" y="${y+4}" text-anchor="${x<110?"start":"end"}">${m.n.split(" ")[0]} · ${tg}</text></g>`});
+  $("#radar").innerHTML=s;
+  const msg=({m,tg})=>`${m.f} <b>${m.n}, ${tg.replace("↑","rising")}.</b> ${tg.includes("tender")?`New public tender for ${S.p.short}; Productory can bid for you.`:tg.includes("duty")?`Egypt enters ${m.du===0?"duty-free":"at lower duty"} under ${m.ag}.`:tg.includes("hotel")?`Hotel openings in ${m.city} up ${10+Math.round(rnd()*25)}% this year.`:`Imports up ${m.g}% a year; Egypt enters ${m.du===0?"duty-free":"at "+m.du+"% duty"} under ${m.ag}.`}`;
+  if(SIG.length)$("#sig").innerHTML=msg(SIG[0]);
+  $$("#radar .blip").forEach(b=>{const f=()=>$("#sig").innerHTML=msg(SIG[+b.dataset.i]);b.addEventListener("click",f);b.addEventListener("focus",f);b.addEventListener("mouseenter",f)});
+}
+
+/* tenders */
+function tenders(){
+  const rows=visible();seed(S.p.id+"t"+S.reg);
+  const T=[["Hotel guest-room "+S.p.short+", 420 rooms","Government hospitality project"],["School & university "+S.p.short+", 3-year framework","Ministry tender"],["Public procurement: "+S.p.short,"TED public procurement"],["Airport and retail fit-out: "+S.p.short,"Infrastructure authority"],["Hospital & office supply: "+S.p.short,"Facilities management tender"]];
+  const mon=["DEC","DEC","JAN","JAN","FEB"];const list=T.slice(0,4).map((t,i)=>{const m=rows[i%Math.max(1,rows.length)]||MARKETS[0];return {d:[18,22,9,15][i],mo:mon[i],t:t[0],w:`${m.f} ${m.city} · ${t[1]}`,v:(m.r==="eu"?"€":"$")+(rnd()*2.2+.3).toFixed(1)+"M"}});
+  $("#tl").innerHTML=list.map(x=>`<div class="tn"><div class="d"><b>${x.d}</b><small>${x.mo}</small></div><div class="t"><b>${x.t.charAt(0).toUpperCase()+x.t.slice(1)}</b><small>${x.w}</small></div><div class="v"><b>${x.v}</b><small>est. value</small></div></div>`).join("");
+  $("#n-sub").textContent=`${8+Math.round(rnd()*9)} open · ${{all:"Europe, Gulf & Africa",gulf:"Gulf",eu:"Europe",af:"Africa"}[S.reg]}`;
+}
+
+/* simulator */
+function landed(m,q){
+  const base=S.p.eg*Math.pow(q/2000,-0.06);
+  const fr={gulf:[.04,.12,.07],eu:[.05,.11,.06],af:[.07,.13,.1]}[m.r];
+  const chDu={gulf:5,eu:m.c==="GB"?4:6,af:m.du?m.du+10:15}[m.r]/100;
+  const tkDu={gulf:5,eu:0,af:m.du?m.du+5:10}[m.r]/100;
+  const eg=base*(1+fr[0])*(1+m.du/100);
+  const ch=base*1.02*(1+fr[1])*(1+chDu);
+  const tk=base*1.1*(1+fr[2])*(1+tkDu);
+  const chDays=m.r==="eu"?32:m.r==="gulf"?30:36;
+  return {eg,ch,tk,chDu,tkDu,chDays,tkDays:m.shMin+3};
+}
+function sim(){
+  const q=+$("#sq").value;$("#sq").style.setProperty("--fill",((q-100)/(19900)*100)+"%");$("#sqv").textContent=q.toLocaleString("en-US")+" units";
+  const m=MARKETS.find(x=>x.c===$("#sd").value)||MARKETS[0];const l=landed(m,q);const mx=Math.max(l.eg,l.ch,l.tk)*1.06;
+  const row=(f,n,v,c,lab,d)=>`<div class="lcr"><span>${f} ${n}</span><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}">$${v.toFixed(2)} · ${lab}</i></div><small>${d} days</small></div>`;
+  $("#lc").innerHTML=row("🇪🇬","Egypt",l.eg,"linear-gradient(90deg,#5A2BE8,#2F7BFF)",`${m.du}% duty`,m.shMin)+row("🇨🇳","China",l.ch,"#A9A6C2",`${Math.round(l.chDu*100)}% duty`,l.chDays)+row("🇹🇷","Turkey",l.tk,"#BDB9D3",`${Math.round(l.tkDu*100)}% duty`,l.tkDays);
+  const save=(Math.min(l.ch,l.tk)-l.eg)*q;$("#sv").textContent=save>0?`Saves $${Math.round(save).toLocaleString("en-US")}`:"Similar cost";
+}
+$("#sq").addEventListener("input",sim);$("#sd").addEventListener("change",sim);
+
+/* ---------- controls ---------- */
+const indSel=$("#ind");[...new Set(PRODUCTS.map(p=>p.ind))].forEach(i=>indSel.add(new Option(i,i)));
+const chips=$("#chips");PRODUCTS.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p.chip;b.dataset.id=p.id;b.setAttribute("aria-pressed",p===S.p);b.onclick=()=>setProduct(p);chips.appendChild(b)});
+function setProduct(p,query){S.p=p;S.sel=null;$("#pq").value=query||p.name;$("#hs").textContent="HS "+p.hs;indSel.value=p.ind;$$("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===p.id));build();render()}
+indSel.addEventListener("change",()=>setProduct(PRODUCTS.find(p=>p.ind===indSel.value)));
+$("#reg").addEventListener("change",e=>{S.reg=e.target.value;S.sel=null;render()});
+$$("#per button").forEach(b=>b.onclick=()=>{$$("#per button").forEach(x=>x.setAttribute("aria-pressed",x===b));S.years=+b.dataset.y;build();render()});
+function matchP(q){q=q.toLowerCase();return PRODUCTS.find(p=>p.kw.some(k=>q.includes(k)))}
+$("#bar").addEventListener("submit",e=>{e.preventDefault();const q=$("#pq").value.trim();const p=matchP(q);
+  const btn=$("#analyse");btn.textContent="✦ Analysing…";$("#a-gen").textContent="Analysing…";
+  setTimeout(()=>{btn.textContent="✦ Analyse with AI";if(p)setProduct(p,q);else{toast("We'll research this product for you. Showing the closest match.");setProduct(S.p,q)}},reduce?0:700)});
+$$("#presets .pre").forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute("aria-pressed")!=="true";$$("#presets .pre").forEach(x=>x.setAttribute("aria-pressed",false));
+  if(b.dataset.p==="tenders"){$("#tenders").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});$("#tenders").animate([{boxShadow:"0 0 0 4px #7B4DFF"},{boxShadow:"0 0 0 0 transparent"}],{duration:1600});S.preset=null}
+  else{S.preset=on?b.dataset.p:null;b.setAttribute("aria-pressed",on)}
+  S.sort=null;render()});
+$$(".tbl th button").forEach(b=>b.onclick=()=>{S.sort=S.sort===b.dataset.s?null:b.dataset.s;S.preset=null;$$("#presets .pre").forEach(x=>x.setAttribute("aria-pressed",false));render()});
+$("#mf").onclick=()=>toast("More filters: order size, certifications, payment terms. Coming in the full version.");
+$("#cmp").onclick=()=>{S.cmp=!S.cmp;$("#cmp").setAttribute("aria-pressed",S.cmp);toast(S.cmp?"Compare on: tap two markets in the table.":"Compare off.")};
+const saveAlert=()=>toast(`Saved. We'll alert you when ${S.p.short} demand or tenders change in ${S.sel?S.sel.n:"your markets"}.`);
+$("#alert").onclick=saveAlert;$("#alert2").onclick=saveAlert;
+$("#pdf").onclick=()=>window.print();
+$("#bid").onclick=()=>toast("Your account manager will prepare the bid documents. Factory details stay confidential.");
+
+/* AI ask (demo, answers from the data on screen) */
+function answerQ(q){
+  const m=S.sel,best=visible().slice().sort((a,b)=>b.score-a.score)[0],l=landed(m,2000);const s=q.toLowerCase();
+  if(/duty|رسوم|جمارك|tax/.test(s))return `${m.n} charges ${m.du}% on ${S.p.short} from Egypt under ${m.ag}. From China you'd pay about ${Math.round(l.chDu*100)}%.`;
+  if(/tender|مناقص|bid/.test(s))return `There are open tenders for ${S.p.short} this month; the largest is listed under Matching tenders. Productory can prepare and submit the bid for you.`;
+  if(/price|cost|سعر|تكلفة|piece/.test(s))return `Estimated landed cost in ${m.city}: $${l.eg.toFixed(2)} per ${S.p.unit} from Egypt, vs $${l.ch.toFixed(2)} from China, for 2,000 units.`;
+  return `Best entry market for ${S.p.short}: ${best.f} ${best.n} (score ${best.score}/100). Imports grow ${best.g}% a year, duty from Egypt is ${best.du}%, and shipping takes ${best.sh} days.`;
+}
+function ask(q){if(!q)return;const box=$("#answer"),el=$("#ans");box.hidden=false;const a=answerQ(q);el.textContent="";let i=0;clearInterval(ask._t);
+  if(reduce){el.textContent=a;return}ask._t=setInterval(()=>{i+=3;el.textContent=a.slice(0,i);if(i>=a.length)clearInterval(ask._t)},18)}
+$("#askf").addEventListener("submit",e=>{e.preventDefault();ask($("#askq").value.trim()||"best market")});
+$$("#qs button").forEach(b=>b.onclick=()=>{$("#askq").value=b.textContent;ask(b.textContent)});
+
+build();render();
+})();
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>
