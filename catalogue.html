@@ -195,6 +195,7 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
 .pfx .diff{margin-bottom:8px}
 @media (max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pb{padding:11px;gap:7px}.pb h3{font-size:14.5px}.diff{font-size:12.5px}.pdl{font-size:12px}.pdl div{grid-template-columns:1fr;gap:0}.sw small{display:none}.pph .dl{font-size:11px;inset-inline-start:7px;bottom:7px}.pfx{grid-template-columns:88px 1fr}.pfx img{width:88px;height:88px}}
 </style>
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 <header>
@@ -232,6 +233,8 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
     <div id="results" aria-live="polite"></div>
   </div>
 </main>
+<section class="studio wrap" id="studio" hidden></section>
+<div class="st-bar" id="st-bar" hidden><div class="wrap"><div class="t"><b id="st-bt"></b><small id="st-bs"></small></div><button type="button" class="btn btn-primary" id="st-add">Add to my request</button></div></div>
 
 <footer><div class="wrap"><span>© 2026 Productory · Made in Egypt</span><span>Prices and lead times are confirmed in your quote. Factory names are never shown.</span></div></footer>
 
@@ -310,7 +313,7 @@ function render(){
   $("#results").innerHTML=out.length?out.join(""):`<div class="none">${esc(T("No products match your search. Use \"Other (describe)\" and we will find it for you."))}<br><br><button type="button" class="btn btn-primary" id="askother">${esc(T("Describe my product"))}</button></div>`;
   $("#side").innerHTML=`<h3>${esc(T("Product types"))}</h3>`+side.join("")+`<div class="legend"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("= good fit for a Fixed-Rate Supply Contract: fixed quantity, price locked for the term."))}</div>`;
   $$("#results .card").forEach(b=>b.onclick=()=>openForm(+b.dataset.c,+b.dataset.s,b.dataset.p));
-  $$("#results .preq").forEach(b=>b.onclick=()=>{const c=+b.dataset.c,si=+b.dataset.s,r=D.cats[c].subs[si].rich[+b.dataset.k];openForm(c,si,r.n,r)});
+  $$("#results .preq").forEach(b=>b.onclick=()=>window.PT_studio.open(+b.dataset.c,+b.dataset.s,+b.dataset.k));
   $$("#results button.pph").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
   $$("#results .gfil button").forEach(b=>b.onclick=()=>{gf=b.dataset.g;render();const f=$(`#results .gfil button[data-g="${gf}"]`);if(f)f.focus({preventScroll:true})});
   const ao=$("#askother");if(ao)ao.onclick=()=>openForm(-1,-1,"");
@@ -370,9 +373,12 @@ $("#cartbtn").onclick=()=>{
 // the submit button acts differently when the list is open
 $("#d-submit").addEventListener("click",e=>{if(current===null){e.preventDefault();if(cart.length){toast(T("Preview only: your request was not sent."));}close()}});
 window.addEventListener("pt:lang",render);
+window.PT_toast=toast;
+window.PT_addToCart=item=>{cart.push(item);$("#cartn").textContent=cart.length;toast(T("Added to your request. Add more products or open My request."))};
 render();
 })();
 </script>
+<script src="studio.js"></script>
 <script src="i18n.js"></script>
 </body>
 </html>
