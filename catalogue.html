@@ -112,7 +112,7 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
 .dh h3{font-size:22px;font-weight:800;margin-top:2px}
 .dh .x{margin-inline-start:auto;border:0;background:var(--mist);width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
 .db{flex:1;overflow:auto;padding:18px 22px 26px}
-.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin:18px 0 10px}
+.sec{font-size:13px;font-weight:800;color:var(--purple);margin:18px 0 10px}
 html[lang=ar] .sec{letter-spacing:0}
 .fld{margin-bottom:14px}
 .fld>label,.fld>.lb{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
@@ -152,6 +152,48 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .legend .lp{color:var(--green)}
 .cath img{width:132px;height:92px;border-radius:16px}
 @media (max-width:600px){.gh img{width:104px;height:78px;border-radius:12px}.cath img{width:96px;height:68px}}
+
+@media (max-width:480px){.wrap{padding-inline:16px}.nav{gap:5px}.logo{gap:6px}.logo b{font-size:16px}.mark{width:28px;height:28px;font-size:15px}.lang{padding:.45em .6em;font-size:12.5px}.cartbtn{padding:.6em .6em;font-size:12.5px}.cartbtn em{margin-inline-start:3px}.cats,.side{margin-inline:-16px!important;padding-inline:16px!important}}
+/* rich product cards (T-shirts & polos) */
+.gfil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.gfil button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.45em 1em;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px;transition:border-color .15s,background .15s}
+.gfil button:hover{border-color:var(--purple-2)}
+.gfil button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.gfil em{font-style:normal;opacity:.65;margin-inline-start:6px;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
+.pc:hover{border-color:var(--purple-2);box-shadow:0 18px 34px -22px rgba(90,43,232,.5);transform:translateY(-2px)}
+.pph{all:unset;box-sizing:border-box;position:relative;display:block;aspect-ratio:1;background:#EEEEEC;overflow:hidden}
+button.pph{cursor:pointer}
+button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
+.pph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.pph .dt{opacity:0}
+.pph[aria-pressed=true] .dt{opacity:1}
+@media (hover:hover){.pc:hover .pph .dt{opacity:1}.pc:hover .pph img{transform:scale(1.025)}}
+.pph .dl{position:absolute;inset-inline-start:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.92);border-radius:999px;padding:.3em .7em;font-size:12px;font-weight:800;color:var(--ink)}
+.pph .dl svg{width:13px;height:13px}
+.pb{display:flex;flex-direction:column;gap:9px;padding:14px 14px 14px;flex:1}
+.ptag{align-self:flex-start;font-size:12px;font-weight:800;color:var(--purple);background:#F1ECFF;border-radius:999px;padding:.2em .7em}
+.pb h3{font-size:16.5px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.diff{font-size:13.5px;line-height:1.45;color:var(--ink)}
+.diff b{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:1px}
+.sw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(20,18,56,.18);flex:none}
+.sw i.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--purple)}
+.sw small{font-size:12px;color:var(--muted);margin-inline-start:2px}
+.pdl{margin:0;display:grid;gap:5px;font-size:13px;border-top:1px solid var(--line);padding-top:9px}
+.pdl div{display:grid;grid-template-columns:92px 1fr;gap:8px}
+.pdl dt{color:var(--muted);font-weight:600}
+.pdl dd{margin:0;font-weight:600}
+.preq{margin-top:auto;width:100%;border:0;border-radius:12px;padding:.75em 1em;min-height:44px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;cursor:pointer;transition:background .2s,transform .15s}
+.preq:hover{background:var(--purple)}
+.preq:active{transform:scale(.98)}
+.pc.other{border-style:dashed;background:var(--mist);justify-content:center}
+.pfx{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:16px;margin-bottom:6px}
+.pfx img{width:120px;height:120px;object-fit:cover;border-radius:12px;background:#EEEEEC}
+.pfx .pdl{border:0;padding:0}
+.pfx .diff{margin-bottom:8px}
+@media (max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pb{padding:11px;gap:7px}.pb h3{font-size:14.5px}.diff{font-size:12.5px}.pdl{font-size:12px}.pdl div{grid-template-columns:1fr;gap:0}.sw small{display:none}.pph .dl{font-size:11px;inset-inline-start:7px;bottom:7px}.pfx{grid-template-columns:88px 1fr}.pfx img{width:88px;height:88px}}
 </style>
 </head>
 <body>
@@ -222,6 +264,28 @@ function drawCats(){
 }
 const norm=s=>s.toLowerCase();
 function hl(s){if(!q)return esc(s);const i=norm(s).indexOf(norm(q));return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
+let gf="All";
+const GEN=["Men","Women","Kids","Unisex"];
+const SW=[["White","#FFFFFF"],["Black","#1B1B1F"],["Navy","#1F2A4D"],["Heather grey","#B9BBC0"],["Olive","#5E6B45"]];
+const EYE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>';
+function specs(r){return `<dl class="pdl"><div><dt>${esc(T("Fabric"))}</dt><dd>${esc(T(r.fb))}</dd></div><div><dt>${esc(T("Weight"))}</dt><dd>${esc(T(r.w))}</dd></div><div><dt>${esc(T("Sizes"))}</dt><dd>${esc(T(r.sz))}</dd></div><div><dt>${esc(T("Best for"))}</dt><dd>${esc(T(r.bf))}</dd></div><div><dt>${esc(T("Minimum order"))}</dt><dd>${esc(T("Confirmed with your offer"))}</dd></div></dl>`}
+function richCard(ci,si,r){
+  const nm=T(r.n),im=`img/ts/${r.c}`;
+  const pics=`<img class="h" src="${im}-s.webp" srcset="${im}-s.webp 500w, ${im}.webp 1000w" sizes="(max-width:600px) 50vw, 300px" alt="${esc(nm)}" width="500" height="500" loading="lazy">`+
+    (r.d?`<img class="dt" src="${im}-d-s.webp" srcset="${im}-d-s.webp 500w, ${im}-d.webp 1000w" sizes="(max-width:600px) 50vw, 300px" alt="${esc(T(r.d))}" width="500" height="500" loading="lazy"><span class="dl">${EYE}${esc(T("Detail"))}</span>`:"");
+  return `<article class="pc" data-g="${r.g}">`+(r.d?`<button type="button" class="pph" aria-pressed="false" aria-label="${esc(T("Show the detail photo"))}: ${esc(nm)}">${pics}</button>`:`<div class="pph">${pics}</div>`)+
+    `<div class="pb"><span class="ptag">${esc(T(r.g))}</span><h3>${hl(nm)}</h3>`+
+    (r.d?`<p class="diff"><b>${esc(T("What makes it different"))}</b>${esc(T(r.d))}</p>`:"")+
+    `<div class="sw" role="img" aria-label="${esc(T("White shown, more colours on request"))}">`+SW.map(([n,c],k)=>`<i class="${k?"":"on"}" style="background:${c}" title="${esc(T(n))}"></i>`).join("")+`<small>${esc(T("White shown, more colours on request"))}</small></div>`+
+    specs(r)+`<button type="button" class="preq" data-c="${ci}" data-s="${si}" data-k="${r.k}">${esc(T("Request this product"))}</button></div></article>`;
+}
+function richGrid(ci,si,s,rs){
+  const cnt=g=>rs.filter(r=>g==="All"||r.g===g).length;
+  const list=rs.filter(r=>gf==="All"||r.g===gf);
+  return `<div class="gfil" role="group" aria-label="${esc(T("Show products for"))}">`+["All",...GEN].filter(g=>g==="All"||cnt(g)).map(g=>`<button type="button" data-g="${g}" aria-pressed="${gf===g}">${esc(T(g==="All"?"All":g))}<em>${cnt(g)}</em></button>`).join("")+`</div>`+
+    `<div class="pgrid">`+(list.length?list:rs).map(r=>richCard(ci,si,r)).join("")+
+    (q?"":`<button type="button" class="card other" data-c="${ci}" data-s="${si}" data-p=""><b>${esc(T("Other (describe)"))}</b><small>${esc(T("Not listed? Describe it"))}</small></button>`)+`</div>`;
+}
 function render(){
   drawCats();
   const out=[],side=[];let n=0;
@@ -229,12 +293,15 @@ function render(){
     if(cat>=0&&ci!==cat)return;
     const groups=[];
     c.subs.forEach((s,si)=>{
-      const ps=s.p.filter(p=>!q||norm(p).includes(norm(q))||norm(T(p)).includes(norm(q))||norm(s.n).includes(norm(q))||norm(T(s.n)).includes(norm(q)));
-      if(!ps.length)return;n+=ps.length;const id=`s${ci}-${si}`;
-      side.push(`<a href="#${id}" data-id="${id}">${esc(T(s.n))}<em>${ps.length}</em></a>`);
-      groups.push(`<div class="group" id="${id}"><div class="gh"><img src="${s.img}" alt="${esc(T(s.n))}" loading="lazy" width="640" height="480"><div class="ght"><h2>${esc(T(s.n))}</h2><small>${esc(T("{n} form").replace("{n}",T(D.tpl[s.t].n)))}</small>${s.f==="Yes"?`<span class="ct"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("Fits a supply contract"))}</span>`:""}</div></div><div class="grid">`+
+      const subHit=!q||norm(s.n).includes(norm(q))||norm(T(s.n)).includes(norm(q));
+      const ps=s.p.filter(p=>subHit||norm(p).includes(norm(q))||norm(T(p)).includes(norm(q)));
+      const rs=s.rich?s.rich.map((r,k)=>({...r,k})).filter(r=>subHit||[r.n,r.g].some(t=>norm(t).includes(norm(q))||norm(T(t)).includes(norm(q)))):null;
+      const cnt=rs?rs.length:ps.length;
+      if(!cnt)return;n+=cnt;const id=`s${ci}-${si}`;
+      side.push(`<a href="#${id}" data-id="${id}">${esc(T(s.n))}<em>${cnt}</em></a>`);
+      groups.push(`<div class="group" id="${id}"><div class="gh"><img src="${s.img}" alt="${esc(T(s.n))}" loading="lazy" width="640" height="480"><div class="ght"><h2>${esc(T(s.n))}</h2><small>${esc(T("{n} form").replace("{n}",T(D.tpl[s.t].n)))}</small>${s.f==="Yes"?`<span class="ct"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("Fits a supply contract"))}</span>`:""}</div></div>`+(rs?richGrid(ci,si,s,rs):`<div class="grid">`+
         ps.map(p=>`<button type="button" class="card" data-c="${ci}" data-s="${si}" data-p="${esc(p)}"><b>${hl(T(p))}</b><span class="row"><span class="req">${esc(T("Request"))}</span>${s.f==="Yes"?`<span class="sc" title="${esc(T("Fits a supply contract"))}"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}</span></button>`).join("")+
-        (q?"":`<button type="button" class="card other" data-c="${ci}" data-s="${si}" data-p=""><b>${esc(T("Other (describe)"))}</b><small>${esc(T("Not listed? Describe it"))}</small></button>`)+`</div></div>`);
+        (q?"":`<button type="button" class="card other" data-c="${ci}" data-s="${si}" data-p=""><b>${esc(T("Other (describe)"))}</b><small>${esc(T("Not listed? Describe it"))}</small></button>`)+`</div>`)+`</div>`);
     });
     if(groups.length)out.push(`<div class="cath"><img src="${c.img}" alt=""><div><h2>${esc(T(c.n))}</h2><p>${esc(T("{0} product types").replace("{0}",c.subs.length))}</p></div></div>`+groups.join("")+
       (q?"":`<div class="group"><div class="grid"><button type="button" class="card other" data-c="${ci}" data-s="-1" data-p=""><b>${esc(T("Other product type (describe)"))}</b><small>${esc(T("Something else in this industry"))}</small></button></div></div>`));
@@ -243,6 +310,9 @@ function render(){
   $("#results").innerHTML=out.length?out.join(""):`<div class="none">${esc(T("No products match your search. Use \"Other (describe)\" and we will find it for you."))}<br><br><button type="button" class="btn btn-primary" id="askother">${esc(T("Describe my product"))}</button></div>`;
   $("#side").innerHTML=`<h3>${esc(T("Product types"))}</h3>`+side.join("")+`<div class="legend"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("= good fit for a Fixed-Rate Supply Contract: fixed quantity, price locked for the term."))}</div>`;
   $$("#results .card").forEach(b=>b.onclick=()=>openForm(+b.dataset.c,+b.dataset.s,b.dataset.p));
+  $$("#results .preq").forEach(b=>b.onclick=()=>{const c=+b.dataset.c,si=+b.dataset.s,r=D.cats[c].subs[si].rich[+b.dataset.k];openForm(c,si,r.n,r)});
+  $$("#results button.pph").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
+  $$("#results .gfil button").forEach(b=>b.onclick=()=>{gf=b.dataset.g;render();const f=$(`#results .gfil button[data-g="${gf}"]`);if(f)f.focus({preventScroll:true})});
   const ao=$("#askother");if(ao)ao.onclick=()=>openForm(-1,-1,"");
   spy();
 }
@@ -265,11 +335,12 @@ function field(name,opts,idx){
   if(toks.length<2)return `<div class="fld"><label for="${id}">${esc(T(name))}</label><input class="in" id="${id}" name="${esc(name)}" placeholder="${esc(T(opts))}"></div>`;
   return `<div class="fld" data-name="${esc(name)}"><span class="lb">${esc(T(name))}</span><div class="chips">`+toks.map(t=>`<button type="button" aria-pressed="false" data-v="${esc(t)}">${esc(T(t))}</button>`).join("")+`<button type="button" aria-pressed="false" data-v="__other">${esc(T("Other"))}</button></div><input class="in other-in" name="${esc(name)} (other)" placeholder="${esc(T("Describe"))}" hidden></div>`;
 }
-function openForm(ci,si,p){
-  const c=D.cats[ci],s=c&&si>=0?c.subs[si]:null;const tp=s?D.tpl[s.t]:null;current={ci,si,p};
-  $("#d-crumb").textContent=c?(T(c.n)+(s?" › "+T(s.n):"")):T("Custom request");
+function openForm(ci,si,p,r){
+  const c=D.cats[ci],s=c&&si>=0?c.subs[si]:null;const tp=s?D.tpl[s.t]:null;current={ci,si,p,g:r?r.g:""};
+  $("#d-crumb").textContent=c?(T(c.n)+(s?" › "+T(s.n):"")+(r?" › "+T(r.g):"")):T("Custom request");
   $("#d-title").textContent=p?T(p):T("Other (describe)");
   let h="";let i=0;
+  if(r)h+=`<div class="pfx"><img src="img/ts/${r.c}-s.webp" alt="${esc(T(r.n))}" width="500" height="500"><div>${r.d?`<p class="diff"><b>${esc(T("What makes it different"))}</b>${esc(T(r.d))}</p>`:""}${specs(r)}</div></div>`;
   if(!p)h+=`<div class="fld"><label for="f-desc">${esc(T("Describe the product"))}</label><textarea class="in" id="f-desc" name="Description" placeholder="${esc(T("What is it, what is it made of, what is it for?"))}" required></textarea></div>`;
   if(tp){h+=`<div class="sec">${esc(T("Product specification"))}</div>`;tp.f.forEach(([n,o])=>h+=field(n,o,i++))}
   h+=`<div class="sec">${esc(T("Your order"))}</div>`;D.common.forEach(([n,o])=>h+=field(n,o,i++));
@@ -286,7 +357,7 @@ $("#d-form").addEventListener("submit",e=>{
   const picks=$$("#d-form .chips button[aria-pressed=true]").length;
   const plan=($("#d-form input[name='Supply plan']:checked")||{}).value||"";
   const c=D.cats[current.ci],s=c&&current.si>=0?c.subs[current.si]:null;
-  cart.push({p:current.p||(desc?desc.value.trim():"Other"),crumb:c?c.n+(s?" › "+s.n:""):"Custom request",picks,contract:/Fixed-Rate/.test(plan)});
+  cart.push({p:current.p||(desc?desc.value.trim():"Other"),crumb:c?c.n+(s?" › "+s.n:"")+(current.g?" › "+current.g:""):"Custom request",picks,contract:/Fixed-Rate/.test(plan)});
   $("#cartn").textContent=cart.length;close();toast(T("Added to your request. Add more products or open My request."));
 });
 $("#cartbtn").onclick=()=>{
