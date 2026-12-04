@@ -3,7 +3,7 @@
 const D=window.PT_CAT,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=s=>window.PT?window.PT(s):s;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const HAVE=new Set([]); // photo files received for option cards, e.g. "screen"
+const HAVE=new Set(["all-over", "chenille-patch", "combed-cotton", "cvc-heather", "discharge", "dtf", "dtg", "egyptian-cotton", "embroidery", "finish-garment-dyed", "finish-vintage-wash", "foil", "hem-curved", "hem-slits", "hem-straight", "label-printed", "label-woven", "leather-patch", "pack-giftbox", "pack-polybag", "pack-tissue", "pique", "polyester", "puff-embroidery", "puff-print", "rubber-patch", "screen-print", "tri-blend", "vinyl", "woven-patch"]); // photo files received for option cards, e.g. "screen"
 const ICON={
  screen:'<path d="M4 15h16M7 15V6h10v9M9 19h6"/>',
  dtf:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
@@ -31,6 +31,7 @@ const HEM=[["hem-straight","Straight hem",""],["hem-curved","Curved hem","Longer
 const FIN=[["finish-standard","Standard",""],["finish-garment-dyed","Garment dyed","Rich colour with a soft, lived-in look."],["finish-vintage-wash","Vintage wash","Faded, worn-in effect."]];
 const FITS=["Regular","Slim","Relaxed"];
 const METH=[["screen-print","Screen print","Bold flat colours that last. Best for bigger orders.","Print"],["dtg","DTG print","Printed straight into the fabric. Soft, good for many colours.","Print"],["dtf","DTF print","A thin full-colour film with sharp detail. Good for small orders.","Print"],["vinyl","Vinyl","Cut smooth vinyl in a solid colour. Good for names and numbers.","Print"],["puff-print","Puff print","Raised soft ink you can feel.","Print"],["discharge","Discharge print","Removes the dye from dark shirts. Very soft, vintage look.","Print"],["foil","Foil print","Shiny metallic gold or silver.","Print"],["all-over","All-over print","A pattern over the whole shirt. Polyester only.","Print"],["embroidery","Embroidery","Stitched thread with a premium feel. Ideal for chest logos.","Stitch"],["puff-embroidery","3D puff embroidery","A raised stitched logo, like on caps.","Stitch"],["woven-patch","Woven patch","A fine woven label sewn on.","Patch"],["rubber-patch","Rubber (PVC) patch","A soft raised badge with a modern look.","Patch"],["chenille-patch","Chenille patch","A fluffy, towel-like badge in college style.","Patch"],["leather-patch","Leather patch","Pressed leather for a premium casual look.","Patch"],["unsure","Not sure","We recommend the best method for your design and quantity.","Help"]];
+const ONE=new Set(["dtg","dtf","vinyl","all-over","embroidery","unsure"]);
 const MSTYLE=k=>/patch/.test(k)?(k==="woven-patch"?"woven":"rubber"):/embroidery/.test(k)?"embroidery":k==="unsure"?"screen":"screen";
 const MICON=g=>({Print:"screen",Stitch:"embroidery",Patch:"woven",Help:"unsure"})[g];
 const POS=[["chest","Left chest"],["front","Centre front"],["full","Full front"],["back","Back"],["sleeve","Sleeve"]];
@@ -38,30 +39,32 @@ const LAB=[["label-printed","Printed label","Printed inside the neck, nothing to
 const PACK=[["pack-polybag","Single polybag","Each piece folded in its own clear bag."],["pack-tissue","Folded in tissue","Wrapped in tissue paper with a sticker seal."],["pack-giftbox","Gift box","Each piece in a branded box."]];
 const SIZES={adult:["XS","S","M","L","XL","2XL","3XL"],kids:["2-4","4-6","6-8","8-10","10-12","12-14"],baby:["0-6m","6-12m","12-18m","18-24m"]};
 const ICK=k=>{const m=METH.find(x=>x[0]===k);if(m)return MICON(m[3]);if(/cotton|slub|cvc|blend|modal|poly|pique/.test(k))return"fabric";if(/^hem/.test(k))return"hem";if(/^finish/.test(k))return"finish";return({"label-printed":"lprint","label-woven":"lwoven","label-none":"lnone","pack-polybag":"polybag","pack-tissue":"tissue","pack-giftbox":"giftbox"})[k]||k};
+const AOP="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="30" r="12" fill="#5A2BE8"/><rect x="22" y="48" width="36" height="8" rx="2" fill="#2F7BFF"/></svg>');
 let cur=null,st=null,lastScroll=0;
 
-function blank(r){return{fab:r.pq?"pique":"carded-cotton",hem:"hem-straight",fin:"finish-standard",fit:r.fit?"":FITS[0],col:0,pms:"",qty:"",split:false,sz:{},art:"upload",logo:"",logoName:"",brief:"",meth:"unsure",pos:"chest",lab:"label-printed",tag:false,pack:"pack-polybag",dest:"Inside Egypt",city:"",sample:true,notes:""}}
+function blank(r,one){return{one:!!one,fab:r.pq?"pique":"carded-cotton",hem:"hem-straight",fin:"finish-standard",fit:r.fit?"":FITS[0],col:0,pms:"",qty:one?"1":"",split:false,sz:{},art:"upload",logo:"",logoName:"",brief:"",meth:"unsure",pos:"chest",lab:"label-printed",tag:false,pack:"pack-polybag",dest:"Inside Egypt",city:"",sample:!one,notes:""}}
 function sizeSet(r){return r.c==="k4"?SIZES.baby:r.g==="Kids"?SIZES.kids:SIZES.adult}
 
 function opts(name,list,val,lab){return `<div class="st-opts" role="radiogroup" aria-label="${esc(T(lab))}">`+list.map(v=>`<button type="button" role="radio" data-k="${name}" data-v="${esc(v)}" aria-checked="${v===val}">${esc(T(v))}</button>`).join("")+`</div>`}
-function cards(name,list,val,lab,wide){return `<div class="st-cards" role="radiogroup" aria-label="${esc(T(lab))}">`+list.map(([k,t,d])=>`<button type="button" role="radio" class="st-card${wide?" wide":""}${HAVE.has(k)?"":" noimg"}" data-k="${name}" data-v="${k}" aria-checked="${k===val}"><span class="im">${HAVE.has(k)?`<img src="img/studio/${k}.jpg" alt="" loading="lazy">`:ico(ICK(k))}</span><span class="tx"><b>${esc(T(t))}</b>${d?`<small>${esc(T(d))}</small>`:""}</span></button>`).join("")+`</div>`}
+function cards(name,list,val,lab,wide){return `<div class="st-cards" role="radiogroup" aria-label="${esc(T(lab))}">`+list.map(([k,t,d])=>`<button type="button" role="radio" class="st-card${wide?" wide":""}${HAVE.has(k)?"":" noimg"}" data-k="${name}" data-v="${k}" aria-checked="${k===val}"><span class="im">${HAVE.has(k)?`<img src="img/studio/${k}.webp" alt="" loading="lazy">`:ico(ICK(k))}</span><span class="tx"><b>${esc(T(t))}</b>${d?`<small>${esc(T(d))}</small>`:""}</span></button>`).join("")+`</div>`}
 
 function html(r){
   const s=st,im=`img/ts/${r.c}`,fabs=r.pq?FAB_P:FAB_T,sizes=sizeSet(r);
-  return `<button type="button" class="st-back" id="st-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>${esc(T("Back to T-shirts & polos"))}</button>
+  return `<button type="button" class="st-back" id="st-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>${esc(T(s.one?"Back to Design Your Own":"Back to T-shirts & polos"))}</button>
   <div class="st-grid">
    <div class="st-view">
     <div class="st-stage" id="st-stage">
       <img src="${im}.webp" alt="${esc(T(r.n))}" width="1000" height="1000">
       <div class="st-tint" id="st-tint" style="-webkit-mask-image:url(${im}-m.webp);mask-image:url(${im}-m.webp)"></div>
       <img class="st-fold" id="st-fold" src="${im}.webp" alt="" style="-webkit-mask-image:url(${im}-m.webp);mask-image:url(${im}-m.webp)">
+      <div class="st-aop" id="st-aop" style="-webkit-mask-image:url(${im}-m.webp);mask-image:url(${im}-m.webp)"></div>
       <div class="st-logo" id="st-logo"></div>
       <p class="st-note" id="st-note" hidden></p>
     </div>
     <div class="st-sum" id="st-sum"></div>
    </div>
    <form class="st-form" id="st-form" novalidate>
-    <div class="st-head"><span class="ptag">${esc(T(r.g))}</span><h1>${esc(T(r.n))}</h1>
+    <div class="st-head"><span class="ptag">${esc(T(r.g))}</span>${s.one?`<span class="ptag one">${esc(T("Single piece, from 1"))}</span>`:""}<h1>${esc(T(r.n))}</h1>
       <div class="st-fix">${[r.nk,r.sl,r.fit].filter(Boolean).map(x=>`<span>${esc(T(x))}</span>`).join("")}</div>
       ${r.d?`<p class="diff"><b>${esc(T("What makes it different"))}</b>${esc(T(r.d))}</p>`:""}
       <p class="meta">${esc(T("Sizes"))}: <b>${esc(T(r.sz))}</b>. ${esc(T("Best for"))}: <b>${esc(T(r.bf))}</b>.</p>
@@ -80,8 +83,8 @@ function html(r){
     </section>
 
     <section class="st-step"><h2><span class="n">2</span>${esc(T("Quantity"))}</h2>
-      <div class="st-q"><label class="lb" for="st-qty">${esc(T("How many pieces in total?"))}</label><input class="st-in" id="st-qty" data-f="qty" type="number" min="1" inputmode="numeric" placeholder="${esc(T("For example 300"))}" value="${esc(s.qty)}"></div>
-      <button type="button" class="st-split" id="st-split" aria-expanded="${s.split}">${esc(T(s.split?"Hide the size split":"Split by size (optional)"))}</button>
+      <div class="st-q"><label class="lb" for="st-qty">${esc(T(s.one?"How many pieces?":"How many pieces in total?"))}</label><input class="st-in" id="st-qty" data-f="qty" type="number" min="1" inputmode="numeric" placeholder="${esc(T("For example 300"))}" value="${esc(s.qty)}"></div>
+      ${s.one?`<p class="h" style="color:var(--muted);font-size:13.5px;margin-top:8px">${esc(T("Order one piece or a few. For bigger quantities, start a project."))}</p>`:""}<button type="button" class="st-split" id="st-split" ${s.one?"hidden":""} aria-expanded="${s.split}">${esc(T(s.split?"Hide the size split":"Split by size (optional)"))}</button>
       <div id="st-sizes" ${s.split?"":"hidden"}><p class="h" style="color:var(--muted);font-size:13.5px;margin-top:6px">${esc(T("How many of each size? You can also leave this for later."))}</p>
         <div class="st-sizes">${sizes.map(z=>`<label>${esc(T(z))}<input class="st-in" type="number" min="0" inputmode="numeric" data-z="${z}" value="${esc(s.sz[z]||"")}"></label>`).join("")}</div>
         <p class="st-check" id="st-chk"></p></div>
@@ -92,20 +95,20 @@ function html(r){
         <div id="st-up" ${s.art==="upload"?"":"hidden"}><div class="st-file"><label class="btn btn-ghost" for="st-file">${esc(T(s.logo?"Change file":"Choose file"))}</label><input id="st-file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"><small id="st-fname">${esc(s.logoName||T("No file chosen yet"))}</small></div></div>
         <div id="st-ask" ${s.art==="ask"?"":"hidden"}><textarea class="st-in" data-f="brief" style="margin-top:12px" placeholder="${esc(T("Describe your idea: brand name, style, colours, any example you like"))}" aria-label="${esc(T("Describe your idea"))}">${esc(s.brief)}</textarea></div>
       </div>
-      <div class="st-q"><span class="lb">${esc(T("Branding method"))}</span>${["Print","Stitch","Patch","Help"].map(g=>`<p class="st-grp">${esc(T(g==="Help"?"Need advice?":g))}</p>`+cards("meth",METH.filter(m=>m[3]===g),s.meth,g)).join("")}</div>
+      <div class="st-q"><span class="lb">${esc(T("Branding method"))}</span>${["Print","Stitch","Patch","Help"].filter(g=>!(s.one&&g==="Patch")).map(g=>`<p class="st-grp">${esc(T(g==="Help"?"Need advice?":g))}</p>`+cards("meth",METH.filter(m=>m[3]===g&&(!s.one||ONE.has(m[0]))),s.meth,g)).join("")}</div>
       <div class="st-q"><span class="lb">${esc(T("Position"))}</span>${opts("pos",POS.map(p=>p[1]),POS.find(p=>p[0]===s.pos)[1],"Position")}</div>
     </section>
 
-    <section class="st-step"><h2><span class="n">4</span>${esc(T("Label and packaging"))}</h2>
+    ${s.one?"":`<section class="st-step"><h2><span class="n">4</span>${esc(T("Label and packaging"))}</h2>
       <div class="st-q"><span class="lb">${esc(T("Neck label"))}</span>${cards("lab",LAB,s.lab,"Neck label",true)}</div>
       <div class="st-q"><label class="st-tog"><input type="checkbox" data-f="tag" ${s.tag?"checked":""}><span>${esc(T("Add a hang tag"))}<small>${esc(T("A card tag with your brand, attached to each piece."))}</small></span></label></div>
       <div class="st-q"><span class="lb">${esc(T("Packaging"))}</span>${cards("pack",PACK,s.pack,"Packaging",true)}</div>
-    </section>
+    </section>`}
 
-    <section class="st-step"><h2><span class="n">5</span>${esc(T("Delivery and notes"))}</h2>
+    <section class="st-step"><h2><span class="n">${s.one?4:5}</span>${esc(T("Delivery and notes"))}</h2>
       <div class="st-q"><span class="lb">${esc(T("Deliver to"))}</span>${opts("dest",["Inside Egypt","Outside Egypt"],s.dest,"Deliver to")}
         <input class="st-in" data-f="city" style="margin-top:10px" placeholder="${esc(T("City and country"))}" aria-label="${esc(T("City and country"))}" value="${esc(s.city)}"></div>
-      <div class="st-q"><label class="st-tog"><input type="checkbox" data-f="sample" ${s.sample?"checked":""}><span>${esc(T("Send me a paid sample first"))}<small>${esc(T("The sample cost is credited to your order."))}</small></span></label></div>
+      ${s.one?"":`<div class="st-q"><label class="st-tog"><input type="checkbox" data-f="sample" ${s.sample?"checked":""}><span>${esc(T("Send me a paid sample first"))}<small>${esc(T("The sample cost is credited to your order."))}</small></span></label></div>`}
       <div class="st-q"><label class="lb" for="st-notes">${esc(T("Notes"))} <small>${esc(T("(optional)"))}</small></label><textarea class="st-in" id="st-notes" data-f="notes" placeholder="${esc(T("Anything else, for example certificates, a deadline or a second colour"))}">${esc(s.notes)}</textarea></div>
     </section>
    </form>
@@ -118,7 +121,8 @@ function place(){
   const lg=$("#st-logo"),note=$("#st-note");const p=P[s.pos];
   lg.className="st-logo m-"+MSTYLE(s.meth)+(p&&s.meth!=="all-over"?"":" hide");
   if(p){lg.style.left=(p[0]*100)+"%";lg.style.top=(p[1]*100)+"%";lg.style.width=(p[2]*100)+"%"}
-  const ao=s.meth==="all-over";note.hidden=!!p&&!ao;note.textContent=ao?T("All-over prints appear on your final mockup."):p?"":T("Back and sleeve prints appear on your final mockup.");
+  const ao=s.meth==="all-over";note.hidden=!!p&&!ao;note.textContent=ao?T("All-over print covers the whole shirt. It works on polyester fabric only."):p?"":T("Back and sleeve prints appear on your final mockup.");
+  const aop=$("#st-aop");aop.classList.toggle("on",ao);aop.style.backgroundImage=ao?`url("${s.art==="upload"&&s.logo?s.logo:AOP}")`:"none";
   const c=COL[s.col][1],dark=["Black","Navy","Burgundy","Olive","Royal blue"].includes(COL[s.col][0]);
   lg.style.color=dark?"#fff":"#141238";
   lg.innerHTML=s.art==="upload"&&s.logo?`<img src="${s.logo}" alt="${esc(T("Your logo"))}">`:`<span class="ph">${esc(T(s.art==="ask"?"Our design":"Your logo"))}</span>`;
@@ -130,15 +134,16 @@ function summary(){
   const s=st,r=cur.r;const items=[`<span><i style="background:${COL[s.col][1]}"></i>${esc(T(COL[s.col][0]))}</span>`,`<span>${esc(T([...FAB_T,...FAB_P].find(f=>f[0]===s.fab)[1]))}</span>`,`<span>${esc(T(METH.find(m=>m[0]===s.meth)[1]))}</span>`,`<span>${esc(T(POS.find(p=>p[0]===s.pos)[1]))}</span>`];
   $("#st-sum").innerHTML=items.join("");
   const q=+s.qty;$("#st-bt").textContent=T(r.n)+" ("+T(r.g)+")";
-  $("#st-bs").textContent=[T(COL[s.col][0]),T(METH.find(m=>m[0]===s.meth)[1]),q?T("{0} pieces").replace("{0}",q.toLocaleString()):T("Quantity not set")].join(document.documentElement.lang==="ar"?"، ":", ");
+  $("#st-bs").textContent=[T(COL[s.col][0]),T(METH.find(m=>m[0]===s.meth)[1]),q?(q==1?T("1 piece"):T("{0} pieces").replace("{0}",q.toLocaleString())):T("Quantity not set")].join(document.documentElement.lang==="ar"?"، ":", ");
   const chk=$("#st-chk");if(chk){const sum=Object.values(s.sz).reduce((a,b)=>a+(+b||0),0);chk.textContent=sum?T("Sizes add up to {0} of {1} pieces").replace("{0}",sum).replace("{1}",q||0):"";chk.classList.toggle("bad",!!(sum&&q&&sum!==q))}
 }
 function bind(){
-  $("#st-back").onclick=()=>history.back();
+  $("#st-back").onclick=()=>{if(st.one&&/[?&]one=1/.test(location.search)&&document.referrer.indexOf("design-your-own")>=0||st.one&&history.length<2){location.href="design-your-own.html#styles"}else if(history.state&&history.state.studio&&history.length>1&&!st.direct){history.back()}else{close(true)}};
   $$("#studio [role=radio]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;
     if(k==="col")st.col=+v;else if(k==="pos")st.pos=POS.find(p=>p[1]===v)[0];else st[k]=v;
     $$(`#studio [data-k="${k}"]`).forEach(x=>x.setAttribute("aria-checked",x===b));
     if(k==="art"){$("#st-up").hidden=v!=="upload";$("#st-ask").hidden=v!=="ask"}
+    if(k==="meth"&&v==="all-over"){const pf=cur.r.pq?"pique-poly":"polyester";if(st.fab!==pf){st.fab=pf;$$('#studio [data-k="fab"]').forEach(x=>x.setAttribute("aria-checked",x.dataset.v===pf));window.PT_toast&&window.PT_toast(T("Fabric changed to polyester for all-over print."))}}
     place()});
   $$("#studio [data-f]").forEach(i=>i.addEventListener(i.type==="checkbox"?"change":"input",()=>{st[i.dataset.f]=i.type==="checkbox"?i.checked:i.value;summary()}));
   $$("#studio [data-z]").forEach(i=>i.addEventListener("input",()=>{st.sz[i.dataset.z]=i.value;summary()}));
@@ -146,13 +151,13 @@ function bind(){
   $("#st-file").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{st.logo=rd.result;st.logoName=f.name;$("#st-fname").textContent=f.name;place()};rd.readAsDataURL(f)};
 }
 function render(){if(!cur)return;$("#studio").innerHTML=html(cur.r);bind();place()}
-function open(ci,si,k,push=true){
+function open(ci,si,k,push=true,one=false){
   const r=D.cats[ci].subs[si].rich[k];if(!r)return;
-  if(!cur||cur.r.c!==r.c)st=blank(r);
+  if(!cur||cur.r.c!==r.c||st.one!==!!one)st=blank(r,one);
   cur={ci,si,k,r};lastScroll=scrollY;
   document.querySelector("main.wrap").hidden=true;$("#studio").hidden=false;$("#st-bar").hidden=false;
   render();
-  if(push)history.pushState({studio:r.c},"",`?cat=${ci}&p=${r.c}`);
+  if(push)history.pushState({studio:r.c},"",`?cat=${ci}&p=${r.c}${one?"&one=1":""}`);
   window.scrollTo({top:0,behavior:"auto"});
   setTimeout(()=>{const h=$("#studio h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}},30);
 }
@@ -163,14 +168,14 @@ function close(push){
   window.scrollTo({top:lastScroll,behavior:"auto"});
 }
 function find(code){for(let ci=0;ci<D.cats.length;ci++)for(let si=0;si<D.cats[ci].subs.length;si++){const R=D.cats[ci].subs[si].rich;if(R){const k=R.findIndex(x=>x.c===code);if(k>=0)return[ci,si,k]}}return null}
-addEventListener("popstate",()=>{const p=new URLSearchParams(location.search).get("p");const f=p&&find(p);if(f)open(...f,false);else close(false)});
+addEventListener("popstate",()=>{const q=new URLSearchParams(location.search),p=q.get("p");const f=p&&find(p);if(f)open(...f,false,q.get("one")==="1");else close(false)});
 addEventListener("pt:lang",()=>{if(cur&&!$("#studio").hidden){render();summary()}});
 $("#st-add").onclick=()=>{
   const r=cur.r,s=st;
   if(!(+s.qty>0)){const q=$("#st-qty");q.focus();q.scrollIntoView({block:"center"});window.PT_toast&&window.PT_toast(T("Please add the total quantity."));return}
-  window.PT_addToCart&&window.PT_addToCart({p:r.n,crumb:"Textiles & Apparel › T-shirts & polos › "+r.g,picks:6,contract:false,studio:{...s,logo:s.logo?"(file)":""}});
-  history.back();
+  window.PT_addToCart&&window.PT_addToCart({p:r.n,crumb:"Textiles & Apparel › T-shirts & polos › "+r.g+(s.one?" › Single piece":""),picks:6,contract:false,studio:{...s,logo:s.logo?"(file)":""}});
+  if(s.direct)close(true);else history.back();
 };
 window.PT_studio={open,close};
-const p0=new URLSearchParams(location.search).get("p");const f0=p0&&find(p0);if(f0){history.replaceState({studio:p0},"",location.href);open(...f0,false)}
+const q0=new URLSearchParams(location.search),p0=q0.get("p");const f0=p0&&find(p0);if(f0){history.replaceState({studio:p0},"",location.href);open(...f0,false,q0.get("one")==="1");st.direct=true}
 })();

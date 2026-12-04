@@ -188,6 +188,10 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
 .preq{margin-top:auto;width:100%;border:0;border-radius:12px;padding:.75em 1em;min-height:44px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;cursor:pointer;transition:background .2s,transform .15s}
 .preq:hover{background:var(--purple)}
 .preq:active{transform:scale(.98)}
+.pone{width:100%;margin-top:8px;border:1.5px solid var(--purple-2);border-radius:12px;padding:.65em 1em;min-height:44px;background:#fff;color:var(--purple);font-weight:800;font-size:13.5px;cursor:pointer;transition:background .2s}
+.pone:hover{background:#F4F0FF}
+.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF}
+@media (max-width:640px){#navdyo{display:none}}
 .pc.other{border-style:dashed;background:var(--mist);justify-content:center}
 .pfx{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:16px;margin-bottom:6px}
 .pfx img{width:120px;height:120px;object-fit:cover;border-radius:12px;background:#EEEEEC}
@@ -209,6 +213,7 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
       <a href="dashboard.html">Client dashboard</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
+    <a class="btn btn-dyo" href="design-your-own.html" id="navdyo">Design Your Own</a>
     <button type="button" class="btn btn-primary cartbtn" id="cartbtn">My request <em id="cartn">0</em></button>
   </div>
 </header>
@@ -280,7 +285,7 @@ function richCard(ci,si,r){
     `<div class="pb"><span class="ptag">${esc(T(r.g))}</span><h3>${hl(nm)}</h3>`+
     (r.d?`<p class="diff"><b>${esc(T("What makes it different"))}</b>${esc(T(r.d))}</p>`:"")+
     `<div class="sw" role="img" aria-label="${esc(T("White shown, more colours on request"))}">`+SW.map(([n,c],k)=>`<i class="${k?"":"on"}" style="background:${c}" title="${esc(T(n))}"></i>`).join("")+`<small>${esc(T("White shown, more colours on request"))}</small></div>`+
-    specs(r)+`<button type="button" class="preq" data-c="${ci}" data-s="${si}" data-k="${r.k}">${esc(T("Request this product"))}</button></div></article>`;
+    specs(r)+`<button type="button" class="preq" data-c="${ci}" data-s="${si}" data-k="${r.k}">${esc(T("Request this product"))}</button><button type="button" class="pone" data-c="${ci}" data-s="${si}" data-k="${r.k}">${esc(T("Design it yourself, from 1 piece"))}</button></div></article>`;
 }
 function richGrid(ci,si,s,rs){
   const cnt=g=>rs.filter(r=>g==="All"||r.g===g).length;
@@ -314,6 +319,7 @@ function render(){
   $("#side").innerHTML=`<h3>${esc(T("Product types"))}</h3>`+side.join("")+`<div class="legend"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("= good fit for a Fixed-Rate Supply Contract: fixed quantity, price locked for the term."))}</div>`;
   $$("#results .card").forEach(b=>b.onclick=()=>openForm(+b.dataset.c,+b.dataset.s,b.dataset.p));
   $$("#results .preq").forEach(b=>b.onclick=()=>window.PT_studio.open(+b.dataset.c,+b.dataset.s,+b.dataset.k));
+  $$("#results .pone").forEach(b=>b.onclick=()=>window.PT_studio.open(+b.dataset.c,+b.dataset.s,+b.dataset.k,true,true));
   $$("#results button.pph").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
   $$("#results .gfil button").forEach(b=>b.onclick=()=>{gf=b.dataset.g;render();const f=$(`#results .gfil button[data-g="${gf}"]`);if(f)f.focus({preventScroll:true})});
   const ao=$("#askother");if(ao)ao.onclick=()=>openForm(-1,-1,"");

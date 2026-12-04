@@ -11,6 +11,8 @@ html[dir=rtl] .st-back svg{transform:scaleX(-1)}
 .st-stage>img,.st-stage .st-tint,.st-stage .st-fold{position:absolute;inset:0;width:100%;height:100%}
 .st-tint{-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:multiply;transition:background-color .35s ease}
 .st-fold{-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:screen;opacity:0;transition:opacity .35s ease;object-fit:cover}
+.st-aop{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background-size:11% auto;background-repeat:repeat;mix-blend-mode:multiply;opacity:0;transition:opacity .35s ease}
+.st-aop.on{opacity:.9}
 .st-logo{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;transition:left .35s var(--ease),top .35s var(--ease),width .35s var(--ease),opacity .25s}
 .st-logo img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
 .st-logo .ph{width:100%;aspect-ratio:1.6;border:2px dashed currentColor;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:clamp(9px,2.6cqi,15px);text-align:center;line-height:1.15;padding:4px;opacity:.75}
@@ -27,6 +29,8 @@ html[dir=rtl] .st-back svg{transform:scaleX(-1)}
 .st-sum span{font-size:12.5px;font-weight:700;background:var(--mist);border-radius:999px;padding:.3em .75em;display:inline-flex;align-items:center;gap:6px}
 .st-sum i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(20,18,56,.25)}
 .st-head .ptag{display:inline-block;margin-bottom:8px}
+.st-head .ptag.one{background:#F4F0FF;color:var(--purple);margin-inline-start:6px}
+.st-head h1:focus{outline:none}
 .st-head h1{font-size:clamp(28px,3vw,40px);font-weight:800}
 .st-fix{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .st-fix span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:.35em .7em}
