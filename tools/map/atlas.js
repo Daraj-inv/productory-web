@@ -192,10 +192,20 @@ function renderKpis(){const t=total(),gs=GOVS.filter(g=>govCount(g)>0).length,zt
   <div class="kpi${S.layers.zone?"":" off"}"><b>${fmt(zt)}</b><small><i style="background:${COL.zone}"></i>${esc(T("In the 6 main industrial zones"))}</small></div>
   <div class="kpi${S.layers.fac?"":" off"}"><b>${gs}</b><small>${esc(T("Governorates with factories"))}</small></div>
   <div class="kpi"><b style="font-size:16px;line-height:1.35">${esc(top)}</b><small>${esc(T("Biggest cluster"))} · ${t?Math.round(govCount(top)/t*100):0}%</small></div>`}
+const SGRP=[["Consumer goods",["Textiles & Apparel","Leather & Footwear","Food & Beverages","Furniture & Wood","Pharma, Medical & Cosmetics","Packaging","Paper, Printing & Advertising"]],["Materials & chemicals",["Chemicals","Plastics & Rubber","Glass & Ceramics","Building Materials & Construction","Agrochemicals & Animal Feed","Petroleum, Gas & Energy"]],["Engineering & electrical",["Metals & Metal Products","Machinery & Equipment","Electrical & Electronics","Automotive & Transport","HVAC & Refrigeration"]],["Services & other",["Business & Industrial Services","Safety, Security & Fire","Water & Environment"]]];
 function renderSectors(){const q=($("#sq").value||"").trim().toLowerCase();const all=GOVS.reduce((a,g)=>a+SECT.reduce((b,s)=>b+(D.sectors[s][g]||0),0),0);
-  const list=SECT.map(s=>[s,sectorTotal(s)]).sort((a,b)=>b[1]-a[1]);const mx=list[0][1];
-  const row=(s,c,lab)=>`<button type="button" class="so" role="option" data-s="${esc(s)}" aria-selected="${S.sector===s}"><span>${esc(lab)}</span><em>${fmt(c)}</em><u style="--w:${(c/(s?mx:all)*100).toFixed(1)}%"></u></button>`;
-  $("#slist").innerHTML=(q?"":row("",all,T("All sectors")))+list.filter(([s])=>!q||s.toLowerCase().includes(q)||T(s).toLowerCase().includes(q)).map(([s,c])=>row(s,c,T(s))).join("")||`<p class="note" style="padding:8px">${esc(T("No sector matches your search."))}</p>`}
+  const list=SECT.map(s=>[s,sectorTotal(s)]).sort((a,b)=>b[1]-a[1]);const mx=list[0][1];const tot={};list.forEach(([s,c])=>tot[s]=c);
+  const grp=SGRP.map(g=>[g[0],g[1].filter(s=>SECT.includes(s))]);const known=new Set(grp.flatMap(g=>g[1]));const rest=SECT.filter(s=>!known.has(s));if(rest.length)grp[grp.length-1][1].push(...rest);
+  const row=(s,c,lab)=>`<button type="button" class="so" data-s="${esc(s)}" aria-pressed="${S.sector===s}" aria-selected="${S.sector===s}"><span>${esc(lab)}</span><em>${fmt(c)}</em><u style="--w:${(c/(s?mx:all)*100).toFixed(1)}%"></u></button>`;
+  const hit=s=>!q||s.toLowerCase().includes(q)||T(s).toLowerCase().includes(q);
+  const body=grp.map(([g,ss])=>{const f=ss.filter(hit).sort((x,y)=>tot[y]-tot[x]);return f.length?`<div class="sg"><h3>${esc(T(g))}</h3>${f.map(s=>row(s,tot[s],T(s))).join("")}</div>`:""}).join("");
+  $("#sgroups").innerHTML=(q?"":`<div class="sm-all">${row("",all,T("All sectors"))}</div>`)+(body||`<p class="note" style="padding:8px">${esc(T("No sector matches your search."))}</p>`);
+  $("#smsub").textContent=T("{0} sectors, sorted by number of factories").replace("{0}",SECT.length);
+  $("#scur").textContent=S.sector?T(S.sector):T("All sectors");$("#scnt").textContent=fmt(S.sector?tot[S.sector]:all);
+  const quick=list.slice(0,5).map(x=>x[0]);if(S.sector&&!quick.includes(S.sector))quick.unshift(S.sector);
+  $("#squick").innerHTML=quick.map(s=>`<button type="button" class="sq" data-s="${esc(s)}" aria-pressed="${S.sector===s}">${esc(T(s))}<em>${fmt(tot[s])}</em></button>`).join("");
+  $("#sall2t").textContent=T("See all {0} sectors").replace("{0}",SECT.length)}
+function openMega(o){const m=$("#smega");if(o){m.hidden=false;$("#sopen").setAttribute("aria-expanded","true");renderSectors();setTimeout(()=>$("#sq").focus(),30)}else if(!m.hidden){m.hidden=true;$("#sopen").setAttribute("aria-expanded","false");$("#sq").value="";$("#sopen").focus()}}
 function renderLegend(){const it=[];
   if(S.layers.fac)it.push(`<span class="lg">${icon("fac")}${esc(T("Factories by governorate (circle size = count)"))}</span><span class="lg dens"><i></i>${esc(T("Factory density"))}</span>`);
   if(S.layers.zone)it.push(`<span class="lg">${icon("zone")}${esc(T("Industrial zone"))}</span><span class="lg"><svg viewBox="0 0 22 16"><rect x="2" y="3" width="18" height="10" rx="2" fill="url(#hatch)" stroke="#0F8577" stroke-dasharray="3 2"/></svg>${esc(T("Suez Canal Economic Zone"))}</span>`);
@@ -264,7 +274,7 @@ function setView(v){userMoved=1;S.view=v;renderView();paintLayers();animateTo(fi
 $("#lbar").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;const k=b.dataset.l;S.layers[k]=S.layers[k]?0:1;
   if(k==="route"&&S.layers.route&&S.view==="egypt"&&!S.sel)setView("world");if(k==="route"&&!S.layers.route&&S.route){S.route=null;if(S.sel&&S.sel.t==="route")S.sel=null}
   renderAll()});
-$("#slist").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)setSector(b.dataset.s)});
+$("#sgroups").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){setSector(b.dataset.s);openMega(0)}});$("#squick").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)setSector(b.dataset.s===S.sector?"":b.dataset.s)});$("#sopen").onclick=()=>openMega($("#smega").hidden);$("#sopen2").onclick=()=>openMega(1);$("#smx").onclick=()=>openMega(0);
 $("#sall").onclick=()=>{$("#sq").value="";setSector("")};
 $("#sq").addEventListener("input",renderSectors);
 $("#gsel").addEventListener("change",e=>{if(e.target.value)select({t:"gov",id:e.target.value},1)});
@@ -274,7 +284,7 @@ $("#card").addEventListener("click",e=>{if(e.target.closest("#cx")){select(null)
   if(b.dataset.s!==undefined){setSector(b.dataset.s);return}
   if(b.dataset.gov)select({t:"gov",id:b.dataset.gov},1);else if(b.dataset.zone)select({t:"zone",id:b.dataset.zone},1);else if(b.dataset.port)select({t:"port",id:b.dataset.port},1);else if(b.dataset.route)select({t:"route",id:b.dataset.route})});
 $("#zin").onclick=()=>zoomAt(1.5,cw/2,ch/2);$("#zout").onclick=()=>zoomAt(1/1.5,cw/2,ch/2);$("#zfit").onclick=()=>animateTo(fitBox(box()),600);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&S.sel)select(null)});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#smega").hidden){openMega(0);return}if(S.sel)select(null)});
 
 /* map pointer: pan, pinch, click, hover */
 let userMoved=0;const pts=new Map();let moved=0,start=null,pinch=null;

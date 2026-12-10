@@ -399,6 +399,29 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 @media (max-width:560px){.fz-svc{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(34px,4.4vw,58px)}
 
+.fz-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fz-kpis>div,.fz-kpis>a{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.fz-kpis b{font-size:28px;line-height:1.1;letter-spacing:-.02em}.fz-kpis span{color:var(--muted);font-size:14px;line-height:1.45}
+.fz-kpis>div:nth-child(5){grid-column:1/-1}.fz-kpis>a{grid-column:1/-1;background:var(--ink);color:#fff}.fz-kpis>a span{color:#ddd}
+.fz-sec{padding:72px 0}.fz-sec.alt{background:var(--mist)}
+.fz-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--white)}
+.fz-tbl table{width:100%;border-collapse:collapse;min-width:860px;font-size:14.5px}
+.fz-tbl th,.fz-tbl td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.fz-tbl thead th{background:var(--mist);font-size:13px;color:var(--muted);font-weight:700}
+.fz-tbl tbody th{font-weight:700;min-width:200px}.fz-tbl td b{color:#16784A}
+.fz-fn{color:var(--muted);font-size:13px;margin:10px 0 0}
+.fz-calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px}
+.fz-calc h3{margin:0 0 6px;font-size:20px}.fz-calc label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 6px}
+.fz-calc select,.fz-calc input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+.fz-out{background:var(--ink);color:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.fz-out span{color:#cfcde0;font-size:14px}.fz-out b{font-size:28px;margin-bottom:10px}.fz-out b.big{font-size:44px;color:#7CE0A7}.fz-out small{color:#bdbad0;font-size:12.5px}
+.fz-inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fz-inc>div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px}.fz-inc b{font-size:34px;letter-spacing:-.02em;display:block}.fz-inc h3{font-size:16px;margin:6px 0}.fz-inc p{color:var(--muted);font-size:14px;margin:0}
+.fz-src{padding:0 0 40px}.fz-src summary{cursor:pointer;font-weight:700;padding:10px 0}.fz-src li{margin:4px 0;font-size:14px}
+@media (max-width:980px){.fz-calc,.fz-inc{grid-template-columns:1fr}.fz-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.fz-kpis{grid-template-columns:1fr}.fz-kpis>div:nth-child(5){grid-column:auto}.fz-kpis b{font-size:24px}}
+@media (max-width:640px){.fz-tbl{overflow:visible;border:0;background:none}.fz-tbl table{min-width:0}.fz-tbl thead{display:none}.fz-tbl tbody tr{display:block;background:var(--white);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:6px 0}.fz-tbl tbody th,.fz-tbl td{display:block;border:0;padding:4px 14px}.fz-tbl tbody th{font-size:16px;padding-top:8px}.fz-tbl td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);font-weight:600}}
+
 </style>
 </head>
 <body>
@@ -440,7 +463,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
     <div>
       <p class="crumb"><a href="index.html#services">Services</a> / Set Up Your Factory in Egypt</p>
       <h1>Build your factory in Egypt. <span class="grad">Sell to Europe, the Gulf and Africa.</span></h1>
-      <p class="lead">For manufacturers from China, Turkey, India and beyond. We choose the right site with real factory data, handle company setup and licences, find land or a ready building, hire your team and connect you with local suppliers and first buyers. <b>One team, from the first study to the first shipment.</b></p>
+      <p class="lead">For manufacturers from China, Turkey, India and beyond. A factory in Egypt sells duty-free into Europe, the Arab world and Africa, with low energy and labour costs and strong tax incentives. <b>The numbers are below, with sources. We handle the rest, from the first study to the first shipment.</b></p>
       <div class="ctas">
         <a class="btn btn-primary" href="#start">Start Your Project</a>
         <a class="btn btn-ghost" href="#start">Talk to Us</a>
@@ -452,28 +475,91 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
       </ul>
     </div>
     <div>
-      <div class="hero-photo"><img src="img/cncshop.jpg" alt="A clean, modern machine workshop" width="1100" height="780"></div>
-      <a class="hero-note fz-note" href="egypt-map.html"><b data-noi18n id="fz-total">19,401</b><span>factories mapped by sector and governorate. Open the Egypt Manufacturing Map</span></a>
-    </div>
+      <div class="fz-kpis" aria-label="Egypt in numbers">
+        <div><b>1.5 bn</b><span>consumers reached through Egypt's trade agreements</span></div>
+        <div><b data-noi18n>0%</b><span>EU import duty on Egyptian industrial goods, against 12% on most clothing from countries without a deal</span></div>
+        <div><b data-noi18n>50%</b><span>cut in the 22.5% corporate tax for 7 years in the Suez Canal Economic Zone</span></div>
+        <div><b>EGP 7,000</b><span>private-sector minimum monthly wage, about US$145</span></div>
+        <div><b>2 to 13</b><span>days by sea to Jeddah (2) and Rotterdam (13)</span></div>
+        <a class="fz-note" href="egypt-map.html"><b data-noi18n id="fz-total">19,401</b><span>factories mapped by sector and governorate. Open the Egypt Manufacturing Map</span></a>
+      </div>
+
   </div>
 </section>
 
 <!-- 2 WHY EGYPT -->
-<section class="mm" id="why">
+<section class="fz-sec" id="why">
   <div class="wrap">
     <div class="shead">
-      <div><span class="kicker">Why Egypt</span><h2>One factory, three big markets within reach.</h2></div>
-      <p>Egypt combines trade agreements, two sea coasts, a large home market and a deep supplier base. Here is what that means for your factory.</p>
+      <div><span class="kicker">Why Egypt, in numbers</span><h2>One factory. Duty-free access to 1.5 billion consumers.</h2></div>
+      <p>Egypt has trade agreements with the European Union, the Arab world, Africa, Turkey, EFTA and Mercosur, plus duty-free entry to the United States for qualifying goods. When your product meets the origin rules, your buyers pay no import duty, while competitors from countries without a deal pay the full rate.</p>
     </div>
-    <div class="mm-pts fz-why">
-      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Trade agreements</h3><p>Agreements with the European Union, the Arab Free Trade Area, COMESA and the African Continental Free Trade Area can cut or remove import duty for goods made in Egypt, when the origin rules are met.</p></div>
-      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>Between three continents</h3><p>Ports on the Mediterranean and the Red Sea, with the Suez Canal in the middle. Southern Europe and Saudi Arabia are a few days away by sea.</p></div>
-      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/></svg><h3>Industrial zones</h3><p>Ready industrial cities such as 10th of Ramadan, 6th of October, Obour and Sadat, and the Suez Canal Economic Zone with its own incentives.</p></div>
-      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15.5 14.5c2.5 0 4.5 1.5 5.5 4.5"/></svg><h3>People and skills</h3><p>A young workforce and long experience in textiles, furniture, food, chemicals, metals and building materials.</p></div>
-      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg><h3>A large home market</h3><p>More than 100 million people in Egypt, so your factory can sell locally while it builds its export business.</p></div>
-      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg><h3>Suppliers nearby</h3><p>Fabrics, packaging, metal parts, plastics and chemicals made locally, so you import less and pay less duty.</p></div>
+    <div class="fz-tbl" role="region" aria-label="Egypt's trade agreements" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Agreement</th><th scope="col">In force</th><th scope="col">Markets</th><th scope="col">People</th><th scope="col">Duty on Egyptian goods</th><th scope="col">What competitors pay</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">EU Association Agreement</th><td data-l="In force" data-noi18n>2004</td><td data-l="Markets">27 EU countries</td><td data-l="People">450 m</td><td data-l="Duty on Egyptian goods"><b>0%</b> on industrial goods</td><td data-l="What competitors pay">12% on most clothing, up to 17% on footwear</td></tr>
+          <tr><th scope="row">Greater Arab Free Trade Area (GAFTA)</th><td data-l="In force" data-noi18n>2005</td><td data-l="Markets">18 Arab countries incl. Saudi Arabia, UAE, Qatar, Kuwait</td><td data-l="People">430 m</td><td data-l="Duty on Egyptian goods"><b>0%</b> on goods of Arab origin</td><td data-l="What competitors pay">5% Gulf common tariff, higher on some goods</td></tr>
+          <tr><th scope="row">COMESA Free Trade Area</th><td data-l="In force" data-noi18n>2000</td><td data-l="Markets">21 African member states</td><td data-l="People">640 m</td><td data-l="Duty on Egyptian goods"><b>0%</b> between free trade area members</td><td data-l="What competitors pay">Full national duty, often 10% to 35%</td></tr>
+          <tr><th scope="row">African Continental FTA (AfCFTA)</th><td data-l="In force" data-noi18n>2021</td><td data-l="Markets">54 African countries</td><td data-l="People">1.4 bn</td><td data-l="Duty on Egyptian goods">90% of tariff lines going to <b>0%</b>, step by step</td><td data-l="What competitors pay">Full national duty</td></tr>
+          <tr><th scope="row">Qualifying Industrial Zones (QIZ), USA</th><td data-l="In force" data-noi18n>2005</td><td data-l="Markets">United States</td><td data-l="People">340 m</td><td data-l="Duty on Egyptian goods"><b>0%</b> with 10.5% Israeli input, from QIZ areas</td><td data-l="What competitors pay">Up to 32% on textiles and clothing</td></tr>
+          <tr><th scope="row">Agadir Agreement</th><td data-l="In force" data-noi18n>2007</td><td data-l="Markets">Morocco, Tunisia, Jordan</td><td data-l="People">60 m</td><td data-l="Duty on Egyptian goods"><b>0%</b>, and lets you combine origin with EU inputs</td><td data-l="What competitors pay">Full national duty</td></tr>
+          <tr><th scope="row">Egypt–Turkey FTA</th><td data-l="In force" data-noi18n>2007</td><td data-l="Markets">Turkey</td><td data-l="People">85 m</td><td data-l="Duty on Egyptian goods"><b>0%</b> on industrial goods</td><td data-l="What competitors pay">Turkish customs tariff</td></tr>
+          <tr><th scope="row">Egypt–EFTA FTA</th><td data-l="In force" data-noi18n>2007</td><td data-l="Markets">Switzerland, Norway, Iceland, Liechtenstein</td><td data-l="People">14 m</td><td data-l="Duty on Egyptian goods"><b>0%</b> on industrial goods</td><td data-l="What competitors pay">EFTA national tariffs</td></tr>
+          <tr><th scope="row">Egypt–Mercosur FTA</th><td data-l="In force" data-noi18n>2017</td><td data-l="Markets">Brazil, Argentina, Uruguay, Paraguay</td><td data-l="People">270 m</td><td data-l="Duty on Egyptian goods">Phased down to <b>0%</b> over 10 years</td><td data-l="What competitors pay">Mercosur common tariff, up to 35%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fz-fn">Populations are rounded. Duty-free access applies when the product meets each agreement's rules of origin. Rates are indicative: we confirm the exact rate for your HS code in the site study.</p>
+
+    <div class="fz-calc" id="calc">
+      <div><h3>How much duty does your buyer save?</h3><p>Choose your product and market and enter your yearly export value.</p>
+        <label for="fc-p">Product</label><select id="fc-p"><option value="0">Clothing and textiles</option><option value="1">Footwear</option><option value="2">Home textiles</option><option value="3">Plastics and packaging</option><option value="4">Furniture</option></select>
+        <label for="fc-m">Market</label><select id="fc-m"><option value="0">European Union</option><option value="1">United States (through QIZ)</option><option value="2">Gulf countries</option></select>
+        <label for="fc-v">Yearly export value (US$)</label><input id="fc-v" type="number" min="0" step="50000" value="1000000" inputmode="numeric"></div>
+      <div class="fz-out" aria-live="polite"><span>Typical duty without a trade deal</span><b id="fc-r" data-noi18n>12%</b><span>Duty saved every year when made in Egypt</span><b id="fc-s" class="big" data-noi18n>US$120,000</b><small>Indicative normal (MFN) rates. Your exact rate depends on the HS code and origin rules.</small></div>
     </div>
   </div>
+</section>
+
+<section class="fz-sec alt" id="incentives">
+  <div class="wrap">
+    <div class="shead"><div><span class="kicker">Tax and incentives</span><h2>Lower tax for your first years, and one licence.</h2></div><p>Egypt's Investment Law 72 of 2017 and the zone laws give new factories real money back. Here is what applies to most industrial projects.</p></div>
+    <div class="fz-inc">
+      <div><b data-noi18n>22.5%</b><h3>Corporate tax</h3><p>The standard rate on company profits.</p></div>
+      <div><b data-noi18n>50%</b><h3>Tax cut for 7 years in SCZone</h3><p>Factories in the Suez Canal Economic Zone pay half the corporate tax rate for 7 years, capped at 80% of paid-in capital.</p></div>
+      <div><b>30% to 50%</b><h3>Investment cost deducted</h3><p>Special incentive: 50% of the investment cost (priority areas) or 30% (other sectors) deducted from taxable profit, for up to 7 years.</p></div>
+      <div><b data-noi18n>0%</b><h3>Customs and VAT on inputs in zones</h3><p>In SCZone and free zones: no customs duty on machines and inputs, no VAT on local purchases, and 100% profit repatriation.</p></div>
+      <div><b data-noi18n>1</b><h3>Golden Licence</h3><p>One approval that covers land, building, operation and permits for strategic projects.</p></div>
+      <div><b>1% to 2%</b><h3>Free zone fee instead of tax</h3><p>Export factories in public free zones pay a small fee on value instead of income tax.</p></div>
+    </div>
+    <p class="fz-fn">The special incentive window under Article 11 currently runs to October 2026; we confirm whether it has been extended when we prepare your study.</p>
+  </div>
+</section>
+
+<section class="fz-sec" id="costs">
+  <div class="wrap">
+    <div class="shead"><div><span class="kicker">Running costs</span><h2>Energy and labour cost less than in Europe and Turkey.</h2></div><p>The three costs that decide a factory's margin. Exchange rate used: about EGP 48 per US dollar.</p></div>
+    <div class="fz-grid">
+      <div class="fz-card"><h3>Monthly minimum wage, 2025</h3><div class="fz-bars" id="fz-wage"></div><p class="fz-fn">Turkey US$628 net; Morocco about US$310; Egypt EGP 7,000 (about US$145); Vietnam about US$170 to 200; Bangladesh about US$100 to 115.</p></div>
+      <div class="fz-card"><h3>Energy for industry</h3><div class="fz-pr"><b>EGP 1.84 to 1.89 / kWh</b><span>High-voltage industrial electricity, about US$0.04</span></div><div class="fz-pr"><b>US$4.75 to 7.75 / MMBtu</b><span>Natural gas for most industries, set by sector</span></div><div class="fz-pr"><b>US$12 to 14 / MMBtu</b><span>Natural gas for cement, the highest band</span></div></div>
+      <div class="fz-card"><h3>Days by sea from Egypt</h3><div class="fz-bars" id="fz-sea"></div><p class="fz-fn">Typical container transit times. Exact times depend on the line and route.</p></div>
+    </div>
+  </div>
+</section>
+<section class="fz-src" aria-label="Sources">
+  <div class="wrap"><details><summary>Sources for the numbers on this page</summary><ul>
+    <li><a href="https://gafi.gov.eg/English/Sectors/Pages/Trade-Agreements.aspx" rel="noopener" target="_blank">GAFI, Egypt's trade agreements</a></li>
+    <li><a href="https://www.trade.gov/country-commercial-guides/egypt-trade-agreements" rel="noopener" target="_blank">US International Trade Administration, Egypt trade agreements</a></li>
+    <li><a href="https://www.trade.gov/qualifying-industrial-zones" rel="noopener" target="_blank">US ITA, Qualifying Industrial Zones</a></li>
+    <li><a href="https://www.dlapiper.com/insights/publications/2026/02/investment-considerations-in-suez-canal-economic-zone" rel="noopener" target="_blank">DLA Piper, investment in the Suez Canal Economic Zone (2026)</a></li>
+    <li><a href="https://sczone.eg/faq/" rel="noopener" target="_blank">SCZone, investor FAQ</a></li>
+    <li><a href="https://www.dailynewsegypt.com/?p=827990" rel="noopener" target="_blank">Daily News Egypt, minimum wage EGP 7,000 (2025)</a></li>
+    <li><a href="https://wageindicator.org/work/minimum-wage/updates/2025/minimum-wage-increased-in-turkiye-from-01-january-2025-january-01-2025/" rel="noopener" target="_blank">WageIndicator, Turkey minimum wage 2025</a></li>
+    <li><a href="https://arabfinance.com/en/news/newdetails/understanding-egypt-electricity-tariff-increases" rel="noopener" target="_blank">Arab Finance, Egypt electricity tariffs</a></li>
+    <li><a href="https://egyptoil-gas.com/reports/industrial-gas-pricing-reform-from-subsidies-to-cost-recovery/" rel="noopener" target="_blank">Egypt Oil &amp; Gas, industrial gas prices</a></li>
+    <li><a href="https://fluentcargo.com/routes/port-said-eg/rotterdam-nl" rel="noopener" target="_blank">Fluent Cargo, Port Said to Rotterdam</a> and <a href="https://www.fluentcargo.com/routes/egypt/saudi-arabia" rel="noopener" target="_blank">Egypt to Saudi Arabia</a></li>
+  </ul></details></div>
 </section>
 
 <!-- 3 JOURNEY -->
@@ -682,6 +768,18 @@ $("#sg-x").addEventListener("click",()=>dlg.close());
 $("#sg-form").addEventListener("submit",e=>{const m=$("#sg-mail");e.preventDefault();if(!m.checkValidity()){m.focus();return}$("#sg-form").style.display="none";$("#sg-done").classList.add("on");form.reset()});
 $("#sg-ok").addEventListener("click",()=>dlg.close());
 const mbar=$("#mbar");new IntersectionObserver(es=>es.forEach(en=>mbar.classList.toggle("hide",en.isIntersecting)),{threshold:.15}).observe($("#start"));
+
+/* numbers: wage bars, sea days, duty calculator */
+(function(){const T=s=>window.PT?PT(s):s;
+const W=[["Turkey",628],["Morocco",310],["Vietnam",185],["Egypt",145],["Bangladesh",108]],S=[["Jeddah, Saudi Arabia",2],["Piraeus, Greece",3],["Jebel Ali, UAE",9],["Rotterdam, Netherlands",13],["New York, USA",20]];
+function bars(id,arr,unit,max,hi){const el=document.getElementById(id);if(!el)return;el.innerHTML=arr.map(([n,v])=>`<div class="fz-bar"><span>${T(n)}</span>${unit==="$"?`<em data-noi18n>US$${v}</em>`:`<em>${v} days</em>`}<u style="--w:${Math.round(v/max*100)}%;--c:${n===hi?"var(--purple)":"#B8B2C9"}"></u></div>`).join("")}
+const R=[[12,32,5],[17,10,5],[12,9,5],[6.5,3,5],[2.7,0,5]];
+function calc(){const p=+document.getElementById("fc-p").value,mk=+document.getElementById("fc-m").value,v=Math.max(0,+document.getElementById("fc-v").value||0);const r=R[p][mk];
+ document.getElementById("fc-r").textContent=r+"%";document.getElementById("fc-s").textContent="US$"+Math.round(v*r/100).toLocaleString("en-US")}
+function all(){bars("fz-wage",W,"$",650,"Egypt");bars("fz-sea",S,"d",20,"")}
+all();window.addEventListener("pt:lang",all);
+["fc-p","fc-m","fc-v"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("input",calc)});calc()})();
+(function(){function L(){document.querySelectorAll('.fz-tbl td[data-l]').forEach(function(t){if(!t.dataset.le)t.dataset.le=t.dataset.l;t.dataset.l=window.PT?PT(t.dataset.le):t.dataset.le})}document.addEventListener('pt:lang',L);window.addEventListener('pt:lang',L);setTimeout(L,50)})();
 </script>
 <script src="i18n.js"></script>
 </body>

@@ -15,14 +15,23 @@
     <div class="kpis" id="kpis" aria-live="polite" data-noi18n></div>
     <div class="pl-sec">
       <div class="pl-row"><b>Sector</b><button type="button" class="lnk" id="sall">Show all</button></div>
-      <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sq" type="search" placeholder="Search sectors" aria-label="Search sectors"></label>
+      <button type="button" class="sbtn" id="sopen" aria-haspopup="dialog" aria-expanded="false" aria-controls="smega"><span class="sb-t"><small>Showing</small><b id="scur" data-noi18n>All sectors</b></span><em id="scnt" data-noi18n></em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="squick" id="squick" data-noi18n></div>
+      <button type="button" class="sall2" id="sopen2" aria-haspopup="dialog" aria-controls="smega"><span id="sall2t" data-noi18n>See all sectors</span></button>
     </div>
-    <div class="slist" id="slist" role="listbox" aria-label="Sector" data-noi18n></div>
+    <div class="pl-fill"></div>
     <div class="pl-foot">
       <label class="jump"><span>Go to governorate</span><select id="gsel" data-noi18n></select></label>
       <p class="note">Counts only, from Productory's factory database. Places are governorate centres. Transit days are typical port to port and change by carrier and season.</p>
     </div>
   </aside>
+
+  <div class="smega pnl" id="smega" role="dialog" aria-labelledby="smh" hidden>
+    <div class="sm-head"><div><b id="smh">Choose a sector</b><small id="smsub" data-noi18n></small></div>
+      <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sq" type="search" placeholder="Search sectors" aria-label="Search sectors"></label>
+      <button type="button" class="sm-x" id="smx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sm-body" id="sgroups" data-noi18n></div>
+  </div>
 
   <aside class="pnl pnl-r" id="card" aria-live="polite" aria-label="Details" data-noi18n></aside>
 

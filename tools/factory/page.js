@@ -52,3 +52,15 @@ $("#sg-x").addEventListener("click",()=>dlg.close());
 $("#sg-form").addEventListener("submit",e=>{const m=$("#sg-mail");e.preventDefault();if(!m.checkValidity()){m.focus();return}$("#sg-form").style.display="none";$("#sg-done").classList.add("on");form.reset()});
 $("#sg-ok").addEventListener("click",()=>dlg.close());
 const mbar=$("#mbar");new IntersectionObserver(es=>es.forEach(en=>mbar.classList.toggle("hide",en.isIntersecting)),{threshold:.15}).observe($("#start"));
+
+/* numbers: wage bars, sea days, duty calculator */
+(function(){const T=s=>window.PT?PT(s):s;
+const W=[["Turkey",628],["Morocco",310],["Vietnam",185],["Egypt",145],["Bangladesh",108]],S=[["Jeddah, Saudi Arabia",2],["Piraeus, Greece",3],["Jebel Ali, UAE",9],["Rotterdam, Netherlands",13],["New York, USA",20]];
+function bars(id,arr,unit,max,hi){const el=document.getElementById(id);if(!el)return;el.innerHTML=arr.map(([n,v])=>`<div class="fz-bar"><span>${T(n)}</span>${unit==="$"?`<em data-noi18n>US$${v}</em>`:`<em>${v} days</em>`}<u style="--w:${Math.round(v/max*100)}%;--c:${n===hi?"var(--purple)":"#B8B2C9"}"></u></div>`).join("")}
+const R=[[12,32,5],[17,10,5],[12,9,5],[6.5,3,5],[2.7,0,5]];
+function calc(){const p=+document.getElementById("fc-p").value,mk=+document.getElementById("fc-m").value,v=Math.max(0,+document.getElementById("fc-v").value||0);const r=R[p][mk];
+ document.getElementById("fc-r").textContent=r+"%";document.getElementById("fc-s").textContent="US$"+Math.round(v*r/100).toLocaleString("en-US")}
+function all(){bars("fz-wage",W,"$",650,"Egypt");bars("fz-sea",S,"d",20,"")}
+all();window.addEventListener("pt:lang",all);
+["fc-p","fc-m","fc-v"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("input",calc)});calc()})();
+(function(){function L(){document.querySelectorAll('.fz-tbl td[data-l]').forEach(function(t){if(!t.dataset.le)t.dataset.le=t.dataset.l;t.dataset.l=window.PT?PT(t.dataset.le):t.dataset.le})}document.addEventListener('pt:lang',L);window.addEventListener('pt:lang',L);setTimeout(L,50)})();

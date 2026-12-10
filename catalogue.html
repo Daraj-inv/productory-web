@@ -93,7 +93,7 @@ html[dir=rtl] .search{padding:8px 16px 8px 8px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;font-weight:700;color:var(--muted)}
 .stats b{color:var(--ink);font-size:18px;margin-inline-end:4px}
 /* category strip */
-.cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:26px}
+.cats{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin-top:26px}
 .cat{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1.05;background:var(--mist);isolation:isolate;border:2px solid transparent;transition:transform .3s var(--ease),border-color .2s}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .cat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,18,56,0) 35%,rgba(20,18,56,.78))}
@@ -128,7 +128,7 @@ html[dir=rtl] .search{padding:8px 16px 8px 8px}
 .card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;min-height:92px;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
 .card:hover{border-color:var(--purple-2);box-shadow:0 16px 30px -20px rgba(90,43,232,.55);transform:translateY(-2px)}
 .card:focus-visible{outline:3px solid var(--purple-2)}
-.card.hasim{padding-top:10px}.card .cim{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:11px;background:#F2F2F0;margin-bottom:4px}
+.cw{display:flex;flex-direction:column;gap:6px}.cw>.card{flex:1}.dz{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 12px;text-decoration:none;min-height:20px}.dz:hover{border-color:var(--ink)}.dz:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.card.hasim{padding-top:10px}.card .cim{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:11px;background:#F2F2F0;margin-bottom:4px}
 .card b{font-size:15px;font-weight:800;line-height:1.3}
 .card small{font-size:12.5px;color:var(--muted)}
 .pfrom{margin:2px 0 10px;font-size:13px;color:var(--muted)}.pfrom b{font-size:18px;color:var(--ink);letter-spacing:-.01em}.pfrom small{display:block;font-size:11.5px;line-height:1.45;margin-top:3px}
@@ -216,6 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .legend .lp{color:var(--green)}
 .cath img{width:132px;height:92px;border-radius:16px}
 @media (max-width:600px){.gh img{width:104px;height:78px;border-radius:12px}.cath img{width:96px;height:68px}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:9px 9px 10px;min-height:0}.card b{font-size:14px}.card .cfrom{font-size:12px}.dz{font-size:12px;padding:8px 6px}}
 
 @media (max-width:480px){.wrap{padding-inline:16px}.nav{gap:5px}.logo{gap:6px}.logo b{font-size:16px}.mark{width:28px;height:28px;font-size:15px}.lang{padding:.45em .6em;font-size:12.5px}.cartbtn{padding:.6em .6em;font-size:12.5px}.cartbtn em{margin-inline-start:3px}.cats,.side{margin-inline:-16px!important;padding-inline:16px!important}}
 /* rich product cards (T-shirts & polos) */
@@ -309,7 +310,7 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
       <input id="sq" type="search" placeholder="Search products, for example polo shirts" autocomplete="off">
       <button type="button" id="sclear" hidden>Clear</button>
     </form>
-    <div class="stats"><span><b>9</b>industries</span><span><b id="st-sub">92</b>product types</span><span><b id="st-p">525</b>products</span><span><b>1</b>request for everything</span></div>
+    <div class="stats"><span><b id="st-c">10</b>industries</span><span><b id="st-sub">92</b>product types</span><span><b id="st-p">525</b>products</span><span><b>1</b>request for everything</span></div>
     <div class="cats" id="cats" role="group" aria-label="Industries"></div>
   </section>
 
@@ -356,7 +357,7 @@ const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearT
 let cat=-1,q="",cart=[];
 const qp=new URLSearchParams(location.search);if(qp.has("cat"))cat=Math.max(-1,Math.min(8,+qp.get("cat")));
 const total=D.cats.reduce((a,c)=>a+c.subs.reduce((b,s)=>b+s.p.length,0),0);
-$("#st-p").textContent=total;$("#st-sub").textContent=D.cats.reduce((a,c)=>a+c.subs.length,0);
+$("#st-p").textContent=total;$("#st-c").textContent=D.cats.length;$("#st-sub").textContent=D.cats.reduce((a,c)=>a+c.subs.length,0);
 
 /* category strip */
 function drawCats(){
@@ -405,14 +406,16 @@ function render(){
       const subHit=!q||norm(s.n).includes(norm(q))||norm(T(s.n)).includes(norm(q));
       const ps=s.p.filter(p=>subHit||norm(p).includes(norm(q))||norm(T(p)).includes(norm(q)));
       const rs=s.rich?s.rich.map((r,k)=>({...r,k})).filter(r=>subHit||[r.n,r.g].some(t=>norm(t).includes(norm(q))||norm(T(t)).includes(norm(q)))):null;
+      const PH=s.ph||{};const gs=[...new Set(ps.map(p=>PH[p]&&PH[p][1]).filter(Boolean))];const gcnt=g=>ps.filter(p=>g==="All"||(PH[p]&&PH[p][1]===g)).length;const gsel=gs.length>1&&gf!=="All"&&gcnt(gf)?gf:"All";const psF=ps.filter(p=>gsel==="All"||(PH[p]&&PH[p][1]===gsel));
+      const GF=!rs&&gs.length>1?`<div class="gfil" role="group" aria-label="${esc(T("Show products for"))}">`+["All",...GEN].filter(g=>g==="All"||gcnt(g)).map(g=>`<button type="button" data-g="${g}" aria-pressed="${gsel===g}">${esc(T(g==="All"?"All":g))}<em>${gcnt(g)}</em></button>`).join("")+`</div>`:"";
       const cnt=rs?rs.length:ps.length;
       if(!cnt)return;n+=cnt;const id=`s${ci}-${si}`;
       side.push(`<a href="#${id}" data-id="${id}">${esc(T(s.n))}<em>${cnt}</em></a>`);
-      groups.push(`<div class="group" id="${id}"><div class="gh"><img src="${s.img}" alt="${esc(T(s.n))}" loading="lazy" width="640" height="480"><div class="ght"><h2>${esc(T(s.n))}</h2><small>${esc(T("{n} form").replace("{n}",T(D.tpl[s.t].n)))}</small>${s.f==="Yes"?`<span class="ct"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("Fits a supply contract"))}</span>`:""}</div></div>`+(rs?richGrid(ci,si,s,rs):`<div class="grid">`+
-        ps.map(p=>{const im=(window.PT_CIMG||{})[ci+"|"+si+"|"+p];return `<button type="button" class="card${im?" hasim":""}" data-c="${ci}" data-s="${si}" data-p="${esc(p)}">${im?`<img class="cim" src="${im}" alt="" width="420" height="420" loading="lazy" decoding="async">`:""}<b>${hl(T(p))}</b>${fromSub(s.t)?`<span class="cfrom"><span>${esc(T("From"))}</span> <b data-noi18n>${esc(mny(fromSub(s.t)[0]))}</b> <span>${esc(T(UNIT[fromSub(s.t)[1]]))}</span></span>`:""}<span class="row"><span class="req">${esc(T("Request"))}</span>${s.f==="Yes"?`<span class="sc" title="${esc(T("Fits a supply contract"))}"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}</span></button>`}).join("")+
+      groups.push(`<div class="group" id="${id}"><div class="gh"><img${s.img?` src="${s.img}"`:(window.PT_CIMG||{})[s.ih]?` src="${PT_CIMG[s.ih]}"`:""}${s.ih?` class="cim" data-k="${esc(s.ih)}"`:""} alt="${esc(T(s.n))}" loading="lazy" width="640" height="480"><div class="ght"><h2>${esc(T(s.n))}</h2><small>${esc(T("{n} form").replace("{n}",T(D.tpl[s.t].n)))}</small>${s.f==="Yes"?`<span class="ct"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("Fits a supply contract"))}</span>`:""}</div></div>`+(rs?richGrid(ci,si,s,rs):GF+`<div class="grid">`+
+        psF.map(p=>{const ph=PH[p],k=s.n+"|"+p,im=(window.PT_CIMG||{})[k];return `<div class="cw"><button type="button" class="card${ph?" hasim":""}" data-c="${ci}" data-s="${si}" data-p="${esc(p)}">${ph?`<img class="cim" data-k="${esc(k)}"${im?` src="${im}"`:""} alt="" width="420" height="420" decoding="async">`:""}<b>${hl(T(p))}</b>${fromSub(s.t)?`<span class="cfrom"><span>${esc(T("From"))}</span> <b data-noi18n>${esc(mny(fromSub(s.t)[0]))}</b> <span>${esc(T(UNIT[fromSub(s.t)[1]]))}</span></span>`:""}<span class="row"><span class="req">${esc(T("Request"))}</span>${s.f==="Yes"?`<span class="sc" title="${esc(T("Fits a supply contract"))}"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}</span></button>${ph&&ph[2]?`<a class="dz" href="studio.html?p=${encodeURIComponent(ph[0])}">${esc(T("Design it in the Studio"))}</a>`:""}</div>`}).join("")+
         (q?"":`<button type="button" class="card other" data-c="${ci}" data-s="${si}" data-p=""><b>${esc(T("Other (describe)"))}</b><small>${esc(T("Not listed? Describe it"))}</small></button>`)+`</div>`)+`</div>`);
     });
-    if(groups.length)out.push(`<div class="cath"><img src="${c.img}" alt=""><div><h2>${esc(T(c.n))}</h2><p>${esc(T("{0} product types").replace("{0}",c.subs.length))}</p></div></div>`+groups.join("")+
+    if(groups.length)out.push(`<div class="cath" data-ci="${ci}"><img src="${c.img}" alt=""><div><h2>${esc(T(c.n))}</h2><p>${esc(T("{0} product types").replace("{0}",c.subs.length))}</p></div></div>`+groups.join("")+
       (q?"":`<div class="group"><div class="grid"><button type="button" class="card other" data-c="${ci}" data-s="-1" data-p=""><b>${esc(T("Other product type (describe)"))}</b><small>${esc(T("Something else in this industry"))}</small></button></div></div>`));
   });
   if(!q&&cat===-1)out.push(`<div class="group"><div class="grid"><button type="button" class="card other" data-c="-1" data-s="-1" data-p=""><b>${esc(T("Other industry (describe)"))}</b><small>${esc(T("Tell us what you want to make"))}</small></button></div></div>`);
@@ -424,7 +427,7 @@ function render(){
   $$("#results button.pph").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
   $$("#results .gfil button").forEach(b=>b.onclick=()=>{gf=b.dataset.g;render();const f=$(`#results .gfil button[data-g="${gf}"]`);if(f)f.focus({preventScroll:true})});
   const ao=$("#askother");if(ao)ao.onclick=()=>openForm(-1,-1,"");
-  spy();
+  spy();ciWatch();
 }
 /* scroll spy for side nav */
 let io;function spy(){if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$("#side a").forEach(a=>a.classList.toggle("on",a.dataset.id===e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});$$("#results .group[id]").forEach(g=>io.observe(g))}
@@ -500,8 +503,9 @@ $("#cartbtn").onclick=()=>{
 $("#d-submit").addEventListener("click",e=>{if(current===null){e.preventDefault();if(cart.length){toast(T("Preview only: your request was not sent."));}close()}});
 window.addEventListener("pt:lang",render);
 window.addEventListener("pt:cur",render);
-let cimT=0;window.addEventListener("pt:cimg",()=>{clearTimeout(cimT);cimT=setTimeout(()=>{const y=scrollY;render();scrollTo(0,y)},120)});
-window.addEventListener("load",()=>{for(let i=0;i<9;i++){const sc=document.createElement("script");sc.src="catimg-"+i+".js";sc.async=true;document.body.appendChild(sc)}});
+window.addEventListener("pt:cimg",()=>{const M=window.PT_CIMG||{};$$("#results img.cim[data-k]:not([src])").forEach(i=>{const v=M[i.dataset.k];if(v)i.src=v})});
+const CIL={};function needCi(ci){const c=D.cats[ci];const f=c&&D.ci&&D.ci[c.n];if(!f||CIL[f])return;CIL[f]=1;const sc=document.createElement("script");sc.src=f;sc.async=true;document.body.appendChild(sc)}
+let cio;function ciWatch(){if(cio)cio.disconnect();if(cat>=0){needCi(cat);return}cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){needCi(+e.target.dataset.ci);cio.unobserve(e.target)}}),{rootMargin:"1500px 0px"});$$("#results .cath[data-ci]").forEach(g=>cio.observe(g))}
 window.PT_toast=toast;
 window.PT_addToCart=item=>{cart.push(item);$("#cartn").textContent=cart.length;toast(T("Added to your request. Add more products or open My request."))};
 render();
