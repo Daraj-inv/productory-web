@@ -24,6 +24,26 @@ def thumbs():
         c.save(f, quality=72, method=6)
     print('thumbs done')
 
+def fill_holes(rgb, a):
+    """Close see-through holes the AI cut-out made inside a product (pleats, white panels, canvas of a frame).
+    A hole is kept open only when it really shows the photo background (bag handles, mug handles)."""
+    import scipy.ndimage as nd
+    opaque = a >= 128
+    lab, n = nd.label(~opaque)
+    H, W = a.shape
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
+    edge = np.concatenate([rgb[:6].reshape(-1, 3), rgb[-6:].reshape(-1, 3), rgb[:, :6].reshape(-1, 3), rgb[:, -6:].reshape(-1, 3)]).astype(int)
+    bg = np.median(edge, 0)
+    out = a.copy()
+    for i in range(1, n + 1):
+        if i in border: continue
+        comp = lab == i
+        if comp.sum() < 30: out[comp] = 255; continue
+        px = rgb[comp].astype(int)
+        diff = np.abs(px.mean(0) - bg).max(); tex = px.std(0).max()
+        if diff > 10 or tex > 9: out[comp] = 255
+    return out
+
 def studio():
     import onnxruntime as ort
     so = ort.SessionOptions(); so.intra_op_num_threads = 4
@@ -35,6 +55,7 @@ def studio():
         y = (y - y.min()) / (y.max() - y.min() + 1e-8)
         m = Image.fromarray((y * 255).astype(np.uint8)).resize(im.size, Image.LANCZOS)
         a = np.asarray(m); a = np.where(a > 200, 255, np.where(a < 30, 0, a)).astype(np.uint8)
+        a = fill_holes(np.asarray(im), a)
         return Image.fromarray(a).filter(ImageFilter.GaussianBlur(0.7))
     os.makedirs(OUT + '/sv', exist_ok=True)
     metaf = OUT + '/sv-meta.json'

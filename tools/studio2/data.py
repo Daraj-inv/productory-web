@@ -20,6 +20,10 @@ tees = [r for c in CAT['cats'] for sb in c['subs'] for r in sb.get('rich', [])]
 
 def refine(p):
     n, t = p['n'].lower(), p['type']
+    if 'burkini' in n: return 'top'
+    if re.search(r'cap bottle|shower cap|closure', n): return 'bottle' if 'bottle' in n or 'closure' in n else 'amenity'
+    if 'bed skirt' in n: return 'bedding'
+    if 'babouche' in n or 'slipper' in n: return 'small'
     if re.search(r'pants|trousers|leggings|shorts|joggers|skirt$|sirwal|sarouel|wizar', n) and not re.search(r'set|suit|kit', n): return 'bottom'
     if 'apron' in n: return 'apron'
     if re.search(r'\bcap\b|hat|beanie|toque|visor', n): return 'cap'
@@ -51,7 +55,12 @@ def valid_back(f, b):
     return abs(fa - ba) / fa < 0.3
 
 # ---------- studio tree ----------
-studio = collections.OrderedDict()
+sys_path_cat = R + 'tools/catalogue'
+import sys as _s; _s.path.insert(0, sys_path_cat); import tree
+studio = collections.OrderedDict((i, collections.OrderedDict()) for i in tree.INDUSTRIES)
+SUBORDER = []
+for v in [tree.MERGE.get(x, x) for x in list(tree.SUB.values()) + list(tree.M.values())] + [('Home textiles', x) for x in ('Bedding & pillows', 'Blankets & throws', 'Towels & bathrobes', 'Table & kitchen linen', 'Cushions & curtains', 'Baby bedding')]:
+    if v not in SUBORDER: SUBORDER.append(v)
 def add(cat, sub, item): studio.setdefault(cat, collections.OrderedDict()).setdefault(sub, []).append(item)
 TEETYPE = {}
 for r in tees:
@@ -59,7 +68,7 @@ for r in tees:
     if not has(k + '-front'): continue
     v = {'front': meta[k + '-front']}
     if has(k + '-back') and valid_back(k + '-front', k + '-back'): v['back'] = meta[k + '-back']
-    add('Textiles & Apparel', 'T-shirts & polos', {'id': k, 'n': r['n'], 'g': r['g'], 't': 'top', 'tee': r['c'], 'v': v, 'fb': r.get('fb', ''), 'pq': r.get('pq', False)})
+    add('Clothing', 'T-shirts & polos', {'id': k, 'k': '', 'n': r['n'], 'g': r['g'], 't': 'top', 'tee': r['c'], 'v': v, 'fb': r.get('fb', ''), 'pq': r.get('pq', False)})
 ORDER = ['T-shirts & polos', 'Shirts', 'Sweatshirts & hoodies', 'Jackets & outerwear', 'Dresses', 'Abayas', 'Modest wear', 'Gulf & traditional wear', 'Hijabs & scarves',
          'Sportswear & activewear', 'Swimwear & burkinis', 'Sleepwear & loungewear', 'Kids & baby wear', 'Hotel uniforms', 'Restaurant & kitchen uniforms', 'Corporate & office uniforms',
          'Healthcare uniforms', 'School uniforms', 'Security & service uniforms', 'Workwear & safety wear', 'Headwear', 'Socks', 'Bags', 'Home textiles', 'Fitness accessories']
@@ -72,11 +81,13 @@ for p in reg:
     rt = refine(p)
     if rt in ('top', 'bottom') and has(k + '-top') and has(k + '-bottom'):
         for pc in ('top', 'bottom'): v[pc] = meta[k + '-' + pc]
-    add(p['cat'], p['sub'], {'id': k, 'n': p['n'], 'g': p['g'], 't': rt, 'v': v})
-# order subs
-for cat, subs in studio.items():
-    if cat == 'Textiles & Apparel':
-        studio[cat] = collections.OrderedDict(sorted(subs.items(), key=lambda kv: ORDER.index(kv[0]) if kv[0] in ORDER else 99))
+    ind, nsub = tree.place(p['sub'], p['n'])
+    add(ind, nsub, {'id': k, 'n': p['n'], 'g': p['g'], 't': rt, 'v': v, 'k': p['sub'] + '|' + p['n']})
+# order subs, drop empty industries
+for cat in list(studio):
+    subs = studio[cat]
+    if not subs: del studio[cat]; continue
+    studio[cat] = collections.OrderedDict(sorted(subs.items(), key=lambda kv: (0, -1) if kv[0] == 'T-shirts & polos' else (0, SUBORDER.index((cat, kv[0]))) if (cat, kv[0]) in SUBORDER else (1, 0)))
 
 out = {'cats': []}
 bi = 0; acc = {}; accn = 0
@@ -139,11 +150,12 @@ for p in reg:
         t = (NEWSUB.get(p['sub']) or (cat, 'APP_TOP'))[1]
         sb = {'n': p['sub'], 't': t, 'f': 'Yes', 'p': [], 'img': ''}; c['subs'].append(sb)
         if p['sub'] in SUBIMG:
-            sb['ih'] = '_h|' + p['sub']; bycat[cat][sb['ih']] = subhead(SUBIMG[p['sub']])
+            sb['ih'] = '_h|' + p['sub']; bycat[tree.place(p['sub'], p['n'])[0]][sb['ih']] = subhead(SUBIMG[p['sub']])
     ph = sb.setdefault('ph', {})
-    if p['n'] in ph: continue
+    bk = p['sub'] + '|' + p['n']; ind0 = tree.place(p['sub'], p['n'])[0]
+    if bk not in bycat[ind0] and os.path.exists(f"/tmp/reg/th/{p['id']}.webp"): bycat[ind0][bk] = b64(f"/tmp/reg/th/{p['id']}.webp")
+    if p['n'] in ph and ph[p['n']][0] != p['id']: continue
     ph[p['n']] = [p['id'], p['g'], 1 if p['id'] in desig else 0, 1 if (p['id'] in desig and 'back' in desig[p['id']]['v']) else 0]
-    bycat[cat][p['sub'] + '|' + p['n']] = b64(f"/tmp/reg/th/{p['id']}.webp")
 # product order: photo products first, then listed names without a photo that are not already covered
 for c in CAT['cats']:
     for sb in c['subs']:
@@ -153,7 +165,8 @@ for c in CAT['cats']:
         rest = [x for x in sb['p'] if x.lower() not in low]
         sb['p'] = list(ph.keys()) + rest
 ci_files = {}
-for i, (cat, d) in enumerate(bycat.items()):
+for f in glob.glob(R + 'ci-*.js'): os.remove(f)
+for i, (cat, d) in enumerate(sorted(bycat.items(), key=lambda kv: tree.INDUSTRIES.index(kv[0]))):
     open(R + f'ci-{i}.js', 'w').write('Object.assign(window.PT_CIMG=window.PT_CIMG||{},' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ');window.dispatchEvent(new Event("pt:cimg"));')
     ci_files[cat] = f'ci-{i}.js'
 CAT['ci'] = ci_files
@@ -166,3 +179,78 @@ CAT['tpl'].update({
 })
 open(R + 'catalogue-data.js', 'w').write('window.PT_CAT=' + json.dumps(CAT, ensure_ascii=False, separators=(',', ':')) + ';')
 print('catalogue cats', len(CAT['cats']), 'subs', sum(len(c['subs']) for c in CAT['cats']), 'photo products', sum(len(sb.get('ph', {})) for c in CAT['cats'] for sb in c['subs']), 'ci files', len(ci_files))
+
+# ---------- new catalogue (cat3-data.js): one tree, photo products only ----------
+OLDSUB = {sb['n']: sb for c in CAT['cats'] for sb in c['subs']}
+IND_IMG = {'Clothing': 'img/ind-textile.jpg', 'Modest & Gulf wear': 'img/cat/s-abayas.jpg', 'Sport & fitness': 'img/cat/s-sportswear-activewear.jpg',
+  'Uniforms & workwear': 'img/cat/s-hotel-uniforms.jpg', 'Bags, caps & accessories': 'img/cat/s-bags.jpg', 'Home textiles': 'img/cat/s-home-textiles.jpg',
+  'Furniture': 'img/ind-furniture.jpg', 'Wall art & decor': 'img/cat/s-wall-art-prints.jpg', 'Home & kitchen': 'img/ind-home.jpg',
+  'Beauty & personal care': 'img/ind-beauty.jpg', 'Food & beverage': 'img/ind-food.jpg', 'Hotel supplies': 'img/ind-hotel.jpg',
+  'Corporate gifts & giveaways': 'img/cat/s-corporate-gifts.jpg', 'Phone & tech accessories': 'img/cat/s-phone-cases-accessories.jpg',
+  'Packaging & printing': 'img/ind-pack.jpg', 'Building materials': 'img/ind-build.jpg', 'Electrical & industrial parts': 'img/ind-elec.jpg', 'Medical & lab': 'img/cat/c-medical-lab.jpg'}
+IND_TPL = {'Clothing': 'APP_TOP', 'Modest & Gulf wear': 'APP_TOP', 'Sport & fitness': 'APP_TOP', 'Uniforms & workwear': 'UNIFORM', 'Bags, caps & accessories': 'ACCESS',
+  'Home textiles': 'HOME_TEX', 'Furniture': 'FURN', 'Wall art & decor': 'DECOR', 'Home & kitchen': 'KITCH', 'Beauty & personal care': 'COSM', 'Food & beverage': 'FOOD',
+  'Hotel supplies': 'AMENITY', 'Corporate gifts & giveaways': 'PROMO', 'Phone & tech accessories': 'PROMO', 'Packaging & printing': 'PKG_BOX',
+  'Building materials': 'BUILD_BASIC', 'Electrical & industrial parts': 'METAL_PART', 'Medical & lab': 'MED'}
+SUBTPL = {('Clothing', 'Pants & skirts'): 'APP_BOTTOM', ('Clothing', 'Footwear'): 'FOOTWEAR', ('Clothing', 'Fabrics & trims'): 'FABRIC', ('Uniforms & workwear', 'Workwear & safety'): 'WORKWEAR',
+  ('Uniforms & workwear', 'Safety gear'): 'WORKWEAR', ('Bags, caps & accessories', 'Bags'): 'BAGS', ('Home & kitchen', 'Cleaning products'): 'CLEAN', ('Home & kitchen', 'Cleaning tools'): 'CLEAN',
+  ('Home & kitchen', 'Candles & home fragrance'): 'CANDLE', ('Beauty & personal care', 'Fragrance'): 'FRAG', ('Hotel supplies', 'Room items'): 'PROMO', ('Hotel supplies', 'Welcome & gift food packs'): 'FOOD',
+  ('Corporate gifts & giveaways', 'Ready packs'): 'GIFT', ('Corporate gifts & giveaways', 'Notebooks & stationery'): 'PRINT_ITEM', ('Corporate gifts & giveaways', 'Signs & displays'): 'SIGN',
+  ('Packaging & printing', 'Pouches & mailers'): 'PKG_FLEX', ('Packaging & printing', 'Paper bags'): 'PAPERBAG', ('Packaging & printing', 'Labels & stickers'): 'PKG_LABEL',
+  ('Packaging & printing', 'Bottles, jars & tubes'): 'PKG_CONT', ('Packaging & printing', 'Printing'): 'PRINT_ITEM', ('Packaging & printing', 'Print finishes'): 'PRINT_ITEM',
+  ('Packaging & printing', 'Food service'): 'PKG_FLEX', ('Building materials', 'Tiles'): 'TILE', ('Building materials', 'Marble & stone'): 'STONE', ('Building materials', 'Aluminium, glass & doors'): 'ALU',
+  ('Building materials', 'Bathroom & sanitary'): 'SANIT', ('Building materials', 'Paints & chemicals'): 'PAINT', ('Building materials', 'Flooring, walls & ceilings'): 'TILE',
+  ('Building materials', 'Hardware & fittings'): 'METAL_PART', ('Building materials', 'Metal & structures'): 'METAL_PART', ('Electrical & industrial parts', 'Lighting'): 'ELEC',
+  ('Electrical & industrial parts', 'Switches, sockets & cables'): 'CABLE', ('Electrical & industrial parts', 'Appliances'): 'APPLIANCE', ('Electrical & industrial parts', 'Plastic & rubber parts'): 'PLASTIC_PART',
+  ('Medical & lab', 'Medical furniture & equipment'): 'MEDEQ', ('Wall art & decor', 'Mirrors, rugs & lamps'): 'DECOR', ('Home textiles', 'Towels & bathrobes'): 'HOME_TEX'}
+C3 = collections.OrderedDict((i, collections.OrderedDict()) for i in tree.INDUSTRIES)
+tee_sub = next(sb for c in CAT['cats'] for sb in c['subs'] if sb.get('rich'))
+C3['Clothing']['T-shirts & polos'] = {'n': 'T-shirts & polos', 't': 'APP_TOP', 'rich': tee_sub['rich'], 'ph': {}}
+seen = set()
+for p in reg:
+    ind, sub = tree.place(p['sub'], p['n'])
+    if (ind, sub, p['n'].lower()) in seen: continue
+    seen.add((ind, sub, p['n'].lower()))
+    if not os.path.exists(f"/tmp/reg/th/{p['id']}.webp"): continue
+    sb = C3[ind].get(sub)
+    if not sb:
+        t = SUBTPL.get((ind, sub))
+        if not t and (p['sub'], p['n']) not in tree.M: t = (OLDSUB.get(p['sub']) or {}).get('t') or (NEWSUB.get(p['sub']) or (0, 0))[1]
+        if not t: t = IND_TPL[ind]
+        if t not in CAT['tpl']: t = IND_TPL[ind]
+        sb = C3[ind][sub] = {'n': sub, 't': t, 'ph': {}}
+    d = desig.get(p['id'])
+    sb['ph'][p['n']] = [p['id'], p['g'], 1 if d else 0, 1 if (d and 'back' in d['v']) else 0, p['sub']]
+cats3 = []
+for ind, subs in C3.items():
+    order = sorted(subs.values(), key=lambda s: (0, -1) if s['n'] == 'T-shirts & polos' else (0, SUBORDER.index((ind, s['n']))) if (ind, s['n']) in SUBORDER else (1, 0))
+    order = [s for s in order if s['ph'] or s.get('rich')]
+    if order: cats3.append({'n': ind, 'img': IND_IMG[ind], 'subs': order})
+GR = [[g, [i for i, c in enumerate(cats3) if c['n'] in names]] for g, names in tree.GROUPS]
+OLDIDX = {0: 'Clothing', 1: 'Furniture', 2: 'Hotel supplies', 3: 'Beauty & personal care', 4: 'Food & beverage', 5: 'Home & kitchen', 6: 'Building materials', 7: 'Packaging & printing', 8: 'Electrical & industrial parts', 9: 'Medical & lab'}
+open(R + 'cat3-data.js', 'w').write('window.PT_C3=' + json.dumps({'groups': GR, 'cats': cats3, 'tpl': CAT['tpl'], 'ci': ci_files, 'old': OLDIDX}, ensure_ascii=False, separators=(',', ':')) + ';')
+print('cat3 industries', len(cats3), 'subs', sum(len(c['subs']) for c in cats3), 'products', sum(len(s['ph']) + len(s.get('rich', [])) for c in cats3 for s in c['subs']))
+
+# industry cards: 2x2 collage of real product photos (accurate, same clean look), embedded in cat3-data.js
+from PIL import Image
+import io
+def collage(c):
+    ps = []
+    for s in c['subs']:
+        if s.get('rich'): ps.append(R + 'img/ts/' + s['rich'][0]['c'] + '.webp')
+        else: ps.append(f"/tmp/reg/th/{next(iter(s['ph'].values()))[0]}.webp")
+    extra = [f"/tmp/reg/th/{v[0]}.webp" for s in c['subs'] for v in list(s['ph'].values())[1:3]]
+    for f in extra:
+        if len(ps) >= 4: break
+        if f not in ps: ps.append(f)
+    while len(ps) < 4: ps += ps
+    W = Image.new('RGB', (480, 480), (242, 242, 240))
+    for j, f in enumerate(ps[:4]):
+        im = Image.open(f).convert('RGB'); im.thumbnail((236, 236))
+        x, y = (j % 2) * 240 + (240 - im.width) // 2, (j // 2) * 240 + (240 - im.height) // 2
+        W.paste(im, (x, y))
+    b = io.BytesIO(); W.save(b, 'WEBP', quality=72, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+for c in cats3: c['img'] = collage(c)
+open(R + 'cat3-data.js', 'w').write('window.PT_C3=' + json.dumps({'groups': GR, 'cats': cats3, 'tpl': CAT['tpl'], 'ci': ci_files, 'old': OLDIDX}, ensure_ascii=False, separators=(',', ':')) + ';')
+print('cat3 with collages', os.path.getsize(R + 'cat3-data.js'))
