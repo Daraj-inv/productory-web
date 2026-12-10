@@ -3,7 +3,7 @@
 const D=window.PT_CAT,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=s=>window.PT?window.PT(s):s;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const HAVE=new Set(["all-over", "chenille-patch", "combed-cotton", "cvc-heather", "discharge", "dtf", "dtg", "egyptian-cotton", "embroidery", "finish-garment-dyed", "finish-vintage-wash", "foil", "hem-curved", "hem-slits", "hem-straight", "label-printed", "label-woven", "leather-patch", "pack-giftbox", "pack-polybag", "pack-tissue", "pique", "polyester", "puff-embroidery", "puff-print", "rubber-patch", "screen-print", "tri-blend", "vinyl", "woven-patch"]); // photo files received for option cards, e.g. "screen"
+const HAVE=new Set(["slub","cotton","cotton-poly","modal","carded-cotton","all-over", "chenille-patch", "combed-cotton", "cvc-heather", "discharge", "dtf", "dtg", "egyptian-cotton", "embroidery", "finish-garment-dyed", "finish-vintage-wash", "foil", "hem-curved", "hem-slits", "hem-straight", "label-printed", "label-woven", "leather-patch", "pack-giftbox", "pack-polybag", "pack-tissue", "pique", "polyester", "puff-embroidery", "puff-print", "rubber-patch", "screen-print", "tri-blend", "vinyl", "woven-patch"]); // photo files received for option cards, e.g. "screen"
 const ICON={
  screen:'<path d="M4 15h16M7 15V6h10v9M9 19h6"/>',
  dtf:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
@@ -42,7 +42,7 @@ const ICK=k=>{const m=METH.find(x=>x[0]===k);if(m)return MICON(m[3]);if(/cotton|
 const AOP="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="30" r="12" fill="#5A2BE8"/><rect x="22" y="48" width="36" height="8" rx="2" fill="#2F7BFF"/></svg>');
 let cur=null,st=null,lastScroll=0;
 
-function blank(r,one){return{one:!!one,fab:r.pq?"pique":"carded-cotton",hem:"hem-straight",fin:"finish-standard",fit:r.fit?"":FITS[0],col:0,pms:"",qty:one?"1":"",split:false,sz:{},art:"upload",logo:"",logoName:"",brief:"",meth:"unsure",pos:"chest",lab:"label-printed",tag:false,pack:"pack-polybag",dest:"Inside Egypt",city:"",sample:!one,notes:""}}
+function blank(r,one){return{one:!!one,fab:r.pq?"pique":"carded-cotton",hem:"hem-straight",fin:"finish-standard",fit:r.fit?"":FITS[0],col:0,pms:"",qty:one?"1":"",split:false,sz:{},art:one?"studio":"upload",logo:"",logoName:"",brief:"",dz:null,design:null,aopSrc:"",aopScale:14,meth:"unsure",pos:"chest",lab:"label-printed",tag:false,pack:"pack-polybag",dest:"Inside Egypt",city:"",sample:!one,notes:""}}
 function sizeSet(r){return r.c==="k4"?SIZES.baby:r.g==="Kids"?SIZES.kids:SIZES.adult}
 
 function opts(name,list,val,lab){return `<div class="st-opts" role="radiogroup" aria-label="${esc(T(lab))}">`+list.map(v=>`<button type="button" role="radio" data-k="${name}" data-v="${esc(v)}" aria-checked="${v===val}">${esc(T(v))}</button>`).join("")+`</div>`}
@@ -56,12 +56,15 @@ function html(r){
     <div class="st-stage" id="st-stage">
       <img src="${im}.webp" alt="${esc(T(r.n))}" width="1000" height="1000">
       <div class="st-tint" id="st-tint" style="-webkit-mask-image:url(${im}-m.webp);mask-image:url(${im}-m.webp)"></div>
-      <img class="st-fold" id="st-fold" src="${im}.webp" alt="" style="-webkit-mask-image:url(${im}-m.webp);mask-image:url(${im}-m.webp)">
       <div class="st-aop" id="st-aop" style="-webkit-mask-image:url(${im}-m.webp);mask-image:url(${im}-m.webp)"></div>
+      <img class="st-shade" id="st-shade" src="${im}-sh.webp" alt="">
+      <img class="st-fold" id="st-fold" src="${im}.webp" alt="" style="-webkit-mask-image:url(${im}-m.webp);mask-image:url(${im}-m.webp)">
+      <img class="st-dz" id="st-dz" alt="" hidden>
       <div class="st-logo" id="st-logo"></div>
       <p class="st-note" id="st-note" hidden></p>
     </div>
     <div class="st-sum" id="st-sum"></div>
+    <button type="button" class="st-dsbtn st-dso">${esc(T(s.design?"Edit my design":"Design it in the studio"))}</button>
    </div>
    <form class="st-form" id="st-form" novalidate>
     <div class="st-head"><span class="ptag">${esc(T(r.g))}</span>${s.one?`<span class="ptag one">${esc(T("Single piece, from 1"))}</span>`:""}<h1>${esc(T(r.n))}</h1>
@@ -91,7 +94,8 @@ function html(r){
     </section>
 
     <section class="st-step"><h2><span class="n">3</span>${esc(T("Your design"))}</h2>
-      <div class="st-q"><span class="lb">${esc(T("Your artwork"))}</span>${cards("art",[["upload","Upload my logo or design","PNG, JPG or SVG. You see it on the shirt right away."],["ask","Ask Productory to design it","Tell us your idea and our designers prepare it."]],s.art,"Your artwork",true)}
+      <div class="st-q"><span class="lb">${esc(T("Your artwork"))}</span>${cards("art",[["studio","Design it yourself","Add your words, graphics and photos, on the front and back."],["upload","Upload my logo or design","PNG, JPG or SVG. You see it on the shirt right away."],["ask","Ask Productory to design it","Tell us your idea and our designers prepare it."]],s.art,"Your artwork",true)}
+        <div id="st-dsw" ${s.art==="studio"?"":"hidden"} style="margin-top:12px"><button type="button" class="btn btn-primary st-dso">${esc(T(s.design?"Edit my design":"Open the design studio"))}</button><p class="h" style="color:var(--muted);font-size:13.5px;margin-top:8px">${esc(T(s.design?"Your design is on the shirt. You can change it any time.":"Text in Arabic or English, graphics, your photos, front and back."))}</p></div>
         <div id="st-up" ${s.art==="upload"?"":"hidden"}><div class="st-file"><label class="btn btn-ghost" for="st-file">${esc(T(s.logo?"Change file":"Choose file"))}</label><input id="st-file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"><small id="st-fname">${esc(s.logoName||T("No file chosen yet"))}</small></div></div>
         <div id="st-ask" ${s.art==="ask"?"":"hidden"}><textarea class="st-in" data-f="brief" style="margin-top:12px" placeholder="${esc(T("Describe your idea: brand name, style, colours, any example you like"))}" aria-label="${esc(T("Describe your idea"))}">${esc(s.brief)}</textarea></div>
       </div>
@@ -122,11 +126,14 @@ function place(){
   lg.className="st-logo m-"+MSTYLE(s.meth)+(p&&s.meth!=="all-over"?"":" hide");
   if(p){lg.style.left=(p[0]*100)+"%";lg.style.top=(p[1]*100)+"%";lg.style.width=(p[2]*100)+"%"}
   const ao=s.meth==="all-over";note.hidden=!!p&&!ao;note.textContent=ao?T("All-over print covers the whole shirt. It works on polyester fabric only."):p?"":T("Back and sleeve prints appear on your final mockup.");
-  const aop=$("#st-aop");aop.classList.toggle("on",ao);aop.style.backgroundImage=ao?`url("${s.art==="upload"&&s.logo?s.logo:AOP}")`:"none";
+  const aop=$("#st-aop");aop.classList.toggle("on",ao);aop.style.backgroundImage=ao?`url("${s.art==="studio"&&s.aopSrc?s.aopSrc:s.art==="upload"&&s.logo?s.logo:AOP}")`:"none";aop.style.backgroundSize=ao&&s.art==="studio"&&s.aopSrc?s.aopScale+"% auto":"";
+  const dz=$("#st-dz"),hasD=s.art==="studio"&&s.design&&s.design.front;dz.hidden=!hasD;
+  if(hasD&&window.PT_designer){const q=window.PT_designer.pa(r,"front"),Lq=window.PT_designer.L;dz.src=s.design.front;dz.style.left=q.x/Lq*100+"%";dz.style.top=q.y/Lq*100+"%";dz.style.width=q.w/Lq*100+"%";dz.style.height=q.h/Lq*100+"%"}
+  if(s.art==="studio"){lg.classList.toggle("hide",!!hasD||ao);if(!hasD&&!ao&&window.PT_designer){const q=window.PT_designer.pa(r,"front"),Lq=window.PT_designer.L;lg.style.left=(q.x+q.w/2)/Lq*100+"%";lg.style.top=(q.y+q.h*.4)/Lq*100+"%";lg.style.width=q.w*.7/Lq*100+"%"}}
   const c=COL[s.col][1],dark=["Black","Navy","Burgundy","Olive","Royal blue"].includes(COL[s.col][0]);
   lg.style.color=dark?"#fff":"#141238";
-  lg.innerHTML=s.art==="upload"&&s.logo?`<img src="${s.logo}" alt="${esc(T("Your logo"))}">`:`<span class="ph">${esc(T(s.art==="ask"?"Our design":"Your logo"))}</span>`;
-  $("#st-tint").style.backgroundColor=c;$("#st-fold").style.opacity=dark?".1":"0";
+  lg.innerHTML=s.art==="upload"&&s.logo?`<img src="${s.logo}" alt="${esc(T("Your logo"))}">`:`<span class="ph">${esc(T(s.art==="ask"?"Our design":s.art==="studio"?"Your design":"Your logo"))}</span>`;
+  const white=c.toUpperCase()==="#FFFFFF"&&!ao;$("#st-tint").style.backgroundColor=c;$("#st-stage").classList.toggle("is-white",white);$("#st-fold").style.opacity=dark?".12":"0";
   $("#st-swl").textContent=T(COL[s.col][0]);
   summary();
 }
@@ -142,13 +149,24 @@ function bind(){
   $$("#studio [role=radio]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;
     if(k==="col")st.col=+v;else if(k==="pos")st.pos=POS.find(p=>p[1]===v)[0];else st[k]=v;
     $$(`#studio [data-k="${k}"]`).forEach(x=>x.setAttribute("aria-checked",x===b));
-    if(k==="art"){$("#st-up").hidden=v!=="upload";$("#st-ask").hidden=v!=="ask"}
+    if(k==="art"){$("#st-up").hidden=v!=="upload";$("#st-ask").hidden=v!=="ask";$("#st-dsw").hidden=v!=="studio"}
     if(k==="meth"&&v==="all-over"){const pf=cur.r.pq?"pique-poly":"polyester";if(st.fab!==pf){st.fab=pf;$$('#studio [data-k="fab"]').forEach(x=>x.setAttribute("aria-checked",x.dataset.v===pf));window.PT_toast&&window.PT_toast(T("Fabric changed to polyester for all-over print."))}}
     place()});
   $$("#studio [data-f]").forEach(i=>i.addEventListener(i.type==="checkbox"?"change":"input",()=>{st[i.dataset.f]=i.type==="checkbox"?i.checked:i.value;summary()}));
   $$("#studio [data-z]").forEach(i=>i.addEventListener("input",()=>{st.sz[i.dataset.z]=i.value;summary()}));
   $("#st-split").onclick=()=>{st.split=!st.split;$("#st-sizes").hidden=!st.split;$("#st-split").setAttribute("aria-expanded",st.split);$("#st-split").textContent=T(st.split?"Hide the size split":"Split by size (optional)")};
+  $$("#studio .st-dso").forEach(b=>b.onclick=openDesigner);
   $("#st-file").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{st.logo=rd.result;st.logoName=f.name;$("#st-fname").textContent=f.name;place()};rd.readAsDataURL(f)};
+}
+function openDesigner(){
+  if(!window.PT_designer)return;
+  window.PT_designer.open({r:cur.r,st,COL,onDone:res=>{
+    st.dz=res.dz;st.design=(res.design.front||res.design.back)?res.design:null;st.col=res.col;st.art="studio";
+    if(res.aop.on){st.meth="all-over";st.aopSrc=res.aop.src;st.aopName=res.aop.name||"";st.aopScale=res.aop.scale;const pf=cur.r.pq?"pique-poly":"polyester";st.fab=pf}
+    else{st.aopSrc="";if(st.meth==="all-over")st.meth=st.one?"dtg":"unsure"}
+    if(st.one&&st.meth==="unsure")st.meth=res.aop.on?"all-over":"dtg";
+    render();summary();window.PT_toast&&window.PT_toast(T(st.design||res.aop.on?"Your design is on the shirt.":"Design studio closed."));
+  }});
 }
 function render(){if(!cur)return;$("#studio").innerHTML=html(cur.r);bind();place()}
 function open(ci,si,k,push=true,one=false){
@@ -160,6 +178,7 @@ function open(ci,si,k,push=true,one=false){
   if(push)history.pushState({studio:r.c},"",`?cat=${ci}&p=${r.c}${one?"&one=1":""}`);
   window.scrollTo({top:0,behavior:"auto"});
   setTimeout(()=>{const h=$("#studio h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}},30);
+  if(st.one&&!st.autoDs){st.autoDs=true;setTimeout(openDesigner,60)}
 }
 function close(push){
   if($("#studio").hidden)return;
@@ -173,7 +192,7 @@ addEventListener("pt:lang",()=>{if(cur&&!$("#studio").hidden){render();summary()
 $("#st-add").onclick=()=>{
   const r=cur.r,s=st;
   if(!(+s.qty>0)){const q=$("#st-qty");q.focus();q.scrollIntoView({block:"center"});window.PT_toast&&window.PT_toast(T("Please add the total quantity."));return}
-  window.PT_addToCart&&window.PT_addToCart({p:r.n,crumb:"Textiles & Apparel › T-shirts & polos › "+r.g+(s.one?" › Single piece":""),picks:6,contract:false,studio:{...s,logo:s.logo?"(file)":""}});
+  window.PT_addToCart&&window.PT_addToCart({p:r.n,crumb:"Textiles & Apparel › T-shirts & polos › "+r.g+(s.one?" › Single piece":""),picks:6,contract:false,studio:{...s,logo:s.logo?"(file)":"",dz:s.dz?"(design)":"",design:s.design?{front:!!s.design.front,back:!!s.design.back}:null,aopSrc:s.aopSrc&&s.aopSrc.length>200?"(file)":s.aopSrc}});
   if(s.direct)close(true);else history.back();
 };
 window.PT_studio={open,close};
