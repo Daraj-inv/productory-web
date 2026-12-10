@@ -1,0 +1,39 @@
+<main class="atlas" id="atlas">
+  <h1 class="sr">Egypt Manufacturing Map</h1>
+  <div class="mapwrap" id="mapwrap">
+    <svg id="map" role="img" aria-label="Interactive map of Egypt: factories by governorate, industrial zones, ports, main roads and routes to market" data-noi18n></svg>
+    <div class="tip" id="tip" role="tooltip" hidden data-noi18n></div>
+  </div>
+
+  <div class="lbar pnl" role="group" aria-label="Map layers" id="lbar" data-noi18n></div>
+
+  <aside class="pnl pnl-l" aria-label="Filters">
+    <div class="pl-head">
+      <span class="pl-eye">Egypt Manufacturing Map</span>
+      <p class="pl-sub">Where Egypt's factories are, sector by sector, and how they reach the world.</p>
+    </div>
+    <div class="kpis" id="kpis" aria-live="polite" data-noi18n></div>
+    <div class="pl-sec">
+      <div class="pl-row"><b>Sector</b><button type="button" class="lnk" id="sall">Show all</button></div>
+      <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sq" type="search" placeholder="Search sectors" aria-label="Search sectors"></label>
+    </div>
+    <div class="slist" id="slist" role="listbox" aria-label="Sector" data-noi18n></div>
+    <div class="pl-foot">
+      <label class="jump"><span>Go to governorate</span><select id="gsel" data-noi18n></select></label>
+      <p class="note">Counts only, from Productory's factory database. Places are governorate centres. Transit days are typical port to port and change by carrier and season.</p>
+    </div>
+  </aside>
+
+  <aside class="pnl pnl-r" id="card" aria-live="polite" aria-label="Details" data-noi18n></aside>
+
+  <div class="legend pnl" id="legend" aria-label="Legend" data-noi18n></div>
+
+  <div class="vsw pnl" role="group" aria-label="View" id="vsw" data-noi18n></div>
+  <div class="ctrl" data-noi18n>
+    <div class="zbtn pnl" role="group" aria-label="Zoom">
+      <button type="button" id="zin" aria-label="Zoom in">+</button>
+      <button type="button" id="zout" aria-label="Zoom out">−</button>
+      <button type="button" id="zfit" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+</main>

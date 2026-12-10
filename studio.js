@@ -142,6 +142,9 @@ function summary(){
   $("#st-sum").innerHTML=items.join("");
   const q=+s.qty;$("#st-bt").textContent=T(r.n)+" ("+T(r.g)+")";
   $("#st-bs").textContent=[T(COL[s.col][0]),T(METH.find(m=>m[0]===s.meth)[1]),q?(q==1?T("1 piece"):T("{0} pieces").replace("{0}",q.toLocaleString())):T("Quantity not set")].join(document.documentElement.lang==="ar"?"، ":", ");
+  const pr=$("#st-pr"),P=window.PT_PRICES;if(pr&&P){const t=r.c==="k4"?"baby":r.g==="Kids"?"kids":/polo/i.test(r.n)?"polo":/tank/i.test(r.n)?"tank":/long sleeve|3\/4|mock neck/i.test(r.n)?"long":"tee";const qq=Math.max(1,q||50);let i=0;P.breaks.forEach((b,k)=>{if(qq>=b)i=k});
+    const m=P.method[s.meth]||0,u=P.base[t][i]+(P.fabric[s.fab]||0)+m*(qq<50?P.methodSmall:1),mn=window.PTC?window.PTC.money(u):"EGP "+Math.round(u);
+    pr.innerHTML=`<span>${esc(T("From"))}</span> <b data-noi18n>${esc(mn)}</b> <span>${esc(T("per piece"))}</span><small>${esc(T("Final price depends on your options (fabric, quantity, method). You can receive up to {0} quotes for the same product.").replace("{0}",P.quotes))}</small>`}
   const chk=$("#st-chk");if(chk){const sum=Object.values(s.sz).reduce((a,b)=>a+(+b||0),0);chk.textContent=sum?T("Sizes add up to {0} of {1} pieces").replace("{0}",sum).replace("{1}",q||0):"";chk.classList.toggle("bad",!!(sum&&q&&sum!==q))}
 }
 function bind(){
@@ -171,6 +174,7 @@ function openDesigner(){
 function render(){if(!cur)return;$("#studio").innerHTML=html(cur.r);bind();place()}
 function open(ci,si,k,push=true,one=false){
   const r=D.cats[ci].subs[si].rich[k];if(!r)return;
+  if(one&&D.cats[ci].subs[si].n==="T-shirts & polos"){location.href="studio.html?p="+encodeURIComponent(r.c);return}
   if(!cur||cur.r.c!==r.c||st.one!==!!one)st=blank(r,one);
   cur={ci,si,k,r};lastScroll=scrollY;
   document.querySelector("main.wrap").hidden=true;$("#studio").hidden=false;$("#st-bar").hidden=false;
@@ -189,6 +193,7 @@ function close(push){
 function find(code){for(let ci=0;ci<D.cats.length;ci++)for(let si=0;si<D.cats[ci].subs.length;si++){const R=D.cats[ci].subs[si].rich;if(R){const k=R.findIndex(x=>x.c===code);if(k>=0)return[ci,si,k]}}return null}
 addEventListener("popstate",()=>{const q=new URLSearchParams(location.search),p=q.get("p");const f=p&&find(p);if(f)open(...f,false,q.get("one")==="1");else close(false)});
 addEventListener("pt:lang",()=>{if(cur&&!$("#studio").hidden){render();summary()}});
+addEventListener("pt:cur",()=>{if(cur&&!$("#studio").hidden)summary()});
 $("#st-add").onclick=()=>{
   const r=cur.r,s=st;
   if(!(+s.qty>0)){const q=$("#st-qty");q.focus();q.scrollIntoView({block:"center"});window.PT_toast&&window.PT_toast(T("Please add the total quantity."));return}

@@ -77,6 +77,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
 .cartbtn{position:relative}
 .cartbtn em{font-style:normal;background:#fff;color:var(--purple);border-radius:999px;padding:0 .5em;font-size:12px;margin-inline-start:4px}
 @media (max-width:560px){.nav .cartbtn{padding:.65em .75em;font-size:13px}}
+@media (max-width:420px){.nav{gap:6px}.nav .lang{padding-inline:10px}.nav .cartbtn{padding:.6em .6em;font-size:12.5px}.logo b{display:none}}
 /* hero */
 .hero{position:relative;padding-block:40px 24px;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-40px 0 0;z-index:-1;background:radial-gradient(40% 60% at 85% 10%,var(--sky),transparent 70%),radial-gradient(35% 50% at 55% 0%,var(--lilac),transparent 70%)}
@@ -127,8 +128,13 @@ html[dir=rtl] .search{padding:8px 16px 8px 8px}
 .card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;min-height:92px;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
 .card:hover{border-color:var(--purple-2);box-shadow:0 16px 30px -20px rgba(90,43,232,.55);transform:translateY(-2px)}
 .card:focus-visible{outline:3px solid var(--purple-2)}
+.card.hasim{padding-top:10px}.card .cim{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:11px;background:#F2F2F0;margin-bottom:4px}
 .card b{font-size:15px;font-weight:800;line-height:1.3}
 .card small{font-size:12.5px;color:var(--muted)}
+.pfrom{margin:2px 0 10px;font-size:13px;color:var(--muted)}.pfrom b{font-size:18px;color:var(--ink);letter-spacing:-.01em}.pfrom small{display:block;font-size:11.5px;line-height:1.45;margin-top:3px}
+.cfrom{display:block;font-size:12px;color:var(--muted);margin:6px 0 8px}.cfrom b{color:var(--ink);font-size:14px}
+.qnote{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--muted);margin:0 0 16px}.qnote b{color:var(--ink)}
+.st-pr{margin-inline-start:auto;text-align:end;font-size:12px;color:var(--muted);max-width:360px;line-height:1.35}.st-pr b{font-size:17px;color:var(--ink)}.st-pr small{display:block;font-size:11px}@media (max-width:760px){.st-pr small{display:none}.st-pr{max-width:none}}
 .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
 .card .req{font-size:12.5px;font-weight:800;color:var(--purple)}
 .card .sc{font-size:11.5px;font-weight:800;color:var(--green)}
@@ -271,7 +277,7 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
           <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs, online sellers and retailers</small></a>
           <a href="manufacture-your-product.html"><b>Manufacture Your Product</b><small>Your design, we make it</small></a>
           <a href="branded-supplies.html"><b>Branded Supplies for Hotels &amp; Businesses</b><small>For hotels, resorts, offices and clinics</small></a>
-          <a href="index.html#svc-4"><b>Set Up Your Factory in Egypt</b><small>For foreign manufacturers, for example from China, Turkey or India</small></a>
+          <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>For foreign manufacturers, for example from China, Turkey or India</small></a>
         </div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp ddp-ind"><a href="index.html#industries">Furniture &amp; Interiors</a><a href="index.html#industries">Textiles &amp; Apparel</a><a href="index.html#industries">Hotel &amp; Corporate Supplies</a><a href="index.html#industries">Beauty &amp; Personal Care</a><a href="index.html#industries">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="index.html#industries">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a></div></div>
@@ -313,7 +319,7 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
   </div>
 </main>
 <section class="studio wrap" id="studio" hidden></section>
-<div class="st-bar" id="st-bar" hidden><div class="wrap"><div class="t"><b id="st-bt"></b><small id="st-bs"></small></div><button type="button" class="btn btn-primary" id="st-add">Add to my request</button></div></div>
+<div class="st-bar" id="st-bar" hidden><div class="wrap"><div class="t"><b id="st-bt"></b><small id="st-bs"></small></div><div class="st-pr" id="st-pr" aria-live="polite"></div><button type="button" class="btn btn-primary" id="st-add">Add to my request</button></div></div>
 
 <footer><div class="wrap"><span>© 2026 Productory · Made in Egypt</span><span>Prices and lead times are confirmed in your quote. Factory names are never shown.</span></div></footer>
 
@@ -327,6 +333,7 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
 
 <script src="ar.js"></script>
 <script src="currency.js"></script>
+<script src="prices.js"></script>
 <script src="catalogue-data.js"></script>
 <script>
 (()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
@@ -359,6 +366,13 @@ function drawCats(){
 const norm=s=>s.toLowerCase();
 function hl(s){if(!q)return esc(s);const i=norm(s).indexOf(norm(q));return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
 let gf="All";
+const PP=window.PT_PRICES;
+const mny=n=>window.PTC?window.PTC.money(n):"EGP "+Math.round(n).toLocaleString("en-US");
+const UNIT={piece:"per piece",pair:"per pair",pack:"per pack",box:"per box","m²":"per m²",litre:"per litre",metre:"per metre"};
+function teeType(r){return r.c==="k4"?"baby":r.g==="Kids"?"kids":/polo/i.test(r.n)?"polo":/tank/i.test(r.n)?"tank":/long sleeve|3\/4|mock neck/i.test(r.n)?"long":"tee"}
+function fromTee(r){return PP?PP.base[teeType(r)][2]:0}
+function fromSub(t){return PP&&PP.from[t]?PP.from[t]:null}
+const QNOTE=()=>T("Final price depends on your options (fabric, quantity, method). You can receive up to {0} quotes for the same product.").replace("{0}",PP?PP.quotes:5);
 const GEN=["Men","Women","Kids","Unisex"];
 const SW=[["White","#FFFFFF"],["Black","#1B1B1F"],["Navy","#1F2A4D"],["Heather grey","#B9BBC0"],["Olive","#5E6B45"]];
 const EYE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>';
@@ -371,7 +385,7 @@ function richCard(ci,si,r){
     `<div class="pb"><span class="ptag">${esc(T(r.g))}</span><h3>${hl(nm)}</h3>`+
     (r.d?`<p class="diff"><b>${esc(T("What makes it different"))}</b>${esc(T(r.d))}</p>`:"")+
     `<div class="sw" role="img" aria-label="${esc(T("White shown, more colours on request"))}">`+SW.map(([n,c],k)=>`<i class="${k?"":"on"}" style="background:${c}" title="${esc(T(n))}"></i>`).join("")+`<small>${esc(T("White shown, more colours on request"))}</small></div>`+
-    specs(r)+`<button type="button" class="preq" data-c="${ci}" data-s="${si}" data-k="${r.k}">${esc(T("Request this product"))}</button><button type="button" class="pone" data-c="${ci}" data-s="${si}" data-k="${r.k}">${esc(T("Design it yourself, from 1 piece"))}</button></div></article>`;
+    `<p class="pfrom"><span>${esc(T("From"))}</span> <b data-noi18n>${esc(mny(fromTee(r)))}</b> <span>${esc(T("per piece, 50+ pieces"))}</span><small>${esc(QNOTE())}</small></p>`+specs(r)+`<button type="button" class="preq" data-c="${ci}" data-s="${si}" data-k="${r.k}">${esc(T("Request this product"))}</button><button type="button" class="pone" data-c="${ci}" data-s="${si}" data-k="${r.k}">${esc(T("Design it yourself, from 1 piece"))}</button></div></article>`;
 }
 function richGrid(ci,si,s,rs){
   const cnt=g=>rs.filter(r=>g==="All"||r.g===g).length;
@@ -395,14 +409,14 @@ function render(){
       if(!cnt)return;n+=cnt;const id=`s${ci}-${si}`;
       side.push(`<a href="#${id}" data-id="${id}">${esc(T(s.n))}<em>${cnt}</em></a>`);
       groups.push(`<div class="group" id="${id}"><div class="gh"><img src="${s.img}" alt="${esc(T(s.n))}" loading="lazy" width="640" height="480"><div class="ght"><h2>${esc(T(s.n))}</h2><small>${esc(T("{n} form").replace("{n}",T(D.tpl[s.t].n)))}</small>${s.f==="Yes"?`<span class="ct"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("Fits a supply contract"))}</span>`:""}</div></div>`+(rs?richGrid(ci,si,s,rs):`<div class="grid">`+
-        ps.map(p=>`<button type="button" class="card" data-c="${ci}" data-s="${si}" data-p="${esc(p)}"><b>${hl(T(p))}</b><span class="row"><span class="req">${esc(T("Request"))}</span>${s.f==="Yes"?`<span class="sc" title="${esc(T("Fits a supply contract"))}"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}</span></button>`).join("")+
+        ps.map(p=>{const im=(window.PT_CIMG||{})[ci+"|"+si+"|"+p];return `<button type="button" class="card${im?" hasim":""}" data-c="${ci}" data-s="${si}" data-p="${esc(p)}">${im?`<img class="cim" src="${im}" alt="" width="420" height="420" loading="lazy" decoding="async">`:""}<b>${hl(T(p))}</b>${fromSub(s.t)?`<span class="cfrom"><span>${esc(T("From"))}</span> <b data-noi18n>${esc(mny(fromSub(s.t)[0]))}</b> <span>${esc(T(UNIT[fromSub(s.t)[1]]))}</span></span>`:""}<span class="row"><span class="req">${esc(T("Request"))}</span>${s.f==="Yes"?`<span class="sc" title="${esc(T("Fits a supply contract"))}"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}</span></button>`}).join("")+
         (q?"":`<button type="button" class="card other" data-c="${ci}" data-s="${si}" data-p=""><b>${esc(T("Other (describe)"))}</b><small>${esc(T("Not listed? Describe it"))}</small></button>`)+`</div>`)+`</div>`);
     });
     if(groups.length)out.push(`<div class="cath"><img src="${c.img}" alt=""><div><h2>${esc(T(c.n))}</h2><p>${esc(T("{0} product types").replace("{0}",c.subs.length))}</p></div></div>`+groups.join("")+
       (q?"":`<div class="group"><div class="grid"><button type="button" class="card other" data-c="${ci}" data-s="-1" data-p=""><b>${esc(T("Other product type (describe)"))}</b><small>${esc(T("Something else in this industry"))}</small></button></div></div>`));
   });
   if(!q&&cat===-1)out.push(`<div class="group"><div class="grid"><button type="button" class="card other" data-c="-1" data-s="-1" data-p=""><b>${esc(T("Other industry (describe)"))}</b><small>${esc(T("Tell us what you want to make"))}</small></button></div></div>`);
-  $("#results").innerHTML=out.length?out.join(""):`<div class="none">${esc(T("No products match your search. Use \"Other (describe)\" and we will find it for you."))}<br><br><button type="button" class="btn btn-primary" id="askother">${esc(T("Describe my product"))}</button></div>`;
+  $("#results").innerHTML=out.length?`<p class="qnote"><span data-noi18n><b>${esc(T("All prices are \"From\" prices."))}</b> ${esc(QNOTE())} ${esc(T("Sample prices for the preview."))}</span></p>`+out.join(""):`<div class="none">${esc(T("No products match your search. Use \"Other (describe)\" and we will find it for you."))}<br><br><button type="button" class="btn btn-primary" id="askother">${esc(T("Describe my product"))}</button></div>`;
   $("#side").innerHTML=`<h3>${esc(T("Product types"))}</h3>`+side.join("")+`<div class="legend"><svg class="lp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(T("= good fit for a Fixed-Rate Supply Contract: fixed quantity, price locked for the term."))}</div>`;
   $$("#results .card").forEach(b=>b.onclick=()=>openForm(+b.dataset.c,+b.dataset.s,b.dataset.p));
   $$("#results .preq").forEach(b=>b.onclick=()=>window.PT_studio.open(+b.dataset.c,+b.dataset.s,+b.dataset.k));
@@ -485,6 +499,9 @@ $("#cartbtn").onclick=()=>{
 // the submit button acts differently when the list is open
 $("#d-submit").addEventListener("click",e=>{if(current===null){e.preventDefault();if(cart.length){toast(T("Preview only: your request was not sent."));}close()}});
 window.addEventListener("pt:lang",render);
+window.addEventListener("pt:cur",render);
+let cimT=0;window.addEventListener("pt:cimg",()=>{clearTimeout(cimT);cimT=setTimeout(()=>{const y=scrollY;render();scrollTo(0,y)},120)});
+window.addEventListener("load",()=>{for(let i=0;i<9;i++){const sc=document.createElement("script");sc.src="catimg-"+i+".js";sc.async=true;document.body.appendChild(sc)}});
 window.PT_toast=toast;
 window.PT_addToCart=item=>{cart.push(item);$("#cartn").textContent=cart.length;toast(T("Added to your request. Add more products or open My request."))};
 render();

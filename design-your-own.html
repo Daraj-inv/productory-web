@@ -363,7 +363,7 @@ html[lang=ar] .dh h1{letter-spacing:0;line-height:1.3}
           <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs, online sellers and retailers</small></a>
           <a href="manufacture-your-product.html"><b>Manufacture Your Product</b><small>Your design, we make it</small></a>
           <a href="branded-supplies.html"><b>Branded Supplies for Hotels &amp; Businesses</b><small>For hotels, resorts, offices and clinics</small></a>
-          <a href="index.html#svc-4"><b>Set Up Your Factory in Egypt</b><small>For foreign manufacturers, for example from China, Turkey or India</small></a>
+          <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>For foreign manufacturers, for example from China, Turkey or India</small></a>
         </div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp ddp-ind"><a href="index.html#industries">Furniture &amp; Interiors</a><a href="index.html#industries">Textiles &amp; Apparel</a><a href="index.html#industries">Hotel &amp; Corporate Supplies</a><a href="index.html#industries">Beauty &amp; Personal Care</a><a href="index.html#industries">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="index.html#industries">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a></div></div>
@@ -391,7 +391,7 @@ html[lang=ar] .dh h1{letter-spacing:0;line-height:1.3}
       <p class="crumb"><a href="catalogue.html">Ready Catalogue</a> / Design Your Own</p>
       <h1>Your idea on your shirt. <span class="grad">From one piece.</span></h1>
       <p class="lead">Pick a style, choose the colour, add your art, logo or words, and see it live. We make it and deliver it to you. No minimum order.</p>
-      <div class="ctas"><a class="btn btn-primary" href="#styles">Start designing</a><a class="btn btn-ghost" href="#how">How it works</a></div>
+      <div class="ctas"><a class="btn btn-primary" href="studio.html">Open the Design Studio</a><a class="btn btn-ghost" href="#styles">See the styles</a></div>
       <ul class="ticks"><li>From 1 piece</li><li>See it live before you order</li><li>Your design stays yours</li></ul>
     </div>
     <div class="dh-vis">
@@ -457,7 +457,7 @@ html[lang=ar] .dh h1{letter-spacing:0;line-height:1.3}
   <div class="wrap">
     <div class="dend-box">
       <div><h2>Ready to make it yours?</h2><p>Design one piece now, or start a project for bigger quantities.</p></div>
-      <div class="ctas"><a class="btn btn-primary" href="#styles">Start designing</a><a class="btn btn-ghost" href="index.html#quote">Start Your Project</a></div>
+      <div class="ctas"><a class="btn btn-primary" href="studio.html">Open the Design Studio</a><a class="btn btn-ghost" href="index.html#quote">Start Your Project</a></div>
     </div>
   </div>
 </section>
@@ -481,7 +481,7 @@ html[lang=ar] .dh h1{letter-spacing:0;line-height:1.3}
 </dialog>
 
 <footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="catalogue.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><a href="#start">Contact</a></nav></div></footer>
-<div class="mbar" id="mbar"><a class="btn btn-primary" href="#styles">Start designing</a></div>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="studio.html">Open the Design Studio</a></div>
 
 <script src="ar.js"></script>
 
@@ -525,7 +525,7 @@ function paint(){
 }
 function grid(){
   const list=P.filter(p=>g==="All"||p[2]===g);
-  $("#dgrid").innerHTML=list.map((p,i)=>{const t=TINT[P.indexOf(p)%TINT.length];return `<a class="dcard" href="catalogue.html?cat=0&p=${p[0]}&one=1"><span class="ph"><img src="img/ts/${p[0]}-s.webp" alt="" width="500" height="500" loading="lazy"><span class="tint" style="background:${t};-webkit-mask-image:url(img/ts/${p[0]}-m.webp);mask-image:url(img/ts/${p[0]}-m.webp)"></span></span><span class="tx"><small>${esc(T(p[2]))}</small><b>${esc(T(p[1]))}</b><span class="go">${esc(T("Design this"))}</span></span></a>`}).join("");
+  $("#dgrid").innerHTML=list.map((p,i)=>{const t=TINT[P.indexOf(p)%TINT.length];return `<a class="dcard" href="studio.html?p=${p[0]}"><span class="ph"><img src="img/ts/${p[0]}-s.webp" alt="" width="500" height="500" loading="lazy"><span class="tint" style="background:${t};-webkit-mask-image:url(img/ts/${p[0]}-m.webp);mask-image:url(img/ts/${p[0]}-m.webp)"></span></span><span class="tx"><small>${esc(T(p[2]))}</small><b>${esc(T(p[1]))}</b><span class="go">${esc(T("Design this"))}</span></span></a>`}).join("");
 }
 $$(".dsty .gfil button").forEach(b=>b.onclick=()=>{g=b.dataset.g;$$(".dsty .gfil button").forEach(x=>x.setAttribute("aria-pressed",x===b));grid()});
 function all(){hero();grid()}

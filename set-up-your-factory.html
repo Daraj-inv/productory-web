@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Set Up Your Factory in Egypt | Productory</title>
+<meta name="description" content="Build your factory in Egypt with one team: site study with real factory data, company setup and licences, land, machines, hiring, local suppliers and first buyers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--white:#fff;--mist:#F5F6FB;--sky:#D9EBFF;--lilac:#E9E2FF;--ink:#141238;--muted:#5D5B7A;--line:#E6E6F0;--purple:#5A2BE8;--purple-2:#7B4DFF;--blue:#2F7BFF;--green:#16784A;--warm:#B4451F;--f:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box}
+html{background:var(--white);scroll-padding-top:90px}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ar] body{font-family:"Cairo",var(--f);line-height:1.7}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--purple-2);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.grad{background:linear-gradient(100deg,var(--purple) 10%,var(--blue) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.95em 1.5em;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 10px 24px -10px rgba(90,43,232,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(90,43,232,.7)}
+.btn-ghost{background:var(--white);border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--purple-2);color:var(--purple)}
+.kicker{display:block;font-size:14.5px;font-weight:700;color:var(--purple)}
+section{padding-block:clamp(64px,8vw,104px)}
+.shead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.shead h2{font-size:clamp(34px,4.4vw,58px);font-weight:800;margin-top:12px}
+.shead p{color:var(--muted);font-size:17px}
+@media (max-width:860px){.shead{grid-template-columns:1fr;gap:12px}}
+
+/* header + menu (same as homepage) */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,230,240,.7)}
+.nav{display:flex;align-items:center;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
+.logo b{display:block;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.links{display:flex;align-items:center;gap:22px;margin-inline-start:auto;font-size:14.5px;font-weight:600}
+.links .tl{text-decoration:none;color:var(--muted);white-space:nowrap}
+.ddb{white-space:nowrap}
+.logo small{white-space:nowrap}
+.links .tl:hover{color:var(--ink)}
+.dd{position:relative}
+.ddb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14.5px;padding:8px 0}
+.ddb:hover,.dd.open .ddb,.ddb.cur{color:var(--ink)}
+.ddb:focus-visible,.links a:focus-visible,.menub:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px;border-radius:6px}
+.ddb .chev{transition:transform .2s var(--ease)}
+.dd.open .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 10px);inset-inline-start:-16px;min-width:300px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 30px 60px -30px rgba(20,18,56,.45);display:none;z-index:40}
+.dd.open .ddp{display:grid;animation:ddIn .2s var(--ease)}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ddp a{display:block;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:12px}
+.ddp a:hover{background:var(--mist)}
+.ddp a.cur{background:var(--lilac)}
+.ddp a b{display:block;font-size:14.5px;font-weight:700}
+.ddp a small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.ddp a.soon{cursor:default}.ddp a.soon b{color:var(--muted)}
+.ddp-ind{grid-template-columns:1fr 1fr;min-width:440px}
+.ddp-ind a{font-size:14.5px;font-weight:700}
+.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.55em .95em;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--purple-2);color:var(--purple)}
+.nav .btn{padding:.75em 1.25em;font-size:14px}
+.menub{order:5;display:none;border:1px solid var(--line);background:var(--white);width:42px;height:42px;border-radius:12px;cursor:pointer;place-items:center;color:var(--ink)}
+.m-cta{display:none!important}
+@media (max-width:1220px){
+ .menub{display:grid}
+ .links{display:none!important}
+ .nav .lang{margin-inline-start:auto}
+ .links.open{display:flex!important;position:fixed;inset:74px 0 auto 0;max-height:calc(100vh - 74px);overflow:auto;flex-direction:column;align-items:stretch;gap:0;background:var(--white);padding:8px 20px 24px;box-shadow:0 30px 60px -30px rgba(20,18,56,.35);border-top:1px solid var(--line)}
+ .links.open .ddb,.links.open .tl{display:flex;justify-content:space-between;width:100%;padding:14px 4px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);box-sizing:border-box}
+ .links.open .ddp{position:static;box-shadow:none;border:0;min-width:0;padding:4px 0 8px;animation:none}
+ .links.open .ddp-ind{grid-template-columns:1fr}
+}
+@media (max-width:560px){.nav{gap:10px}#navquote{display:none}.links.open .m-cta{display:flex!important;margin-top:16px;color:#fff}.logo small{display:none}}
+
+/* 1 HERO */
+.hero{padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,88px);background:linear-gradient(180deg,#F3F0FF 0%,var(--white) 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.crumb{font-size:13.5px;font-weight:600;color:var(--muted)}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--purple)}
+.hero h1{font-size:clamp(42px,5.6vw,80px);font-weight:800;margin:18px 0 18px}
+.hero .lead{font-size:clamp(17px,1.4vw,20px);color:var(--muted);max-width:32em}
+.hero .lead b{color:var(--ink)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:700;color:var(--ink)}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.hero-photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:5/4;background:var(--mist);box-shadow:0 50px 90px -50px rgba(20,18,56,.55)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-note{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.hero-note b{font-size:clamp(26px,2.4vw,32px);font-weight:800;color:var(--purple);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.hero-note span{font-size:14px;color:var(--muted);font-weight:600}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:4/3}}
+@media (max-width:560px){.hero-note{flex-direction:column;align-items:flex-start;gap:6px}.kpi b{font-size:19px}.kpi.main b{font-size:24px}}
+
+/* 2 JOURNEY: without vs with */
+.cmp{background:var(--white)}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.pick{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:6px 16px 6px 6px;font-weight:800;font-size:14.5px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.pick img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.pick:hover{border-color:var(--purple-2)}
+.pick[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.lane{border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:16px}
+.lane.alone{background:var(--mist);border:1px solid var(--line)}
+.lane.with{background:linear-gradient(140deg,#F1ECFF,#E6F0FF);border:1px solid #D9CFFF}
+.lane-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lane-h h3{font-size:clamp(20px,1.8vw,24px);font-weight:800}
+.lane-h small{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.dur{text-align:end;flex:none}
+.dur b{display:block;font-size:clamp(30px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.alone .dur b{color:var(--warm)}
+.with .dur b{color:var(--purple)}
+.dur span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--white);border-radius:14px;padding:11px 14px;font-size:14.5px;opacity:0;transform:translateY(6px);animation:stepIn .35s var(--ease) forwards}
+.steps li i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800}
+.alone .steps li i{background:#FBE9E2;color:var(--warm)}
+.with .steps li i{background:var(--lilac);color:var(--purple)}
+.steps li b{display:block;font-weight:800}
+.steps li span{display:block;color:var(--muted);font-size:13.5px}
+.steps li em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.with .steps li.you{background:var(--ink);color:#fff}
+.with .steps li.you span{color:#CFCBEA}
+.with .steps li.you i{background:#fff;color:var(--ink)}
+@keyframes stepIn{to{opacity:1;transform:none}}
+.lane-f{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--muted)}
+.saved{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;background:var(--ink);color:#fff;border-radius:22px;padding:18px 22px}
+.saved p{font-size:clamp(17px,1.5vw,20px);font-weight:700}
+.saved p b{color:#B9A5FF}
+.fine{font-size:13px;color:var(--muted);margin-top:12px}
+@media (max-width:900px){.lanes{grid-template-columns:1fr}}
+@media (max-width:560px){.lane-h{flex-direction:column;gap:8px}.dur{text-align:start}.steps li{padding:9px 12px;gap:10px}.steps li span{display:none}.steps li b{font-size:14px}}
+
+/* 3 WHERE ARE YOU NOW */
+.now{background:linear-gradient(180deg,var(--mist),var(--white))}
+.now-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;transition:border-color .2s,box-shadow .2s}
+.opt b{display:block;font-size:17px;font-weight:800}
+.opt span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.opt:hover{border-color:var(--purple-2)}
+.opt[aria-checked="true"]{border-color:var(--purple);box-shadow:0 16px 34px -24px rgba(90,43,232,.7)}
+.opt .tagn{display:inline-block;font-style:normal;margin-top:8px;background:#FFF3DC;color:#8A5A00;border-radius:999px;padding:.15em .7em;font-size:12.5px;font-weight:800}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,30px);box-shadow:0 40px 80px -60px rgba(20,18,56,.5)}
+.plan-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.plan-h h3{font-size:clamp(21px,2vw,26px);font-weight:800}
+.plan-h p{color:var(--muted);font-size:15px;margin-top:6px;max-width:34em}
+.plan-h .pill{background:var(--lilac);color:var(--purple);border-radius:999px;padding:.35em .9em;font-size:13.5px;font-weight:800;white-space:nowrap}
+.plist{list-style:none;margin:0;padding:0;counter-reset:s}
+.plist li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.plist li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-weight:800;color:var(--purple)}
+.plist b{display:block;font-weight:800}
+.plist span{display:block;font-size:14px;color:var(--muted)}
+.plan .btn{margin-top:18px}
+@media (max-width:900px){.now-grid{grid-template-columns:1fr}}
+
+/* 4 COST AND TIME */
+.est{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:stretch}
+.ctl{background:var(--mist);border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:22px}
+.ctl label,.lbl{display:block;font-size:13.5px;font-weight:800;margin-bottom:8px}
+.ctl select{width:100%;border:1.5px solid var(--line);background:var(--white);border-radius:14px;padding:.8em 1em;font-weight:700;outline:none}
+.ctl select:focus{border-color:var(--purple-2)}
+.qrow{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.qrow b{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.qrow span{color:var(--muted);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--purple) var(--fill,30%),#DDDAEA var(--fill,30%));direction:ltr}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer;box-shadow:0 4px 12px rgba(90,43,232,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer}
+.rticks{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:8px;direction:ltr}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.destrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0}.destrow .lbl{margin:0}.destrow.in{margin:0;display:block}.destrow.in .lbl{display:block;margin-bottom:8px}
+.curnote{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.seg button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.45em .95em;font-size:13.5px;font-weight:700;cursor:pointer}
+.seg button:hover{border-color:var(--purple-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.out{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:20px}
+.kpis{display:grid;grid-template-columns:1fr 1.35fr .85fr;gap:10px}
+#e-pp,#e-tot{white-space:nowrap;overflow-wrap:normal}
+#e-tot{font-size:19px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
+.kpi small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi b{unicode-bidi:isolate;direction:ltr}
+html[dir=rtl] .kpi b{text-align:right;direction:rtl}
+html[lang=ar] .hero h1{font-size:clamp(40px,4.6vw,66px)}
+.kpi.main{background:linear-gradient(135deg,#F1ECFF,#E7F1FF);border-color:transparent}
+.kpi.main b{font-size:26px;color:var(--purple)}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.tl li{position:relative;padding-top:26px}
+.tl li::before{content:"";position:absolute;top:6px;inset-inline:0;height:4px;border-radius:4px;background:var(--lilac)}
+.tl li::after{content:"";position:absolute;top:0;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--purple);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--purple)}
+.tl b{display:block;font-size:15px;font-weight:800}
+.tl span{display:block;font-size:13px;color:var(--muted)}
+.tl em{display:block;font-style:normal;font-size:12.5px;font-weight:800;color:var(--green);margin-top:6px}
+.tl .wk{display:block;font-size:13px;font-weight:800;color:var(--purple);margin-top:2px}
+.out .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto}
+.out .row p{font-size:13px;color:var(--muted);max-width:34em}
+@media (max-width:900px){.est{grid-template-columns:1fr}}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:span 2}.kpis .kpi{grid-column:1/-1}ol.tl{grid-template-columns:1fr 1fr;row-gap:18px}}
+
+/* 5 TRUST */
+.trust{background:linear-gradient(180deg,var(--white),#F3F0FF)}
+.proms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.prom{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:22px}
+.prom svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--lilac);color:var(--purple);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.prom h3{font-size:18px;font-weight:800;margin-top:16px;line-height:1.25}
+.prom p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.faq{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px}
+.faq h3{font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.faq>div>p{color:var(--muted);margin-top:10px}
+details{background:var(--white);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 20px;font-weight:800;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex:none;border-right:2.4px solid var(--purple);border-bottom:2.4px solid var(--purple);transform:rotate(45deg) translateY(-3px);transition:transform .2s var(--ease)}
+details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:15px}
+@media (max-width:1000px){.proms{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}}
+@media (max-width:560px){.proms{grid-template-columns:1fr}}
+
+/* 6 START */
+.start-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);border-radius:32px;padding:clamp(22px,4vw,56px);background:linear-gradient(135deg,#F3EEFF,#E8F2FF)}
+.start-box h2{font-size:clamp(32px,4vw,52px);font-weight:800}
+.start-box .side p{color:var(--muted);font-size:17px;margin-top:14px}
+.start-box .side ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px;font-weight:700}
+.start-box .side li{display:flex;gap:10px;align-items:center}
+.start-box .side li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--white);border-radius:26px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -40px rgba(20,18,56,.4)}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;background:var(--mist);border:1.5px solid transparent;border-radius:14px;padding:.85em 1em;outline:none;transition:border-color .2s,background .2s}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--purple-2);background:var(--white)}
+.form textarea{min-height:96px;resize:vertical}
+.form .optl{font-weight:600;color:var(--muted)}
+.form .btn{width:100%;padding-block:1.05em;font-size:16px}
+.form .hint{font-size:13px;color:var(--muted);text-align:center}
+.form .err{font-size:13px;color:#B42318;font-weight:700;margin-top:6px;display:none}
+.form .bad .err{display:block}
+.form .bad input,.form .bad select{border-color:#E7A49B}
+@media (max-width:900px){.start-box{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+/* sign-in step */
+dialog.sign{border:0;border-radius:26px;padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 40px 100px -30px rgba(20,18,56,.55);color:var(--ink)}
+dialog.sign::backdrop{background:rgba(20,18,56,.35);backdrop-filter:blur(4px)}
+.sign-in{padding:26px;display:flex;flex-direction:column;gap:14px}
+.sign-in h3{font-size:22px;font-weight:800}
+.sign-in p{color:var(--muted);font-size:15px}
+.sign-in input{width:100%;background:var(--mist);border:1.5px solid transparent;border-radius:14px;padding:.85em 1em;outline:none}
+.sign-in input:focus{border-color:var(--purple-2);background:#fff}
+.sign-in .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.done{display:none;text-align:center;padding:30px 26px}
+.done.on{display:block}
+.done b{display:block;font-size:22px;font-weight:800;margin-top:12px}
+.done p{color:var(--muted);margin-top:8px}
+.done .ok{width:56px;height:56px;border-radius:50%;background:#E4F6EC;margin:0 auto;display:grid;place-items:center}
+
+footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp(56px,7vw,96px);font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--purple)}
+
+/* phone sticky CTA */
+.mbar{display:none}
+@media (max-width:560px){
+ .mbar{display:block;position:fixed;inset:auto 0 0 0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .25s var(--ease)}
+ .mbar .btn{width:100%}
+ .mbar.hide{transform:translateY(110%)}
+ footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
+.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin-top:16px}}
+@media (min-width:1221px){.nav{gap:10px!important}.links{gap:14px!important;font-size:13px!important}.links .ddb,.links .tl{font-size:13px!important}.logo small{display:none}.links .soonb{display:none}.nav>.btn{padding:.62em .95em!important;font-size:13px!important}}@media (min-width:1221px) and (max-width:1399px){.links{gap:9px!important}.links .ddb,.links .tl{font-size:12.5px!important}.logo b{font-size:19px}.nav>.lang{padding:.4em .6em}}
+@media (min-width:1221px) and (max-width:1399px){.links{gap:7px!important}.links .ddb{gap:3px!important}.links .chev{width:10px;height:10px}.nav{gap:8px!important}.nav>.btn{padding:.6em .8em!important}.curpick{padding-inline:.5em!important}}
+@media (min-width:1221px) and (max-width:1399px){header .wrap.nav{gap:8px!important}header .nav>.btn{padding:.58em .75em!important;font-size:12.5px!important}header .links{gap:8px!important}}
+.links .tl,.links .ddb{white-space:nowrap}@media (min-width:1221px){.nav{gap:12px}.links{gap:10px;font-size:13px}.logo small{display:none}.links .soonb{display:none}.nav .btn{padding:.7em 1em}}
+/* ===== Manufacture Your Product ===== */
+.seg button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+/* journey */
+.mj-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.mj-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:var(--white);border:1.5px solid var(--line);font-weight:800;font-size:15px;color:var(--ink);transition:border-color .15s,background .15s}
+.mj-tabs button i{font-style:normal;width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--purple);font-size:14px}
+.mj-tabs button:hover{border-color:var(--purple-2)}
+.mj-tabs button[aria-selected=true]{background:var(--lilac);border-color:var(--purple);color:var(--purple)}
+.mj-tabs button[aria-selected=true] i{background:var(--purple);color:#fff}
+.mj-tabs button:focus-visible,.ma-picks button:focus-visible,.mstart button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.mj-panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(14px,2vw,22px)}
+.mj-ph,.ma-ph,.mq-ph{border-radius:20px;overflow:hidden;aspect-ratio:11/8;background:var(--mist)}
+.mj-ph img,.ma-ph img,.mq-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mj-tx{padding:clamp(4px,1vw,14px)}
+.mj-tx h3{font-size:clamp(22px,2.4vw,30px);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.mj-tx p{color:var(--muted);line-height:1.7;margin:0 0 18px}
+.mj-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mj-facts div{background:var(--mist);border-radius:14px;padding:12px 14px}
+.mj-facts small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.mj-facts b{display:block;font-size:15.5px;margin-top:3px;line-height:1.35}
+/* matching */
+.mm{background:var(--mist)}
+.mm-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mm-pt{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px}
+.mm-pt svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--lilac);stroke:var(--purple);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mm-pt h3{font-size:18px;margin:12px 0 6px}
+.mm-pt p{color:var(--muted);line-height:1.6;margin:0;font-size:15px}
+.mm-sub{font-size:19px;margin:34px 0 12px}
+.mm-areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mm-areas div{background:var(--white);border-radius:16px;padding:16px;border-inline-start:4px solid var(--purple)}
+.mm-areas b{display:block;font-size:15.5px}
+.mm-areas span{display:block;color:var(--muted);font-size:14px;margin-top:4px;line-height:1.45}
+.mm-note{color:var(--muted);font-size:14px;margin:16px 0 0}
+/* inside a product */
+.ma-picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ma-picks button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:14.5px;padding:.6em 1.1em;border-radius:999px;background:var(--white);border:1.5px solid var(--line);transition:border-color .15s}
+.ma-picks button:hover{border-color:var(--purple-2)}
+.ma-picks button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.ma-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ma-list{list-style:none;margin:0;padding:0;counter-reset:m;display:grid;gap:10px}
+.ma-list li{counter-increment:m;display:grid;grid-template-columns:36px 1fr;column-gap:12px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.ma-list li::before{content:counter(m);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--purple);font-weight:800;display:grid;place-items:center}
+.ma-list b{font-size:16px}
+.ma-list span{color:var(--muted);font-size:14.5px;line-height:1.45}
+.ma-list li.ma-end{background:var(--lilac);border-color:var(--purple)}
+.ma-list li.ma-end::before{content:"";background:var(--purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+/* quality */
+.mq{background:var(--mist)}
+.mq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mq h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 12px}
+.mq-p{color:var(--muted);line-height:1.7;margin:0 0 20px;max-width:56ch}
+.mq-rep{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.mq-rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mq-rh small{display:block;color:var(--muted);font-size:12.5px;font-weight:700}
+.mq-rh b{font-size:17px}
+.mq-ok{background:#E4F6EC;color:var(--green);font-weight:800;font-size:13px;border-radius:999px;padding:.3em .9em}
+.mq-rep ul{list-style:none;margin:0;padding:0}
+.mq-rep li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mq-rep li b{color:var(--green);flex:none}
+.mq-foot{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+/* timeline */
+.mt-line{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mt-line li{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.mt-line i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:4px}
+.mt-line b{font-size:16.5px}
+.mt-line em{font-style:normal;font-weight:800;color:var(--purple);font-size:15px}
+.mt-line span{color:var(--muted);font-size:14px;line-height:1.5}
+.mt-eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.mt-eg div{border-top:3px solid var(--purple);padding-top:14px}
+.mt-eg h3{font-size:17px;margin:0 0 6px}
+.mt-eg p{color:var(--muted);margin:0;line-height:1.6;font-size:15px}
+/* form starting point */
+.lbl2{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.mstart{display:flex;flex-wrap:wrap;gap:8px}
+.mstart button{all:unset;box-sizing:border-box;cursor:pointer;font-size:14px;font-weight:700;padding:.6em 1em;border-radius:12px;background:var(--white);border:1.5px solid var(--line)}
+.mstart button[aria-checked=true]{background:var(--lilac);border-color:var(--purple);color:var(--purple)}
+@media (max-width:980px){
+ .mj-tabs{grid-template-columns:1fr 1fr}
+ .mj-panel,.ma-grid,.mq-grid{grid-template-columns:minmax(0,1fr)}
+ .mm-pts{grid-template-columns:minmax(0,1fr)}
+ .mm-areas{grid-template-columns:1fr 1fr}
+ .mt-line{grid-template-columns:1fr 1fr}
+ .mt-eg{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+ .mj-tabs button{font-size:13.5px;padding:10px 12px}
+ .mj-facts,.mm-areas,.mt-line{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.mj-tabs button,.ma-picks button{transition:none}}
+
+/* ===== Set Up Your Factory ===== */
+.fz-note{text-decoration:none;color:inherit;transition:transform .2s var(--ease)}
+.fz-note:hover{transform:translateY(-2px)}
+.fz-note b{font-size:22px}
+.fz-why{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fz-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px}
+.fz-card h3{font-size:17px;margin:0 0 14px}
+.fz-bars{display:grid;gap:10px}
+.fz-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14.5px}
+.fz-bar span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fz-bar em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.fz-bar u{grid-column:1/-1;height:7px;border-radius:7px;background:var(--mist);text-decoration:none;overflow:hidden}
+.fz-bar u::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:7px;transition:width .5s var(--ease)}
+.fz-port{display:flex;flex-direction:column}
+.fz-pr{padding:10px 0;border-bottom:1px solid var(--line)}
+.fz-pr b{display:block;font-size:15.5px}
+.fz-pr span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.fz-port .btn{margin-top:auto;align-self:flex-start;margin-top:16px}
+.fz-svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fz-svc div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;border-top:3px solid var(--purple)}
+.fz-svc b{display:block;font-size:15.5px;line-height:1.3}
+.fz-svc span{display:block;color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.5}
+@media (max-width:1100px){.fz-svc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.fz-why,.fz-grid{grid-template-columns:minmax(0,1fr)}.fz-svc{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fz-svc{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,4.4vw,58px)}
+
+</style>
+</head>
+<body>
+<header data-nocur>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
+    <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <nav class="links" id="mainnav" aria-label="Main">
+      <div class="dd"><button type="button" class="ddb cur" aria-expanded="false">Services<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp">
+          <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs, online sellers and retailers</small></a>
+          <a href="manufacture-your-product.html"><b>Manufacture Your Product</b><small>Your design, we make it</small></a>
+          <a href="branded-supplies.html"><b>Branded Supplies for Hotels &amp; Businesses</b><small>For hotels, resorts, offices and clinics</small></a>
+          <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>For foreign manufacturers, for example from China, Turkey or India</small></a>
+        </div></div>
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp ddp-ind"><a href="index.html#industries">Furniture &amp; Interiors</a><a href="index.html#industries">Textiles &amp; Apparel</a><a href="index.html#industries">Hotel &amp; Corporate Supplies</a><a href="index.html#industries">Beauty &amp; Personal Care</a><a href="index.html#industries">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="index.html#industries">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a></div></div>
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="ddp">
+          <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
+          <a href="catalogue.html"><b>Browse the catalogue</b><small>More than 500 products for your brand or business</small></a>
+        </div></div>
+      <a class="tl" href="hub.html">Intelligence Hub</a>
+      <a class="tl" href="dashboard.html">Client Dashboard</a>
+      <a class="tl" href="egypt-map.html">Egypt Manufacturing Map</a>
+      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
+      <a class="btn btn-primary m-cta" href="index.html#quote">Start Your Project</a>
+    </nav>
+    <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
+    <a class="btn btn-dyo" href="design-your-own.html" id="navdyo">Design Your Own</a>
+    <a class="btn btn-primary" href="index.html#quote" id="navquote">Start Your Project</a>
+  </div>
+</header>
+
+<main>
+<!-- 1 HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="crumb"><a href="index.html#services">Services</a> / Set Up Your Factory in Egypt</p>
+      <h1>Build your factory in Egypt. <span class="grad">Sell to Europe, the Gulf and Africa.</span></h1>
+      <p class="lead">For manufacturers from China, Turkey, India and beyond. We choose the right site with real factory data, handle company setup and licences, find land or a ready building, hire your team and connect you with local suppliers and first buyers. <b>One team, from the first study to the first shipment.</b></p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#start">Start Your Project</a>
+        <a class="btn btn-ghost" href="#start">Talk to Us</a>
+      </div>
+      <ul class="ticks">
+        <li>Site shortlist from real factory data</li>
+        <li>Licences, land, hiring and suppliers in one place</li>
+        <li>Local suppliers and first buyers from our network</li>
+      </ul>
+    </div>
+    <div>
+      <div class="hero-photo"><img src="img/cncshop.jpg" alt="A clean, modern machine workshop" width="1100" height="780"></div>
+      <a class="hero-note fz-note" href="egypt-map.html"><b data-noi18n id="fz-total">19,401</b><span>factories mapped by sector and governorate. Open the Egypt Manufacturing Map</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 WHY EGYPT -->
+<section class="mm" id="why">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Why Egypt</span><h2>One factory, three big markets within reach.</h2></div>
+      <p>Egypt combines trade agreements, two sea coasts, a large home market and a deep supplier base. Here is what that means for your factory.</p>
+    </div>
+    <div class="mm-pts fz-why">
+      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Trade agreements</h3><p>Agreements with the European Union, the Arab Free Trade Area, COMESA and the African Continental Free Trade Area can cut or remove import duty for goods made in Egypt, when the origin rules are met.</p></div>
+      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>Between three continents</h3><p>Ports on the Mediterranean and the Red Sea, with the Suez Canal in the middle. Southern Europe and Saudi Arabia are a few days away by sea.</p></div>
+      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/></svg><h3>Industrial zones</h3><p>Ready industrial cities such as 10th of Ramadan, 6th of October, Obour and Sadat, and the Suez Canal Economic Zone with its own incentives.</p></div>
+      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15.5 14.5c2.5 0 4.5 1.5 5.5 4.5"/></svg><h3>People and skills</h3><p>A young workforce and long experience in textiles, furniture, food, chemicals, metals and building materials.</p></div>
+      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg><h3>A large home market</h3><p>More than 100 million people in Egypt, so your factory can sell locally while it builds its export business.</p></div>
+      <div class="mm-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg><h3>Suppliers nearby</h3><p>Fabrics, packaging, metal parts, plastics and chemicals made locally, so you import less and pay less duty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 JOURNEY -->
+<section class="mj" id="journey">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">How it works</span><h2>From the first study to your first shipment.</h2></div>
+      <p>Four stages, run by one project manager who speaks your language and reports to you every week. Click a stage to see what we do and what you get.</p>
+    </div>
+    <div class="mj-tabs" role="tablist" aria-label="Stages">
+      <button type="button" role="tab" data-s="0" aria-selected="true"><i>1</i>Market and site study</button>
+      <button type="button" role="tab" data-s="1" aria-selected="false"><i>2</i>Company and licences</button>
+      <button type="button" role="tab" data-s="2" aria-selected="false"><i>3</i>Land, building and machines</button>
+      <button type="button" role="tab" data-s="3" aria-selected="false"><i>4</i>Team, suppliers and first orders</button>
+    </div>
+    <div class="mj-panel" role="tabpanel" aria-live="polite">
+      <div class="mj-ph"><img id="mj-img" src="img/hub-hero.jpg" alt="" width="1100" height="780"></div>
+      <div class="mj-tx">
+        <h3 id="mj-h"></h3>
+        <p id="mj-p"></p>
+        <div class="mj-facts" id="mj-f"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 WHERE TO BUILD (data) -->
+<section class="ma fz-where" id="where">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Where to build</span><h2>See where your industry already works.</h2></div>
+      <p>Choose your industry. We show the governorates and industrial zones with the most factories in it, from our own factory database. Your full study adds land, labour, power and port costs.</p>
+    </div>
+    <div class="ma-picks" id="fz-picks" role="group" aria-label="Choose your industry" data-noi18n></div>
+    <div class="fz-grid">
+      <div class="fz-card"><h3>Top governorates</h3><div class="fz-bars" id="fz-gov" data-noi18n></div></div>
+      <div class="fz-card"><h3>Top industrial zones</h3><div class="fz-bars" id="fz-zone" data-noi18n></div></div>
+      <div class="fz-card fz-port"><h3>Nearest export ports</h3><div id="fz-port" data-noi18n></div><a class="btn btn-ghost" href="egypt-map.html">Open the Egypt Manufacturing Map</a></div>
+    </div>
+    <p class="mm-note">Counts only. We never share factory names.</p>
+  </div>
+</section>
+
+<!-- 5 WHO DOES WHAT -->
+<section class="mq" id="split">
+  <div class="wrap mq-grid">
+    <div>
+      <span class="kicker">One team</span>
+      <h2>You focus on your product. We handle Egypt.</h2>
+      <p class="mq-p">Setting up abroad means many offices, contracts and new suppliers. We run them for you and keep you updated in your dashboard, with every document in one place.</p>
+      <div class="mq-rep">
+        <div class="mq-rh"><div><small>Your setup plan, sample</small><b>Garment factory, 10th of Ramadan</b></div><span class="mq-ok">On track</span></div>
+        <ul>
+          <li><span>Site study and shortlist of three locations</span><b>Done</b></li>
+          <li><span>Company registration and tax card</span><b>Done</b></li>
+          <li><span>Factory building lease signed</span><b>Done</b></li>
+          <li><span>Machines cleared through customs</span><b>In progress</b></li>
+          <li><span>Hiring and training the first team</span><b>Next</b></li>
+        </ul>
+        <p class="mq-foot">Sample plan for illustration. Your real plan is built with you.</p>
+      </div>
+    </div>
+    <div class="mq-ph"><img src="img/how-floor.jpg" alt="A bright production floor with workers at sewing machines" width="1100" height="780" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 6 WHAT WE HANDLE -->
+<section class="mt" id="services">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">What we handle</span><h2>Everything a new factory needs, in one contract.</h2></div>
+      <p>Pick only what you need. Each service is added to your plan with a clear scope and a fixed fee agreed before we start.</p>
+    </div>
+    <div class="fz-svc">
+      <div><b>Feasibility and landed cost</b><span>Market size, competitors, duty and shipping to your target markets</span></div>
+      <div><b>Site selection</b><span>Shortlist of zones and buildings, with visits arranged for you</span></div>
+      <div><b>Company setup</b><span>Registration, tax and customs files, bank account support</span></div>
+      <div><b>Licences and permits</b><span>Industrial licence, operating permits and the investor approvals that apply</span></div>
+      <div><b>Land or ready building</b><span>Lease or buy in an industrial zone, with contract review</span></div>
+      <div><b>Machines and import</b><span>Customs clearance, installation partners and local spare parts</span></div>
+      <div><b>Hiring and training</b><span>Recruitment, payroll setup and skills training for your first team</span></div>
+      <div><b>Local suppliers</b><span>Raw materials, packaging and services from checked local suppliers</span></div>
+      <div><b>Quality and compliance</b><span>Quality system, export certificates and certificates of origin</span></div>
+      <div><b>First buyers</b><span>Introductions to buyers in Egypt and the Gulf through our network</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 START YOUR PROJECT -->
+<section id="start">
+  <div class="wrap">
+    <div class="start-box">
+      <div class="side">
+        <span class="kicker">Start Your Project</span>
+        <h2>Tell us about your factory plan.</h2>
+        <p>Share your industry and the markets you want to reach. Your project manager replies within one working day with first ideas and next steps.</p>
+        <ul><li>A free first call to understand your plan</li><li>We can sign an NDA before you share details</li><li>No commitment until you approve the study scope</li></ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err">Please write your name.</p></div>
+        <div class="fld"><label for="f-contact">Email or phone</label><input id="f-contact" name="contact" autocomplete="email" required><p class="err">We need a way to reach you.</p></div>
+        <div class="fld"><label for="f-co">Company and country</label><input id="f-co" name="company" placeholder="For example: a garment maker from Turkey" required><p class="err">Tell us your company or country.</p></div>
+        <div class="fld"><label for="f-ind">Industry</label><select id="f-ind" name="industry" data-noi18n></select></div>
+        <div class="fld full"><span class="lbl2" id="f-st-l">Where are you now?</span>
+          <div class="mstart" role="radiogroup" aria-labelledby="f-st-l">
+            <button type="button" role="radio" aria-checked="true">Exploring Egypt</button>
+            <button type="button" role="radio" aria-checked="false">Ready to choose a site</button>
+            <button type="button" role="radio" aria-checked="false">Company already set up</button>
+            <button type="button" role="radio" aria-checked="false">Expanding a factory in Egypt</button>
+          </div></div>
+        <div class="fld full"><label for="f-msg">Anything else? <span class="optl">(optional)</span></label><textarea id="f-msg" name="message" placeholder="Products, target markets, size of the factory or a start date"></textarea></div>
+        <div class="full"><button class="btn btn-primary" type="submit">Start Your Project</button></div>
+        <p class="hint full">You will sign in on the next step so you can follow your project.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<dialog class="sign" id="sign" aria-labelledby="sg-t">
+  <form class="sign-in" id="sg-form" method="dialog">
+    <h3 id="sg-t">Last step: save your project</h3>
+    <p>Sign in with your email to send your request and follow it in your dashboard.</p>
+    <label for="sg-mail" style="font-weight:800;font-size:13.5px">Email</label>
+    <input id="sg-mail" type="email" autocomplete="email" required>
+    <div class="row"><button type="button" class="btn btn-ghost" id="sg-x">Back</button><button type="submit" class="btn btn-primary">Send my request</button></div>
+  </form>
+  <div class="done" id="sg-done">
+    <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16784A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <b>Your project has started.</b>
+    <p>Your account manager will contact you within one working day.</p>
+    <button type="button" class="btn btn-primary" id="sg-ok" style="margin-top:18px">Done</button>
+  </div>
+</dialog>
+
+<footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="catalogue.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><a href="#start">Contact</a></nav></div></footer>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="#start">Start Your Project</a></div>
+
+<script src="ar.js"></script>
+
+<script>
+(()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
+const dds=[...nav.querySelectorAll(".dd")];
+const closeAll=ex=>dds.forEach(d=>{if(d!==ex){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});
+dds.forEach(d=>{const b=d.querySelector(".ddb");b.addEventListener("click",e=>{e.stopPropagation();const o=!d.classList.contains("open");closeAll(d);d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});
+window.closeMenu=()=>{closeAll();nav.classList.remove("open");mb&&mb.setAttribute("aria-expanded","false")};
+mb&&mb.addEventListener("click",e=>{e.stopPropagation();const o=!nav.classList.contains("open");nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)});
+document.addEventListener("click",e=>{if(!nav.contains(e.target))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classList.contains("soon")){e.preventDefault();return}closeMenu()}));
+})();
+
+window.PT_MAP={"sectors":{"Agrochemicals & Animal Feed":{"Cairo":16,"Giza":35,"Alexandria":27,"Qalyubia":20,"Sharqia":28,"Dakahlia":25,"Gharbia":8,"Monufia":36,"Beheira":38,"Kafr El Sheikh":5,"Damietta":4,"Port Said":0,"Ismailia":8,"Suez":4,"Fayoum":4,"Beni Suef":4,"Minya":6,"Assiut":6,"Sohag":2,"Qena":1,"Luxor":0,"Aswan":1,"Red Sea":0,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Automotive & Transport":{"Cairo":107,"Giza":131,"Alexandria":41,"Qalyubia":90,"Sharqia":83,"Dakahlia":20,"Gharbia":8,"Monufia":19,"Beheira":5,"Kafr El Sheikh":5,"Damietta":4,"Port Said":7,"Ismailia":3,"Suez":5,"Fayoum":1,"Beni Suef":0,"Minya":3,"Assiut":6,"Sohag":3,"Qena":2,"Luxor":0,"Aswan":0,"Red Sea":1,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":1},"Building Materials & Construction":{"Cairo":173,"Giza":79,"Alexandria":62,"Qalyubia":46,"Sharqia":84,"Dakahlia":10,"Gharbia":7,"Monufia":31,"Beheira":10,"Kafr El Sheikh":2,"Damietta":4,"Port Said":0,"Ismailia":5,"Suez":15,"Fayoum":3,"Beni Suef":6,"Minya":4,"Assiut":4,"Sohag":5,"Qena":4,"Luxor":0,"Aswan":0,"Red Sea":1,"New Valley":1,"Matrouh":0,"North Sinai":5,"South Sinai":5},"Business & Industrial Services":{"Cairo":43,"Giza":14,"Alexandria":9,"Qalyubia":16,"Sharqia":9,"Dakahlia":4,"Gharbia":1,"Monufia":5,"Beheira":0,"Kafr El Sheikh":0,"Damietta":2,"Port Said":0,"Ismailia":1,"Suez":0,"Fayoum":0,"Beni Suef":2,"Minya":0,"Assiut":0,"Sohag":2,"Qena":1,"Luxor":0,"Aswan":0,"Red Sea":1,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Chemicals":{"Cairo":268,"Giza":272,"Alexandria":256,"Qalyubia":219,"Sharqia":234,"Dakahlia":63,"Gharbia":96,"Monufia":111,"Beheira":26,"Kafr El Sheikh":10,"Damietta":31,"Port Said":15,"Ismailia":17,"Suez":21,"Fayoum":20,"Beni Suef":14,"Minya":24,"Assiut":28,"Sohag":21,"Qena":10,"Luxor":0,"Aswan":7,"Red Sea":1,"New Valley":1,"Matrouh":0,"North Sinai":2,"South Sinai":0},"Electrical & Electronics":{"Cairo":227,"Giza":260,"Alexandria":100,"Qalyubia":189,"Sharqia":246,"Dakahlia":26,"Gharbia":18,"Monufia":41,"Beheira":5,"Kafr El Sheikh":5,"Damietta":11,"Port Said":6,"Ismailia":14,"Suez":11,"Fayoum":6,"Beni Suef":20,"Minya":1,"Assiut":12,"Sohag":14,"Qena":3,"Luxor":0,"Aswan":3,"Red Sea":0,"New Valley":1,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Food & Beverages":{"Cairo":111,"Giza":176,"Alexandria":130,"Qalyubia":108,"Sharqia":172,"Dakahlia":140,"Gharbia":125,"Monufia":77,"Beheira":94,"Kafr El Sheikh":134,"Damietta":22,"Port Said":8,"Ismailia":14,"Suez":8,"Fayoum":26,"Beni Suef":18,"Minya":23,"Assiut":29,"Sohag":29,"Qena":6,"Luxor":0,"Aswan":2,"Red Sea":1,"New Valley":7,"Matrouh":3,"North Sinai":7,"South Sinai":0},"Furniture & Wood":{"Cairo":148,"Giza":63,"Alexandria":55,"Qalyubia":55,"Sharqia":38,"Dakahlia":1,"Gharbia":4,"Monufia":6,"Beheira":0,"Kafr El Sheikh":1,"Damietta":39,"Port Said":3,"Ismailia":2,"Suez":1,"Fayoum":0,"Beni Suef":0,"Minya":3,"Assiut":2,"Sohag":1,"Qena":1,"Luxor":0,"Aswan":0,"Red Sea":1,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Glass & Ceramics":{"Cairo":21,"Giza":20,"Alexandria":10,"Qalyubia":28,"Sharqia":28,"Dakahlia":6,"Gharbia":6,"Monufia":6,"Beheira":0,"Kafr El Sheikh":0,"Damietta":4,"Port Said":1,"Ismailia":3,"Suez":2,"Fayoum":3,"Beni Suef":0,"Minya":0,"Assiut":0,"Sohag":1,"Qena":0,"Luxor":0,"Aswan":0,"Red Sea":0,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"HVAC & Refrigeration":{"Cairo":10,"Giza":22,"Alexandria":8,"Qalyubia":8,"Sharqia":30,"Dakahlia":2,"Gharbia":0,"Monufia":1,"Beheira":1,"Kafr El Sheikh":0,"Damietta":0,"Port Said":1,"Ismailia":1,"Suez":0,"Fayoum":0,"Beni Suef":0,"Minya":0,"Assiut":0,"Sohag":0,"Qena":0,"Luxor":0,"Aswan":0,"Red Sea":0,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Leather & Footwear":{"Cairo":467,"Giza":61,"Alexandria":77,"Qalyubia":44,"Sharqia":27,"Dakahlia":8,"Gharbia":4,"Monufia":5,"Beheira":0,"Kafr El Sheikh":0,"Damietta":2,"Port Said":13,"Ismailia":8,"Suez":1,"Fayoum":1,"Beni Suef":0,"Minya":0,"Assiut":0,"Sohag":0,"Qena":0,"Luxor":0,"Aswan":0,"Red Sea":0,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Machinery & Equipment":{"Cairo":136,"Giza":126,"Alexandria":81,"Qalyubia":85,"Sharqia":116,"Dakahlia":19,"Gharbia":21,"Monufia":33,"Beheira":1,"Kafr El Sheikh":1,"Damietta":11,"Port Said":2,"Ismailia":3,"Suez":5,"Fayoum":5,"Beni Suef":6,"Minya":9,"Assiut":4,"Sohag":2,"Qena":0,"Luxor":0,"Aswan":0,"Red Sea":1,"New Valley":1,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Metals & Metal Products":{"Cairo":605,"Giza":326,"Alexandria":256,"Qalyubia":432,"Sharqia":323,"Dakahlia":159,"Gharbia":85,"Monufia":87,"Beheira":19,"Kafr El Sheikh":2,"Damietta":19,"Port Said":14,"Ismailia":12,"Suez":25,"Fayoum":7,"Beni Suef":18,"Minya":16,"Assiut":28,"Sohag":48,"Qena":8,"Luxor":0,"Aswan":4,"Red Sea":0,"New Valley":1,"Matrouh":0,"North Sinai":0,"South Sinai":1},"Packaging":{"Cairo":62,"Giza":85,"Alexandria":51,"Qalyubia":58,"Sharqia":67,"Dakahlia":11,"Gharbia":8,"Monufia":10,"Beheira":1,"Kafr El Sheikh":0,"Damietta":9,"Port Said":3,"Ismailia":3,"Suez":0,"Fayoum":3,"Beni Suef":3,"Minya":0,"Assiut":0,"Sohag":2,"Qena":0,"Luxor":0,"Aswan":0,"Red Sea":0,"New Valley":0,"Matrouh":1,"North Sinai":0,"South Sinai":0},"Paper, Printing & Advertising":{"Cairo":308,"Giza":136,"Alexandria":65,"Qalyubia":90,"Sharqia":86,"Dakahlia":18,"Gharbia":36,"Monufia":32,"Beheira":1,"Kafr El Sheikh":1,"Damietta":2,"Port Said":2,"Ismailia":1,"Suez":3,"Fayoum":14,"Beni Suef":3,"Minya":7,"Assiut":11,"Sohag":8,"Qena":6,"Luxor":0,"Aswan":2,"Red Sea":0,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Petroleum, Gas & Energy":{"Cairo":243,"Giza":37,"Alexandria":38,"Qalyubia":5,"Sharqia":8,"Dakahlia":2,"Gharbia":3,"Monufia":4,"Beheira":1,"Kafr El Sheikh":2,"Damietta":5,"Port Said":2,"Ismailia":1,"Suez":8,"Fayoum":0,"Beni Suef":0,"Minya":0,"Assiut":1,"Sohag":1,"Qena":2,"Luxor":1,"Aswan":1,"Red Sea":3,"New Valley":0,"Matrouh":0,"North Sinai":1,"South Sinai":4},"Pharma, Medical & Cosmetics":{"Cairo":64,"Giza":69,"Alexandria":30,"Qalyubia":36,"Sharqia":39,"Dakahlia":0,"Gharbia":6,"Monufia":12,"Beheira":0,"Kafr El Sheikh":4,"Damietta":0,"Port Said":0,"Ismailia":2,"Suez":1,"Fayoum":0,"Beni Suef":1,"Minya":4,"Assiut":1,"Sohag":1,"Qena":1,"Luxor":0,"Aswan":0,"Red Sea":1,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Plastics & Rubber":{"Cairo":302,"Giza":250,"Alexandria":221,"Qalyubia":389,"Sharqia":313,"Dakahlia":59,"Gharbia":69,"Monufia":145,"Beheira":18,"Kafr El Sheikh":13,"Damietta":31,"Port Said":9,"Ismailia":23,"Suez":13,"Fayoum":12,"Beni Suef":14,"Minya":11,"Assiut":48,"Sohag":19,"Qena":7,"Luxor":3,"Aswan":2,"Red Sea":0,"New Valley":2,"Matrouh":1,"North Sinai":1,"South Sinai":0},"Safety, Security & Fire":{"Cairo":13,"Giza":2,"Alexandria":8,"Qalyubia":9,"Sharqia":5,"Dakahlia":1,"Gharbia":2,"Monufia":3,"Beheira":0,"Kafr El Sheikh":0,"Damietta":0,"Port Said":1,"Ismailia":1,"Suez":1,"Fayoum":1,"Beni Suef":0,"Minya":2,"Assiut":1,"Sohag":1,"Qena":1,"Luxor":0,"Aswan":1,"Red Sea":1,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0},"Textiles & Apparel":{"Cairo":1176,"Giza":372,"Alexandria":631,"Qalyubia":802,"Sharqia":400,"Dakahlia":222,"Gharbia":793,"Monufia":242,"Beheira":139,"Kafr El Sheikh":36,"Damietta":26,"Port Said":43,"Ismailia":28,"Suez":11,"Fayoum":12,"Beni Suef":13,"Minya":10,"Assiut":28,"Sohag":17,"Qena":4,"Luxor":0,"Aswan":0,"Red Sea":1,"New Valley":1,"Matrouh":0,"North Sinai":1,"South Sinai":0},"Water & Environment":{"Cairo":5,"Giza":5,"Alexandria":7,"Qalyubia":3,"Sharqia":5,"Dakahlia":0,"Gharbia":0,"Monufia":1,"Beheira":0,"Kafr El Sheikh":1,"Damietta":0,"Port Said":0,"Ismailia":0,"Suez":0,"Fayoum":0,"Beni Suef":0,"Minya":0,"Assiut":0,"Sohag":0,"Qena":0,"Luxor":0,"Aswan":0,"Red Sea":0,"New Valley":0,"Matrouh":0,"North Sinai":0,"South Sinai":0}},"zdata":{"Agriculture & Agri-products":{"10th of Ramadan":7,"6th of October":18,"Obour":37,"Borg El Arab":4,"Sadat":6,"SCZone / Sokhna":0},"Agrochemicals & Animal Feed":{"10th of Ramadan":7,"6th of October":25,"Obour":13,"Borg El Arab":15,"Sadat":22,"SCZone / Sokhna":4},"Automotive & Transport":{"10th of Ramadan":71,"6th of October":100,"Obour":45,"Borg El Arab":13,"Sadat":17,"SCZone / Sokhna":1},"Building Materials & Construction":{"10th of Ramadan":78,"6th of October":87,"Obour":45,"Borg El Arab":29,"Sadat":22,"SCZone / Sokhna":13},"Business & Industrial Services":{"10th of Ramadan":10,"6th of October":11,"Obour":16,"Borg El Arab":5,"Sadat":4,"SCZone / Sokhna":0},"Chemicals":{"10th of Ramadan":176,"6th of October":157,"Obour":88,"Borg El Arab":127,"Sadat":77,"SCZone / Sokhna":11},"Electrical & Electronics":{"10th of Ramadan":231,"6th of October":202,"Obour":122,"Borg El Arab":48,"Sadat":31,"SCZone / Sokhna":8},"Finance & Professional Services":{"10th of Ramadan":0,"6th of October":5,"Obour":11,"Borg El Arab":0,"Sadat":0,"SCZone / Sokhna":0},"Food & Beverages":{"10th of Ramadan":85,"6th of October":109,"Obour":46,"Borg El Arab":46,"Sadat":37,"SCZone / Sokhna":0},"Furniture & Wood":{"10th of Ramadan":37,"6th of October":43,"Obour":36,"Borg El Arab":14,"Sadat":4,"SCZone / Sokhna":0},"Glass & Ceramics":{"10th of Ramadan":26,"6th of October":15,"Obour":14,"Borg El Arab":3,"Sadat":4,"SCZone / Sokhna":1},"HVAC & Refrigeration":{"10th of Ramadan":30,"6th of October":22,"Obour":8,"Borg El Arab":1,"Sadat":1,"SCZone / Sokhna":0},"Hospitality Equipment":{"10th of Ramadan":3,"6th of October":4,"Obour":19,"Borg El Arab":0,"Sadat":0,"SCZone / Sokhna":0},"Leather & Footwear":{"10th of Ramadan":24,"6th of October":26,"Obour":9,"Borg El Arab":0,"Sadat":0,"SCZone / Sokhna":1},"Logistics & Shipping":{"10th of Ramadan":4,"6th of October":5,"Obour":19,"Borg El Arab":1,"Sadat":0,"SCZone / Sokhna":0},"Machinery & Equipment":{"10th of Ramadan":133,"6th of October":115,"Obour":93,"Borg El Arab":51,"Sadat":28,"SCZone / Sokhna":2},"Metals & Metal Products":{"10th of Ramadan":280,"6th of October":212,"Obour":150,"Borg El Arab":120,"Sadat":75,"SCZone / Sokhna":6},"Office Equipment & IT":{"10th of Ramadan":2,"6th of October":8,"Obour":11,"Borg El Arab":0,"Sadat":0,"SCZone / Sokhna":0},"Packaging":{"10th of Ramadan":60,"6th of October":61,"Obour":39,"Borg El Arab":28,"Sadat":2,"SCZone / Sokhna":0},"Paper, Printing & Advertising":{"10th of Ramadan":77,"6th of October":73,"Obour":63,"Borg El Arab":24,"Sadat":13,"SCZone / Sokhna":1},"Petroleum, Gas & Energy":{"10th of Ramadan":11,"6th of October":17,"Obour":11,"Borg El Arab":5,"Sadat":4,"SCZone / Sokhna":11},"Pharma, Medical & Cosmetics":{"10th of Ramadan":62,"6th of October":99,"Obour":55,"Borg El Arab":34,"Sadat":15,"SCZone / Sokhna":0},"Plastics & Rubber":{"10th of Ramadan":265,"6th of October":171,"Obour":159,"Borg El Arab":117,"Sadat":101,"SCZone / Sokhna":7},"Safety, Security & Fire":{"10th of Ramadan":12,"6th of October":6,"Obour":11,"Borg El Arab":3,"Sadat":2,"SCZone / Sokhna":0},"Sports & Leisure":{"10th of Ramadan":0,"6th of October":1,"Obour":1,"Borg El Arab":0,"Sadat":0,"SCZone / Sokhna":0},"Textiles & Apparel":{"10th of Ramadan":358,"6th of October":105,"Obour":214,"Borg El Arab":86,"Sadat":56,"SCZone / Sokhna":10},"Trade & Import":{"10th of Ramadan":2,"6th of October":2,"Obour":5,"Borg El Arab":0,"Sadat":0,"SCZone / Sokhna":0},"Water & Environment":{"10th of Ramadan":5,"6th of October":6,"Obour":7,"Borg El Arab":3,"Sadat":1,"SCZone / Sokhna":0}},"gov":{"Cairo":{"port":"Ain Sokhna","km":155},"Giza":{"port":"Ain Sokhna","km":175},"Alexandria":{"port":"Alexandria","km":5},"Qalyubia":{"port":"Ain Sokhna","km":175},"Sharqia":{"port":"Damietta","km":135},"Dakahlia":{"port":"Damietta","km":80},"Gharbia":{"port":"Damietta","km":135},"Monufia":{"port":"Alexandria","km":165},"Beheira":{"port":"Alexandria","km":75},"Kafr El Sheikh":{"port":"Damietta","km":115},"Damietta":{"port":"Damietta","km":10},"Port Said":{"port":"Port Said","km":5},"Ismailia":{"port":"Port Said","km":95},"Suez":{"port":"Ain Sokhna","km":60},"Fayoum":{"port":"Ain Sokhna","km":195},"Beni Suef":{"port":"Ain Sokhna","km":175},"Minya":{"port":"Ain Sokhna","km":295},"Assiut":{"port":"Safaga","km":360},"Sohag":{"port":"Safaga","km":290},"Qena":{"port":"Safaga","km":180},"Luxor":{"port":"Safaga","km":225},"Aswan":{"port":"Safaga","km":405},"Red Sea":{"port":"Safaga","km":75},"New Valley":{"port":"Safaga","km":480},"Matrouh":{"port":"Alexandria","km":325},"North Sinai":{"port":"Port Said","km":185},"South Sinai":{"port":"Safaga","km":220}}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=s=>window.PT?PT(s):s;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=n=>Math.round(n).toLocaleString("en-US");
+/* ---------- 3 journey ---------- */
+const STG=[
+ {img:"img/hub-hero.jpg",alt:"Market charts on a screen",h:"Know the market and the right place before you spend.",p:"We study demand in your target markets, the duty you would pay from Egypt, shipping and the landed cost. Then we use our factory data to shortlist the best zones for your industry.",f:[["You get","Feasibility report and landed cost"],["Who does it","Your project manager and our analysts"],["Data","Our factory database and the Intelligence Hub"],["Timeline","In your plan"]]},
+ {img:"img/mfg-brief.jpg",alt:"Company documents on a desk",h:"Your company set up and licensed correctly.",p:"We prepare and follow every file: company registration, tax and customs registration, the industrial licence and any investor approvals your project qualifies for. You sign, we run it.",f:[["You get","A registered company ready to operate"],["Who does it","Our legal and setup partners"],["Your part","Sign documents and approve the structure"],["Timeline","In your plan"]]},
+ {img:"img/warehouse.jpg",alt:"A large empty industrial building",h:"The right building, ready for your machines.",p:"Lease a ready building or land in an industrial zone. We review the contract, connect power and water, clear your machines through customs and coordinate installation.",f:[["You get","A ready site with machines installed"],["Who does it","Our site and customs team"],["Options","Ready building or land"],["Timeline","In your plan"]]},
+ {img:"img/how-floor.jpg",alt:"Workers at sewing machines on a production floor",h:"Your team hired, suppliers lined up, first orders in.",p:"We recruit and train your first team, connect you with checked local suppliers for raw materials and packaging, set up quality checks and introduce you to buyers in Egypt and the Gulf.",f:[["You get","A running factory with local supply"],["Who does it","Our HR, sourcing and sales teams"],["Bonus","Your products can join our Ready Catalogue"],["Timeline","In your plan"]]}
+];
+let SI=0;
+function renderJ(){const s=STG[SI];
+ $$(".mj-tabs button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.s===SI));
+ const im=$("#mj-img");im.src=s.img;im.alt=T(s.alt);
+ $("#mj-h").textContent=T(s.h);$("#mj-p").textContent=T(s.p);
+ $("#mj-f").innerHTML=s.f.map(([k,v])=>`<div><small>${esc(T(k))}</small><b>${esc(T(v))}</b></div>`).join("");
+}
+$$(".mj-tabs button").forEach(b=>b.addEventListener("click",()=>{SI=+b.dataset.s;renderJ()}));
+
+/* ---------- 4 where to build (counts from the factory database) ---------- */
+const M=window.PT_MAP||{sectors:{},zdata:{},gov:{}};
+const SECT=Object.keys(M.sectors).map(s=>[s,Object.values(M.sectors[s]).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[1]-a[1]);
+const PICK=SECT.slice(0,8).map(x=>x[0]);
+let CUR=PICK[0];
+function bars(list,col){const mx=Math.max(1,...list.map(x=>x[1]));return list.map(([n,c])=>`<div class="fz-bar"><span>${esc(n)}</span><em>${num(c)}</em><u style="--w:${(c/mx*100).toFixed(1)}%;--c:${col}"></u></div>`).join("")}
+function renderW(){
+ $("#fz-picks").innerHTML=PICK.map(s=>`<button type="button" data-k="${esc(s)}" aria-pressed="${s===CUR}">${esc(T(s))}</button>`).join("");
+ const g=Object.entries(M.sectors[CUR]||{}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const z=Object.entries((M.zdata||{})[CUR]||{}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ $("#fz-gov").innerHTML=bars(g,"#C8902A");
+ $("#fz-zone").innerHTML=z.length?bars(z,"#0F8577"):`<p class="mm-note">${esc(T("No zone data for this industry yet."))}</p>`;
+ const ports={};g.forEach(([n,c])=>{const G=M.gov[n];if(G){ports[G.port]=ports[G.port]||{c:0,km:[]};ports[G.port].c+=c;ports[G.port].km.push(G.km)}});
+ $("#fz-port").innerHTML=Object.entries(ports).sort((a,b)=>b[1].c-a[1].c).map(([p,o])=>`<div class="fz-pr"><b>${esc(p)}</b><span>${esc(T("about {0} km by road from the main clusters").replace("{0}",Math.min(...o.km)))}</span></div>`).join("");
+}
+$("#fz-picks").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){CUR=b.dataset.k;renderW()}});
+$("#fz-total")&&($("#fz-total").textContent=num(SECT.reduce((a,x)=>a+x[1],0)));
+
+/* ---------- 7 form ---------- */
+$$(".mstart button").forEach(b=>b.addEventListener("click",()=>$$(".mstart button").forEach(x=>x.setAttribute("aria-checked",x===b))));
+const ta=$("#f-msg"),taP=ta.getAttribute("placeholder"),fc=$("#f-co"),fcP=fc.getAttribute("placeholder");
+function renderInd(){const v=$("#f-ind").selectedIndex;$("#f-ind").innerHTML=SECT.map(([s])=>`<option>${esc(T(s))}</option>`).join("")+`<option>${esc(T("Other"))}</option>`;$("#f-ind").selectedIndex=Math.max(0,v)}
+function all(){renderJ();renderW();renderInd();ta.setAttribute("placeholder",T(taP));fc.setAttribute("placeholder",T(fcP))}
+all();window.addEventListener("pt:lang",all);
+
+const form=$("#form"),dlg=$("#sign");
+form.addEventListener("submit",e=>{e.preventDefault();let ok=true;
+ ["f-name","f-contact","f-co"].forEach(id=>{const el=$("#"+id),bad=!el.value.trim();el.closest(".fld").classList.toggle("bad",bad);if(bad&&ok){el.focus();ok=false}});
+ if(!ok)return;const c=$("#f-contact").value;if(c.includes("@"))$("#sg-mail").value=c;
+ $("#sg-form").style.display="";$("#sg-done").classList.remove("on");dlg.showModal()});
+$("#sg-x").addEventListener("click",()=>dlg.close());
+$("#sg-form").addEventListener("submit",e=>{const m=$("#sg-mail");e.preventDefault();if(!m.checkValidity()){m.focus();return}$("#sg-form").style.display="none";$("#sg-done").classList.add("on");form.reset()});
+$("#sg-ok").addEventListener("click",()=>dlg.close());
+const mbar=$("#mbar");new IntersectionObserver(es=>es.forEach(en=>mbar.classList.toggle("hide",en.isIntersecting)),{threshold:.15}).observe($("#start"));
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

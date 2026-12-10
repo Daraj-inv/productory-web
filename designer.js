@@ -2,6 +2,7 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const T=s=>window.PT?window.PT(s):s;
+const TV=k=>{const t=T(k+" view");return t===k+" view"?k:t};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isAr=()=>document.documentElement.lang==="ar";
 const L=600; /* logical canvas size; the stage is scaled with CSS */
@@ -86,7 +87,7 @@ function shell(){
   return `<div class="ds-top">
     <button type="button" class="ds-ib flip" id="ds-x" aria-label="${esc(T("Back to the product"))}" title="${esc(T("Back to the product"))}">${ico("back")}</button>
     <div class="ds-title grow">${esc(T("Design studio"))} <span style="color:var(--muted);font-weight:600">· ${esc(T(C.r.n))}</span></div>
-    <div class="ds-views" role="group" aria-label="${esc(T("Side"))}"><button type="button" data-view="front" aria-pressed="true">${esc(T("Front"))}</button><button type="button" data-view="back" aria-pressed="false">${esc(T("Back"))}</button></div>
+    <div class="ds-views" role="group" aria-label="${esc(T("Side"))}"><button type="button" data-view="front" aria-pressed="true">${esc(T("Front"))}</button><button type="button" data-view="back" aria-pressed="false">${esc(TV("Back"))}</button></div>
     <span class="ds-sep ds-hide-s"></span>
     <button type="button" class="ds-ib flip" id="ds-undo" aria-label="${esc(T("Undo"))}" title="${esc(T("Undo"))}">${ico("undo")}</button>
     <button type="button" class="ds-ib flip" id="ds-redo" aria-label="${esc(T("Redo"))}" title="${esc(T("Redo"))}">${ico("redo")}</button>
@@ -310,7 +311,7 @@ async function mockup(design){
   ox.fillStyle="#fff";ox.fillRect(0,0,out.width,out.height);
   for(let i=0;i<sides.length;i++){ox.drawImage(await one(sides[i]),i*N,0)}
   ox.fillStyle="#141238";ox.font="600 30px 'Plus Jakarta Sans', 'Cairo', sans-serif";ox.textBaseline="middle";
-  sides.forEach((v,i)=>{ox.textAlign="center";ox.fillText(T(v==="front"?"Front":"Back"),i*N+N/2,N+45)});
+  sides.forEach((v,i)=>{ox.textAlign="center";ox.fillText(v==="front"?T("Front"):TV("Back"),i*N+N/2,N+45)});
   return out.toDataURL("image/png");
 }
 async function collect(){views[view]=cv.toJSON(PROPS);const design={front:await exportView(views.front,"front"),back:await exportView(views.back,"back")};return design}
