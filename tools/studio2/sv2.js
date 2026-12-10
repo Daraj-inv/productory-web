@@ -133,7 +133,7 @@ function hardMask(im,size){const k=im.src.length+":"+im.src.slice(-40)+":"+size;
 const texCache={};
 function texKind(id){const m={"carded-cotton":"noise2","combed-cotton":"noise1","egyptian-cotton":"sheen1","cvc-heather":"heather","pique":"pique","polyester":"mesh","french-terry":"rib","fleece":"fleece","poplin":"poplin","oxford":"oxford","twill":"twill","crepe":"crepe","nida":"noise1","chiffon":"chiffon","linen":"linen","satin":"satin","jersey":"rib","denim":"denim","canvas":"canvas","mesh":"meshbig","jute":"jute","non-woven":"nonwoven","terry":"terry","waffle":"waffle","percale":"poplin","sateen":"satin","microfibre":"sheen1","combed":"rib","bamboo":"sheen1","poly":"mesh","pu":"leather","linen-cover":"linen","kraft":"kraft","tpe":"noise2","rubber":"noise2","canvas-print":"canvas","hard":"sheen1","acrylic":"satin","glass":"sheen1","tough":"noise2","silicone":"noise1"};return m[id]||""}
 function rnd(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-const TEXA=22;
+const TEXA=16;
 function texTile(kind){if(texCache[kind])return texCache[kind];const N=96,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d"),d=g.createImageData(N,N),r=rnd(7);
   const v=new Float32Array(N*N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t=0;const n=r()-.5;
@@ -179,7 +179,7 @@ async function productCanvas(view,size){
   else if(col)layer(og=>{og.fillStyle=S.col;og.fillRect(0,0,size,size)},"multiply");
   /* fabric texture, clipped to the garment */
   const kind=texKind(curMat());
-  if(kind&&rules(x).mat!=="none"){const tt=texTile(kind);const sc=size/600*(/jute|canvas|terry|waffle|oxford|meshbig|denim/.test(kind)?.8:.55);
+  if(kind&&rules(x).mat!=="none"){const tt=texTile(kind);const sc=Math.min(size,1100)/600*(/jute|canvas|terry|waffle|oxford|meshbig|denim/.test(kind)?.8:.55);
     const pat=(og,tile)=>{const m=new DOMMatrix().scale(sc,sc);const p=og.createPattern(tile,"repeat");p.setTransform(m);og.fillStyle=p;og.fillRect(0,0,size,size)};
     layer(og=>pat(og,tt.dk),"multiply");layer(og=>pat(og,tt.lt),"screen");
     if(kind==="satin"||kind==="sheen1"){layer(og=>{const gr=og.createLinearGradient(0,0,size,size);gr.addColorStop(0,"rgba(255,255,255,0)");gr.addColorStop(.42,"rgba(255,255,255,"+(kind==="satin"?.3:.12)+")");gr.addColorStop(.5,"rgba(255,255,255,0)");gr.addColorStop(.62,"rgba(255,255,255,"+(kind==="satin"?.18:.07)+")");gr.addColorStop(1,"rgba(255,255,255,0)");og.fillStyle=gr;og.fillRect(0,0,size,size)},"screen")}

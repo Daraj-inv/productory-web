@@ -14,6 +14,7 @@ HQ = {}
 for f in _g.glob('/tmp/reg/svhq-meta*.json'):
     for k, m in json.load(open(f)).items():
         if m and os.path.exists(f'/tmp/reg/svhq/{k}.webp'): HQ[k] = m
+for _k in ('tee-u5-front',): HQ.pop(_k, None)   # raglan: AI lost the white body; older cut-out kept
 meta.update(HQ)
 def svf(k): return f'/tmp/reg/svhq/{k}.webp' if k in HQ else f'/tmp/reg/sv/{k}.webp'
 def subhead(rel):
@@ -62,7 +63,8 @@ def _sil(k):
     im = Image.open(svf(k)).convert('RGBA'); a = im.getchannel('A'); bx = a.getbbox()
     return np.array(a.crop(bx).resize((48, 64))) > 128 if bx else None
 BACKLOG = []
-BADBACK = ('apparel-photogr-',)   # hoodies, sweatshirts, jackets: their _B photos are detail close-ups (zip, cuff, pocket), not backs
+BADBACK = ('apparel-photogr-', 'bags-catalogue-bags-11-back', 'packaging-comme-pk-35-back', 'tee-u5-back')   # last two: cut-out holes
+SKIPSTUDIO = {'luxury-home-tex-h7-33'}   # printed hero blanket, cut-out lost the blanket   # hoodies, sweatshirts, jackets: their _B photos are detail close-ups (zip, cuff, pocket), not backs
 def valid_back(f, b):
     """a real back view has the same outline as the front (mirrored); detail close-ups saved as _B do not"""
     if b.startswith(BADBACK): BACKLOG.append((b, 'detail photo')); return False
@@ -94,7 +96,7 @@ ORDER = ['T-shirts & polos', 'Shirts', 'Sweatshirts & hoodies', 'Jackets & outer
          'Sportswear & activewear', 'Swimwear & burkinis', 'Sleepwear & loungewear', 'Kids & baby wear', 'Hotel uniforms', 'Restaurant & kitchen uniforms', 'Corporate & office uniforms',
          'Healthcare uniforms', 'School uniforms', 'Security & service uniforms', 'Workwear & safety wear', 'Headwear', 'Socks', 'Bags', 'Home textiles', 'Fitness accessories']
 for p in reg:
-    if not p['des']: continue
+    if not p['des'] or p['id'] in SKIPSTUDIO: continue
     k = p['id']
     if not has(k + '-front'): continue
     v = {'front': meta[k + '-front']}
