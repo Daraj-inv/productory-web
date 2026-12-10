@@ -85,7 +85,9 @@ def flush():
     if not acc: return
     open(R + f'svb-{bi}.js', 'w').write('Object.assign(window.SVB=window.SVB||{},' + json.dumps(acc, separators=(',', ':')) + ');window.dispatchEvent(new CustomEvent("sv:img",{detail:' + str(bi) + '}));')
     bi += 1; acc = {}; accn = 0
-import glob
+import glob, sys
+sys.path.insert(0, R + 'tools/studio2'); from fit import fit
+FITAUDIT = []
 for f in glob.glob(R + 'svb-*.js'): os.remove(f)
 for cat, subs in studio.items():
     co = {'n': cat, 'subs': []}
@@ -94,6 +96,8 @@ for cat, subs in studio.items():
         for it in items:
             for vk in it['v']:
                 bundle[f"{it['id']}-{vk}"] = b64(f"/tmp/reg/sv/{it['id']}-{vk}.webp")
+            ar, au = fit(it['id'], it['t'], it['v']); FITAUDIT.extend(au)
+            if ar: it['ar'] = {k: ([float(x) for x in q] if q else None) for k, q in ar.items()}
             for vk, m in it['v'].items():
                 it['v'][vk] = [round(x, 3) for x in m['bb']] + [1 if m['w'] else 0, m['c']]
         sz = sum(len(v) for v in bundle.values())
@@ -102,6 +106,7 @@ for cat, subs in studio.items():
         co['subs'].append({'n': sub, 'b': bi, 'items': items})
     flush()
     out['cats'].append(co)
+json.dump(FITAUDIT, open('/tmp/qa/fit-audit.json', 'w'), default=float)
 print('studio bundles', bi, 'items', sum(len(s['items']) for c in out['cats'] for s in c['subs']))
 
 # ---------- catalogue ----------
