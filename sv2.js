@@ -165,7 +165,7 @@ function areasOf(it){
     return fitAreas(it,out)}
   r.areas.forEach(a=>{if(a.v==="back"&&!it.v.back)return;out.push(Object.assign({},a))});return fitAreas(it,out)}
 /* frames fitted to this product's real shape (sleeves on the sleeves; none when the garment has no sleeves) */
-function fitAreas(it,out){if(!it.ar)return out;return out.filter(a=>it.ar[a.id]!==null).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a)}
+function fitAreas(it,out){if(/sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau/i.test(it.n||""))out=out.filter(a=>!/^[tb]?[lr]s$/.test(a.id));if(!it.ar)return out;return out.filter(a=>it.ar[a.id]!==null).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a)}
 function viewsOf(it){const v=[];if(it.v.top||it.v.bottom){v.push(["front","Full set",1]);if(it.v.top)v.push(["top","Top",0]);if(it.v.bottom)v.push(["bottom","Bottom",0]);v.push(["back","Back side",it.v.back?0:2])}
   else{v.push(["front","Front",0]);v.push(["back","Back side",it.v.back?0:2])}
   if(it.tee&&window.PT_VW&&PT_VW[it.tee]){if(PT_VW[it.tee].s)v.push(["side","Side",1]);if(PT_VW[it.tee].m)v.push(["model","On model",1])}
@@ -255,6 +255,7 @@ function img(src){if(!src)return Promise.resolve(null);if(imgCache[src])return i
 /* tight garment mask: hard alpha (no soft halo), eroded 1px, so colour and fabric never bleed outside the cut-out */
 const maskCache={};
 function hardMask(im,size){const k=im.src.length+":"+im.src.slice(-40)+":"+size;if(maskCache[k])return maskCache[k];
+  if(size>700){const c=document.createElement("canvas");c.width=c.height=size;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(im,0,0,size,size);maskCache[k]=c;return c}
   const c=document.createElement("canvas");c.width=c.height=size;const g=c.getContext("2d");g.drawImage(im,0,0,size,size);
   const d=g.getImageData(0,0,size,size),px=d.data,n=size*size,a=new Uint8Array(n);
   for(let i=0;i<n;i++)a[i]=px[i*4+3]>=150?1:0;
@@ -268,7 +269,7 @@ function hardMask(im,size){const k=im.src.length+":"+im.src.slice(-40)+":"+size;
 const texCache={};
 function texKind(id){const m={"carded-cotton":"noise2","combed-cotton":"noise1","egyptian-cotton":"sheen1","cvc-heather":"heather","pique":"pique","polyester":"mesh","french-terry":"rib","fleece":"fleece","poplin":"poplin","oxford":"oxford","twill":"twill","crepe":"crepe","nida":"noise1","chiffon":"chiffon","linen":"linen","satin":"satin","jersey":"rib","denim":"denim","canvas":"canvas","mesh":"meshbig","jute":"jute","non-woven":"nonwoven","terry":"terry","waffle":"waffle","percale":"poplin","sateen":"satin","microfibre":"sheen1","combed":"rib","bamboo":"sheen1","poly":"mesh","pu":"leather","linen-cover":"linen","kraft":"kraft","tpe":"noise2","rubber":"noise2","canvas-print":"canvas","hard":"sheen1","acrylic":"satin","glass":"sheen1","tough":"noise2","silicone":"noise1"};return m[id]||""}
 function rnd(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-const TEXA=46;
+const TEXA=22;
 function texTile(kind){if(texCache[kind])return texCache[kind];const N=96,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d"),d=g.createImageData(N,N),r=rnd(7);
   const v=new Float32Array(N*N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t=0;const n=r()-.5;
@@ -306,7 +307,7 @@ function curMat(){const x=it();return ((C.MAT[rules(x).mat]||[]).find(m=>m.id===
 async function productCanvas(view,size){
   const x=it(),cv=document.createElement("canvas");cv.width=cv.height=size;const g=cv.getContext("2d");
   const src=(window.SVB||{})[S.pid+"-"+view];const im=await img(src);if(!im)return cv;
-  const mk=hardMask(im,size);
+  const mk=hardMask(im,size);g.imageSmoothingQuality="high";
   g.drawImage(im,0,0,size,size);g.globalCompositeOperation="destination-in";g.drawImage(mk,0,0);g.globalCompositeOperation="source-over";
   const col=canRecolour(x)&&S.col&&S.col.toUpperCase()!=="#FFFFFF";
   const layer=(paint,op,alpha)=>{const o=document.createElement("canvas");o.width=o.height=size;const og=o.getContext("2d");paint(og);og.globalCompositeOperation="destination-in";og.drawImage(mk,0,0);g.globalAlpha=alpha||1;g.globalCompositeOperation=op;g.drawImage(o,0,0);g.globalAlpha=1;g.globalCompositeOperation="source-over"};
@@ -338,7 +339,7 @@ function rFabric(){const x=it(),r=rules(x),v=$("#sv-v1");const mats=C.MAT[r.mat]
   </div></div>`;
   loadThumbs("Clothing").then(()=>{$$(".sv-mat").forEach(b=>{const m=pq.find(q=>q.id===b.dataset.mat);const s=photoKey(m.ph);const im=b.querySelector("img");if(s&&im&&!im.src.startsWith("data")&&!im.getAttribute("src"))im.src=s})});
   loadImgs(S.pid).then(drawFabric)}
-async function drawFabric(){const c=$("#sv-fc");if(!c)return;const pc=await productCanvas("front",600);const g=c.getContext("2d");g.clearRect(0,0,600,600);g.drawImage(pc,0,0)}
+async function drawFabric(){const c=$("#sv-fc");if(!c)return;const dpr=Math.min(2,window.devicePixelRatio||1);const W=Math.max(600,Math.min(1400,Math.round((c.clientWidth||600)*dpr)));if(c.width!==W){c.width=c.height=W}const pc=await productCanvas("front",W);const g=c.getContext("2d");g.clearRect(0,0,W,W);g.drawImage(pc,0,0)}
 
 /* ---------- step 3: design editor ---------- */
 let fc=null,curView="front",hist=[],hidx=-1,resizeT;
@@ -355,7 +356,7 @@ function rDesign(){
    <section class="sv-panel" id="sv-panel" aria-live="polite"></section>
    <div class="sv-stagewrap">
      <div class="sv-vtabs" role="tablist" aria-label="${esc(T("Views"))}">${vs.map(([k,l,pv])=>`<button type="button" role="tab" data-view="${k}" aria-selected="${S.view===k}" class="${S.view===k?"on":""}${pv===2?" nob":""}">${esc(T(l))}${pv?`<small>${esc(T(pv===2?"no photo yet":"preview"))}</small>`:""}</button>`).join("")}</div>
-     <div class="sv-stage" id="sv-stage"><div class="sv-mchip" id="sv-mchip" aria-live="polite"></div><canvas id="sv-pc" aria-hidden="true"></canvas><div class="sv-fwrap"><canvas id="sv-cv"></canvas></div><img id="sv-pv" alt="" hidden><div class="sv-pvnote" id="sv-pvnote" hidden></div></div>
+     <div class="sv-stage" id="sv-stage"><div class="sv-mchip" id="sv-mchip" aria-live="polite"></div><canvas id="sv-pc" aria-hidden="true"></canvas><div class="sv-fwrap"><canvas id="sv-cv"></canvas></div><img id="sv-pv" alt="" hidden><button type="button" class="sv-zoom" id="sv-zoom" hidden aria-pressed="true"></button><div class="sv-pvnote" id="sv-pvnote" hidden></div></div>
      <div class="sv-undo"><button type="button" data-act="undo" aria-label="${esc(T("Undo"))}">${esc(T("Undo"))}</button><button type="button" data-act="redo" aria-label="${esc(T("Redo"))}">${esc(T("Redo"))}</button><span id="sv-qt" class="sv-qual" aria-live="polite"></span></div>
    </div>
    <aside class="sv-right">
@@ -391,6 +392,7 @@ function initCanvas(){
   fabric.Object.prototype.set({cornerColor:"#C92A0F",cornerStrokeColor:"#fff",borderColor:"#C92A0F",cornerSize:12,transparentCorners:false,cornerStyle:"circle",borderScaleFactor:1.5});
   fit();
   fc.on("mouse:down",e=>{if(e.target&&e.target.guide){setArea(e.target.aid,false)}});
+  const zb=$("#sv-zoom");if(zb)zb.onclick=()=>{zoomOn=!zoomOn;rezoom()};
   fc.on("object:modified",()=>{commit()});
   fc.on("after:render",methodFx);
   fc.on("selection:created",selPanel);fc.on("selection:updated",selPanel);fc.on("selection:cleared",selPanel);
@@ -398,13 +400,23 @@ function initCanvas(){
   window.removeEventListener("resize",onResize);window.addEventListener("resize",onResize)}
 function onResize(){clearTimeout(resizeT);resizeT=setTimeout(()=>{if(fc&&S.step===2){fit();paintProduct()}},120)}
 function stageSize(){const w=$("#sv-stage");return Math.max(260,Math.min(640,w?w.clientWidth:600))}
-function fit(){const s=stageSize();fc.setDimensions({width:s,height:s});fc.setZoom(s/SZ);const pc=$("#sv-pc");const dpr=Math.min(2,window.devicePixelRatio||1);pc.width=pc.height=s*dpr;pc.style.width=pc.style.height=s+"px";fc.requestRenderAll()}
-async function paintProduct(){const pc=$("#sv-pc");if(!pc)return;const g=pc.getContext("2d");const v=curView;if(v==="side"||v==="model")return;const c=await productCanvas(v,pc.width);g.clearRect(0,0,pc.width,pc.height);g.drawImage(c,0,0)}
+/* zoom: small areas (sleeves) are shown close up so they can be designed */
+const ZOOMA={ls:1,rs:1,tls:1,trs:1};let zoomOn=true;
+function zoomNow(){const a=areaById(S.area);if(!a||!ZOOMA[a.id]||!zoomOn||a.v!==curView||curView==="side"||curView==="model")return null;const r=areaRect(a);const z=Math.min(3,SZ*.42/Math.max(r.width,r.height));if(z<1.2)return null;return {z,cx:r.left+r.width/2,cy:r.top+r.height/2}}
+function fit(){const s=stageSize();fc.setDimensions({width:s,height:s});const k=s/SZ,Z=zoomNow();
+  if(Z){const zz=k*Z.z;let tx=s/2-zz*Z.cx,ty=s/2-zz*Z.cy;tx=Math.min(0,Math.max(s-SZ*zz,tx));ty=Math.min(0,Math.max(s-SZ*zz,ty));fc.setViewportTransform([zz,0,0,zz,tx,ty])}else fc.setViewportTransform([k,0,0,k,0,0]);
+  const pc=$("#sv-pc");const dpr=Math.min(2,window.devicePixelRatio||1);pc.width=pc.height=s*dpr;pc.style.width=pc.style.height=s+"px";zoomBtn();fc.requestRenderAll()}
+function zoomBtn(){const b=$("#sv-zoom");if(!b)return;const a=areaById(S.area);const can=a&&ZOOMA[a.id]&&a.v===curView&&curView!=="side"&&curView!=="model";b.hidden=!can;b.textContent=T(zoomOn?"Show whole product":"Zoom to the sleeve");b.setAttribute("aria-pressed",zoomOn)}
+let paintSeq=0;
+async function paintProduct(){const pc=$("#sv-pc");if(!pc)return;const g=pc.getContext("2d");const v=curView;if(v==="side"||v==="model")return;const my=++paintSeq;
+  const vt=fc.viewportTransform,f=pc.width/fc.getWidth(),zz=vt[0]*f;const size=Math.min(3000,Math.round(SZ*zz));const c=await productCanvas(v,size);if(my!==paintSeq)return;
+  const q=SZ*zz/size;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pc.width,pc.height);g.imageSmoothingQuality="high";g.setTransform(q,0,0,q,vt[4]*f,vt[5]*f);g.drawImage(c,0,0);g.setTransform(1,0,0,1,0,0)}
+function rezoom(){if(!fc)return;fit();paintProduct();guides()}
 function clipFor(a){const r=areaRect(a);return new fabric.Rect({left:r.left,top:r.top,width:r.width,height:r.height,absolutePositioned:true})}
 function guides(){fc.getObjects().filter(o=>o.guide).forEach(o=>fc.remove(o));
   areaList().filter(a=>a.v===curView).forEach(a=>{const r=areaRect(a),on=a.id===S.area;
-    const g=new fabric.Rect({left:r.left,top:r.top,width:r.width,height:r.height,fill:"rgba(0,0,0,0)",stroke:on?"#E8432A":"rgba(28,27,26,0.35)",strokeDashArray:on?[6,4]:[3,4],strokeWidth:on?1.6:1,selectable:false,evented:true,hoverCursor:"pointer",excludeFromExport:true,objectCaching:false});g.guide=1;g.aid=a.id;fc.add(g);fc.sendToBack(g);
-    if(on){const t=new fabric.Text(T(a.l),{left:r.left,top:Math.max(2,r.top-18),fontSize:12,fontFamily:"Instrument Sans, Cairo, sans-serif",fill:"#C92A0F",selectable:false,evented:false,excludeFromExport:true});t.guide=1;fc.add(t)}});fc.requestRenderAll()}
+    const g=new fabric.Rect({left:r.left,top:r.top,width:r.width,height:r.height,fill:"rgba(0,0,0,0)",stroke:on?"#E8432A":"rgba(28,27,26,0.35)",strokeDashArray:on?[6,4]:[3,4],strokeWidth:(on?1.6:1)/(fc.viewportTransform[0]/(fc.getWidth()/SZ)),selectable:false,evented:true,hoverCursor:"pointer",excludeFromExport:true,objectCaching:false});g.guide=1;g.aid=a.id;fc.add(g);fc.sendToBack(g);
+    if(on){const zf=fc.viewportTransform[0]/(fc.getWidth()/SZ);const t=new fabric.Text(T(a.l),{left:r.left,top:Math.max(2,r.top-18/zf),fontSize:12/zf,fontFamily:"Instrument Sans, Cairo, sans-serif",fill:"#C92A0F",selectable:false,evented:false,excludeFromExport:true});t.guide=1;fc.add(t)}});fc.requestRenderAll()}
 function saveView(){if(!fc||isNob()||curView==="side"||curView==="model"||curView==="front"&&isSetView())return;
   S.design[curView]=fc.getObjects().filter(o=>!o.guide).map(o=>{const j=o.toObject(["area","kind"]);delete j.clipPath;return j});save()}
 const isNob=()=>curView==="back"&&!it().v.back;
@@ -415,17 +427,17 @@ function setView(v,first){
   const pv=$("#sv-pv"),note=$("#sv-pvnote"),fw=$(".sv-fwrap"),pc=$("#sv-pc");
   const nob=v==="back"&&!it().v.back;
   const preview=nob||v==="side"||v==="model"||(v==="front"&&isSetView());
-  fc.clear();
+  fc.clear();fit();
   if(nob){fw.style.visibility="hidden";pc.style.visibility="hidden";pv.hidden=true;note.hidden=false;note.classList.add("big");note.textContent=T("No back photo yet for this product. Need a back print? Tell us in the notes at the last step and we will add it.");return}
   note.classList.remove("big");
   if(preview){fw.style.visibility="hidden";pc.style.visibility=v==="front"?"visible":"hidden";pv.hidden=v==="front";note.hidden=false;
     if(v==="front"){paintProduct();note.textContent=T("This photo shows the full set. Design each piece in the Top and Bottom tabs.")}
-    else if(v==="side"){pv.src=PT_VW[it().tee].s;note.textContent=T("Side preview. Sleeve designs are made on the Front view (Left sleeve, Right sleeve).")}
+    else if(v==="side"){pv.src=PT_VW[it().tee].s;note.textContent=T("Side preview. To design a sleeve, choose Left sleeve or Right sleeve: the Studio zooms in on it.")}
     else{renderModel();note.textContent=T("On-model preview of your front design.")}
     return}
   fw.style.visibility="visible";pc.style.visibility="visible";pv.hidden=true;note.hidden=true;
-  if(areaById(S.area).v!==v){const a=areaList().find(q=>q.v===v);if(a)S.area=a.id}
-  paintProduct();
+  if(areaById(S.area).v!==v){const a=areaList().find(q=>q.v===v&&!ZOOMA[q.id])||areaList().find(q=>q.v===v);if(a)S.area=a.id}
+  fit();paintProduct();
   const arr=S.design[v]||[];
   fabric.util.enlivenObjects(arr,objs=>{objs.forEach(o=>{const a=areaById(o.area);if(a)o.clipPath=clipFor(a);fc.add(o)});guides();shadowFx();fc.requestRenderAll();if(first){hist=[];hidx=-1;snap()}counts()});
   ainfo();methods()}
@@ -437,7 +449,7 @@ async function renderModel(){const pv=$("#sv-pv");const x=it();const src=PT_VW[x
     await new Promise(r=>fabric.util.enlivenObjects(arr,objs=>{objs.forEach(o=>{const a=areaById(o.area);if(a)o.clipPath=clipFor(a);off.add(o)});off.renderAll();r()}));
     const sx=b[0]*SZ,sy=b[1]*SZ,sw=(b[2]-b[0])*SZ,sh=(b[3]-b[1])*SZ;const X0=bb[0]*cv.width,Y0=bb[1]*cv.height,W=(bb[2]-bb[0])*cv.width;g.drawImage(off.lowerCanvasEl,sx,sy,sw,sh,X0,Y0,W,W*sh/sw)}
   pv.src=cv.toDataURL("image/jpeg",.9)}
-function setArea(id,switchView){const a=areaById(id);if(!a)return;S.area=id;save();if(a.v!==curView){setView(a.v)}else{guides();ainfo();methods()}if(switchView!==false){}}
+function setArea(id,switchView){const a=areaById(id);if(!a)return;const was=zoomNow();S.area=id;save();if(ZOOMA[id])zoomOn=true;if(a.v!==curView){setView(a.v)}else{const now=zoomNow();if(!!was!==!!now||now)rezoom();else guides();ainfo();methods()}}
 function snap(){const st=JSON.stringify({v:curView,o:fc.getObjects().filter(o=>!o.guide).map(o=>{const j=o.toObject(["area","kind"]);delete j.clipPath;return j})});hist=hist.slice(0,hidx+1);hist.push(st);if(hist.length>40)hist.shift();hidx=hist.length-1}
 function commit(){saveView();snap();counts();priceChip();quality()}
 function restore(st){const j=JSON.parse(st);if(j.v!==curView)return;fc.getObjects().filter(o=>!o.guide).forEach(o=>fc.remove(o));fabric.util.enlivenObjects(j.o,objs=>{objs.forEach(o=>{const a=areaById(o.area);if(a)o.clipPath=clipFor(a);fc.add(o)});fc.requestRenderAll();saveView();counts()})}

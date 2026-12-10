@@ -7236,5 +7236,8 @@ window.PT_AR={
 "For online shops: your colours and logo, inside and out.": "للمتاجر الإلكترونية: ألوانك واللوجو من الداخل والخارج.",
 "Packed in cartons sorted by size or by staff name.": "معبأة في كراتين مرتبة حسب المقاس أو اسم الموظف.",
 "Shipping carton by size": "كرتونة شحن حسب المقاس",
-"Back side": "الخلف"
+"Back side": "الخلف",
+"Show whole product": "عرض المنتج كاملًا",
+"Zoom to the sleeve": "تكبير على الكُم",
+"Side preview. To design a sleeve, choose Left sleeve or Right sleeve: the Studio zooms in on it.": "معاينة جانبية. لتصميم الكُم اختر الكُم الأيسر أو الكُم الأيمن، وسيكبّر الاستوديو عليه تلقائيًا."
 };

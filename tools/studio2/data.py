@@ -8,6 +8,14 @@ reg = json.load(open(R + 'tools/registry/registry.json'))
 meta = {}
 for f in ('/tmp/reg/sv-meta.json', '/tmp/reg/sv-meta-tees.json'):
     if os.path.exists(f): meta.update(json.load(open(f)))
+# high-quality cut-outs (tools/registry/hq.py): 1000px, clean edges, no floor shadow; used wherever they exist
+import glob as _g
+HQ = {}
+for f in _g.glob('/tmp/reg/svhq-meta*.json'):
+    for k, m in json.load(open(f)).items():
+        if m and os.path.exists(f'/tmp/reg/svhq/{k}.webp'): HQ[k] = m
+meta.update(HQ)
+def svf(k): return f'/tmp/reg/svhq/{k}.webp' if k in HQ else f'/tmp/reg/sv/{k}.webp'
 def subhead(rel):
     from PIL import Image; import io
     im = Image.open(R + rel).convert('RGB'); im.thumbnail((480, 340)); b = io.BytesIO(); im.save(b, 'WEBP', quality=74, method=6)
@@ -48,11 +56,24 @@ def refine(p):
     if t == 'kids' and re.search(r'blanket|bib', n): return 'flat'
     return 'top' if t not in ('bag', 'cap') else t
 
-def has(k): return k in meta and meta[k] and os.path.exists(f'/tmp/reg/sv/{k}.webp')
+def has(k): return k in meta and meta[k] and os.path.exists(svf(k))
+def _sil(k):
+    from PIL import Image; import numpy as np
+    im = Image.open(svf(k)).convert('RGBA'); a = im.getchannel('A'); bx = a.getbbox()
+    return np.array(a.crop(bx).resize((48, 64))) > 128 if bx else None
+BACKLOG = []
+BADBACK = ('apparel-photogr-',)   # hoodies, sweatshirts, jackets: their _B photos are detail close-ups (zip, cuff, pocket), not backs
 def valid_back(f, b):
+    """a real back view has the same outline as the front (mirrored); detail close-ups saved as _B do not"""
+    if b.startswith(BADBACK): BACKLOG.append((b, 'detail photo')); return False
     fb, bb = meta[f]['bb'], meta[b]['bb']
     fa, ba = (fb[2] - fb[0]) / (fb[3] - fb[1]), (bb[2] - bb[0]) / (bb[3] - bb[1])
-    return abs(fa - ba) / fa < 0.3
+    if abs(fa - ba) / fa >= 0.3: BACKLOG.append((b, 'aspect')); return False
+    F, B = _sil(f), _sil(b)
+    if F is None or B is None: return False
+    iou = max((F & X).sum() / max(1, (F | X).sum()) for X in (B, B[:, ::-1]))
+    if iou < 0.72: BACKLOG.append((b, round(float(iou), 2))); return False
+    return True
 
 # ---------- studio tree ----------
 sys_path_cat = R + 'tools/catalogue'
@@ -106,18 +127,18 @@ for cat, subs in studio.items():
         bundle = {}
         for it in items:
             for vk in it['v']:
-                bundle[f"{it['id']}-{vk}"] = b64(f"/tmp/reg/sv/{it['id']}-{vk}.webp")
-            ar, au = fit(it['id'], it['t'], it['v']); FITAUDIT.extend(au)
+                bundle[f"{it['id']}-{vk}"] = b64(svf(f"{it['id']}-{vk}"))
+            ar, au = fit(it['id'], it['t'], it['v'], '/tmp/reg/svhq' if it['id'] + '-front' in HQ else '/tmp/reg/sv', it['n']); FITAUDIT.extend(au)
             if ar: it['ar'] = {k: ([float(x) for x in q] if q else None) for k, q in ar.items()}
             for vk, m in it['v'].items():
                 it['v'][vk] = [round(x, 3) for x in m['bb']] + [1 if m['w'] else 0, m['c']]
         sz = sum(len(v) for v in bundle.values())
-        if acc and accn + sz > 2600000: flush()
+        if acc and accn + sz > 4800000: flush()
         acc.update(bundle); accn += sz
         co['subs'].append({'n': sub, 'b': bi, 'items': items})
     flush()
     out['cats'].append(co)
-json.dump(FITAUDIT, open('/tmp/qa/fit-audit.json', 'w'), default=float)
+json.dump(FITAUDIT, open('/tmp/qa/fit-audit.json', 'w'), default=float); json.dump(BACKLOG, open('/tmp/qa/back-rejected.json', 'w'))
 print('studio bundles', bi, 'items', sum(len(s['items']) for c in out['cats'] for s in c['subs']))
 
 # ---------- catalogue ----------

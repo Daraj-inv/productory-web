@@ -50,12 +50,28 @@ def sleeves(M, bb):
         r = [(cxs-sw/2)/w, (cys-sh/2)/h, (cxs+sw/2)/w, (cys+sh/2)/h]
         out[side] = shrink(M, bb, r, .9)
     return out
-def fit(item_id, t, v, svdir='/tmp/reg/sv'):
+NOSLEEVE = re.compile(r'sleeveless|tank|camisole|cami\b|singlet|vest\b|gilet|strapless|tube top|bandeau|slip|halter|one shoulder|off shoulder|corset|strap|bustier|pinafore|apron|tabard', re.I)
+def sleeve_fallback(M, bb, side):
+    """long sleeves hang beside the body, so the torso scan misses them: put the frame on the upper arm, just inside the outer edge"""
+    H, W = M.shape; X0, Y0, X1, Y1 = int(bb[0]*W), int(bb[1]*H), int(bb[2]*W), int(bb[3]*H)
+    sub = M[Y0:Y1, X0:X1]; h, w = sub.shape
+    xs = []
+    for y in range(int(h*.20), int(h*.32)):
+        c = np.nonzero(sub[y])[0]
+        if len(c): xs.append(c.max() if side == 'ls' else c.min())
+    if not xs: return None
+    e = np.median(xs); sw = w*.11; cy = h*.26
+    cx = e - sw*.62 if side == 'ls' else e + sw*.62
+    r = [(cx-sw/2)/w, (cy-sw*.55)/h, (cx+sw/2)/w, (cy+sw*.55)/h]
+    return shrink(M, bb, r, .9)
+def fit(item_id, t, v, svdir='/tmp/reg/sv', name=''):
     res = {}; audit = []
     for view in ('front', 'back', 'top', 'bottom'):
         if view not in v: continue
         bb = v[view]['bb'] if isinstance(v[view], dict) else v[view][:4]
-        M = mask(f'{svdir}/{item_id}-{view}.webp')
+        import os
+        fp = f'{svdir}/{item_id}-{view}.webp'
+        M = mask(fp if os.path.exists(fp) else f'/tmp/reg/sv/{item_id}-{view}.webp')
         if view in ('top', 'bottom'):
             arr = [(a, vv, r) for a, vv, r in (TOP if view == 'top' else BOTTOM) if vv == 'front']; pre = 't' if view == 'top' else 'b'
         else:
@@ -66,6 +82,10 @@ def fit(item_id, t, v, svdir='/tmp/reg/sv'):
             if not base: continue
             arr = [(a, vv, r) for a, vv, r in base if vv == view]; pre = ''
         sl = sleeves(M, bb) if any(a in ('ls', 'rs') for a, _, _ in arr) else {}
+        if NOSLEEVE.search(name or ''): sl = {'ls': None, 'rs': None}
+        elif sl is not None and view in ('front', 'top') and not re.search(r'dress|gown', name or '', re.I) or re.search(r'sleeve', name or '', re.I):
+            for sd in ('ls', 'rs'):
+                if sl.get(sd, 0) is None: sl[sd] = sleeve_fallback(M, bb, sd)
         for a, vv, r in arr:
             aid = pre + a
             if a in ('ls', 'rs') and a in sl:
