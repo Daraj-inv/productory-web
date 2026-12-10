@@ -1,0 +1,46 @@
+<main>
+<section class="mhero">
+  <div class="wrap">
+    <span class="eyebrow">Egypt Manufacturing Map</span>
+    <h1>Where your product <span class="grad">can be made.</span></h1>
+    <p class="lead">See where Egypt's factories are, sector by sector, how close each area is to a port, and which places fit your product best.</p>
+    <div class="mstats" id="mstats" data-noi18n></div>
+  </div>
+</section>
+
+<section class="mapsec">
+  <div class="wrap mapgrid">
+    <aside class="mpanel" aria-label="Sector">
+      <div class="mph"><b>Sector</b><small>Choose what you want to make</small></div>
+      <div class="slist" id="slist" role="listbox" aria-label="Sector" data-noi18n></div>
+    </aside>
+
+    <div class="mapbox">
+      <svg id="map" role="img" aria-label="Map of Egypt showing factory clusters by area" data-noi18n></svg>
+      <div class="layers" role="group" aria-label="Map layers">
+        <label><input type="checkbox" data-l="fac" checked><span>Factories</span></label>
+        <label><input type="checkbox" data-l="port" checked><span>Ports</span></label>
+        <label><input type="checkbox" data-l="zone"><span>Industrial zones</span></label>
+        <label><input type="checkbox" data-l="route" checked><span>Routes to market</span></label>
+      </div>
+    </div>
+
+    <aside class="mcard" id="mcard" aria-live="polite" data-noi18n></aside>
+  </div>
+</section>
+
+<section class="best" id="best">
+  <div class="wrap">
+    <div class="bhead">
+      <div><span class="eyebrow">Find your place</span><h2>The best places to make <span class="grad" id="b-sec">your product.</span></h2></div>
+      <p>Based on how many factories work in your sector in each area, and the nearest port for export. Your account manager confirms the right factory for your order.</p>
+    </div>
+    <div class="bgrid" id="bgrid" data-noi18n></div>
+    <div class="bcta"><a class="btn btn-primary" href="index.html#quote">Start Your Project</a><a class="btn btn-ghost" href="catalogue.html">Browse the Ready Catalogue</a></div>
+  </div>
+</section>
+
+<section class="mnote">
+  <div class="wrap"><p>Counts come from Productory's own database of Egyptian factories, December 2026. We show numbers only. Factory names and contact details are never shared, and every order is managed by Productory from start to finish. Road distances and drive times are estimates.</p></div>
+</section>
+</main>
