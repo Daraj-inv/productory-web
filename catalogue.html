@@ -26,22 +26,57 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 10px 24px -10px rgba(90,43,232,.6)}
 .btn-primary:hover{transform:translateY(-2px)}
 .btn-ghost{background:var(--white);border:1px solid var(--line)}
-/* header */
-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,230,240,.7)}
-.nav{display:flex;align-items:center;gap:20px;height:70px}
+/* header + menu (same as homepage) */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,230,240,.7)}
+.nav{display:flex;align-items:center;gap:24px;height:74px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
-.logo b{display:block;font-weight:800;font-size:21px;letter-spacing:-.04em;line-height:1}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
+.logo b{display:block;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
 .logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
-.links{display:flex;gap:22px;margin-inline-start:auto;font-size:14px;font-weight:600}
-.links a{text-decoration:none;color:var(--muted)}
-.links a:hover{color:var(--ink)}
-.links a.cur{color:var(--purple);box-shadow:inset 0 -2px 0 var(--purple);padding-bottom:4px}
-.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.5em .9em;font-weight:800;font-size:13px;cursor:pointer}
+.links{display:flex;align-items:center;gap:22px;margin-inline-start:auto;font-size:14.5px;font-weight:600}
+.links .tl{text-decoration:none;color:var(--muted);white-space:nowrap}
+.ddb{white-space:nowrap}
+.logo small{white-space:nowrap}
+.links .tl:hover{color:var(--ink)}
+.dd{position:relative}
+.ddb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14.5px;padding:8px 0}
+.ddb:hover,.dd.open .ddb,.ddb.cur{color:var(--ink)}
+.ddb:focus-visible,.links a:focus-visible,.menub:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px;border-radius:6px}
+.ddb .chev{transition:transform .2s var(--ease)}
+.dd.open .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 10px);inset-inline-start:-16px;min-width:300px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 30px 60px -30px rgba(20,18,56,.45);display:none;z-index:40}
+.dd.open .ddp{display:grid;animation:ddIn .2s var(--ease)}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ddp a{display:block;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:12px}
+.ddp a:hover{background:var(--mist)}
+.ddp a.cur{background:var(--lilac)}
+.ddp a b{display:block;font-size:14.5px;font-weight:700}
+.ddp a small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.ddp a.soon{cursor:default}.ddp a.soon b{color:var(--muted)}
+.ddp-ind{grid-template-columns:1fr 1fr;min-width:440px}
+.ddp-ind a{font-size:14.5px;font-weight:700}
+.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.55em .95em;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--purple-2);color:var(--purple)}
+.nav .btn{padding:.75em 1.25em;font-size:14px}
+.menub{order:5;display:none;border:1px solid var(--line);background:var(--white);width:42px;height:42px;border-radius:12px;cursor:pointer;place-items:center;color:var(--ink)}
+.m-cta{display:none!important}
+@media (max-width:1220px){
+ .menub{display:grid}
+ .links{display:none!important}
+ .nav .lang{margin-inline-start:auto}
+ .links.open{display:flex!important;position:fixed;inset:74px 0 auto 0;max-height:calc(100vh - 74px);overflow:auto;flex-direction:column;align-items:stretch;gap:0;background:var(--white);padding:8px 20px 24px;box-shadow:0 30px 60px -30px rgba(20,18,56,.35);border-top:1px solid var(--line)}
+ .links.open .ddb,.links.open .tl{display:flex;justify-content:space-between;width:100%;padding:14px 4px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);box-sizing:border-box}
+ .links.open .ddp{position:static;box-shadow:none;border:0;min-width:0;padding:4px 0 8px;animation:none}
+ .links.open .ddp-ind{grid-template-columns:1fr}
+}
+@media (max-width:560px){.nav{gap:10px}#navquote{display:none}.links.open .m-cta{display:flex!important;margin-top:16px;color:#fff}.logo small{display:none}}
+.links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
+.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin-top:16px}}
+@media (min-width:1221px){.nav{gap:10px!important}.links{gap:14px!important;font-size:13px!important}.links .ddb,.links .tl{font-size:13px!important}.logo small{display:none}.links .soonb{display:none}.nav>.btn{padding:.62em .95em!important;font-size:13px!important}}@media (min-width:1221px) and (max-width:1399px){.links{gap:9px!important}.links .ddb,.links .tl{font-size:12.5px!important}.logo b{font-size:19px}.nav>.lang{padding:.4em .6em}}
+@media (min-width:1221px) and (max-width:1399px){.links{gap:7px!important}.links .ddb{gap:3px!important}.links .chev{width:10px;height:10px}.nav{gap:8px!important}.nav>.btn{padding:.6em .8em!important}.curpick{padding-inline:.5em!important}}
 .cartbtn{position:relative}
 .cartbtn em{font-style:normal;background:#fff;color:var(--purple);border-radius:999px;padding:0 .5em;font-size:12px;margin-inline-start:4px}
-@media (max-width:1050px){.links{display:none}.lang{margin-inline-start:auto}}
-@media (max-width:480px){.logo small{display:none}.nav{gap:8px}.cartbtn{padding:.7em .8em;font-size:13px}}
+@media (max-width:560px){.nav .cartbtn{padding:.65em .75em;font-size:13px}}
 /* hero */
 .hero{position:relative;padding-block:40px 24px;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-40px 0 0;z-index:-1;background:radial-gradient(40% 60% at 85% 10%,var(--sky),transparent 70%),radial-gradient(35% 50% at 55% 0%,var(--lilac),transparent 70%)}
@@ -206,12 +241,27 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
 <header>
   <div class="wrap nav">
     <a class="logo" href="index.html" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
-    <nav class="links" aria-label="Main">
-      <a href="index.html#services">Services</a>
-      <a href="index.html#industries">Industries</a>
-      <a class="cur" href="catalogue.html" aria-current="page">Ready Catalogue</a>
-      <a class="hubl" href="hub.html">Intelligence Hub</a>
-      <a href="dashboard.html">Client dashboard</a>
+    <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <nav class="links" id="mainnav" aria-label="Main">
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Services<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp">
+          <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs, online sellers and retailers</small></a>
+          <a href="manufacture-your-product.html"><b>Manufacture Your Product</b><small>Your design, we make it</small></a>
+          <a href="index.html#svc-3"><b>Branded Supplies for Hotels &amp; Businesses</b><small>For hotels, resorts, offices and clinics</small></a>
+          <a href="index.html#svc-4"><b>Set Up Your Factory in Egypt</b><small>For foreign manufacturers, for example from China, Turkey or India</small></a>
+        </div></div>
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp ddp-ind"><a href="index.html#industries">Furniture &amp; Interiors</a><a href="index.html#industries">Textiles &amp; Apparel</a><a href="index.html#industries">Hotel &amp; Corporate Supplies</a><a href="index.html#industries">Beauty &amp; Personal Care</a><a href="index.html#industries">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="index.html#industries">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a></div></div>
+      <div class="dd"><button type="button" class="ddb cur" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="ddp">
+          <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
+          <a href="catalogue.html" class="cur" aria-current="page"><b>Browse the catalogue</b><small>More than 500 products for your brand or business</small></a>
+        </div></div>
+      <a class="tl" href="hub.html">Intelligence Hub</a>
+      <a class="tl" href="dashboard.html">Client Dashboard</a>
+      <a class="tl soon" href="#" aria-disabled="true" title="Page coming soon">Egypt Manufacturing Map<em class="soonb">Soon</em></a>
+      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
+      <a class="btn btn-primary m-cta" href="index.html#quote">Start Your Project</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
     <a class="btn btn-dyo" href="design-your-own.html" id="navdyo">Design Your Own</a>
@@ -256,6 +306,18 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
 <script src="currency.js"></script>
 <script src="catalogue-data.js"></script>
 <script>
+(()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
+const dds=[...nav.querySelectorAll(".dd")];
+const closeAll=ex=>dds.forEach(d=>{if(d!==ex){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});
+dds.forEach(d=>{const b=d.querySelector(".ddb");b.addEventListener("click",e=>{e.stopPropagation();const o=!d.classList.contains("open");closeAll(d);d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});
+window.closeMenu=()=>{closeAll();nav.classList.remove("open");mb&&mb.setAttribute("aria-expanded","false")};
+mb&&mb.addEventListener("click",e=>{e.stopPropagation();const o=!nav.classList.contains("open");nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)});
+document.addEventListener("click",e=>{if(!nav.contains(e.target))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classList.contains("soon")){e.preventDefault();return}closeMenu()}));
+})();
+
+
 (()=>{
 const D=window.PT_CAT,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=s=>window.PT?window.PT(s):s;
@@ -269,7 +331,7 @@ $("#st-p").textContent=total;$("#st-sub").textContent=D.cats.reduce((a,c)=>a+c.s
 /* category strip */
 function drawCats(){
   $("#cats").innerHTML=`<button type="button" class="cat all" data-c="-1" aria-pressed="${cat===-1}"><span>${esc(T("All industries"))}</span></button>`+D.cats.map((c,i)=>`<button type="button" class="cat" data-c="${i}" aria-pressed="${cat===i}"><img src="${c.img}" alt="" loading="lazy"><span>${esc(T(c.n))}</span></button>`).join("");
-  $$("#cats .cat").forEach(b=>b.onclick=()=>{cat=+b.dataset.c;history.replaceState(null,"",cat>=0?"?cat="+cat:location.pathname);render();window.scrollTo({top:0,behavior:"auto"})});
+  $$("#cats .cat").forEach(b=>b.onclick=()=>{cat=+b.dataset.c;history.replaceState(null,"",cat>=0?"?cat="+cat:location.pathname);gf="All";render();const bd=document.querySelector(".body");if(bd){const y=bd.getBoundingClientRect().top+scrollY-84;if(scrollY>y||bd.getBoundingClientRect().top>innerHeight*.6)window.scrollTo({top:Math.max(0,y),behavior:"auto"})}});
 }
 const norm=s=>s.toLowerCase();
 function hl(s){if(!q)return esc(s);const i=norm(s).indexOf(norm(q));return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
@@ -290,6 +352,7 @@ function richCard(ci,si,r){
 }
 function richGrid(ci,si,s,rs){
   const cnt=g=>rs.filter(r=>g==="All"||r.g===g).length;
+  if(gf!=="All"&&!cnt(gf))gf="All";
   const list=rs.filter(r=>gf==="All"||r.g===gf);
   return `<div class="gfil" role="group" aria-label="${esc(T("Show products for"))}">`+["All",...GEN].filter(g=>g==="All"||cnt(g)).map(g=>`<button type="button" data-g="${g}" aria-pressed="${gf===g}">${esc(T(g==="All"?"All":g))}<em>${cnt(g)}</em></button>`).join("")+`</div>`+
     `<div class="pgrid">`+(list.length?list:rs).map(r=>richCard(ci,si,r)).join("")+

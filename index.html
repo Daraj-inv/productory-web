@@ -257,6 +257,7 @@ section.s{padding-block:clamp(72px,9vw,120px)}
 
 /* ---------- SERVICES ---------- */
 .services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.starts .sttx{margin:0;color:var(--muted);font-size:15px;line-height:1.6}@media (max-width:900px){.starts{grid-template-columns:1fr;gap:18px}.starts .svcard .im{aspect-ratio:16/10}}
 .svcard{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .svcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(20,18,56,.35)}
 .svcard .im{aspect-ratio:4/3.2;overflow:hidden;background:var(--mist)}
@@ -836,15 +837,15 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
       <div class="card" id="card">
         <div class="progress"><i id="bar"></i></div>
         <div id="phs"></div>
-        <span class="tag"><i></i><span id="ind">Furniture</span></span>
+        <span class="tag"><i></i><span id="ind">Textiles &amp; Apparel</span></span>
         <span class="live"><i></i>Live match</span>
         <div class="answer">
           <div class="swap q" id="qline">You asked for</div>
-          <h3 class="swap" id="pname">Designer wooden chairs</h3>
+          <h3 class="swap" id="pname">Clothing under your brand</h3>
           <div class="swap"><span class="svc" id="svc">Launch Your Own Brand</span></div>
           <div class="swap facts">
-            <div><small>Typical first order</small><b id="moq">from 50 pcs</b></div>
-            <div><small>Sample in</small><b id="sample">2–3 weeks</b></div>
+            <div><small>Typical first order</small><b id="moq">from 300 pcs</b></div>
+            <div><small>Sample in</small><b id="sample">5–14 days</b></div>
             <div><small>Made in</small><b id="where">Egypt</b></div>
           </div>
           <div class="row"><span class="note">Indicative. Your quote confirms the details.</span><a class="btn btn-primary" href="#quote" id="cta" data-quote>Start Your Project</a></div>
@@ -855,6 +856,21 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
 </section>
 
 <!-- ================= SERVICES ================= -->
+<!-- ================= HOW DO YOU WANT TO START ================= -->
+<section class="s" id="start-ways">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Get started</span><h2>How do you want <span class="grad">to start?</span></h2></div>
+      <p>Pick the way that fits you. You can switch at any time, and the same team helps you on every path.</p>
+    </div>
+    <div class="starts">
+      <a class="svcard" href="catalogue.html"><div class="im"><img src="img/hp/start-catalogue.webp" alt="Ready products with a simple brand mark: T-shirt, towel, mug, bottle and tote bag" loading="lazy" width="1200" height="896"></div><div class="bd"><span class="who">For brands and businesses</span><h3>Ready Catalogue</h3><p class="sttx">Browse more than 500 ready products, add your logo and packaging, and send one request for everything.</p><span class="go">Browse the catalogue</span></div></a>
+      <a class="svcard" href="design-your-own.html"><div class="im"><img src="img/hp/start-design.webp" alt="A printed T-shirt beside sketches, fabric swatches and colour cards" loading="lazy" width="1200" height="896"></div><div class="bd"><span class="who">From 1 piece</span><h3>Design Your Own</h3><p class="sttx">Design your own clothes in our Studio. Pick a product, add your artwork or text and order from one piece.</p><span class="go">Start designing</span></div></a>
+      <a class="svcard" href="#quote"><div class="im"><img src="img/hp/start-project.webp" alt="A product brief with packaging samples, swatches and a notebook" loading="lazy" width="1200" height="896"></div><div class="bd"><span class="who">For your own idea</span><h3>Start Your Project</h3><p class="sttx">Tell us about your product. We find the right factory, send you a sample and manage production to delivery.</p><span class="go">Tell us your idea</span></div></a>
+    </div>
+  </div>
+</section>
+
 <section class="s" id="services">
   <div class="wrap">
     <div class="shead">
@@ -862,7 +878,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
       <p>Choose the one that sounds like you. Each comes with one account manager from the first message to delivery.</p>
     </div>
     <div class="services">
-      <a class="svcard" id="svc-1" href="#quote" data-svc="Launch Your Own Brand"><div class="im"><img src="img/b-pink.jpg" alt="Skincare range with blank pink packaging" loading="lazy"></div><div class="bd"><span class="who">For entrepreneurs, online sellers and retailers</span><h3>Launch Your Own Brand</h3><ul><li>Choose ready products from our catalog</li><li>We design your label and packaging</li><li>Start with a small first order</li></ul><span class="go">Start my brand</span></div></a>
+      <a class="svcard" id="svc-1" href="launch-your-own-brand.html" data-svc="Launch Your Own Brand"><div class="im"><img src="img/b-pink.jpg" alt="Skincare range with blank pink packaging" loading="lazy"></div><div class="bd"><span class="who">For entrepreneurs, online sellers and retailers</span><h3>Launch Your Own Brand</h3><ul><li>Choose ready products from our catalog</li><li>We design your label and packaging</li><li>Start with a small first order</li></ul><span class="go">Start my brand</span></div></a>
       <a class="svcard" id="svc-2" href="manufacture-your-product.html" data-svc="Manufacture Your Product"><div class="im"><img src="img/cncshop.jpg" alt="Bright CNC machining workshop" loading="lazy"></div><div class="bd"><span class="who">Your design, we make it</span><h3>Manufacture Your Product</h3><ul><li>Send a design, sample or technical file</li><li>We find the factory and negotiate the price</li><li>We manage production and quality</li></ul><span class="go">Send my design</span></div></a>
       <a class="svcard" id="svc-3" href="#quote" data-svc="Branded Supplies for Hotels &amp; Businesses"><div class="im"><img src="img/s-hotel.jpg" alt="Rolled white hotel towels" loading="lazy"></div><div class="bd"><span class="who">For hotels, resorts, offices and clinics</span><h3>Branded Supplies for Hotels &amp; Businesses</h3><ul><li>Amenities, towels, uniforms, cleaning products</li><li>Your logo on every item</li><li>Scheduled restocks, one supplier</li></ul><span class="go">Plan my supplies</span></div></a>
       <a class="svcard" id="svc-4" href="#quote" data-svc="Set Up Your Factory in Egypt"><div class="im"><img src="img/j-factory.jpg" alt="A modern factory floor" loading="lazy"></div><div class="bd"><span class="who">For foreign manufacturers, for example from China, Turkey or India</span><h3>Set Up Your Factory in Egypt</h3><ul><li>Produce in Egypt to serve Africa, the Gulf and Europe</li><li>Location, SCZone incentives and licences</li><li>Local partners and starting production</li></ul><span class="go">Plan my factory</span></div></a>
@@ -1288,7 +1304,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
         <div><label for="f-svc">Service</label><select id="f-svc"><option>Launch Your Own Brand</option><option>Manufacture Your Product</option><option>Branded Supplies for Hotels &amp; Businesses</option><option>Set Up Your Factory in Egypt</option></select></div>
         <div><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name" placeholder="Mohamed Ali"></div>
         <div><label for="f-contact">Email or WhatsApp</label><input id="f-contact" type="text" autocomplete="email" placeholder="+20 100 000 0000"></div>
-        <div class="full"><label for="f-msg">Anything else? (optional)</label><textarea id="f-msg" placeholder="Target price, deadline, country you ship to…"></textarea></div>
+        <div class="full"><label for="f-msg">Anything else? (optional)</label><textarea id="f-msg" placeholder="Deadline, country you ship to, special requests…"></textarea></div>
         <div class="full"><button class="btn btn-primary" type="submit">Send my request</button></div>
         <div class="formmsg" id="formmsg" role="status"></div>
       </form>
@@ -1329,24 +1345,26 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
 (()=>{
 /* Product answers. Figures are indicative ranges, labelled as such on the card. */
 const P=[
- {id:"office",name:"Ergonomic office chairs",ind:"Office Furniture",img:"img/chair.jpg",svc:"Manufacture Your Product",moq:"from 50 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["office","ergonomic","desk","workstation","مكتب","مكتبي"]},
- {id:"chair",name:"Designer wooden chairs",ind:"Furniture",img:"img/woodchair.jpg",svc:"Launch Your Own Brand",moq:"from 50 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["chair","seat","stool","wooden","كرسي","كراسي","خشب"]},
- {id:"tshirt",name:"Cotton T-shirts with your logo",ind:"Textiles & Apparel",img:"img/tshirts.jpg",svc:"Launch Your Own Brand",moq:"from 300 pcs",sample:"2 weeks",where:"Egypt · Mahalla",kw:["shirt","t-shirt","tshirt","tee","hoodie","clothing","clothes","apparel","uniform","textile","fabric","polo","تيشيرت","تي شيرت","قميص","ملابس","يونيفورم","زي"]},
- {id:"bulb",name:"LED bulbs and lighting",ind:"Electronics & Lighting",img:"img/bulb.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"3–4 weeks",where:"Partner network",kw:["led","bulb","light","lamp","lighting","لمبة","إضاءة","ليد"]},
- {id:"serum",name:"Face serums under your brand",ind:"Beauty & Personal Care",img:"img/j-product.jpg",svc:"Launch Your Own Brand",moq:"from 500 units",sample:"2–3 weeks",where:"Egypt",kw:["serum","cream","skin","beauty","cosmetic","shampoo","lotion","perfume","soap","hair","سيروم","كريم","تجميل","بشرة","شامبو","عطر","صابون"]},
- {id:"parts",name:"Machined metal parts",ind:"Industrial Parts",img:"img/parts.jpg",svc:"Manufacture Your Product",moq:"from 100 pcs",sample:"2–4 weeks",where:"Egypt · 10th of Ramadan",kw:["metal","part","bracket","steel","cnc","machin","aluminium","aluminum","bolt","industrial","spare","معدن","قطع","حديد","مخرطة"]},
- {id:"slippers",name:"Hotel towels and amenities",ind:"Hotels & Hospitality",img:"img/s-hotel.jpg",svc:"Branded Supplies for Hotels & Businesses",moq:"from 1,000 sets",sample:"2 weeks",where:"Egypt",kw:["hotel","towel","slipper","amenit","robe","resort","guest","فندق","فنادق","مناشف","فوط","روب"]},
- {id:"coffee",name:"Specialty coffee in your bag",ind:"Food & Beverage",img:"img/coffeebag.jpg",svc:"Launch Your Own Brand",moq:"from 500 bags",sample:"1–2 weeks",where:"Egypt",kw:["coffee","date","food","snack","honey","spice","tea","juice","drink","beverage","قهوة","بن","تمر","شاي","طعام","أكل"]},
- {id:"boxes",name:"Printed boxes and packaging",ind:"Packaging",img:"img/p-kraftbox.jpg",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"1–2 weeks",where:"Egypt",kw:["box","packag","carton","bag","label","pouch","mailer","bottle","jar","tube","علب","علبة","تغليف","كرتون","أكياس"]},
- {id:"oil",name:"Olive oil in your bottles",ind:"Food & Beverage",img:"img/oliveoil.jpg",svc:"Launch Your Own Brand",moq:"from 2,000 bottles",sample:"2 weeks",where:"Egypt",kw:["olive","oil","زيت","زيتون"]},
- {id:"boards",name:"Electronic boards and kits",ind:"Electronics & Lighting",img:"img/boards.jpg",svc:"Manufacture Your Product",moq:"from 500 pcs",sample:"4–6 weeks",where:"Partner network",kw:["electronic","pcb","board","circuit","charger","cable","gadget","device","sensor","إلكترون","لوحات","شاحن"]},
- {id:"bricks",name:"Building blocks and materials",ind:"Building Materials",img:"img/bricks.jpg",svc:"Manufacture Your Product",moq:"from 1 container",sample:"2–3 weeks",where:"Egypt",kw:["brick","block","cement","tile","marble","granite","building","construction","pipe","wood","panel","طوب","بلاط","رخام","بناء","سيراميك"]},
- {id:"cleaner",name:"Home cleaning products",ind:"Home & Cleaning",img:"img/c-lemon.jpg",svc:"Launch Your Own Brand",moq:"from 1,000 units",sample:"2 weeks",where:"Egypt",kw:["clean","detergent","spray","dish","laundry","disinfect","تنظيف","منظف","مطهر"]},
- {id:"ceramics",name:"Ceramic tableware",ind:"Home & Kitchen",img:"img/ceramics.jpg",svc:"Launch Your Own Brand",moq:"from 500 pcs",sample:"3–4 weeks",where:"Egypt",kw:["ceramic","plate","bowl","mug","cup","kitchen","tableware","cookware","glass","أطباق","أكواب","مطبخ","فخار"]},
- {id:"armchair",name:"Upholstered armchairs",ind:"Furniture",img:"img/bluearm.jpg",svc:"Manufacture Your Product",moq:"from 20 pcs",sample:"3–4 weeks",where:"Egypt · Damietta",kw:["sofa","armchair","furniture","table","bed","cabinet","desk","wardrobe","كنبة","فوتيه","أثاث","سرير","طاولة"]}
+ {id:"apparel",name:"Clothing under your brand",ind:"Textiles & Apparel",img:"img/hp/hero-apparel.webp",svc:"Launch Your Own Brand",moq:"from 300 pcs",sample:"5–14 days",where:"Egypt · Mahalla",kw:["shirt", "t-shirt", "tshirt", "tee", "hoodie", "clothing", "clothes", "apparel", "uniform", "textile", "fabric", "polo", "dress", "تيشيرت", "تي شيرت", "قميص", "ملابس", "يونيفورم", "زي", "فستان"]},
+ {id:"sportswear",name:"Activewear sets",ind:"Sportswear",img:"img/hp/hero-sportswear.webp",svc:"Launch Your Own Brand",moq:"Set in your offer",sample:"5–14 days",where:"Egypt",kw:["sport", "gym", "active", "legging", "yoga", "fitness", "tracksuit", "jersey", "رياضي", "رياضة", "جيم", "ترينج", "ليجن"]},
+ {id:"footwear",name:"Sneakers under your brand",ind:"Footwear",img:"img/hp/hero-footwear.webp",svc:"Launch Your Own Brand",moq:"Set in your offer",sample:"5–14 days",where:"Egypt or partners",kw:["shoe", "sneaker", "footwear", "sandal", "slipper", "boot", "حذاء", "احذية", "أحذية", "كوتشي", "شوز", "صندل", "شبشب"]},
+ {id:"bags",name:"Bags and leather goods",ind:"Bags & Leather",img:"img/hp/hero-bags.webp",svc:"Launch Your Own Brand",moq:"Set in your offer",sample:"5–14 days",where:"Egypt",kw:["bag", "tote", "wallet", "leather", "purse", "pouch", "backpack", "شنطة", "شنط", "حقيبة", "جلد", "محفظة"]},
+ {id:"skincare",name:"Skincare under your brand",ind:"Beauty & Personal Care",img:"img/hp/hero-skincare.webp",svc:"Launch Your Own Brand",moq:"from 500 units",sample:"5–14 days",where:"Egypt",kw:["serum", "cream", "skin", "skincare", "beauty", "cosmetic", "shampoo", "lotion", "soap", "سيروم", "كريم", "بشرة", "تجميل", "شامبو", "صابون"]},
+ {id:"makeup",name:"Makeup collection",ind:"Beauty & Personal Care",img:"img/hp/hero-makeup.webp",svc:"Launch Your Own Brand",moq:"Set in your offer",sample:"5–14 days",where:"Egypt or partners",kw:["makeup", "make-up", "lipstick", "blush", "palette", "mascara", "powder", "مكياج", "ميكب", "روج", "احمر شفاه", "أحمر شفاه"]},
+ {id:"perfume",name:"Perfume under your brand",ind:"Beauty & Personal Care",img:"img/hp/hero-perfume.webp",svc:"Launch Your Own Brand",moq:"Set in your offer",sample:"5–14 days",where:"Egypt",kw:["perfume", "fragrance", "oud", "scent", "musk", "incense", "عطر", "عطور", "برفان", "عود", "مسك", "بخور"]},
+ {id:"candles",name:"Scented candles",ind:"Home Fragrance",img:"img/hp/hero-candles.webp",svc:"Launch Your Own Brand",moq:"Set in your offer",sample:"5–14 days",where:"Egypt",kw:["candle", "diffuser", "home fragrance", "wax", "reed", "شمع", "شموع", "معطر"]},
+ {id:"coffee",name:"Specialty coffee in your bag",ind:"Food & Beverage",img:"img/hp/hero-coffee.webp",svc:"Launch Your Own Brand",moq:"from 500 bags",sample:"5–14 days",where:"Egypt",kw:["coffee", "tea", "espresso", "bean", "قهوة", "بن", "شاي"]},
+ {id:"food",name:"Gourmet snacks and nuts",ind:"Food & Beverage",img:"img/hp/hero-food.webp",svc:"Launch Your Own Brand",moq:"Set in your offer",sample:"5–14 days",where:"Egypt",kw:["food", "snack", "nut", "date", "dried", "fruit", "honey", "spice", "olive", "oil", "juice", "chocolate", "طعام", "اكل", "أكل", "مكسرات", "تمر", "بلح", "عسل", "توابل", "زيت", "زيتون", "شوكولاتة"]},
+ {id:"kitchen",name:"Ceramic tableware",ind:"Home & Kitchen",img:"img/hp/hero-kitchen.webp",svc:"Launch Your Own Brand",moq:"from 500 pcs",sample:"5–14 days",where:"Egypt",kw:["ceramic", "plate", "bowl", "mug", "cup", "kitchen", "tableware", "cookware", "glass", "أطباق", "طبق", "مج", "كوب", "مطبخ", "سيراميك"]},
+ {id:"bedding",name:"Bedding sets",ind:"Home Textiles",img:"img/hp/hero-bedding.webp",svc:"Launch Your Own Brand",moq:"Set in your offer",sample:"5–14 days",where:"Egypt",kw:["bed", "bedding", "sheet", "duvet", "pillow", "blanket", "linen", "مفرش", "مفارش", "ملاية", "ملايات", "مخدة", "بطانية", "لحاف"]},
+ {id:"towels",name:"Towels and bathrobes",ind:"Home Textiles",img:"img/hp/hero-towels.webp",svc:"Branded Supplies for Hotels & Businesses",moq:"Set in your offer",sample:"5–14 days",where:"Egypt",kw:["towel", "bathrobe", "robe", "bath", "فوطة", "فوط", "منشفة", "مناشف", "روب", "برنس"]},
+ {id:"hotel",name:"Hotel amenities",ind:"Hotels & Hospitality",img:"img/hp/hero-hotel.webp",svc:"Branded Supplies for Hotels & Businesses",moq:"from 1,000 sets",sample:"5–14 days",where:"Egypt",kw:["hotel", "amenit", "resort", "guest", "spa", "slipper", "فندق", "فنادق", "منتجع", "ضيافة"]},
+ {id:"gifts",name:"Corporate gift sets",ind:"Corporate Gifts",img:"img/hp/hero-gifts.webp",svc:"Branded Supplies for Hotels & Businesses",moq:"Set in your offer",sample:"5–14 days",where:"Egypt",kw:["gift", "corporate", "welcome kit", "notebook", "bottle", "pen", "promo", "merch", "هدية", "هدايا", "شركات", "دفتر"]},
+ {id:"packaging",name:"Printed boxes and packaging",ind:"Packaging",img:"img/hp/hero-packaging.webp",svc:"Manufacture Your Product",moq:"from 1,000 pcs",sample:"5–14 days",where:"Egypt",kw:["box", "packag", "carton", "label", "mailer", "jar", "tube", "sticker", "علبة", "علب", "كرتون", "تغليف", "ليبل", "استيكر"]},
+ {id:"furniture",name:"Upholstered armchairs",ind:"Furniture",img:"img/hp/hero-furniture.webp",svc:"Manufacture Your Product",moq:"from 20 pcs",sample:"5–14 days",where:"Egypt · Damietta",kw:["sofa", "armchair", "chair", "furniture", "table", "bed frame", "cabinet", "desk", "wardrobe", "office", "كنبة", "كرسي", "كراسي", "أثاث", "اثاث", "طاولة", "ترابيزة", "دولاب", "مكتب"]}
 ];
-const AUTO=["chair","tshirt","serum","parts","bulb","slippers","boxes","coffee","armchair","bricks","boards"];
-const CHIPS=["chair","tshirt","bulb","parts","slippers","boxes","armchair","coffee"];
+const AUTO=["apparel","skincare","furniture","coffee","perfume","packaging","bags","hotel","sportswear","candles","makeup","gifts","food","bedding","footwear","kitchen","towels"];
+const CHIPS=["apparel","furniture","skincare","perfume","coffee","packaging","hotel","bags"];
 const CUSTOM={name:"",ind:"Custom manufacturing",img:"img/cncshop.jpg",svc:"Manufacture Your Product",moq:"Your quantity",sample:"We advise",where:"Egypt or partners"};
 const INDS=[
  ["Furniture & Interiors","Chairs · sofas · hotel and office furniture","img/ind-furniture.jpg",1,10],
@@ -1419,7 +1437,7 @@ function answer(force){
   const p=match(q);
   if(p)show(p,q);else if(force||q.length>=4)show({...CUSTOM,name:q.charAt(0).toUpperCase()+q.slice(1)},q);
 }
-if(auto)tour();else show(byId.chair,null);
+if(auto)tour();else show(byId.apparel,null);
 window.addEventListener("pt:lang",()=>{if(auto){clearTimeout(timer);ai=Math.max(0,ai-1);tour()}else{input.placeholder=T("What do you want to make?")}});
 
 /* industries wall */
@@ -1453,7 +1471,7 @@ $("#indgrid").innerHTML=tiles(INDS);
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let pick={p:{name:"Designer wooden chairs",img:"img/woodchair.jpg",ind:"Furniture",svc:"Launch Your Own Brand"},query:null};
+let pick={p:{name:"Clothing under your brand",img:"img/hp/hero-apparel.webp",ind:"Textiles & Apparel",svc:"Launch Your Own Brand"},query:null};
 
 /* ---- brand preview ---- */
 const mocks=$("#mocks"),bname=$("#bname");let logoURL=null,ink="#1B1A2E";
