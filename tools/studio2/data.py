@@ -135,7 +135,7 @@ for cat, subs in studio.items():
             for vk, m in it['v'].items():
                 it['v'][vk] = [round(x, 3) for x in m['bb']] + [1 if m['w'] else 0, m['c']]
         sz = sum(len(v) for v in bundle.values())
-        if acc and accn + sz > 4800000: flush()
+        if acc and accn + sz > 6500000: flush()
         acc.update(bundle); accn += sz
         co['subs'].append({'n': sub, 'b': bi, 'items': items})
     flush()
