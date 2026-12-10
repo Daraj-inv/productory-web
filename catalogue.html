@@ -137,6 +137,29 @@ html[dir=rtl] .search{padding:8px 16px 8px 8px}
 .none{padding:40px;text-align:center;color:var(--muted);font-weight:600;background:var(--mist);border-radius:18px}
 mark{background:#FFF0A8;border-radius:3px;padding:0 1px}
 /* drawer */
+/* full-page 5-step request */
+.drawer.full{width:100%;box-shadow:none}
+.drawer.full .dh{padding:16px max(22px,calc((100% - 1180px)/2))}
+.drawer.full .db{padding:22px max(22px,calc((100% - 1180px)/2)) 40px}
+.drawer.full .df{padding:14px max(22px,calc((100% - 1180px)/2))}
+.rq{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+.rq-top{grid-column:1/-1}
+.rq-top:empty{display:none}
+.rq-top .pfx{grid-template-columns:200px 1fr;padding:16px}
+.rq-top .pfx img{width:200px;height:200px}
+.rq-steps{display:flex;flex-direction:column;gap:14px}
+.stp{border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.stp h4{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:800;margin:0 0 4px}
+.stp h4 .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.stp .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.rq-sum{position:sticky;top:0;border:1px solid var(--line);border-radius:18px;padding:18px;background:#FAFAFC}
+.rq-sum h4{font-size:15px;font-weight:800;margin:0 0 10px}
+.rq-sum ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.rq-sum li b{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.rq-sum li span{font-weight:600}
+.rq-sum .tip{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.qty{display:flex;gap:8px;align-items:center}.qty .in{max-width:180px}
+@media(max-width:900px){.rq{grid-template-columns:1fr}.rq-sum{position:static}.rq-top .pfx{grid-template-columns:110px 1fr}.rq-top .pfx img{width:110px;height:110px}}
 .scrim{position:fixed;inset:0;background:rgba(20,18,56,.32);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(560px,100%);background:#fff;z-index:41;transform:translateX(105%);transition:transform .45s var(--ease);display:flex;flex-direction:column;box-shadow:-30px 0 80px -40px rgba(20,18,56,.5)}
@@ -396,7 +419,7 @@ $("#sform").addEventListener("submit",e=>e.preventDefault());
 $("#sclear").onclick=()=>{$("#sq").value="";q="";$("#sclear").hidden=true;render()};
 
 /* request form */
-const RADIO={"Design":1,"Supply plan":1};
+const RADIO={"Design":1,"Supply plan":1,"Delivery":1};
 let current=null;
 function field(name,opts,idx){
   const toks=opts.split(" / ").map(s=>s.trim());const id="f"+idx;
@@ -412,17 +435,36 @@ function openForm(ci,si,p,r){
   const c=D.cats[ci],s=c&&si>=0?c.subs[si]:null;const tp=s?D.tpl[s.t]:null;current={ci,si,p,g:r?r.g:""};
   $("#d-crumb").textContent=c?(T(c.n)+(s?" › "+T(s.n):"")+(r?" › "+T(r.g):"")):T("Custom request");
   $("#d-title").textContent=p?T(p):T("Other (describe)");
-  let h="";let i=0;
-  if(r)h+=`<div class="pfx"><img src="img/ts/${r.c}-s.webp" alt="${esc(T(r.n))}" width="500" height="500"><div>${r.d?`<p class="diff"><b>${esc(T("What makes it different"))}</b>${esc(T(r.d))}</p>`:""}${specs(r)}</div></div>`;
-  if(!p)h+=`<div class="fld"><label for="f-desc">${esc(T("Describe the product"))}</label><textarea class="in" id="f-desc" name="Description" placeholder="${esc(T("What is it, what is it made of, what is it for?"))}" required></textarea></div>`;
-  if(tp){h+=`<div class="sec">${esc(T("Product specification"))}</div>`;tp.f.forEach(([n,o])=>h+=field(n,o,i++))}
-  h+=`<div class="sec">${esc(T("Your order"))}</div>`;D.common.forEach(([n,o])=>h+=field(n,o,i++));
-  $("#d-form").innerHTML=h;
-  $$("#d-form .chips button").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);if(b.dataset.v==="__other"){const inp=b.closest(".fld").querySelector(".other-in");inp.hidden=!on;if(on)inp.focus()}});
-  $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#d-submit").textContent=T("Add to my request");$("#d-foot").hidden=false;
+  let i=0;const F=tp?tp.f.filter(([n])=>!/weight/i.test(n)):[];
+  const isSize=n=>/Size/i.test(n),isBrand=n=>/Branding|Decoration|Printing|Print method|Engraving/i.test(n),isArt=n=>/Artwork|Drawings/i.test(n);
+  const art=F.filter(([n])=>isArt(n)),mat=F.filter(([n])=>!isSize(n)&&!isBrand(n)&&!isArt(n)),siz=F.filter(([n])=>isSize(n)),br=F.filter(([n])=>isBrand(n));
+  const designable=!!(s&&s.t==="APP_TOP");
+  const step=(k,t,hint,body)=>`<section class="stp" data-step="${k}"><h4><span class="n">${k}</span><span class="t">${esc(T(t))}</span></h4><p class="hint">${esc(T(hint))}</p>${body}</section>`;
+  let top=r?`<div class="pfx"><img src="img/ts/${r.c}-s.webp" alt="${esc(T(r.n))}" width="500" height="500"><div>${r.d?`<p class="diff"><b>${esc(T("What makes it different"))}</b>${esc(T(r.d))}</p>`:""}${specs(r)}</div></div>`:"";
+  if(!p)top+=`<div class="fld"><label for="f-desc">${esc(T("Describe the product"))}</label><textarea class="in" id="f-desc" name="Description" placeholder="${esc(T("What is it, what is it made of, what is it for?"))}" required></textarea></div>`;
+  const s1=mat.map(([n,o])=>field(n,o,i++)).join("")||field("Material and colour","Tell us the material, finish and colours you want",i++);
+  const s2=`<div class="fld"><label for="f-qty">${esc(T("Total quantity"))}</label><div class="qty"><input class="in" id="f-qty" name="Quantity" type="number" min="1" inputmode="numeric" placeholder="${esc(T("For example 500"))}"><span>${esc(T("pieces"))}</span></div></div>`+siz.map(([n,o])=>field(n,o,i++)).join("")+`<div class="fld"><label for="f-split">${esc(T("Split by size, colour or variant"))}</label><textarea class="in" id="f-split" name="Split" placeholder="${esc(T("For example S 100, M 200, L 200. Or white 300, navy 200."))}"></textarea></div>`;
+  const s3=(br.length?br.map(([n,o])=>field(n,o,i++)).join(""):field("How your brand appears","Printed / Engraved / Embossed / Label / On the packaging only",i++))+field("Your logo","Upload (AI, PDF, PNG)",i++);
+  const dz=["Use a catalogue design (choose from our designs)","I have my own design (upload)"].concat(designable?["Design it myself in the Design Studio (opens after you send)"]:[],["Let us design it for you (paid design service)"]);
+  const s4=field("Design",dz.join(" / "),i++)+art.map(([n,o])=>field(n,o,i++)).join("")+field("Reference photos or links","Upload or paste links",i++);
+  const s5=field("Delivery","Inside Egypt (1 to 2 days after production) / Outside Egypt (3 to 5 days after production)",i++)+field("Deliver to","Country and city",i++)+field("Sample","Request a paid sample (ready in 5 to 14 days, cost credited to the order)",i++)+field("Label & packaging language","English / Arabic / both / other",i++)+field("Notes","Anything else",i++);
+  $("#d-form").innerHTML=`<div class="rq"><div class="rq-top">${top}</div><div class="rq-steps">${step(1,"Material and colour","Choose what the product is made of and its colours.",s1)}${step(2,"Quantity and sizes","Tell us how many pieces and how to split them.",s2)}${step(3,"Branding","Choose how your brand appears and upload your logo.",s3)}${step(4,"Design","Pick a design route. You can change it later with your account manager.",s4)}${step(5,"Delivery and sample","Where we deliver, and whether you want a paid sample first.",s5)}</div><aside class="rq-sum" aria-live="polite"><h4>${esc(T("Your choices"))}</h4><ol id="rq-ol"></ol><p class="tip">${esc(T("Your account manager confirms the price and minimum order in your offer."))}</p></aside></div>`;
+  $$("#d-form .chips button").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);if(b.dataset.v==="__other"){const inp=b.closest(".fld").querySelector(".other-in");inp.hidden=!on;if(on)inp.focus()}sum()});
+  $("#d-form").oninput=sum;$("#d-form").onchange=sum;sum();
+  $("#drawer").classList.add("on","full");$("#scrim").classList.add("on");$("#d-submit").textContent=T("Add to my request");$("#d-foot").hidden=false;$("#d-form").scrollTop=0;
   setTimeout(()=>$("#d-x").focus(),50);
 }
-function close(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
+function sum(){
+  const ol=$("#rq-ol");if(!ol)return;const none=T("Not chosen yet");
+  ol.innerHTML=$$("#d-form .stp").map(st=>{const v=[];
+    st.querySelectorAll(".chips button[aria-pressed=true]").forEach(b=>{if(b.dataset.v!=="__other")v.push(T(b.dataset.v))});
+    st.querySelectorAll("input[type=radio]:checked").forEach(x=>{const m=x.value.match(/^(.*?)\s*\((.*)\)$/);v.push(T(m?m[1]:x.value))});
+    st.querySelectorAll("input[type=checkbox]:checked").forEach(()=>v.push(T("Paid sample")));
+    st.querySelectorAll("input.in:not([type=file]),textarea.in").forEach(x=>{if(x.value.trim()&&!x.hidden)v.push(x.id==="f-qty"?T("{0} pieces").replace("{0}",x.value):x.value.trim().slice(0,40))});
+    st.querySelectorAll("input[type=file]").forEach(x=>{if(x.files.length)v.push(T("File uploaded"))});
+    return `<li><b>${st.dataset.step}. ${esc(st.querySelector("h4 .t").textContent)}</b><span>${esc(v.join(", ")||none)}</span></li>`}).join("");
+}
+function close(){$("#drawer").classList.remove("on","full");$("#scrim").classList.remove("on")}
 $("#d-x").onclick=close;$("#scrim").onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 $("#d-form").addEventListener("submit",e=>{
   e.preventDefault();if(!current){close();return}
@@ -437,7 +479,7 @@ $("#cartbtn").onclick=()=>{
   current=null;$("#d-crumb").textContent=T("Productory");$("#d-title").textContent=T("My request");
   $("#d-form").innerHTML=cart.length?`<div class="list">`+cart.map((x,k)=>`<div class="li"><div><b>${esc(T(x.p))}</b><small>${esc(x.crumb.split(" › ").map(T).join(" › "))} · ${esc(T("{0} options chosen").replace("{0}",x.picks))}${x.contract?" · "+esc(T("Supply contract")):""}</small></div><button type="button" data-k="${k}">${esc(T("Remove"))}</button></div>`).join("")+`</div><p style="margin-top:16px;color:var(--muted);font-size:13.5px">${esc(T("Your account manager replies within 24 hours by email or WhatsApp with prices and next steps."))}</p>`:`<div class="none">${esc(T("Your request is empty. Pick a product to start."))}</div>`;
   $$("#d-form .li button").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.k,1);$("#cartn").textContent=cart.length;$("#cartbtn").click()});
-  $("#d-submit").textContent=cart.length?T("Send my request"):T("Close");$("#drawer").classList.add("on");$("#scrim").classList.add("on");
+  $("#d-submit").textContent=cart.length?T("Send my request"):T("Close");$("#drawer").classList.remove("full");$("#drawer").classList.add("on");$("#scrim").classList.add("on");
   $("#d-form").onsubmit=null;
 };
 // the submit button acts differently when the list is open
