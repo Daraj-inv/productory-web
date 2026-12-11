@@ -830,7 +830,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
           <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>A full factory setup in Egypt, for foreign manufacturers</small></a>
         </div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="ddp ddp-ind"><a href="#industries" data-cat="1">Furniture &amp; Interiors</a><a href="#industries" data-cat="0">Textiles &amp; Apparel</a><a href="#industries" data-cat="2">Hotel &amp; Corporate Supplies</a><a href="#industries" data-cat="3">Beauty &amp; Personal Care</a><a href="#industries" data-cat="4">Food &amp; Beverage</a><a href="#industries" data-cat="5">Home &amp; Kitchen</a><a href="#industries" data-cat="6">Building Materials &amp; Finishes</a><a href="#industries" data-cat="7">Packaging &amp; Printing</a><a href="#industries" data-cat="8">Electrical &amp; Industrial</a></div></div>
+        <div class="ddp ddp-ind"><a href="#industries" data-cat="1">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="#industries" data-cat="2">Hotel &amp; Corporate Supplies</a><a href="#industries" data-cat="3">Beauty &amp; Personal Care</a><a href="#industries" data-cat="4">Food &amp; Beverage</a><a href="#industries" data-cat="5">Home &amp; Kitchen</a><a href="#industries" data-cat="6">Building Materials &amp; Finishes</a><a href="#industries" data-cat="7">Packaging &amp; Printing</a><a href="#industries" data-cat="8">Electrical &amp; Industrial</a></div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="ddp">
           <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
@@ -1497,7 +1497,7 @@ if(auto)tour();else show(byId.apparel,null);
 window.addEventListener("pt:lang",()=>{if(auto){clearTimeout(timer);ai=Math.max(0,ai-1);tour()}else{input.placeholder=T("What do you want to make?")}});
 
 /* industries wall */
-function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" href="#industries" data-cat="${id}" aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
+function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" ${id===0?'href="textiles-apparel.html"':`href="#industries" data-cat="${id}"`} aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
 
 /* industry dialog: custom manufacturing + ready products */
 const dlg=$("#indm");

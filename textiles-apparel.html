@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Textiles & Apparel Made in Egypt | Productory</title>
+<meta name="description" content="Textiles and clothing made in Egypt, fully managed: yarn and fabrics, knitwear, denim, uniforms, medical, bedding and hotel linen. Sample first, fixed price, QC photos, duty-free access to Europe, the Gulf and Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--white:#fff;--mist:#F5F6FB;--sky:#D9EBFF;--lilac:#E9E2FF;--ink:#141238;--muted:#5D5B7A;--line:#E6E6F0;--purple:#5A2BE8;--purple-2:#7B4DFF;--blue:#2F7BFF;--green:#16784A;--warm:#B4451F;--f:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box}
+html{background:var(--white);scroll-padding-top:90px}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ar] body{font-family:"Cairo",var(--f);line-height:1.7}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--purple-2);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.grad{background:linear-gradient(100deg,var(--purple) 10%,var(--blue) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.95em 1.5em;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 10px 24px -10px rgba(90,43,232,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(90,43,232,.7)}
+.btn-ghost{background:var(--white);border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--purple-2);color:var(--purple)}
+.kicker{display:block;font-size:14.5px;font-weight:700;color:var(--purple)}
+section{padding-block:clamp(64px,8vw,104px)}
+.shead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.shead h2{font-size:clamp(34px,4.4vw,58px);font-weight:800;margin-top:12px}
+.shead p{color:var(--muted);font-size:17px}
+@media (max-width:860px){.shead{grid-template-columns:1fr;gap:12px}}
+
+/* header + menu (same as homepage) */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,230,240,.7)}
+.nav{display:flex;align-items:center;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
+.logo b{display:block;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.links{display:flex;align-items:center;gap:22px;margin-inline-start:auto;font-size:14.5px;font-weight:600}
+.links .tl{text-decoration:none;color:var(--muted);white-space:nowrap}
+.ddb{white-space:nowrap}
+.logo small{white-space:nowrap}
+.links .tl:hover{color:var(--ink)}
+.dd{position:relative}
+.ddb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14.5px;padding:8px 0}
+.ddb:hover,.dd.open .ddb,.ddb.cur{color:var(--ink)}
+.ddb:focus-visible,.links a:focus-visible,.menub:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px;border-radius:6px}
+.ddb .chev{transition:transform .2s var(--ease)}
+.dd.open .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 10px);inset-inline-start:-16px;min-width:300px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 30px 60px -30px rgba(20,18,56,.45);display:none;z-index:40}
+.dd.open .ddp{display:grid;animation:ddIn .2s var(--ease)}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ddp a{display:block;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:12px}
+.ddp a:hover{background:var(--mist)}
+.ddp a.cur{background:var(--lilac)}
+.ddp a b{display:block;font-size:14.5px;font-weight:700}
+.ddp a small{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.ddp a.soon{cursor:default}.ddp a.soon b{color:var(--muted)}
+.ddp-ind{grid-template-columns:1fr 1fr;min-width:440px}
+.ddp-ind a{font-size:14.5px;font-weight:700}
+.lang{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.55em .95em;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--purple-2);color:var(--purple)}
+.nav .btn{padding:.75em 1.25em;font-size:14px}
+.menub{order:5;display:none;border:1px solid var(--line);background:var(--white);width:42px;height:42px;border-radius:12px;cursor:pointer;place-items:center;color:var(--ink)}
+.m-cta{display:none!important}
+@media (max-width:1220px){
+ .menub{display:grid}
+ .links{display:none!important}
+ .nav .lang{margin-inline-start:auto}
+ .links.open{display:flex!important;position:fixed;inset:74px 0 auto 0;max-height:calc(100vh - 74px);overflow:auto;flex-direction:column;align-items:stretch;gap:0;background:var(--white);padding:8px 20px 24px;box-shadow:0 30px 60px -30px rgba(20,18,56,.35);border-top:1px solid var(--line)}
+ .links.open .ddb,.links.open .tl{display:flex;justify-content:space-between;width:100%;padding:14px 4px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);box-sizing:border-box}
+ .links.open .ddp{position:static;box-shadow:none;border:0;min-width:0;padding:4px 0 8px;animation:none}
+ .links.open .ddp-ind{grid-template-columns:1fr}
+}
+@media (max-width:560px){.nav{gap:10px}#navquote{display:none}.links.open .m-cta{display:flex!important;margin-top:16px;color:#fff}.logo small{display:none}}
+
+/* 1 HERO */
+.hero{padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,88px);background:linear-gradient(180deg,#F3F0FF 0%,var(--white) 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.crumb{font-size:13.5px;font-weight:600;color:var(--muted)}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--purple)}
+.hero h1{font-size:clamp(42px,5.6vw,80px);font-weight:800;margin:18px 0 18px}
+.hero .lead{font-size:clamp(17px,1.4vw,20px);color:var(--muted);max-width:32em}
+.hero .lead b{color:var(--ink)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:700;color:var(--ink)}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.hero-photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:5/4;background:var(--mist);box-shadow:0 50px 90px -50px rgba(20,18,56,.55)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-note{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.hero-note b{font-size:clamp(26px,2.4vw,32px);font-weight:800;color:var(--purple);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.hero-note span{font-size:14px;color:var(--muted);font-weight:600}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:4/3}}
+@media (max-width:560px){.hero-note{flex-direction:column;align-items:flex-start;gap:6px}.kpi b{font-size:19px}.kpi.main b{font-size:24px}}
+
+/* 2 JOURNEY: without vs with */
+.cmp{background:var(--white)}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.pick{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:6px 16px 6px 6px;font-weight:800;font-size:14.5px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.pick img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.pick:hover{border-color:var(--purple-2)}
+.pick[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.lane{border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:16px}
+.lane.alone{background:var(--mist);border:1px solid var(--line)}
+.lane.with{background:linear-gradient(140deg,#F1ECFF,#E6F0FF);border:1px solid #D9CFFF}
+.lane-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lane-h h3{font-size:clamp(20px,1.8vw,24px);font-weight:800}
+.lane-h small{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.dur{text-align:end;flex:none}
+.dur b{display:block;font-size:clamp(30px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.alone .dur b{color:var(--warm)}
+.with .dur b{color:var(--purple)}
+.dur span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--white);border-radius:14px;padding:11px 14px;font-size:14.5px;opacity:0;transform:translateY(6px);animation:stepIn .35s var(--ease) forwards}
+.steps li i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800}
+.alone .steps li i{background:#FBE9E2;color:var(--warm)}
+.with .steps li i{background:var(--lilac);color:var(--purple)}
+.steps li b{display:block;font-weight:800}
+.steps li span{display:block;color:var(--muted);font-size:13.5px}
+.steps li em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.with .steps li.you{background:var(--ink);color:#fff}
+.with .steps li.you span{color:#CFCBEA}
+.with .steps li.you i{background:#fff;color:var(--ink)}
+@keyframes stepIn{to{opacity:1;transform:none}}
+.lane-f{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--muted)}
+.saved{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;background:var(--ink);color:#fff;border-radius:22px;padding:18px 22px}
+.saved p{font-size:clamp(17px,1.5vw,20px);font-weight:700}
+.saved p b{color:#B9A5FF}
+.fine{font-size:13px;color:var(--muted);margin-top:12px}
+@media (max-width:900px){.lanes{grid-template-columns:1fr}}
+@media (max-width:560px){.lane-h{flex-direction:column;gap:8px}.dur{text-align:start}.steps li{padding:9px 12px;gap:10px}.steps li span{display:none}.steps li b{font-size:14px}}
+
+/* 3 WHERE ARE YOU NOW */
+.now{background:linear-gradient(180deg,var(--mist),var(--white))}
+.now-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;transition:border-color .2s,box-shadow .2s}
+.opt b{display:block;font-size:17px;font-weight:800}
+.opt span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.opt:hover{border-color:var(--purple-2)}
+.opt[aria-checked="true"]{border-color:var(--purple);box-shadow:0 16px 34px -24px rgba(90,43,232,.7)}
+.opt .tagn{display:inline-block;font-style:normal;margin-top:8px;background:#FFF3DC;color:#8A5A00;border-radius:999px;padding:.15em .7em;font-size:12.5px;font-weight:800}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,30px);box-shadow:0 40px 80px -60px rgba(20,18,56,.5)}
+.plan-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.plan-h h3{font-size:clamp(21px,2vw,26px);font-weight:800}
+.plan-h p{color:var(--muted);font-size:15px;margin-top:6px;max-width:34em}
+.plan-h .pill{background:var(--lilac);color:var(--purple);border-radius:999px;padding:.35em .9em;font-size:13.5px;font-weight:800;white-space:nowrap}
+.plist{list-style:none;margin:0;padding:0;counter-reset:s}
+.plist li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.plist li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-weight:800;color:var(--purple)}
+.plist b{display:block;font-weight:800}
+.plist span{display:block;font-size:14px;color:var(--muted)}
+.plan .btn{margin-top:18px}
+@media (max-width:900px){.now-grid{grid-template-columns:1fr}}
+
+/* 4 COST AND TIME */
+.est{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:stretch}
+.ctl{background:var(--mist);border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:22px}
+.ctl label,.lbl{display:block;font-size:13.5px;font-weight:800;margin-bottom:8px}
+.ctl select{width:100%;border:1.5px solid var(--line);background:var(--white);border-radius:14px;padding:.8em 1em;font-weight:700;outline:none}
+.ctl select:focus{border-color:var(--purple-2)}
+.qrow{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.qrow b{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.qrow span{color:var(--muted);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--purple) var(--fill,30%),#DDDAEA var(--fill,30%));direction:ltr}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer;box-shadow:0 4px 12px rgba(90,43,232,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--purple);cursor:pointer}
+.rticks{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:8px;direction:ltr}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.destrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0}.destrow .lbl{margin:0}.destrow.in{margin:0;display:block}.destrow.in .lbl{display:block;margin-bottom:8px}
+.curnote{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.seg button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.45em .95em;font-size:13.5px;font-weight:700;cursor:pointer}
+.seg button:hover{border-color:var(--purple-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.out{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:20px}
+.kpis{display:grid;grid-template-columns:1fr 1.35fr .85fr;gap:10px}
+#e-pp,#e-tot{white-space:nowrap;overflow-wrap:normal}
+#e-tot{font-size:19px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
+.kpi small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi b{unicode-bidi:isolate;direction:ltr}
+html[dir=rtl] .kpi b{text-align:right;direction:rtl}
+html[lang=ar] .hero h1{font-size:clamp(40px,4.6vw,66px)}
+.kpi.main{background:linear-gradient(135deg,#F1ECFF,#E7F1FF);border-color:transparent}
+.kpi.main b{font-size:26px;color:var(--purple)}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.tl li{position:relative;padding-top:26px}
+.tl li::before{content:"";position:absolute;top:6px;inset-inline:0;height:4px;border-radius:4px;background:var(--lilac)}
+.tl li::after{content:"";position:absolute;top:0;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--purple);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--purple)}
+.tl b{display:block;font-size:15px;font-weight:800}
+.tl span{display:block;font-size:13px;color:var(--muted)}
+.tl em{display:block;font-style:normal;font-size:12.5px;font-weight:800;color:var(--green);margin-top:6px}
+.tl .wk{display:block;font-size:13px;font-weight:800;color:var(--purple);margin-top:2px}
+.out .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto}
+.out .row p{font-size:13px;color:var(--muted);max-width:34em}
+@media (max-width:900px){.est{grid-template-columns:1fr}}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:span 2}.kpis .kpi{grid-column:1/-1}ol.tl{grid-template-columns:1fr 1fr;row-gap:18px}}
+
+/* 5 TRUST */
+.trust{background:linear-gradient(180deg,var(--white),#F3F0FF)}
+.proms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.prom{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:22px}
+.prom svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--lilac);color:var(--purple);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.prom h3{font-size:18px;font-weight:800;margin-top:16px;line-height:1.25}
+.prom p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.faq{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px}
+.faq h3{font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.faq>div>p{color:var(--muted);margin-top:10px}
+details{background:var(--white);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 20px;font-weight:800;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex:none;border-right:2.4px solid var(--purple);border-bottom:2.4px solid var(--purple);transform:rotate(45deg) translateY(-3px);transition:transform .2s var(--ease)}
+details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:15px}
+@media (max-width:1000px){.proms{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}}
+@media (max-width:560px){.proms{grid-template-columns:1fr}}
+
+/* 6 START */
+.start-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);border-radius:32px;padding:clamp(22px,4vw,56px);background:linear-gradient(135deg,#F3EEFF,#E8F2FF)}
+.start-box h2{font-size:clamp(32px,4vw,52px);font-weight:800}
+.start-box .side p{color:var(--muted);font-size:17px;margin-top:14px}
+.start-box .side ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px;font-weight:700}
+.start-box .side li{display:flex;gap:10px;align-items:center}
+.start-box .side li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--white);border-radius:26px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -40px rgba(20,18,56,.4)}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;background:var(--mist);border:1.5px solid transparent;border-radius:14px;padding:.85em 1em;outline:none;transition:border-color .2s,background .2s}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--purple-2);background:var(--white)}
+.form textarea{min-height:96px;resize:vertical}
+.form .optl{font-weight:600;color:var(--muted)}
+.form .btn{width:100%;padding-block:1.05em;font-size:16px}
+.form .hint{font-size:13px;color:var(--muted);text-align:center}
+.form .err{font-size:13px;color:#B42318;font-weight:700;margin-top:6px;display:none}
+.form .bad .err{display:block}
+.form .bad input,.form .bad select{border-color:#E7A49B}
+@media (max-width:900px){.start-box{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+/* sign-in step */
+dialog.sign{border:0;border-radius:26px;padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 40px 100px -30px rgba(20,18,56,.55);color:var(--ink)}
+dialog.sign::backdrop{background:rgba(20,18,56,.35);backdrop-filter:blur(4px)}
+.sign-in{padding:26px;display:flex;flex-direction:column;gap:14px}
+.sign-in h3{font-size:22px;font-weight:800}
+.sign-in p{color:var(--muted);font-size:15px}
+.sign-in input{width:100%;background:var(--mist);border:1.5px solid transparent;border-radius:14px;padding:.85em 1em;outline:none}
+.sign-in input:focus{border-color:var(--purple-2);background:#fff}
+.sign-in .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.done{display:none;text-align:center;padding:30px 26px}
+.done.on{display:block}
+.done b{display:block;font-size:22px;font-weight:800;margin-top:12px}
+.done p{color:var(--muted);margin-top:8px}
+.done .ok{width:56px;height:56px;border-radius:50%;background:#E4F6EC;margin:0 auto;display:grid;place-items:center}
+
+footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp(56px,7vw,96px);font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--purple)}
+
+/* phone sticky CTA */
+.mbar{display:none}
+@media (max-width:560px){
+ .mbar{display:block;position:fixed;inset:auto 0 0 0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .25s var(--ease)}
+ .mbar .btn{width:100%}
+ .mbar.hide{transform:translateY(110%)}
+ footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
+.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin-top:16px}}
+@media (min-width:1221px){.nav{gap:10px!important}.links{gap:14px!important;font-size:13px!important}.links .ddb,.links .tl{font-size:13px!important}.logo small{display:none}.links .soonb{display:none}.nav>.btn{padding:.62em .95em!important;font-size:13px!important}}@media (min-width:1221px) and (max-width:1399px){.links{gap:9px!important}.links .ddb,.links .tl{font-size:12.5px!important}.logo b{font-size:19px}.nav>.lang{padding:.4em .6em}}
+@media (min-width:1221px) and (max-width:1399px){.links{gap:7px!important}.links .ddb{gap:3px!important}.links .chev{width:10px;height:10px}.nav{gap:8px!important}.nav>.btn{padding:.6em .8em!important}.curpick{padding-inline:.5em!important}}
+@media (min-width:1221px) and (max-width:1399px){header .wrap.nav{gap:8px!important}header .nav>.btn{padding:.58em .75em!important;font-size:12.5px!important}header .links{gap:8px!important}}
+.links .tl,.links .ddb{white-space:nowrap}@media (min-width:1221px){.nav{gap:12px}.links{gap:10px;font-size:13px}.logo small{display:none}.links .soonb{display:none}.nav .btn{padding:.7em 1em}}
+/* ===== Manufacture Your Product ===== */
+.seg button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+/* journey */
+.mj-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.mj-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:var(--white);border:1.5px solid var(--line);font-weight:800;font-size:15px;color:var(--ink);transition:border-color .15s,background .15s}
+.mj-tabs button i{font-style:normal;width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--purple);font-size:14px}
+.mj-tabs button:hover{border-color:var(--purple-2)}
+.mj-tabs button[aria-selected=true]{background:var(--lilac);border-color:var(--purple);color:var(--purple)}
+.mj-tabs button[aria-selected=true] i{background:var(--purple);color:#fff}
+.mj-tabs button:focus-visible,.ma-picks button:focus-visible,.mstart button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.mj-panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(14px,2vw,22px)}
+.mj-ph,.ma-ph,.mq-ph{border-radius:20px;overflow:hidden;aspect-ratio:11/8;background:var(--mist)}
+.mj-ph img,.ma-ph img,.mq-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mj-tx{padding:clamp(4px,1vw,14px)}
+.mj-tx h3{font-size:clamp(22px,2.4vw,30px);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.mj-tx p{color:var(--muted);line-height:1.7;margin:0 0 18px}
+.mj-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mj-facts div{background:var(--mist);border-radius:14px;padding:12px 14px}
+.mj-facts small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.mj-facts b{display:block;font-size:15.5px;margin-top:3px;line-height:1.35}
+/* matching */
+.mm{background:var(--mist)}
+.mm-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mm-pt{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px}
+.mm-pt svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--lilac);stroke:var(--purple);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mm-pt h3{font-size:18px;margin:12px 0 6px}
+.mm-pt p{color:var(--muted);line-height:1.6;margin:0;font-size:15px}
+.mm-sub{font-size:19px;margin:34px 0 12px}
+.mm-areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mm-areas div{background:var(--white);border-radius:16px;padding:16px;border-inline-start:4px solid var(--purple)}
+.mm-areas b{display:block;font-size:15.5px}
+.mm-areas span{display:block;color:var(--muted);font-size:14px;margin-top:4px;line-height:1.45}
+.mm-note{color:var(--muted);font-size:14px;margin:16px 0 0}
+/* inside a product */
+.ma-picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ma-picks button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:14.5px;padding:.6em 1.1em;border-radius:999px;background:var(--white);border:1.5px solid var(--line);transition:border-color .15s}
+.ma-picks button:hover{border-color:var(--purple-2)}
+.ma-picks button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.ma-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ma-list{list-style:none;margin:0;padding:0;counter-reset:m;display:grid;gap:10px}
+.ma-list li{counter-increment:m;display:grid;grid-template-columns:36px 1fr;column-gap:12px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.ma-list li::before{content:counter(m);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--purple);font-weight:800;display:grid;place-items:center}
+.ma-list b{font-size:16px}
+.ma-list span{color:var(--muted);font-size:14.5px;line-height:1.45}
+.ma-list li.ma-end{background:var(--lilac);border-color:var(--purple)}
+.ma-list li.ma-end::before{content:"";background:var(--purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+/* quality */
+.mq{background:var(--mist)}
+.mq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mq h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 12px}
+.mq-p{color:var(--muted);line-height:1.7;margin:0 0 20px;max-width:56ch}
+.mq-rep{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.mq-rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mq-rh small{display:block;color:var(--muted);font-size:12.5px;font-weight:700}
+.mq-rh b{font-size:17px}
+.mq-ok{background:#E4F6EC;color:var(--green);font-weight:800;font-size:13px;border-radius:999px;padding:.3em .9em}
+.mq-rep ul{list-style:none;margin:0;padding:0}
+.mq-rep li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mq-rep li b{color:var(--green);flex:none}
+.mq-foot{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+/* timeline */
+.mt-line{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mt-line li{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.mt-line i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:4px}
+.mt-line b{font-size:16.5px}
+.mt-line em{font-style:normal;font-weight:800;color:var(--purple);font-size:15px}
+.mt-line span{color:var(--muted);font-size:14px;line-height:1.5}
+.mt-eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.mt-eg div{border-top:3px solid var(--purple);padding-top:14px}
+.mt-eg h3{font-size:17px;margin:0 0 6px}
+.mt-eg p{color:var(--muted);margin:0;line-height:1.6;font-size:15px}
+/* form starting point */
+.lbl2{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.mstart{display:flex;flex-wrap:wrap;gap:8px}
+.mstart button{all:unset;box-sizing:border-box;cursor:pointer;font-size:14px;font-weight:700;padding:.6em 1em;border-radius:12px;background:var(--white);border:1.5px solid var(--line)}
+.mstart button[aria-checked=true]{background:var(--lilac);border-color:var(--purple);color:var(--purple)}
+@media (max-width:980px){
+ .mj-tabs{grid-template-columns:1fr 1fr}
+ .mj-panel,.ma-grid,.mq-grid{grid-template-columns:minmax(0,1fr)}
+ .mm-pts{grid-template-columns:minmax(0,1fr)}
+ .mm-areas{grid-template-columns:1fr 1fr}
+ .mt-line{grid-template-columns:1fr 1fr}
+ .mt-eg{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+ .mj-tabs button{font-size:13.5px;padding:10px 12px}
+ .mj-facts,.mm-areas,.mt-line{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.mj-tabs button,.ma-picks button{transition:none}}
+
+/* ===== Set Up Your Factory ===== */
+.fz-note{text-decoration:none;color:inherit;transition:transform .2s var(--ease)}
+.fz-note:hover{transform:translateY(-2px)}
+.fz-note b{font-size:22px}
+.fz-why{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fz-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px}
+.fz-card h3{font-size:17px;margin:0 0 14px}
+.fz-bars{display:grid;gap:10px}
+.fz-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14.5px}
+.fz-bar span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fz-bar em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.fz-bar u{grid-column:1/-1;height:7px;border-radius:7px;background:var(--mist);text-decoration:none;overflow:hidden}
+.fz-bar u::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:7px;transition:width .5s var(--ease)}
+.fz-port{display:flex;flex-direction:column}
+.fz-pr{padding:10px 0;border-bottom:1px solid var(--line)}
+.fz-pr b{display:block;font-size:15.5px}
+.fz-pr span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.fz-port .btn{margin-top:auto;align-self:flex-start;margin-top:16px}
+.fz-svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fz-svc div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;border-top:3px solid var(--purple)}
+.fz-svc b{display:block;font-size:15.5px;line-height:1.3}
+.fz-svc span{display:block;color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.5}
+@media (max-width:1100px){.fz-svc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.fz-why,.fz-grid{grid-template-columns:minmax(0,1fr)}.fz-svc{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fz-svc{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,4.4vw,58px)}
+
+.fz-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fz-kpis>div,.fz-kpis>a{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.fz-kpis b{font-size:28px;line-height:1.1;letter-spacing:-.02em}.fz-kpis span{color:var(--muted);font-size:14px;line-height:1.45}
+.fz-kpis>div:nth-child(5){grid-column:1/-1}.fz-kpis>a{grid-column:1/-1;background:var(--ink);color:#fff}.fz-kpis>a span{color:#ddd}
+.fz-sec{padding:72px 0}.fz-sec.alt{background:var(--mist)}
+.fz-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--white)}
+.fz-tbl table{width:100%;border-collapse:collapse;min-width:860px;font-size:14.5px}
+.fz-tbl th,.fz-tbl td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.fz-tbl thead th{background:var(--mist);font-size:13px;color:var(--muted);font-weight:700}
+.fz-tbl tbody th{font-weight:700;min-width:200px}.fz-tbl td b{color:#16784A}
+.fz-fn{color:var(--muted);font-size:13px;margin:10px 0 0}
+.fz-calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px}
+.fz-calc h3{margin:0 0 6px;font-size:20px}.fz-calc label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 6px}
+.fz-calc select,.fz-calc input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+.fz-out{background:var(--ink);color:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.fz-out span{color:#cfcde0;font-size:14px}.fz-out b{font-size:28px;margin-bottom:10px}.fz-out b.big{font-size:44px;color:#7CE0A7}.fz-out small{color:#bdbad0;font-size:12.5px}
+.fz-inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fz-inc>div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px}.fz-inc b{font-size:34px;letter-spacing:-.02em;display:block}.fz-inc h3{font-size:16px;margin:6px 0}.fz-inc p{color:var(--muted);font-size:14px;margin:0}
+.fz-src{padding:0 0 40px}.fz-src summary{cursor:pointer;font-weight:700;padding:10px 0}.fz-src li{margin:4px 0;font-size:14px}
+@media (max-width:980px){.fz-calc,.fz-inc{grid-template-columns:1fr}.fz-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.fz-kpis{grid-template-columns:1fr}.fz-kpis>div:nth-child(5){grid-column:auto}.fz-kpis b{font-size:24px}}
+@media (max-width:640px){.fz-tbl{overflow:visible;border:0;background:none}.fz-tbl table{min-width:0}.fz-tbl thead{display:none}.fz-tbl tbody tr{display:block;background:var(--white);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:6px 0}.fz-tbl tbody th,.fz-tbl td{display:block;border:0;padding:4px 14px}.fz-tbl tbody th{font-size:16px;padding-top:8px}.fz-tbl td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);font-weight:600}}
+
+</style>
+<style>
+.tx-hph{aspect-ratio:4/5;max-height:640px;margin-inline-start:auto}
+.tx-exp,.tx-why,.tx-calc,.tx-how{background:var(--white)}
+.tx-who,.tx-trade,.tx-cus{background:var(--mist)}
+.tx-sub{font-size:clamp(20px,1.8vw,24px);font-weight:800;margin:clamp(36px,5vw,56px) 0 16px}
+/* explorer */
+.tx-xgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px;align-items:start}
+.tx-xlist{display:flex;flex-direction:column;gap:4px;position:sticky;top:96px}
+.tx-xlist button{display:flex;gap:12px;align-items:baseline;text-align:start;background:none;border:0;border-radius:12px;padding:11px 14px;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;transition:background .2s var(--ease),color .2s}
+.tx-xlist button i{font-style:normal;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--muted);min-width:1.6em}
+.tx-xlist button:hover{background:var(--mist);color:var(--ink)}
+.tx-xlist button[aria-selected=true]{background:var(--ink);color:#fff}
+.tx-xlist button[aria-selected=true] i{color:#cfcde6}
+.tx-xstage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px);background:var(--white);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2vw,22px)}
+.tx-xph{border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--mist)}
+.tx-xph img{width:100%;height:100%;object-fit:cover;transition:opacity .25s var(--ease)}
+.tx-xph img.fade{opacity:0}
+.tx-xtx{padding-block:6px}
+.tx-xtx h3{font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.tx-xtx>p{color:var(--muted);margin-top:10px;max-width:46ch}
+.tx-xtx h4{margin:22px 0 8px;font-size:14px;color:var(--muted)}
+.tx-xprod{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.tx-xprod li{background:var(--mist);border-radius:999px;padding:.45em 1em;font-size:14px;font-weight:700}
+.tx-xspec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0}
+.tx-xspec div{border-top:1px solid var(--line);padding-top:10px}
+.tx-xspec dt{font-size:12.5px;color:var(--muted);font-weight:700}
+.tx-xspec dd{margin:2px 0 0;font-weight:700;font-size:14.5px}
+.tx-xcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+/* who */
+.tx-wgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tx-wgrid div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tx-wgrid h3{font-size:16.5px;line-height:1.3}
+.tx-wgrid p{color:var(--muted);font-size:14px;margin-top:8px}
+/* why */
+.tx-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tx-nums div{border-top:3px solid var(--ink);padding-top:14px}
+.tx-nums b{display:block;font-size:clamp(30px,3.2vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.tx-nums span{display:block;color:var(--muted);font-size:14.5px;margin-top:8px}
+.tx-clus{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.tx-clus .btn{margin-top:16px}
+.fz-fn{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:80ch}
+/* trade */
+.tx-tgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
+.tx-map{background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;min-height:280px}
+.tx-map svg{width:100%;height:100%;display:block}
+.tx-map .land{fill:#E7E9F1;stroke:#fff;stroke-width:.5}
+.tx-map .eg{fill:#141238}
+.tx-map .rt{fill:none;stroke:#B8B2C9;stroke-width:1.6;stroke-dasharray:4 5;transition:stroke .3s,stroke-width .3s}
+.tx-map .rt.on{stroke:#C8902A;stroke-width:2.6;stroke-dasharray:none}
+.tx-map .pt{fill:#B8B2C9;transition:fill .3s}
+.tx-map .pt.on{fill:#C8902A}
+.tx-map text{font:700 11px var(--f);fill:var(--muted)}
+.tx-map text.on{fill:var(--ink)}
+.tx-map .eglab{font-size:12px;fill:var(--ink)}
+.tx-reg{display:flex;flex-direction:column;gap:12px}
+.tx-rtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tx-rtabs button{border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer;text-align:start}
+.tx-rtabs button:hover{border-color:var(--ink)}
+.tx-rtabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tx-rcard{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px;flex:1}
+.tx-rcard h3{font-size:20px}
+.tx-rcard .duty{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
+.tx-rcard dl{margin:14px 0 0;display:grid;gap:0}
+.tx-rcard dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.tx-rcard dt{color:var(--muted);font-weight:700}
+.tx-rcard dd{margin:0;font-weight:600}
+.tx-dtbl td b{color:var(--green)}
+/* calc */
+.tx-cbox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;background:var(--mist);border-radius:28px;padding:clamp(16px,2.4vw,28px)}
+.tx-cin{display:flex;flex-direction:column;gap:6px}
+.tx-cin label{font-weight:800;font-size:13.5px;margin-top:10px}
+.tx-cin select,.tx-cin input{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--white);font-size:16px}
+.tx-cin select:focus,.tx-cin input:focus{outline:none;border-color:var(--purple-2)}
+.tx-cerr{color:var(--warm);font-weight:700;font-size:14px;margin-top:6px}
+.tx-cout{background:var(--white);border-radius:20px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column}
+.tx-crow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.tx-crow b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx-cbig b{font-size:clamp(28px,3vw,40px);color:var(--green);letter-spacing:-.02em}
+.tx-cdays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tx-cdays div{background:var(--mist);border-radius:14px;padding:12px 14px}
+.tx-cdays small{display:block;color:var(--muted);font-weight:700;font-size:13px}
+.tx-cdays b{font-size:24px;font-variant-numeric:tabular-nums}
+.tx-cdays div:first-child b{color:var(--green)}
+.tx-cmsg{margin-top:14px;font-weight:700}
+.tx-cfn{display:block;color:var(--muted);font-size:13px;margin:10px 0 16px;line-height:1.5}
+.tx-cout .btn{align-self:flex-start;margin-top:auto}
+/* customise */
+.tx-fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tx-fph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--white)}
+.tx-fph img{width:100%;height:100%;object-fit:cover;transition:opacity .25s var(--ease)}
+.tx-fph img.fade{opacity:0}
+.tx-fpills{display:flex;flex-wrap:wrap;gap:8px}
+.tx-fpills button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.6em 1.1em;font-weight:700;font-size:14px;cursor:pointer}
+.tx-fpills button:hover{border-color:var(--ink)}
+.tx-fpills button[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tx-fspec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.tx-fspec div{background:var(--white);border-radius:14px;padding:12px 14px}
+.tx-fspec dt{font-size:12.5px;color:var(--muted);font-weight:700}
+.tx-fspec dd{margin:2px 0 0;font-weight:700;font-size:14.5px}
+.tx-meth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tx-meth figure{margin:0;background:var(--white);border-radius:14px;overflow:hidden}
+.tx-meth img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.tx-meth figcaption{padding:8px 10px;font-weight:700;font-size:13.5px}
+.tx-studio{margin-top:16px}
+/* guarantee */
+.tx-glist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tx-glist li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.tx-glist b{display:block;font-size:15.5px}
+.tx-glist span{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.5}
+.tx-gu .mq-ph{aspect-ratio:4/5}
+/* how + offers */
+.tx-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tx-steps li{border-top:2px solid var(--ink);padding-top:14px}
+.tx-steps i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:14px}
+.tx-steps b{display:block;margin-top:10px;font-size:16px}
+.tx-steps span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.tx-offs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tx-offs article{background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.tx-oph{aspect-ratio:3/2;overflow:hidden;background:var(--mist)}
+.tx-oph img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.tx-offs article:hover .tx-oph img{transform:scale(1.03)}
+.tx-otx{padding:20px;display:flex;flex-direction:column;flex:1}
+.tx-ofor{font-size:13px;font-weight:700;color:var(--muted)}
+.tx-otx h3{font-size:20px;margin-top:6px}
+.tx-otx ul{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px;font-size:14.5px}
+.tx-otx li{display:flex;gap:8px}
+.tx-otx li::before{content:"";width:16px;height:16px;flex:none;margin-top:3px;border-radius:50%;background:var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.tx-otx .btn{margin-top:auto;align-self:flex-start}
+/* faq + end */
+.tx-faqs{background:var(--mist)}
+.tx-faqs .faq{margin-top:0}
+.tx-endbox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.tx-endph{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--mist)}
+.tx-endph img{width:100%;height:100%;object-fit:cover}
+.tx-endbox h2{font-size:clamp(30px,3.6vw,48px);font-weight:800}
+.tx-endbox p{color:var(--muted);margin-top:12px;max-width:46ch}
+.tx-endbox .ctas{margin-top:22px}
+@media (max-width:1000px){
+ .tx-xgrid,.tx-tgrid,.tx-cbox,.tx-fgrid,.tx-endbox{grid-template-columns:minmax(0,1fr)}
+ .tx-xlist{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ .tx-xlist button{white-space:nowrap;flex:none;background:var(--mist)}
+ .tx-wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tx-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tx-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tx-offs{grid-template-columns:minmax(0,1fr)}
+ .tx-hph{max-height:none;aspect-ratio:4/3}
+ .tx-fph{aspect-ratio:4/3}
+}
+@media (max-width:640px){
+ .tx-xstage{grid-template-columns:minmax(0,1fr)}
+ .tx-xph{aspect-ratio:4/3}
+ .tx-wgrid,.tx-clus,.tx-glist,.tx-steps{grid-template-columns:minmax(0,1fr)}
+ .tx-meth{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tx-fspec{grid-template-columns:minmax(0,1fr)}
+ .tx-rtabs{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.tx-xph img,.tx-fph img,.tx-oph img,.tx-map .rt{transition:none}}
+</style>
+
+</head>
+<body>
+<header data-nocur>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
+    <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <nav class="links" id="mainnav" aria-label="Main">
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Services<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp">
+          <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs starting a new brand</small></a>
+          <a href="manufacture-your-product.html"><b>Private Label Your Product</b><small>Your product, made under your label</small></a>
+          <a href="branded-supplies.html"><b>Branded Supplies for Hotels &amp; Businesses</b><small>For hotels, resorts, offices and clinics</small></a>
+          <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>A full factory setup in Egypt, for foreign manufacturers</small></a>
+        </div></div>
+      <div class="dd"><button type="button" class="ddb cur" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp ddp-ind"><a href="index.html#industries">Furniture &amp; Interiors</a><a href="textiles-apparel.html" class="cur">Textiles &amp; Apparel</a><a href="index.html#industries">Hotel &amp; Corporate Supplies</a><a href="index.html#industries">Beauty &amp; Personal Care</a><a href="index.html#industries">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="index.html#industries">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a></div></div>
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="ddp">
+          <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
+          <a href="catalogue.html"><b>Browse the catalogue</b><small>More than 500 products for your brand or business</small></a>
+        </div></div>
+      <a class="tl" href="hub.html">Intelligence Hub</a>
+      <a class="tl" href="dashboard.html">Client Dashboard</a>
+      <a class="tl" href="egypt-map.html">Egypt Manufacturing Map</a>
+      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
+      <a class="btn btn-primary m-cta" href="index.html#quote">Start Your Project</a>
+    </nav>
+    <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
+    <a class="btn btn-dyo" href="design-your-own.html" id="navdyo">Design Your Own</a>
+    <a class="btn btn-primary" href="index.html#quote" id="navquote">Start Your Project</a>
+  </div>
+</header>
+
+<main>
+<!-- 1 HERO -->
+<section class="hero tx-hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="crumb"><a href="index.html#industries">Industries</a> / Textiles &amp; Apparel</p>
+      <h1>World-class textiles made in Egypt, fully managed.</h1>
+      <p class="lead">From Giza cotton yarn to clothing, uniforms and hotel linen. We match your product to checked Egyptian factories, fix your price after you approve the sample, and send you QC photos before anything ships.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#start">Start Your Project</a>
+        <a class="btn btn-ghost" href="#start">Talk to Us</a>
+      </div>
+      <ul class="ticks">
+        <li>Sample before production</li>
+        <li>Fixed price</li>
+        <li>QC photo report</li>
+        <li>WhatsApp reply within 24 hours</li>
+      </ul>
+    </div>
+    <div class="hero-photo tx-hph"><img id="tx-hero-img" src="img/tx/hero.webp" alt="Folded indigo denim and premium cotton fabrics" width="900" height="1200" fetchpriority="high"></div>
+  </div>
+</section>
+
+<!-- 2 SECTOR EXPLORER -->
+<section class="tx-exp" id="sectors">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">What we make</span><h2>Ten kinds of textiles, one team.</h2></div>
+      <p>Pick a sector to see typical products and specs. Every product starts with a sample, and the final MOQ, price and date are confirmed in your offer.</p>
+    </div>
+    <div class="tx-xgrid">
+      <div class="tx-xlist" role="tablist" aria-label="Textile sectors" id="tx-xlist"></div>
+      <div class="tx-xstage" role="tabpanel" id="tx-xpanel" aria-live="polite">
+        <div class="tx-xph"><img id="tx-ximg" src="img/tx/sec-yarn.webp" alt="" width="900" height="1200" loading="lazy"></div>
+        <div class="tx-xtx">
+          <h3 id="tx-xh">Cotton yarn and fabrics</h3>
+          <p id="tx-xp"></p>
+          <h4>Example products</h4>
+          <ul class="tx-xprod" id="tx-xprod"></ul>
+          <dl class="tx-xspec" id="tx-xspec"></dl>
+          <div class="tx-xcta"><a class="btn btn-primary" href="#start" id="tx-xgo">Start Your Project</a><a class="btn btn-ghost" href="catalogue.html">Browse the Ready Catalogue</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 WHO -->
+<section class="tx-who" id="who">
+  <div class="wrap">
+    <div class="shead"><div><span class="kicker">Who we work with</span><h2>Made for brands, hotels and buyers who reorder.</h2></div><p>Five kinds of clients use our textile team. Each gets one account manager who follows the order from sample to delivery.</p></div>
+    <div class="tx-wgrid">
+      <div><h3>Fashion and streetwear brands</h3><p>Seasonal collections in quality Egyptian cotton, with your own labels and packaging.</p></div>
+      <div><h3>Hotels, resorts and spas</h3><p>Bed linen, towels and robes with your logo, and the same quality on every reorder.</p></div>
+      <div><h3>Companies buying uniforms</h3><p>Workwear, chef, hospitality and medical uniforms, with easy size top-ups.</p></div>
+      <div><h3>Retailers and distributors</h3><p>Private-label basics and home textiles with duty-free access to many markets.</p></div>
+      <div><h3>Entrepreneurs launching a brand</h3><p>Turn a sketch or a photo into a finished product, with a real sample before you order.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 WHY EGYPT -->
+<section class="tx-why" id="why">
+  <div class="wrap">
+    <div class="shead"><div><span class="kicker">Why Egypt</span><h2>A textile country, close to your market.</h2></div><p>Egypt grows Giza extra-long-staple cotton and spins, weaves, knits, dyes and sews it at home. That full chain is also what lets Egyptian clothing meet the origin rules for duty-free trade.</p></div>
+    <div class="tx-nums">
+      <div><b>US$3.39 bn</b><span>Egypt's ready-made garment exports in 2025, up 20% on 2024</span></div>
+      <div><b data-noi18n>0%</b><span>import duty into the EU, UK, EFTA, the Arab world and COMESA Africa, when the origin rules are met</span></div>
+      <div><b>2 to 3 days</b><span>by sea to Jeddah, and about 10 to 13 days to Rotterdam</span></div>
+      <div><b data-noi18n>5,008</b><span>textile and apparel companies in our Egypt factory database</span></div>
+    </div>
+    <div class="tx-clus">
+      <div class="fz-card"><h3>Where Egypt's textile companies are, by governorate</h3><div class="fz-bars" id="tx-gov"></div></div>
+      <div class="fz-card"><h3>Top industrial zones for textiles</h3><div class="fz-bars" id="tx-zone"></div><a class="btn btn-ghost" href="egypt-map.html">Open the Egypt Manufacturing Map</a></div>
+    </div>
+    <p class="fz-fn">Counts come from our own factory database and show companies, not factory names. We never share factory details; we manage the factories for you.</p>
+  </div>
+</section>
+
+<!-- 5 TRADE ACCESS -->
+<section class="tx-trade" id="trade">
+  <div class="wrap">
+    <div class="shead"><div><span class="kicker">Trade access</span><h2>Make it in Egypt. Land it duty-free in many markets.</h2></div><p>Egypt's trade agreements remove import duty on Egyptian-made textiles in Europe, the Gulf and much of Africa. Pick a region to see the rules and the time at sea.</p></div>
+    <div class="tx-tgrid">
+      <div class="tx-map"><svg id="tx-map" dir="ltr" style="direction:ltr" viewBox="0 0 960 520" role="img" aria-label="World map with shipping routes from Egypt"></svg></div>
+      <div class="tx-reg">
+        <div class="tx-rtabs" role="tablist" aria-label="Regions" id="tx-rtabs">
+          <button type="button" role="tab" data-r="eu" aria-selected="true">Europe and UK</button>
+          <button type="button" role="tab" data-r="gcc" aria-selected="false">Gulf and Arab world</button>
+          <button type="button" role="tab" data-r="af" aria-selected="false">Africa</button>
+          <button type="button" role="tab" data-r="us" aria-selected="false">United States</button>
+        </div>
+        <div class="tx-rcard" id="tx-rcard" aria-live="polite"></div>
+      </div>
+    </div>
+    <h3 class="tx-sub">Import duty on clothing and home textiles, by where it is made</h3>
+    <div class="fz-tbl tx-dtbl" role="region" aria-label="Import duty by origin" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Your market</th><th scope="col">Made in Egypt</th><th scope="col">Made in China</th><th scope="col">Made in Turkey</th><th scope="col">Made in Bangladesh</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">European Union</th><td data-l="Made in Egypt"><b data-noi18n>0%</b></td><td data-l="Made in China" data-noi18n>12%</td><td data-l="Made in Turkey" data-noi18n>0%</td><td data-l="Made in Bangladesh" data-noi18n>0%</td></tr>
+          <tr><th scope="row">United Kingdom</th><td data-l="Made in Egypt"><b data-noi18n>0%</b></td><td data-l="Made in China" data-noi18n>12%</td><td data-l="Made in Turkey" data-noi18n>0%</td><td data-l="Made in Bangladesh" data-noi18n>0%</td></tr>
+          <tr><th scope="row">Gulf countries</th><td data-l="Made in Egypt"><b data-noi18n>0%</b></td><td data-l="Made in China" data-noi18n>5%</td><td data-l="Made in Turkey" data-noi18n>5%</td><td data-l="Made in Bangladesh" data-noi18n>5%</td></tr>
+          <tr><th scope="row">Kenya and East Africa</th><td data-l="Made in Egypt"><b data-noi18n>0%</b></td><td data-l="Made in China">up to 35%</td><td data-l="Made in Turkey">up to 35%</td><td data-l="Made in Bangladesh">up to 35%</td></tr>
+          <tr><th scope="row">United States</th><td data-l="Made in Egypt" colspan="4">Depends on the product and on current US tariffs. We check the rate for your HS code before you order.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fz-fn">Typical rates for clothing and home textiles (HS chapters 61, 62 and 63). The Gulf common tariff is 5%, and higher on some goods. Egyptian goods pay 0% only when they meet each agreement's origin rules, which we check for every order. In Europe, Turkey and Bangladesh also pay 0%, so there Egypt competes on speed, cotton and our guarantees.</p>
+  </div>
+</section>
+
+<!-- 6 CALCULATOR -->
+<section class="tx-calc" id="calculator">
+  <div class="wrap">
+    <div class="shead"><div><span class="kicker">Duty and transit calculator</span><h2>See what changes when you make it in Egypt.</h2></div><p>Enter what you buy today. The calculator uses published duty rates and typical sea times. Your Egypt price comes in your offer; this shows the duty and the days at sea.</p></div>
+    <div class="tx-cbox">
+      <form class="tx-cin" id="tx-cform" onsubmit="return false">
+        <label for="c-mk">Your market</label>
+        <select id="c-mk">
+          <option value="eun">Germany or the Netherlands</option>
+          <option value="eus">Spain or Italy</option>
+          <option value="uk">United Kingdom</option>
+          <option value="sa">Saudi Arabia (Jeddah)</option>
+          <option value="ae">United Arab Emirates (Jebel Ali)</option>
+          <option value="ke">Kenya (Mombasa)</option>
+        </select>
+        <label for="c-or">Where you buy today</label>
+        <select id="c-or"><option value="cn">China</option><option value="tr">Turkey</option><option value="bd">Bangladesh</option></select>
+        <label for="c-pr">Price you pay per piece today (US$)</label>
+        <input id="c-pr" type="number" min="0" step="0.1" value="5" inputmode="decimal">
+        <label for="c-q">Pieces per order</label>
+        <input id="c-q" type="number" min="0" step="500" value="10000" inputmode="numeric">
+        <p class="tx-cerr" id="c-err" hidden>Enter a price and a quantity above zero.</p>
+      </form>
+      <div class="tx-cout" aria-live="polite">
+        <div class="tx-crow"><span>Import duty you pay today</span><b id="c-r1" data-noi18n>12%</b></div>
+        <div class="tx-crow"><span>Duty on this order today</span><b id="c-d1" data-noi18n>US$6,000</b></div>
+        <div class="tx-crow"><span>Duty when made in Egypt</span><b id="c-r2" data-noi18n>0%</b></div>
+        <div class="tx-crow tx-cbig"><span>Duty saved on every order</span><b id="c-sv" data-noi18n>US$6,000</b></div>
+        <div class="tx-cdays">
+          <div><small>Days at sea from Egypt</small><b id="c-de" dir="ltr" data-noi18n>10–14</b></div>
+          <div><small id="c-dol">Days at sea from China</small><b id="c-do" dir="ltr" data-noi18n>30–40</b></div>
+        </div>
+        <p class="tx-cmsg" id="c-msg"></p>
+        <small class="tx-cfn">Duty is charged on the landed value, so the real amount is a little higher than shown. Egypt's 0% applies when the product meets the origin rules. Sea times are typical port-to-port ranges and depend on the shipping line.</small>
+        <a class="btn btn-primary" href="#start">Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 CUSTOMISE -->
+<section class="tx-cus" id="customise">
+  <div class="wrap">
+    <div class="shead"><div><span class="kicker">What you can customise</span><h2>Choose the fabric. Then make it yours.</h2></div><p>Every product is built to your spec: fabric, weight, fit, colour, branding and packaging. Tap a fabric to see how it looks and what it is best for.</p></div>
+    <div class="tx-fgrid">
+      <div class="tx-fph"><img id="tx-fimg" src="img/tx/f-jersey.webp" alt="" width="900" height="1200" loading="lazy"></div>
+      <div>
+        <div class="tx-fpills" id="tx-fpills" role="radiogroup" aria-label="Fabrics"></div>
+        <dl class="tx-fspec" id="tx-fspec" aria-live="polite"></dl>
+        <h3 class="tx-sub">Branding and finishing</h3>
+        <div class="tx-meth">
+          <figure><img src="img/studio/screen-print.webp" alt="Screen print on cotton" width="300" height="300" loading="lazy"><figcaption>Screen print</figcaption></figure>
+          <figure><img src="img/studio/embroidery.webp" alt="Logo embroidery" width="300" height="300" loading="lazy"><figcaption>Embroidery</figcaption></figure>
+          <figure><img src="img/studio/dtg.webp" alt="Direct-to-garment print" width="300" height="300" loading="lazy"><figcaption>DTG print</figcaption></figure>
+          <figure><img src="img/studio/dtf.webp" alt="DTF heat transfer" width="300" height="300" loading="lazy"><figcaption>DTF transfer</figcaption></figure>
+          <figure><img src="img/studio/woven-patch.webp" alt="Woven patch" width="300" height="300" loading="lazy"><figcaption>Patches</figcaption></figure>
+          <figure><img src="img/studio/label-woven.webp" alt="Woven neck label" width="300" height="300" loading="lazy"><figcaption>Woven labels</figcaption></figure>
+          <figure><img src="img/studio/pack-giftbox.webp" alt="Branded gift box" width="300" height="300" loading="lazy"><figcaption>Branded packaging</figcaption></figure>
+          <figure><img src="img/studio/finish-garment-dyed.webp" alt="Garment-dyed finish" width="300" height="300" loading="lazy"><figcaption>Washes and dyes</figcaption></figure>
+        </div>
+        <a class="btn btn-ghost tx-studio" href="studio.html">Try it in the Design Studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 GUARANTEE -->
+<section class="mq tx-gu" id="guarantee">
+  <div class="wrap mq-grid">
+    <div>
+      <span class="kicker">Our guarantee</span>
+      <h2>You'll see it before you pay for it.</h2>
+      <p class="mq-p">We own the whole process and answer for it. These six promises come with every textile order.</p>
+      <ol class="tx-glist">
+        <li><b>Sample before production</b><span>You touch, wash and fit a real sample first. The sample fee is credited to your order.</span></li>
+        <li><b>Fixed price</b><span>Your price per piece is locked when you approve the sample.</span></li>
+        <li><b>QC photo report</b><span>We check measurements, stitching and packing, and send you photos before the goods ship.</span></li>
+        <li><b>Milestone payments</b><span>You pay in steps tied to progress you can see, never everything up front.</span></li>
+        <li><b>Digital Product Passport</b><span>A scannable record of materials, origin and checks for every order.</span></li>
+        <li><b>WhatsApp within 24 hours</b><span>Message your account manager and get a clear answer within a day.</span></li>
+      </ol>
+    </div>
+    <div class="mq-ph"><img id="tx-gimg" src="img/qc-cartons.jpg" alt="Packed export cartons checked before shipping" width="1100" height="800" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 9 HOW + OFFERS -->
+<section class="tx-how" id="how">
+  <div class="wrap">
+    <div class="shead"><div><span class="kicker">How it works</span><h2>Five steps from idea to delivery.</h2></div><p>One account manager follows every step, and you see progress in your dashboard.</p></div>
+    <ol class="tx-steps">
+      <li><i>1</i><b>Share your idea</b><span>Send a tech pack, a sketch, photos or a garment you like.</span></li>
+      <li><i>2</i><b>Approve your sample</b><span>We make it in your fabric, fit and branding, in 5 to 14 days.</span></li>
+      <li><i>3</i><b>Lock price and date</b><span>Your price and delivery date are fixed, and production starts on milestone terms.</span></li>
+      <li><i>4</i><b>See your QC report</b><span>Photos and measurements of your finished goods before they are packed.</span></li>
+      <li><i>5</i><b>Receive your goods</b><span>We handle export papers, origin certificates and shipping to your door.</span></li>
+    </ol>
+    <h3 class="tx-sub" id="offers">Ready-made programs</h3>
+    <div class="tx-offs">
+      <article><div class="tx-oph"><img id="tx-o1" src="img/tx/off-brand.webp" alt="Woven labels for a clothing brand" width="900" height="1200" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For founders and online brands</span><h3>Launch Your Clothing Brand Starter</h3><ul><li>Up to 3 styles to start</li><li>Real samples, fee credited to your order</li><li>Your woven labels, hang tags and packaging</li><li>QC photo report and Product Passport</li><li>Shipping with origin documents</li></ul><a class="btn btn-primary" href="#start" data-sec="knit">Start Your Project</a></div></article>
+      <article><div class="tx-oph"><img id="tx-o2" src="img/tx/off-hotel.webp" alt="White waffle hotel bathrobe" width="900" height="1200" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For hotels, resorts, spas and restaurants</span><h3>Hotel Linen Program</h3><ul><li>Bed linen, towels, robes, spa and table linen</li><li>Your logo woven in or embroidered</li><li>Samples you can wash-test first</li><li>Fixed-price supply contract with planned deliveries</li><li>The same quality on every reorder</li></ul><a class="btn btn-ghost" href="#start" data-sec="hotel">Talk to Us</a></div></article>
+      <article><div class="tx-oph"><img id="tx-o3" src="img/tx/off-uniform.webp" alt="Blue work coverall with reflective tape" width="900" height="1200" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For hospitality, healthcare, security and industry</span><h3>Uniform Supply Contract</h3><ul><li>Workwear, chef, front-office and medical uniforms</li><li>Logo embroidery and reflective tape</li><li>A full size sample set before you order</li><li>The same fabric and colour on every reorder</li><li>Milestone payments</li></ul><a class="btn btn-ghost" href="#start" data-sec="uniform">Talk to Us</a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="tx-faqs" id="faq">
+  <div class="wrap faq">
+    <div><h3>Questions buyers ask</h3><p>Anything else? Message us on WhatsApp and get an answer within 24 hours.</p></div>
+    <div>
+      <details><summary>What is the minimum order quantity?</summary><p>It depends on the product, the fabric and the number of colours. We confirm the exact minimum in your offer, before you pay anything.</p></details>
+      <details><summary>How do samples work, and what do they cost?</summary><p>We make a real sample in your fabric, size and branding. The sample fee is paid up front and credited in full against your bulk order.</p></details>
+      <details><summary>How long does it take?</summary><p>Samples usually take 5 to 14 days. Your production date is fixed in your offer once the sample is approved. By sea, Jeddah is 2 to 3 days from Egypt and northern Europe about 10 to 14 days.</p></details>
+      <details><summary>How do you check quality before shipping?</summary><p>Our team checks fabric, stitching, measurements and packing against your approved sample. You receive a QC report with photos before the goods leave.</p></details>
+      <details><summary>How do I get 0% import duty?</summary><p>The product must meet the origin rules of the trade agreement, for example being knitted or woven and sewn in Egypt. We check this for every order and prepare the right certificate: EUR.1 or EUR-MED for Europe and the UK, an Arab certificate of origin for the Gulf, a COMESA certificate for East Africa.</p></details>
+      <details><summary>Can you ship to the United States?</summary><p>Yes. US duty depends on the product and on current US tariff rules, which have changed often. We check the rate for your exact HS code before you order.</p></details>
+      <details><summary>Do you handle shipping and customs papers?</summary><p>Yes. We handle export clearance from Egypt, origin certificates and sea or air freight to your port or door, and inspection certificates where your market needs them, such as SABER for Saudi Arabia.</p></details>
+      <details><summary>How do I pay?</summary><p>In milestones: the sample fee first, a deposit when you approve the sample, and the balance after you see your QC report.</p></details>
+      <details><summary>Can you meet certifications such as OEKO-TEX, GOTS or WRAP?</summary><p>Tell us what your market or your buyer needs. We place your order only with factories that hold the certificates you require, and share copies with you.</p></details>
+      <details><summary>Are my designs kept private?</summary><p>Yes. We can sign an NDA before you share files, and your designs, patterns and labels stay yours.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fz-src" aria-label="Sources">
+  <div class="wrap"><details><summary>Sources for the numbers on this page</summary><ul>
+    <li><a href="https://www.zawya.com/en/economy/egypts-ready-made-garment-exports-rise-20-yoy-in-2025-393134" rel="noopener" target="_blank">Zawya, Egypt's ready-made garment exports rise 20% in 2025</a></li>
+    <li><a href="https://trade.ec.europa.eu/access-to-markets/en/home" rel="noopener" target="_blank">European Commission Access2Markets, EU tariffs and the EU–Egypt agreement</a></li>
+    <li><a href="https://www.gov.uk/guidance/uk-trade-agreements-with-non-eu-countries" rel="noopener" target="_blank">UK Government, UK trade agreements including Egypt</a></li>
+    <li><a href="https://gafi.gov.eg/English/Sectors/Pages/Trade-Agreements.aspx" rel="noopener" target="_blank">GAFI, Egypt's trade agreements</a></li>
+    <li><a href="https://www.trade.gov/country-commercial-guides/egypt-trade-agreements" rel="noopener" target="_blank">US International Trade Administration, Egypt trade agreements</a></li>
+    <li><a href="https://www.jdsupra.com/legalnews/65-february-20-2026-supreme-court-1039201/" rel="noopener" target="_blank">JD Supra, US Supreme Court ruling on IEEPA tariffs (February 2026)</a></li>
+    <li><a href="https://fluentcargo.com/routes/port-said-eg/rotterdam-nl" rel="noopener" target="_blank">Fluent Cargo, Port Said to Rotterdam</a> and <a href="https://www.fluentcargo.com/routes/egypt/saudi-arabia" rel="noopener" target="_blank">Egypt to Saudi Arabia</a></li>
+    <li>Factory counts: Productory factory database, Egypt (companies by governorate and zone, numbers only)</li>
+  </ul></details></div>
+</section>
+<section id="start">
+  <div class="wrap">
+    <div class="start-box">
+      <div class="side">
+        <span class="kicker">Start Your Project</span>
+        <h2>Ready to make your next collection in Egypt?</h2>
+        <p>Send a tech pack, a sketch or a photo of a product you like. Your account manager replies within one working day with next steps and a sample plan.</p>
+        <ul><li>A real sample before you order</li><li>We can sign an NDA before you share files</li><li>No commitment until you approve your offer</li></ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err">Please write your name.</p></div>
+        <div class="fld"><label for="f-contact">Email or phone</label><input id="f-contact" name="contact" autocomplete="email" required><p class="err">We need a way to reach you.</p></div>
+        <div class="fld"><label for="f-co">Company and country</label><input id="f-co" name="company" placeholder="For example: a hotel group in Riyadh" required><p class="err">Tell us your company or country.</p></div>
+        <div class="fld"><label for="f-ind">What do you want to make?</label><select id="f-ind" name="sector"></select></div>
+        <div class="fld full"><span class="lbl2" id="f-st-l">What do you need?</span>
+          <div class="mstart" role="radiogroup" aria-labelledby="f-st-l">
+            <button type="button" role="radio" aria-checked="true">A new product</button>
+            <button type="button" role="radio" aria-checked="false">A new supplier for a product I sell</button>
+            <button type="button" role="radio" aria-checked="false">Regular supply under contract</button>
+            <button type="button" role="radio" aria-checked="false">Just exploring</button>
+          </div></div>
+        <div class="fld full"><label for="f-msg">Anything else? <span class="optl">(optional)</span></label><textarea id="f-msg" name="message" placeholder="Products, quantities, target market or a date you need them"></textarea></div>
+        <div class="full"><button class="btn btn-primary" type="submit">Start Your Project</button></div>
+        <p class="hint full">You will sign in on the next step so you can follow your project.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<dialog class="sign" id="sign" aria-labelledby="sg-t">
+  <form class="sign-in" id="sg-form" method="dialog">
+    <h3 id="sg-t">Last step: save your project</h3>
+    <p>Sign in with your email to send your request and follow it in your dashboard.</p>
+    <label for="sg-mail" style="font-weight:800;font-size:13.5px">Email</label>
+    <input id="sg-mail" type="email" autocomplete="email" required>
+    <div class="row"><button type="button" class="btn btn-ghost" id="sg-x">Back</button><button type="submit" class="btn btn-primary">Send my request</button></div>
+  </form>
+  <div class="done" id="sg-done">
+    <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16784A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <b>Your project has started.</b>
+    <p>Your account manager will contact you within one working day.</p>
+    <button type="button" class="btn btn-primary" id="sg-ok" style="margin-top:18px">Done</button>
+  </div>
+</dialog>
+
+<footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="catalogue.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><a href="#start">Contact</a></nav></div></footer>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="#start">Start Your Project</a></div>
+
+<script src="ar.js"></script>
+<script>
+(()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
+const dds=[...nav.querySelectorAll(".dd")];
+const closeAll=ex=>dds.forEach(d=>{if(d!==ex){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});
+dds.forEach(d=>{const b=d.querySelector(".ddb");b.addEventListener("click",e=>{e.stopPropagation();const o=!d.classList.contains("open");closeAll(d);d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});
+window.closeMenu=()=>{closeAll();nav.classList.remove("open");mb&&mb.setAttribute("aria-expanded","false")};
+mb&&mb.addEventListener("click",e=>{e.stopPropagation();const o=!nav.classList.contains("open");nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)});
+document.addEventListener("click",e=>{if(!nav.contains(e.target))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classList.contains("soon")){e.preventDefault();return}closeMenu()}));
+})();
+</script>
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script>
+(function(){
+const T=s=>window.PT?PT(s):s,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SEC=[
+ {k:"yarn",n:"Cotton yarn and fabrics",img:"img/tx/sec-yarn.webp",alt:"Cotton fabrics and yarn in natural colours",p:"Combed Giza cotton yarns and woven or knitted fabrics, greige or finished, for brands and garment makers.",pr:["Compact combed cotton yarn","Cotton sateen and percale","Dyed cotton and poly-cotton twill"],s:[["Typical specs","Yarn Ne 20 to 100, fabric 110 to 320 gsm"],["Sold by","Kilo and metre"]]},
+ {k:"knit",n:"Knitwear",img:"img/tx/sec-knit.webp",alt:"Folded cotton jersey in grey, white and black",p:"Everyday essentials in soft cotton: T-shirts, polos, hoodies, sweatshirts, sleepwear and loungewear.",pr:["Heavyweight T-shirts","Piqué polo shirts","Brushed-fleece hoodies"],s:[["Typical specs","Combed cotton and blends, 160 to 450 gsm"],["Branding","Print, embroidery, labels"]]},
+ {k:"woven",n:"Shirts, trousers and modest wear",img:"img/tx/sec-woven.webp",alt:"Sky-blue cotton poplin",p:"Crisp shirts, chinos, dresses, abayas and kaftans, cut from your pattern or ours.",pr:["Cotton poplin dress shirts","Stretch chinos","Abayas and kaftans"],s:[["Typical specs","Poplin, oxford, twill, linen blends, crepe"],["Weight","110 to 290 gsm"]]},
+ {k:"denim",n:"Denim",img:"img/tx/sec-denim.webp",alt:"Dark indigo denim fabric and folded jeans",p:"Rigid and stretch jeans and jackets, with modern washes and finishing.",pr:["Straight-leg jeans","Stretch slim jeans","Denim jackets"],s:[["Typical specs","10.5 to 14.5 oz denim"],["Finishing","Washes, rivets, leather patches"]]},
+ {k:"kids",n:"Kidswear and babywear",img:"img/tx/sec-kids.webp",alt:"Soft mint knitted baby blanket",p:"Soft, safety-tested cotton for babies and children, from bodysuits to school uniforms.",pr:["Baby bodysuits and rompers","Kids' pyjama sets","School uniform polos"],s:[["Typical specs","Cotton jersey and interlock, 170 to 210 gsm"],["Safety","Tested for your market's rules"]]},
+ {k:"sport",n:"Sportswear and activewear",img:"img/tx/sec-sport.webp",alt:"Close-up of performance mesh fabric",p:"Training tops, joggers and leggings that stretch, breathe and recover.",pr:["Training tops","Joggers","Leggings"],s:[["Typical specs","Poly-elastane and cotton blends, 140 to 320 gsm"],["Good to know","Synthetic fabrics are often imported; we check the origin rules for each product"]]},
+ {k:"uniform",n:"Uniforms and workwear",img:"img/tx/sec-uniform.webp",alt:"White chef jacket with logo",p:"Hard-wearing uniforms for hotels, kitchens, security and industry, made to survive daily washing.",pr:["Coveralls and work trousers","Chef jackets and aprons","Hi-vis and security wear"],s:[["Typical specs","Poly-cotton twill, 200 to 310 gsm"],["Extras","Logo embroidery, reflective tape, size kits"]]},
+ {k:"medical",n:"Medical textiles",img:"img/tx/sec-medical.webp",alt:"Navy medical scrub set",p:"Comfortable scrubs and lab coats, and non-woven disposables for clinics, hospitals and labs.",pr:["Scrub sets","Lab coats","Patient and isolation gowns"],s:[["Typical specs","Poly-cotton and stretch blends, 165 to 220 gsm"],["Disposables","Non-woven SMS, 35 to 50 gsm"]]},
+ {k:"home",n:"Home textiles",img:"img/tx/sec-home.webp",alt:"Folded white cotton sateen sheets",p:"Retail-ready bedding, bath towels, robes and curtains in long-staple Egyptian cotton.",pr:["Sheet and duvet sets","Bath towels","Bathrobes and curtains"],s:[["Typical specs","Sateen and percale 200 to 600 thread count"],["Towels","Cotton terry 500 to 650 gsm"]]},
+ {k:"hotel",n:"Hotel and restaurant linen",img:"img/tx/sec-hotel.webp",alt:"Stack of white hotel towels with a navy border",p:"Commercial-grade linen for hotels, spas and restaurants, made for hundreds of industrial washes.",pr:["Hotel bed linen","Pool and spa towels","Table linen and napkins"],s:[["Typical specs","Percale 250 to 300 thread count, towels 550 to 700 gsm"],["Branding","Woven jacquard logo or embroidery"]]}
+];
+const COMMON=[["Sample","5 to 14 days"],["Minimum order","Confirmed in your offer"]];
+let SI=0;
+function renderX(fade){
+ const s=SEC[SI];
+ $("#tx-xlist").innerHTML=SEC.map((x,i)=>`<button type="button" role="tab" id="tx-xt${i}" aria-controls="tx-xpanel" aria-selected="${i===SI}" tabindex="${i===SI?0:-1}" data-i="${i}"><i data-noi18n>${String(i+1).padStart(2,"0")}</i>${esc(T(x.n))}</button>`).join("");
+ $("#tx-xpanel").setAttribute("aria-labelledby","tx-xt"+SI);
+ const im=$("#tx-ximg");
+ const set=()=>{im.src=s.img;im.alt=T(s.alt);im.classList.remove("fade")};
+ if(fade&&!matchMedia("(prefers-reduced-motion: reduce)").matches){im.classList.add("fade");setTimeout(set,180)}else set();
+ $("#tx-xh").textContent=T(s.n);$("#tx-xp").textContent=T(s.p);
+ $("#tx-xprod").innerHTML=s.pr.map(p=>`<li>${esc(T(p))}</li>`).join("");
+ $("#tx-xspec").innerHTML=s.s.concat(COMMON).map(([k,v])=>`<div><dt>${esc(T(k))}</dt><dd>${esc(T(v))}</dd></div>`).join("");
+ $("#tx-xgo").dataset.sec=s.k;
+}
+$("#tx-xlist").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;SI=+b.dataset.i;renderX(true);$("#tx-xt"+SI).focus()});
+$("#tx-xlist").addEventListener("keydown",e=>{const k=e.key,rtl=document.dir==="rtl";let d=0;if(k==="ArrowDown"||k===(rtl?"ArrowLeft":"ArrowRight"))d=1;if(k==="ArrowUp"||k===(rtl?"ArrowRight":"ArrowLeft"))d=-1;if(!d)return;e.preventDefault();SI=(SI+d+SEC.length)%SEC.length;renderX(true);$("#tx-xt"+SI).focus()});
+
+/* clusters (counts only, from our factory database) */
+const GOV=[["Cairo",1176],["Qalyubia",802],["Gharbia",793],["Alexandria",631],["Sharqia",400],["Giza",372]];
+const ZON=[["10th of Ramadan",358],["Obour",214],["6th of October",105],["Borg El Arab",86],["Sadat",56]];
+function bars(id,arr,col){const mx=Math.max(...arr.map(x=>x[1]));$(id).innerHTML=arr.map(([n,c])=>`<div class="fz-bar"><span>${esc(T(n))}</span><em data-noi18n>${c.toLocaleString("en-US")}</em><u style="--w:${(c/mx*100).toFixed(1)}%;--c:${col}"></u></div>`).join("")}
+
+/* trade map + regions */
+const P={eg:[32.3,31.26],genoa:[8.9,44.4],valencia:[-0.32,39.45],rotterdam:[4.4,51.9],felixstowe:[1.35,51.96],jeddah:[39.17,21.5],jebelali:[55.03,25.0],dammam:[50.1,26.4],mombasa:[39.66,-4.05],lagos:[3.4,6.45],newyork:[-74,40.7]};
+const PN={genoa:"Genoa",valencia:"Valencia",rotterdam:"Rotterdam",felixstowe:"Felixstowe",jeddah:"Jeddah",jebelali:"Jebel Ali",dammam:"Dammam",mombasa:"Mombasa",lagos:"Lagos",newyork:"New York"};
+const REG={
+ eu:{t:"Europe and UK",d:"0%",ports:["genoa","valencia","rotterdam","felixstowe"],f:[["Agreements","EU–Egypt and UK–Egypt Association Agreements, and EFTA"],["Origin rule","Fabric made and garment sewn in Egypt (two processing steps)"],["Documents","EUR.1 or EUR-MED certificate"],["Days at sea","Genoa 4 to 6, Valencia 5 to 7, Rotterdam and Felixstowe 10 to 13"],["Others pay","China 12%. Turkey and Bangladesh also 0%"]]},
+ gcc:{t:"Gulf and Arab world",d:"0%",ports:["jeddah","jebelali","dammam"],f:[["Agreement","Greater Arab Free Trade Area (GAFTA)"],["Origin rule","At least 40% Arab value added"],["Documents","Arab certificate of origin; SABER for Saudi Arabia"],["Days at sea","Jeddah 2 to 3, Jebel Ali 7 to 10, Dammam 8 to 11"],["Others pay","5% Gulf common tariff, higher on some goods"]]},
+ af:{t:"Africa",d:"0%",ports:["mombasa","lagos"],f:[["Agreements","COMESA free trade area; AfCFTA cutting duties step by step"],["Origin rule","Enough value added in Egypt under COMESA rules"],["Documents","COMESA certificate of origin"],["Days at sea","Mombasa 8 to 11, Lagos 18 to 24"],["Others pay","Up to 35% in East Africa"]]},
+ us:{t:"United States",d:"Checked per product",ports:["newyork"],f:[["Agreement","No general free trade agreement for textiles"],["Duty","Depends on the HS code and on current US tariffs, which changed often in 2025 and 2026"],["What we do","We confirm the rate for your product before you order"],["Days at sea","New York 14 to 18"]]}
+};
+let RG="eu",MAPOK=false,PROJ=null;
+function renderR(){
+ $$("#tx-rtabs button").forEach(b=>{const on=b.dataset.r===RG;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ const r=REG[RG];
+ $("#tx-rcard").innerHTML=`<h3>${esc(T(r.t))}</h3><div class="duty"${/%/.test(r.d)?" data-noi18n":""}>${esc(T(r.d))}</div><small>${esc(T(RG==="us"?"Import duty on Egyptian textiles":"Import duty on Egyptian textiles that meet the origin rules"))}</small><dl>${r.f.map(([k,v])=>`<div><dt>${esc(T(k))}</dt><dd>${esc(T(v))}</dd></div>`).join("")}</dl>`;
+ $$("#tx-map [data-p]").forEach(el=>el.classList.toggle("on",r.ports.includes(el.dataset.p)));
+}
+$("#tx-rtabs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){RG=b.dataset.r;renderR()}});
+$("#tx-rtabs").addEventListener("keydown",e=>{const ks=Object.keys(REG),rtl=document.dir==="rtl";let d=0;if(e.key===(rtl?"ArrowLeft":"ArrowRight"))d=1;if(e.key===(rtl?"ArrowRight":"ArrowLeft"))d=-1;if(!d)return;e.preventDefault();RG=ks[(ks.indexOf(RG)+d+ks.length)%ks.length];renderR();$(`#tx-rtabs [data-r=${RG}]`).focus()});
+function drawMap(land){
+ const svg=$("#tx-map"),W=960,H=520;
+ const proj=d3.geoMercator().fitExtent([[60,50],[W-110,H-40]],{type:"MultiPoint",coordinates:Object.values(P)});PROJ=proj;
+ const path=d3.geoPath(proj);
+ const e=proj(P.eg);let h=`<path class="land" d="${path(land)}"/>`;
+ const lab={jebelali:[6,-8],dammam:[6,-8],jeddah:[-8,14,"end"],felixstowe:[-8,-4,"end"],rotterdam:[8,4],genoa:[6,4],valencia:[-6,12,"end"],mombasa:[6,4],lagos:[-6,4,"end"],newyork:[6,-6]};
+ Object.keys(PN).forEach(k=>{const p=proj(P[k]);const mx=(e[0]+p[0])/2,my=(e[1]+p[1])/2-Math.hypot(p[0]-e[0],p[1]-e[1])*.22;
+  h+=`<path class="rt" data-p="${k}" d="M${e[0].toFixed(1)},${e[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${p[0].toFixed(1)},${p[1].toFixed(1)}"/>`});
+ Object.keys(PN).forEach(k=>{const p=proj(P[k]),l=lab[k]||[6,4];h+=`<circle class="pt" data-p="${k}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5"/><text data-p="${k}" x="${(p[0]+l[0]).toFixed(1)}" y="${(p[1]+l[1]).toFixed(1)}"${l[2]?` text-anchor="end"`:""}>${esc(T(PN[k]))}</text>`});
+ h+=`<circle class="eg" cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="7"/><text class="eglab" x="${(e[0]+10).toFixed(1)}" y="${(e[1]+16).toFixed(1)}">${esc(T("Egypt"))}</text>`;
+ svg.innerHTML=h;MAPOK=true;renderR();
+}
+let LAND=null;
+fetch("lib/land-110m.json").then(r=>r.json()).then(t=>{LAND=topojson.feature(t,t.objects.land);drawMap(LAND)}).catch(()=>{$("#tx-map").closest(".tx-map").style.display="none"});
+
+/* calculator */
+const DUTY={eun:{cn:12,tr:0,bd:0},eus:{cn:12,tr:0,bd:0},uk:{cn:12,tr:0,bd:0},sa:{cn:5,tr:5,bd:5},ae:{cn:5,tr:5,bd:5},ke:{cn:35,tr:35,bd:35}};
+const DAYS={eun:{eg:[10,14],cn:[30,40],tr:[11,15]},eus:{eg:[4,7],cn:[26,35],tr:[5,8]},uk:{eg:[10,13],cn:[30,38],tr:[11,14]},sa:{eg:[2,3],cn:[18,24],tr:[7,10]},ae:{eg:[7,10],cn:[14,20],tr:[13,17]},ke:{eg:[8,11],cn:[20,26],tr:[15,19]}};
+const ON={cn:"China",tr:"Turkey",bd:"Bangladesh"};
+const usd=n=>"US$"+Math.round(n).toLocaleString("en-US");
+const rng=a=>a?a[0]+"–"+a[1]:null;
+function calc(){
+ const mk=$("#c-mk").value,or=$("#c-or").value,pr=parseFloat($("#c-pr").value),q=parseFloat($("#c-q").value);
+ const bad=!(pr>0)||!(q>0);$("#c-err").hidden=!bad;
+ const r=DUTY[mk][or],d1=bad?0:pr*q*r/100;
+ $("#c-r1").textContent=mk==="ke"?T("up to "+r+"%"):r+"%";
+ $("#c-d1").textContent=bad?"–":usd(d1);$("#c-sv").textContent=bad?"–":usd(d1);
+ const de=DAYS[mk].eg,dd=DAYS[mk][or];
+ $("#c-de").textContent=rng(de);
+ $("#c-dol").textContent=T("Days at sea from "+ON[or]);
+ $("#c-do").textContent=dd?rng(dd):T("Ask us");
+ const fewer=dd?Math.round((dd[0]+dd[1])/2-(de[0]+de[1])/2):0;
+ let m;
+ if(bad)m="";
+ else if(r===0)m=fewer>0?T("Same 0% duty as Egypt here. Egypt's edge is about "+fewer+" fewer days at sea, Giza cotton and our guarantees."):T("Same 0% duty as Egypt here. Egypt's edge is Giza cotton, shorter shipping and our guarantees.");
+ else m=fewer>0?T("Making it in Egypt removes this duty on every order, and saves about "+fewer+" days at sea."):T("Making it in Egypt removes this duty on every order.");
+ $("#c-msg").textContent=m;
+}
+["c-mk","c-or","c-pr","c-q"].forEach(id=>{$("#"+id).addEventListener("input",calc);$("#"+id).addEventListener("change",calc)});
+window.TX_calc=calc;
+
+/* fabrics */
+const FAB=[
+ {n:"Cotton jersey",img:"img/tx/f-jersey.webp",w:"140 to 200 gsm",f:"Smooth, light and breathable",b:"T-shirts, sleepwear"},
+ {n:"Piqué",img:"img/tx/f-pique.webp",w:"190 to 240 gsm",f:"Textured, holds its shape",b:"Polo shirts, uniforms"},
+ {n:"Brushed fleece",img:"img/tx/f-fleece.webp",w:"320 to 450 gsm",f:"Warm, soft brushed inside",b:"Hoodies, joggers"},
+ {n:"Giza cotton poplin",img:"img/tx/f-poplin.webp",w:"110 to 135 gsm",f:"Crisp, smooth, fine",b:"Dress shirts, uniform shirts"},
+ {n:"Linen",img:"img/tx/f-linen.webp",w:"130 to 180 gsm",f:"Cool, natural texture",b:"Resort shirts, abayas, table linen"},
+ {n:"Denim",img:"img/tx/f-denim.webp",w:"10.5 to 14.5 oz",f:"Strong twill, ages well",b:"Jeans, jackets"},
+ {n:"Cotton terry",img:"img/tx/f-towel.webp",w:"500 to 700 gsm",f:"Thick, absorbent loops",b:"Towels, bathrobes"},
+ {n:"Cotton sateen",img:"img/tx/f-sateen.webp",w:"300 to 600 thread count",f:"Silky with a soft sheen",b:"Luxury bed linen"},
+ {n:"Twill",img:"img/tx/f-twill.webp",w:"200 to 320 gsm",f:"Durable diagonal weave",b:"Chinos, workwear, coveralls"},
+ {n:"Jacquard",img:"img/tx/f-jacquard.webp",w:"Made to your design",f:"Pattern woven into the cloth",b:"Hotel linen, towel borders, upholstery"}
+];
+let FI=0;
+function renderF(fade){
+ const f=FAB[FI];
+ $("#tx-fpills").innerHTML=FAB.map((x,i)=>`<button type="button" role="radio" aria-checked="${i===FI}" tabindex="${i===FI?0:-1}" data-i="${i}">${esc(T(x.n))}</button>`).join("");
+ const im=$("#tx-fimg"),set=()=>{im.src=f.img;im.alt=T(f.n);im.classList.remove("fade")};
+ if(fade&&!matchMedia("(prefers-reduced-motion: reduce)").matches){im.classList.add("fade");setTimeout(set,180)}else set();
+ $("#tx-fspec").innerHTML=[["Typical weight",f.w],["Feel",f.f],["Best for",f.b]].map(([k,v])=>`<div><dt>${esc(T(k))}</dt><dd>${esc(T(v))}</dd></div>`).join("");
+}
+$("#tx-fpills").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){FI=+b.dataset.i;renderF(true);$(`#tx-fpills [data-i="${FI}"]`).focus()}});
+$("#tx-fpills").addEventListener("keydown",e=>{const rtl=document.dir==="rtl";let d=0;if(e.key===(rtl?"ArrowLeft":"ArrowRight")||e.key==="ArrowDown")d=1;if(e.key===(rtl?"ArrowRight":"ArrowLeft")||e.key==="ArrowUp")d=-1;if(!d)return;e.preventDefault();FI=(FI+d+FAB.length)%FAB.length;renderF(true);$(`#tx-fpills [data-i="${FI}"]`).focus()});
+
+/* form sector select + prefill from buttons */
+function renderSel(){const sel=$("#f-ind"),v=sel.value;sel.innerHTML=SEC.map(s=>`<option value="${s.k}">${esc(T(s.n))}</option>`).join("")+`<option value="other">${esc(T("Other"))}</option>`;if(v)sel.value=v}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-sec]");if(a){const sel=$("#f-ind");if(sel)sel.value=a.dataset.sec}});
+
+function all(){renderX();bars("#tx-gov",GOV,"#C8902A");bars("#tx-zone",ZON,"#0F8577");if(MAPOK)drawMap(LAND);else renderR();calc();renderF();renderSel()}
+all();window.addEventListener("pt:lang",all);
+
+/* start form */
+$$(".mstart button").forEach(b=>b.addEventListener("click",()=>$$(".mstart button").forEach(x=>x.setAttribute("aria-checked",x===b))));
+const form=$("#form"),dlg=$("#sign");
+form.addEventListener("submit",e=>{e.preventDefault();let ok=true;
+ ["f-name","f-contact","f-co"].forEach(id=>{const el=$("#"+id),bad=!el.value.trim();el.closest(".fld").classList.toggle("bad",bad);if(bad&&ok){el.focus();ok=false}});
+ if(!ok)return;const c=$("#f-contact").value;if(c.includes("@"))$("#sg-mail").value=c;
+ $("#sg-form").style.display="";$("#sg-done").classList.remove("on");dlg.showModal()});
+$("#sg-x").addEventListener("click",()=>dlg.close());
+$("#sg-form").addEventListener("submit",e=>{const m=$("#sg-mail");e.preventDefault();if(!m.checkValidity()){m.focus();return}$("#sg-form").style.display="none";$("#sg-done").classList.add("on");form.reset();renderSel()});
+$("#sg-ok").addEventListener("click",()=>dlg.close());
+const mbar=$("#mbar");if(mbar)new IntersectionObserver(es=>es.forEach(en=>mbar.classList.toggle("hide",en.isIntersecting)),{threshold:.15}).observe($("#start"));
+})();
+</script>
+
+<script>(function(){function L(){document.querySelectorAll('.fz-tbl td[data-l]').forEach(function(t){if(!t.dataset.le)t.dataset.le=t.dataset.l;t.dataset.l=window.PT?PT(t.dataset.le):t.dataset.le})}window.addEventListener('pt:lang',L);setTimeout(L,50)})();</script>
+<script src="i18n.js"></script>
+</body>
+</html>
