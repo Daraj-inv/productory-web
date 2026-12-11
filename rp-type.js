@@ -9,7 +9,7 @@
   $("#tfig").style.background=cat.bg;
   $("#tfig").innerHTML=IMG[d.c]?'<img src="'+IMG[d.c]+'" alt="'+esc(d.n)+'">':'';
   if(!IMG[d.c])$("#tfig").style.display="none";
-  $("#crumb").innerHTML='<a href="ready-products.html">Ready Products</a> / <a href="ready-products.html#c-'+cat.id+'">'+esc(cat.n)+'</a> / '+esc(d.n);
+  $("#crumb").innerHTML='<a href="ready-products.html">Ready Catalogue</a> / <a href="ready-products.html#c-'+cat.id+'">'+esc(cat.n)+'</a> / '+esc(d.n);
   $("#th").textContent=d.n;
 
   // varieties per type (sample data until the admin portal feeds this page)

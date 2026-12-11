@@ -20,7 +20,7 @@ page=f'''<!doctype html>
 <section class="hero" id="top">
  <div class="wrap hero-grid">
   <div>
-   <p class="crumb"><a href="index.html">Home</a> / <a href="catalogue.html">Ready Catalogue</a> / Ready Products</p>
+   <p class="crumb"><a href="index.html">Home</a> / Ready Catalogue</p>
    <h1>Ready <span class="grad">Products</span></h1>
    <p class="lead">Finished, beautifully made products from our partner factories in Egypt. <b>Pick what you like, add your brand, and order in volume.</b></p>
    <div class="search"><label for="q">What are you looking for?</label>{SEARCH}<input id="q" type="search" autocomplete="off" placeholder="Try towels, abaya, coffee cups or sofa"></div>
