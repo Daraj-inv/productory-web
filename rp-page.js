@@ -3,7 +3,7 @@
   var D=window.RP_DATA,IMG=window.RP_IMG||{},$=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var byCode={};D.doors.forEach(function(d){byCode[d.c]=d});
-  var HERO={fashion:13,hometex:49,furniture:56};
+  var HERO={fashion:13,hometex:49,furniture:56,tableware:66,beauty:72,medical:81,food:83,packaging:95,promo:106,lighting:107,plastics:111,metal:117,building:118,fabrics:123};
   var subsOf=function(cid){var s=[];D.doors.forEach(function(d){if(d.cat===cid&&s.indexOf(d.sub)<0)s.push(d.sub)});return s};
   var slug=function(s){return s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
   var pic=function(c,cls){return IMG[c]?'<img src="'+IMG[c]+'" alt="" loading="lazy" decoding="async"'+(cls?' class="'+cls+'"':'')+'>':'<div class="ph"><i></i><span>Photo coming</span></div>'};
