@@ -1,0 +1,135 @@
+/* Productory Design Studio v2: product-type rules (print areas, methods, materials, sizes, packaging).
+   Areas: [id, label, help, view, [x0,y0,x1,y1] as fractions of the product outline, [width cm, height cm]] */
+var SVC=(function(){
+const A=(id,l,h,v,r,cm)=>({id,l,h,v,r,cm});
+const TOP=[
+ A("ff","Big front print","The main print across the chest and belly","front",[.30,.25,.70,.64],[30,40]),
+ A("cc","Centre chest","A wide line across the chest","front",[.35,.22,.65,.34],[25,10]),
+ A("lc","Left chest logo","Small logo over the heart","front",[.57,.23,.69,.32],[10,10]),
+ A("rc","Right chest","Small logo on the other side","front",[.31,.23,.43,.32],[10,10]),
+ A("ls","Left sleeve","On the upper left arm","front",[.83,.19,.95,.31],[8,9]),
+ A("rs","Right sleeve","On the upper right arm","front",[.05,.19,.17,.31],[8,9]),
+ A("bf","Big back print","The main print across the back","back",[.28,.20,.72,.62],[30,40]),
+ A("bu","Upper back","A name or line across the shoulders","back",[.30,.13,.70,.22],[30,8]),
+ A("bn","Back neck","A small mark under the collar","back",[.43,.06,.57,.12],[8,4]),
+ A("bl","Lower back","Near the hem on the back","back",[.36,.66,.64,.76],[20,8])];
+const LONG=[
+ A("ff","Big front print","The main print on the bodice","front",[.30,.14,.70,.40],[30,40]),
+ A("cc","Centre chest","A wide line across the chest","front",[.35,.13,.65,.21],[25,10]),
+ A("lc","Left chest logo","Small logo over the heart","front",[.56,.13,.68,.20],[10,10]),
+ A("rc","Right chest","Small logo on the other side","front",[.32,.13,.44,.20],[10,10]),
+ A("ls","Left sleeve","On the upper left arm","front",[.80,.14,.93,.24],[8,9]),
+ A("rs","Right sleeve","On the upper right arm","front",[.07,.14,.20,.24],[8,9]),
+ A("hm","Hem border","A band along the bottom edge","front",[.10,.86,.90,.96],[60,10]),
+ A("bf","Big back print","The main print on the back","back",[.28,.12,.72,.40],[30,40]),
+ A("bn","Back neck","A small mark under the collar","back",[.43,.03,.57,.07],[8,4]),
+ A("bh","Back hem border","A band along the bottom edge","back",[.10,.86,.90,.96],[60,10])];
+const BOTTOM=[
+ A("ll","Left leg","On the upper left thigh","front",[.55,.10,.80,.30],[10,25]),
+ A("rl","Right leg","On the upper right thigh","front",[.20,.10,.45,.30],[10,25]),
+ A("wb","Waistband","Across the front waistband","front",[.25,.01,.75,.07],[25,4]),
+ A("bp","Back pocket","Over the back pocket","back",[.55,.12,.75,.26],[8,8])];
+const CAP=[A("ff","Front panel","The front of the crown","front",[.28,.22,.72,.60],[12,6]),A("sd","Side","The left side panel","front",[.70,.40,.88,.62],[6,4]),A("bk","Back","Above the strap","back",[.35,.45,.65,.65],[8,3])];
+const BAG=[A("ff","Front","The front of the bag","front",[.18,.30,.82,.85],[35,35]),A("bf","Back","The back of the bag","back",[.18,.30,.82,.85],[35,35])];
+const FLAT=(cm)=>[A("ff","Main face","The whole visible face","front",[.08,.08,.92,.92],cm||[40,40]),A("lg","Corner logo","A small logo in the corner","front",[.70,.74,.90,.92],[8,8])];
+const T={
+ top:{areas:TOP,meth:["screen-print","dtf","dtg","embroidery","puff-embroidery","vinyl","puff-print","discharge","foil","woven-patch","rubber-patch","chenille-patch"],aop:1,lab:1,mat:"tee",size:"adult",pack:"apparel"},
+ long:{areas:LONG,meth:["embroidery","dtf","screen-print","foil","woven-patch","dtg"],aop:1,lab:1,mat:"dress",size:"adult",pack:"apparel-premium"},
+ bottom:{areas:BOTTOM,meth:["dtf","embroidery","screen-print","vinyl","woven-patch","rubber-patch"],aop:1,lab:1,mat:"bottom",size:"adult",pack:"apparel"},
+ apron:{areas:[A("ff","Chest","On the bib","front",[.30,.16,.70,.38],[22,12]),A("pk","Pocket","Above the front pocket","front",[.30,.55,.70,.72],[22,10])],meth:["embroidery","screen-print","dtf","woven-patch"],lab:1,mat:"twill",size:"one",pack:"apparel"},
+ cap:{areas:CAP,meth:["embroidery","puff-embroidery","woven-patch","rubber-patch","leather-patch","dtf"],lab:1,mat:"cap",size:"cap",pack:"cap"},
+ bag:{areas:BAG,meth:["screen-print","dtf","embroidery","woven-patch"],lab:1,mat:"bag",size:"one",pack:"bag"},
+ socks:{areas:[A("ff","Leg","The outside of the leg","front",[.22,.04,.78,.55],[8,15])],meth:["knit-in","sublimation"],aop:1,lab:0,mat:"socks",size:"socks",pack:"socks"},
+ scarf:{areas:FLAT([60,60]),meth:["sublimation","embroidery"],aop:1,lab:1,mat:"scarf",size:"one",pack:"textile"},
+ towel:{areas:[A("bd","Border","A band near the end","front",[.06,.78,.94,.90],[40,8]),A("lg","Corner logo","A small logo in the corner","front",[.66,.62,.90,.76],[10,8])],meth:["embroidery","jacquard","sublimation"],lab:1,mat:"towel",size:"towel",pack:"textile"},
+ bedding:{areas:FLAT([50,50]),meth:["embroidery","digital-print","jacquard"],aop:1,lab:1,mat:"bedding",size:"bed",pack:"textile"},
+ pillow:{areas:FLAT([40,40]),meth:["digital-print","embroidery","sublimation"],aop:1,lab:1,mat:"bedding",size:"pillow",pack:"textile"},
+ mat:{areas:FLAT([60,170]),meth:["uv-print","sublimation"],aop:1,lab:0,mat:"mat",size:"one",pack:"bag"},
+ print:{areas:[A("ff","Artwork","The full printed face","front",[.06,.06,.94,.94],[30,42])],meth:["giclee","uv-print"],aop:0,lab:0,mat:"print",size:"print",pack:"print"},
+ "case":{areas:[A("ff","Back of case","The full back","front",[.06,.04,.94,.96],[8,16])],meth:["uv-print","sublimation"],aop:1,lab:0,mat:"case",size:"one",pack:"small"},
+ mug:{areas:[A("ff","Wrap print","Around the mug","front",[.10,.14,.80,.88],[20,9])],meth:["sublimation","uv-print"],aop:1,lab:0,mat:"mug",size:"mug",pack:"mug"},
+ cup:{areas:[A("ff","Print band","Around the cup","front",[.15,.22,.85,.78],[22,8])],meth:["offset","flexo"],aop:1,lab:0,mat:"paper",size:"cup",pack:"carton"},
+ bottle:{areas:[A("ff","Front print","The front of the bottle","front",[.24,.30,.76,.78],[7,10])],meth:["screen-print-hard","uv-print","laser","label"],aop:0,lab:0,mat:"bottle",size:"one",pack:"mug"},
+ notebook:{areas:[A("ff","Cover","The front cover","front",[.10,.08,.90,.92],[15,21]),A("lg","Cover logo","A small logo on the cover","front",[.62,.78,.86,.90],[4,2])],meth:["foil","debossing","uv-print","laser"],aop:1,lab:0,mat:"notebook",size:"one",pack:"small"},
+ small:{areas:[A("ff","Print area","The printable face","front",[.20,.20,.80,.80],[4,4])],meth:["uv-print","laser","pad-print"],aop:0,lab:0,mat:"none",size:"one",pack:"small"},
+ flat:{areas:FLAT([20,20]),meth:["digital-print","uv-print","offset"],aop:1,lab:0,mat:"none",size:"one",pack:"carton"},
+ box:{areas:[A("ff","Front face","The face you see first","front",[.14,.20,.86,.82],[20,15]),A("lg","Logo spot","A small foil or emboss logo","front",[.38,.40,.62,.56],[6,4])],meth:["offset","foil","embossing","spot-uv","debossing"],aop:1,lab:0,mat:"board",size:"one",pack:"carton"},
+ amenity:{areas:[A("ff","Label","The front label","front",[.24,.36,.76,.72],[4,6])],meth:["label","screen-print-hard","foil"],aop:0,lab:0,mat:"none",size:"one",pack:"carton"}
+};
+/* decoration methods: name, what it is, best for, photo (img/studio/<id>.webp when we have it) */
+const M={
+ "screen-print":["Screen print","Ink pushed through a mesh, one colour at a time. Bold and very durable.","1 to 6 flat colours, from 50 pieces",1],
+ "dtf":["DTF print","Your design is printed on film and heat pressed. Sharp, full colour.","Photos and many colours, from 1 piece",1],
+ "dtg":["DTG print","Printed straight into the cotton, like a paper printer. Very soft.","Detailed full-colour art on cotton, small runs",1],
+ "embroidery":["Embroidery","Your logo stitched with thread. Premium and long lasting.","Small logos, chest and caps",1],
+ "puff-embroidery":["3D puff embroidery","Stitched over foam so the logo stands up.","Bold logos on caps and chests",1],
+ "vinyl":["Vinyl (heat transfer)","Cut coloured film pressed on. Clean solid colour.","Names, numbers and team kits",1],
+ "puff-print":["Puff print","Ink that rises when heated. Soft and raised.","Streetwear graphics and text",1],
+ "discharge":["Discharge print","Removes the dye so the print is part of the fabric.","Soft vintage look on dark cotton",1],
+ "foil":["Foil","A shiny gold, silver or colour metallic layer.","Luxury details and logos",1],
+ "woven-patch":["Woven patch","A fine woven badge sewn or pressed on.","Brand badges with small text",1],
+ "rubber-patch":["Rubber (PVC) patch","A soft raised rubber badge sewn on.","Outdoor, sport and workwear logos",1],
+ "chenille-patch":["Chenille patch","A fluffy towel-like badge.","Varsity letters and college style",1],
+ "leather-patch":["Leather patch","Real or faux leather, debossed with your logo.","Caps, denim and bags",1],
+ "all-over":["All-over print","Your pattern covers the whole product, seam to seam.","Patterns on white polyester",1],
+ "sublimation":["Sublimation","Ink turns to gas and dyes the polyester. Never cracks or peels.","All-over patterns, sportswear, mugs",0],
+ "knit-in":["Knitted-in design","The design is knitted into the sock itself.","Logos and stripes on socks",0],
+ "jacquard":["Jacquard woven","The pattern is woven into the fabric.","Towels and bedding with a logo",0],
+ "digital-print":["Digital print","Full-colour print straight onto the fabric or sheet.","Photos and detailed art",0],
+ "uv-print":["UV print","Ink cured instantly with UV light. Sharp on hard surfaces.","Cases, signs, gifts and bottles",0],
+ "giclee":["Fine-art print","Museum-quality pigment inks on paper or canvas.","Wall art and posters",0],
+ "laser":["Laser engraving","A laser marks the surface. Permanent and elegant.","Steel bottles, pens and leather",0],
+ "pad-print":["Pad print","A soft pad transfers ink onto small curved items.","Pens and small gifts",0],
+ "screen-print-hard":["Screen print on bottle","Ink printed straight on the glass or plastic.","Bottles and jars, from 500 pieces",0],
+ "label":["Printed label","A self-adhesive label with your design.","Bottles and amenities, any quantity",0],
+ "offset":["Offset print","High-quality press print on paper and board.","Boxes, cups and print, from 1,000 pieces",0],
+ "flexo":["Flexo print","Fast roll printing for cups and bags.","Big runs of cups and bags",0],
+ "embossing":["Embossing","Your logo raised up from the board.","Luxury boxes and cards",0],
+ "debossing":["Debossing","Your logo pressed into the surface.","Notebooks, leather and boxes",0],
+ "spot-uv":["Spot UV","A clear shiny layer on part of the design.","Premium boxes and cards",0]};
+/* method photos we have for non-apparel methods: catalogue "Print finishes" photos */
+const MPHOTO={"foil":"Print finishes|Gold hot foil","embossing":"Print finishes|Blind embossing","debossing":"Print finishes|Debossing","spot-uv":"Print finishes|Spot UV gloss"};
+/* materials: [id, name, about, composition, swatch photo key (catalogue Fabrics & trims) ] */
+const F=(id,n,a,c,ph)=>({id,n,a,c,ph});
+const MAT={
+ tee:[F("carded-cotton","Standard cotton","Soft everyday cotton at a good price.","100% cotton","Fabrics & trims|Single jersey"),F("combed-cotton","Combed ring-spun cotton","Smoother and softer, with a premium feel.","100% combed cotton","img:img/studio/combed-cotton.webp"),F("egyptian-cotton","Egyptian cotton","Long, fine fibres. Very soft and strong.","100% Egyptian cotton","img:img/studio/egyptian-cotton.webp"),F("cvc-heather","Cotton-rich blend (CVC)","Mostly cotton with some polyester. Keeps its shape.","60% cotton, 40% polyester","img:img/studio/cvc-heather.webp"),F("pique","Cotton pique","Honeycomb texture, the classic polo fabric.","100% cotton","Fabrics & trims|Pique"),F("polyester","Polyester (sports)","Light and quick-drying. Needed for all-over print.","100% polyester","img:img/studio/polyester.webp"),F("french-terry","French terry","Loops inside, smooth outside. For sweatshirts.","100% cotton","Fabrics & trims|French terry"),F("fleece","Brushed fleece","Warm and fluffy inside. For hoodies.","80% cotton, 20% polyester","Fabrics & trims|Fleece"),F("poplin","Cotton poplin","Crisp and smooth. For shirts.","100% cotton","Fabrics & trims|Cotton poplin"),F("oxford","Oxford cloth","Soft basket weave. For casual shirts.","100% cotton","Fabrics & trims|Oxford cloth"),F("twill","Poly-cotton twill","Strong and easy care. For uniforms and jackets.","65% polyester, 35% cotton","Fabrics & trims|Cotton twill")],
+ dress:[F("crepe","Crepe","Light, flowing and does not crease easily.","100% polyester","Fabrics & trims|Crepe"),F("nida","Nida","The classic abaya fabric: matte, soft and light.","100% polyester","Fabrics & trims|Crepe"),F("chiffon","Chiffon","Sheer and airy, for layers.","100% polyester","Fabrics & trims|Chiffon"),F("linen","Linen","Natural, breathable, for summer.","100% linen","Fabrics & trims|Linen"),F("satin","Satin","Smooth with a soft shine.","100% polyester","Fabrics & trims|Polyester satin"),F("jersey","Cotton jersey","Stretchy and comfortable.","95% cotton, 5% elastane","Fabrics & trims|Single jersey")],
+ bottom:[F("fleece","Brushed fleece","Warm joggers and track pants.","80% cotton, 20% polyester","Fabrics & trims|Fleece"),F("twill","Cotton twill","Strong trousers and uniforms.","100% cotton","Fabrics & trims|Cotton twill"),F("polyester","Polyester (sports)","Light and quick-drying.","100% polyester","img:img/studio/polyester.webp"),F("denim","Denim","Classic jeans fabric.","100% cotton","Fabrics & trims|Denim")],
+ twill:[F("twill","Poly-cotton twill","Strong, easy to wash.","65% polyester, 35% cotton","Fabrics & trims|Cotton twill"),F("canvas","Cotton canvas","Heavy and durable.","100% cotton","Fabrics & trims|Cotton canvas")],
+ cap:[F("twill","Cotton twill","The classic cap fabric.","100% cotton","Fabrics & trims|Cotton twill"),F("mesh","Twill with mesh back","Cool and breathable trucker style.","Cotton front, polyester mesh","Fabrics & trims|Industrial fabric"),F("polyester","Performance polyester","Light, for running and sport.","100% polyester","img:img/studio/polyester.webp")],
+ bag:[F("canvas","Cotton canvas","Thick and strong.","100% cotton, 10 to 12 oz","Fabrics & trims|Cotton canvas"),F("jute","Jute","Natural and eco-friendly.","100% jute","Bags|Jute tote"),F("non-woven","Non-woven","Light and low cost.","Polypropylene","Bags|Non-woven shopping bag"),F("polyester","Polyester","Light and water resistant.","100% polyester","img:img/studio/polyester.webp")],
+ socks:[F("combed","Combed cotton","Soft everyday socks.","80% cotton, 17% polyamide, 3% elastane",""),F("bamboo","Bamboo viscose","Very soft and cool.","70% bamboo, 25% polyamide, 5% elastane",""),F("poly","Polyester (sublimation)","Needed for all-over print.","95% polyester, 5% elastane","")],
+ scarf:[F("chiffon","Chiffon","Light and airy.","100% polyester","Fabrics & trims|Chiffon"),F("jersey","Jersey","Stretchy and easy.","95% viscose, 5% elastane","Fabrics & trims|Single jersey"),F("satin","Satin","Smooth with a soft shine.","100% polyester","Fabrics & trims|Polyester satin")],
+ towel:[F("terry","Cotton terry","Soft and absorbent.","100% cotton, 450 to 600 gsm","Fabrics & trims|Terry towelling"),F("waffle","Waffle cotton","Light, quick-drying.","100% cotton","Fabrics & trims|Waffle knit")],
+ bedding:[F("percale","Cotton percale","Crisp and cool, hotel style.","100% cotton, 200 to 300 thread count","Fabrics & trims|Cotton poplin"),F("sateen","Cotton sateen","Smooth with a soft shine.","100% cotton, 300 thread count","Fabrics & trims|Cotton sateen"),F("microfibre","Microfibre","Soft and low cost.","100% polyester","")],
+ mat:[F("tpe","TPE foam","Light with good grip.","TPE",""),F("rubber","Natural rubber","Heavy grip for studios.","Natural rubber","")],
+ print:[F("matte","Matte paper","Deep colours, no shine.","200 gsm matte",""),F("canvas","Canvas","Stretched on a wooden frame.","Cotton canvas",""),F("acrylic","Acrylic","Glossy and modern.","5 mm acrylic","")],
+ "case":[F("silicone","Soft silicone","Soft touch and grip.","Silicone",""),F("hard","Hard case","Slim and glossy.","Polycarbonate",""),F("tough","Tough double layer","Extra drop protection.","TPU and polycarbonate","")],
+ mug:[F("ceramic","White ceramic","The classic mug.","Ceramic",""),F("enamel","Enamel","Light camping style.","Enamel on steel","")],
+ paper:[F("single","Single wall","For cold drinks or with a sleeve.","Food-grade paper",""),F("double","Double wall","No sleeve needed for hot drinks.","Food-grade paper","")],
+ bottle:[F("steel","Stainless steel","Keeps drinks hot or cold.","Stainless steel",""),F("glass","Glass","Clean and premium.","Glass",""),F("tritan","Tritan plastic","Light and strong, BPA-free.","Tritan","")],
+ notebook:[F("pu","PU leather","Soft leather look.","PU",""),F("linen","Linen cover","Textured and elegant.","Linen on board",""),F("kraft","Kraft","Natural and eco.","Recycled board","")],
+ board:[F("folding","Folding carton","Light printed board.","300 to 400 gsm board",""),F("rigid","Rigid board","Strong luxury box.","1.5 to 2 mm board",""),F("corrugated","Corrugated","Strong for shipping.","E-flute","")],
+ none:[]};
+/* sizes */
+const SZ={adult:["XS","S","M","L","XL","2XL","3XL"],kids:["2-4","4-6","6-8","8-10","10-12","12-14"],baby:["0-3m","3-6m","6-12m","12-18m","18-24m"],cap:["S/M","L/XL"],socks:["35-38","39-42","43-46"],
+ towel:["Hand","Bath","Beach"],bed:["Single","Double","Queen","King"],pillow:["40 x 40 cm","50 x 50 cm","50 x 75 cm"],mug:["11 oz","15 oz"],print:["A4","A3","A2","A1"],cup:["8 oz","12 oz","16 oz"],one:["One size"]};
+/* packaging per product family: [id, name, about, photo key] */
+const P=(id,n,a,ph)=>({id,n,a,ph});
+const PK={
+ "apparel":[P("polybag","Clear polybag","Folded in a clear recyclable bag.","img:img/studio/pack-polybag.webp"),P("poly-mailer","Printed mailer bag","Your logo on a strong postal bag.","Boxes|Poly mailer"),P("tissue","Tissue wrap and sticker","Wrapped in tissue with your sticker seal.","img:img/studio/pack-tissue.webp"),P("mailer-box","Printed mailer box","For online shops: your colours and logo, inside and out.","Boxes|Mailer box")],
+ "apparel-premium":[P("garment-bag","Garment bag","Hung and covered, ready for the shop.","Bags|Garment bag"),P("tissue","Tissue wrap and sticker","Wrapped in tissue with your sticker seal.","img:img/studio/pack-tissue.webp"),P("rigid-box","Rigid gift box","A premium box for gifts and launches.","Luxury rigid boxes|Lid and base rigid box"),P("magnetic-box","Magnetic gift box","Luxury box with a magnetic lid.","Luxury rigid boxes|Magnetic closure rigid box"),P("polybag","Clear polybag","Folded in a clear recyclable bag.","img:img/studio/pack-polybag.webp")],
+ "uniform":[P("polybag","Clear polybag","Each piece folded in a clear bag, with its size sticker.","img:img/studio/pack-polybag.webp"),P("carton","Shipping carton by size","Packed in cartons sorted by size or by staff name.","Boxes|Shipping carton")],
+ "cap":[P("polybag","Clear polybag","Each cap in its own bag.","img:img/studio/pack-polybag.webp"),P("mailer-box","Printed mailer box","Keeps the shape of the cap.","Boxes|Mailer box")],
+ "bag":[P("polybag","Clear polybag","Folded flat in a clear bag.","img:img/studio/pack-polybag.webp"),P("belly-band","Paper belly band","A printed paper band with your brand.","Boxes|Belly band sleeve")],
+ "socks":[P("header-card","Header card","A printed card on top, ready to hang.","Boxes|Hang tags"),P("belly-band","Paper belly band","A printed paper band around the pair.","Boxes|Belly band sleeve"),P("window-box","Window box","A gift box with a clear window.","Boxes|Window box")],
+ "textile":[P("belly-band","Paper belly band","A printed band around the folded item.","Boxes|Belly band sleeve"),P("drawstring","Fabric drawstring bag","A reusable cloth bag.","Bags|Fabric drawstring gift bag"),P("window-box","Window box","A gift box with a clear window.","Boxes|Window box"),P("polybag","Clear polybag","Folded in a clear recyclable bag.","img:img/studio/pack-polybag.webp")],
+ "print":[P("tube","Postal tube","Rolled for posters.","Luxury rigid boxes|Round tube box"),P("carton","Shipping carton with corners","Framed art, protected.","Boxes|Shipping carton")],
+ "mug":[P("white-box","White printed box","A simple box with your logo.","Boxes|Folding carton"),P("window-box","Window box","Shows the product inside.","Boxes|Window box"),P("gift-box","Rigid gift box","For gifts and VIP kits.","Luxury rigid boxes|Lid and base rigid box")],
+ "small":[P("pillow-box","Pillow box","A small curved box.","Boxes|Pillow box"),P("white-box","White printed box","A simple box with your logo.","Boxes|Folding carton")],
+ "carton":[P("carton","Shipping carton","Packed in bulk, ready to ship.","Boxes|Shipping carton")]};
+/* colours for white templates */
+const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Charcoal","#4A4B50"],["Heather grey","#B6B8BD"],["Navy","#26345E"],["Royal blue","#2F57B8"],["Sky blue","#A9C8E8"],["Bottle green","#2F5240"],["Olive","#6B7550"],["Sage","#B9C4A8"],["Sand","#D9CBB0"],["Camel","#B58A5A"],["Burgundy","#7A2433"],["Red","#C8322F"],["Coral","#E8674F"],["Blush","#E9C3C0"],["Mustard","#D7A532"]];
+const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];
+return {T,M,MPHOTO,MAT,SZ,PK,COL,LABELS};
+})();

@@ -30,7 +30,9 @@ function isUnit(el){
 }
 function allInline(el){for(var i=0;i<el.children.length;i++){var c=el.children[i];if(!INLINE[c.tagName]||!allInline(c))return false}return true}
 function units(root,cb){
-  if(root.nodeType!==1||SKIP[root.tagName]||root.hasAttribute&&root.hasAttribute("data-noi18n"))return;
+  if(root.nodeType!==1||root.hasAttribute&&root.hasAttribute("data-noi18n"))return;
+  if(root.tagName==="TEXTAREA"){if(root.hasAttribute("placeholder"))cb({el:root,attr:"placeholder"});return}
+  if(SKIP[root.tagName])return;
   ATTRS.forEach(function(a){if(root.hasAttribute(a))cb({el:root,attr:a})});
   if(root.tagName==="svg"){root.querySelectorAll("text").forEach(function(t){cb({el:t,svg:1})});return}
   if(isUnit(root)&&root.tagName!=="BODY"){cb({el:root});root.querySelectorAll("*").forEach(function(c){ATTRS.forEach(function(a){if(c.hasAttribute(a))cb({el:c,attr:a})})});return}
