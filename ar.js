@@ -7684,5 +7684,22 @@ window.PT_AR={
 "Made to your design": "حسب تصميمك",
 "Pattern woven into the cloth": "النقشة منسوجة داخل القماش",
 "Hotel linen, towel borders, upholstery": "مفروشات الفنادق وحواف المناشف والتنجيد",
-"up to": "حتى"
+"up to": "حتى",
+"Printed, embroidered and striped fabrics draped over marble beside a sweatshirt with an embroidered landscape": "أقمشة مطبوعة ومطرزة ومقلمة منسدلة على رخام بجانب سويتشيرت مطرز بمنظر طبيعي",
+"Wheel of printed, embroidered and woven fabric swatches": "دائرة من عينات أقمشة مطبوعة ومطرزة ومنسوجة",
+"Embroidered pre-production sample with colour swatches and fabric cuttings": "عينة مطرزة قبل الإنتاج مع عينات ألوان وقصاصات أقمشة",
+"Packed order with a QC photo report and a QC passed seal": "طلبية مغلفة مع تقرير فحص الجودة المصور وختم اجتياز الفحص",
+"Branded T-shirt in a printed mailer box with tags and a thank-you card": "تيشيرت بعلامة تجارية في علبة شحن مطبوعة مع بطاقات تعريف وبطاقة شكر",
+"Hotel bed with an embroidered logo, a jacquard runner and matching towels": "سرير فندقي بشعار مطرز ومفرش جاكار ومناشف متناسقة",
+"Chef jacket, blazer, polo, tunic and safety vest in one branded colour story": "جاكيت شيف وبليزر وبولو وتونيك وسترة سلامة بألوان علامة تجارية واحدة",
+"Folded towels in six colours and patterns on a white shelf": "مناشف مطوية بستة ألوان ونقوش على رف أبيض",
+"Printed hoodie and embroidered sweatshirt with branded packaging": "هودي مطبوع وسويتشيرت مطرز مع تغليف بالعلامة التجارية",
+"Abaya with a gold embroidered cuff and a printed resort shirt": "عباءة بأكمام مطرزة بالذهبي وقميص صيفي مطبوع",
+"Denim jacket with an embroidered falcon beside selvedge jeans": "جاكيت دنيم مطرز بصقر بجانب جينز بحافة سيلفيدج",
+"Printed baby bodysuits and pyjamas with a branded gift box": "بوديهات وبيجامات أطفال مطبوعة مع علبة هدايا بالعلامة التجارية",
+"Printed leggings, sports bra and zip jacket": "ليجنز وبرا رياضي وجاكيت بسحاب بنقوش مطبوعة",
+"Branded chef jackets, apron and printed scarves": "جاكيتات شيف ومريلة وأوشحة مطبوعة بالعلامة التجارية",
+"Branded scrubs, scrub cap and lab coat": "ملابس طبية وغطاء رأس ومعطف مختبر بالعلامة التجارية",
+"Floral printed bedding with a scalloped edge": "مفروشات سرير بطبعة زهور وحافة مموجة",
+"Hotel towels with jacquard borders and an embroidered waffle robe": "مناشف فندقية بحواف جاكار وروب وافل مطرز"
 };

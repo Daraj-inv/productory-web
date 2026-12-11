@@ -424,7 +424,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 
 </style>
 <style>
-.tx-hph{aspect-ratio:4/5;max-height:640px;margin-inline-start:auto}
+.tx-hph{aspect-ratio:4/3;margin-inline-start:auto}.tx-hph img{object-position:70% 50%}
 .tx-exp,.tx-why,.tx-calc,.tx-how{background:var(--white)}
 .tx-who,.tx-trade,.tx-cus{background:var(--mist)}
 .tx-sub{font-size:clamp(20px,1.8vw,24px);font-weight:800;margin:clamp(36px,5vw,56px) 0 16px}
@@ -511,7 +511,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 .tx-cout .btn{align-self:flex-start;margin-top:auto}
 /* customise */
 .tx-fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
-.tx-fph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--white)}
+.tx-fph{border-radius:24px;overflow:hidden;aspect-ratio:1/1;background:var(--white)}
 .tx-fph img{width:100%;height:100%;object-fit:cover;transition:opacity .25s var(--ease)}
 .tx-fph img.fade{opacity:0}
 .tx-fpills{display:flex;flex-wrap:wrap;gap:8px}
@@ -532,7 +532,9 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 .tx-glist li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .tx-glist b{display:block;font-size:15.5px}
 .tx-glist span{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.5}
-.tx-gu .mq-ph{aspect-ratio:4/5}
+.tx-gph{display:grid;gap:14px}.tx-gu .tx-gph .mq-ph{aspect-ratio:3/2}
+.tx-close{border-radius:24px;overflow:hidden;aspect-ratio:16/5;background:var(--mist);margin-bottom:28px}.tx-close img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;display:block}
+@media (max-width:700px){.tx-close{aspect-ratio:2/1}}
 /* how + offers */
 .tx-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .tx-steps li{border-top:2px solid var(--ink);padding-top:14px}
@@ -569,7 +571,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
  .tx-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tx-offs{grid-template-columns:minmax(0,1fr)}
  .tx-hph{max-height:none;aspect-ratio:4/3}
- .tx-fph{aspect-ratio:4/3}
+ .tx-fph{aspect-ratio:1/1}
 }
 @media (max-width:640px){
  .tx-xstage{grid-template-columns:minmax(0,1fr)}
@@ -634,7 +636,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
         <li>WhatsApp reply within 24 hours</li>
       </ul>
     </div>
-    <div class="hero-photo tx-hph"><img id="tx-hero-img" src="img/tx/hero.webp" alt="Folded indigo denim and premium cotton fabrics" width="900" height="1200" fetchpriority="high"></div>
+    <div class="hero-photo tx-hph"><img id="tx-hero-img" src="img/tx/hero.webp" alt="Printed, embroidered and striped fabrics draped over marble beside a sweatshirt with an embroidered landscape" width="1376" height="768" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -648,7 +650,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
     <div class="tx-xgrid">
       <div class="tx-xlist" role="tablist" aria-label="Textile sectors" id="tx-xlist"></div>
       <div class="tx-xstage" role="tabpanel" id="tx-xpanel" aria-live="polite">
-        <div class="tx-xph"><img id="tx-ximg" src="img/tx/sec-yarn.webp" alt="" width="900" height="1200" loading="lazy"></div>
+        <div class="tx-xph"><img id="tx-ximg" src="img/tx/sec-yarn.webp" alt="" width="896" height="1120" loading="lazy"></div>
         <div class="tx-xtx">
           <h3 id="tx-xh">Cotton yarn and fabrics</h3>
           <p id="tx-xp"></p>
@@ -772,7 +774,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
   <div class="wrap">
     <div class="shead"><div><span class="kicker">What you can customise</span><h2>Choose the fabric. Then make it yours.</h2></div><p>Every product is built to your spec: fabric, weight, fit, colour, branding and packaging. Tap a fabric to see how it looks and what it is best for.</p></div>
     <div class="tx-fgrid">
-      <div class="tx-fph"><img id="tx-fimg" src="img/tx/f-jersey.webp" alt="" width="900" height="1200" loading="lazy"></div>
+      <div class="tx-fph"><img id="tx-fimg" src="img/tx/f-jersey.webp" alt="" width="1024" height="1024" loading="lazy"></div>
       <div>
         <div class="tx-fpills" id="tx-fpills" role="radiogroup" aria-label="Fabrics"></div>
         <dl class="tx-fspec" id="tx-fspec" aria-live="polite"></dl>
@@ -809,7 +811,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
         <li><b>WhatsApp within 24 hours</b><span>Message your account manager and get a clear answer within a day.</span></li>
       </ol>
     </div>
-    <div class="mq-ph"><img id="tx-gimg" src="img/qc-cartons.jpg" alt="Packed export cartons checked before shipping" width="1100" height="800" loading="lazy"></div>
+    <div class="tx-gph"><div class="mq-ph"><img src="img/tx/proof-sample.webp" alt="Embroidered pre-production sample with colour swatches and fabric cuttings" width="1264" height="848" loading="lazy"></div><div class="mq-ph"><img src="img/tx/proof-qc.webp" alt="Packed order with a QC photo report and a QC passed seal" width="1264" height="848" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -826,9 +828,9 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
     </ol>
     <h3 class="tx-sub" id="offers">Ready-made programs</h3>
     <div class="tx-offs">
-      <article><div class="tx-oph"><img id="tx-o1" src="img/tx/off-brand.webp" alt="Woven labels for a clothing brand" width="900" height="1200" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For founders and online brands</span><h3>Launch Your Clothing Brand Starter</h3><ul><li>Up to 3 styles to start</li><li>Real samples, fee credited to your order</li><li>Your woven labels, hang tags and packaging</li><li>QC photo report and Product Passport</li><li>Shipping with origin documents</li></ul><a class="btn btn-primary" href="#start" data-sec="knit">Start Your Project</a></div></article>
-      <article><div class="tx-oph"><img id="tx-o2" src="img/tx/off-hotel.webp" alt="White waffle hotel bathrobe" width="900" height="1200" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For hotels, resorts, spas and restaurants</span><h3>Hotel Linen Program</h3><ul><li>Bed linen, towels, robes, spa and table linen</li><li>Your logo woven in or embroidered</li><li>Samples you can wash-test first</li><li>Fixed-price supply contract with planned deliveries</li><li>The same quality on every reorder</li></ul><a class="btn btn-ghost" href="#start" data-sec="hotel">Talk to Us</a></div></article>
-      <article><div class="tx-oph"><img id="tx-o3" src="img/tx/off-uniform.webp" alt="Blue work coverall with reflective tape" width="900" height="1200" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For hospitality, healthcare, security and industry</span><h3>Uniform Supply Contract</h3><ul><li>Workwear, chef, front-office and medical uniforms</li><li>Logo embroidery and reflective tape</li><li>A full size sample set before you order</li><li>The same fabric and colour on every reorder</li><li>Milestone payments</li></ul><a class="btn btn-ghost" href="#start" data-sec="uniform">Talk to Us</a></div></article>
+      <article><div class="tx-oph"><img id="tx-o1" src="img/tx/off-brand.webp" alt="Branded T-shirt in a printed mailer box with tags and a thank-you card" width="1264" height="848" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For founders and online brands</span><h3>Launch Your Clothing Brand Starter</h3><ul><li>Up to 3 styles to start</li><li>Real samples, fee credited to your order</li><li>Your woven labels, hang tags and packaging</li><li>QC photo report and Product Passport</li><li>Shipping with origin documents</li></ul><a class="btn btn-primary" href="#start" data-sec="knit">Start Your Project</a></div></article>
+      <article><div class="tx-oph"><img id="tx-o2" src="img/tx/off-hotel.webp" alt="Hotel bed with an embroidered logo, a jacquard runner and matching towels" width="1264" height="848" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For hotels, resorts, spas and restaurants</span><h3>Hotel Linen Program</h3><ul><li>Bed linen, towels, robes, spa and table linen</li><li>Your logo woven in or embroidered</li><li>Samples you can wash-test first</li><li>Fixed-price supply contract with planned deliveries</li><li>The same quality on every reorder</li></ul><a class="btn btn-ghost" href="#start" data-sec="hotel">Talk to Us</a></div></article>
+      <article><div class="tx-oph"><img id="tx-o3" src="img/tx/off-uniform.webp" alt="Chef jacket, blazer, polo, tunic and safety vest in one branded colour story" width="1264" height="848" loading="lazy"></div><div class="tx-otx"><span class="tx-ofor">For hospitality, healthcare, security and industry</span><h3>Uniform Supply Contract</h3><ul><li>Workwear, chef, front-office and medical uniforms</li><li>Logo embroidery and reflective tape</li><li>A full size sample set before you order</li><li>The same fabric and colour on every reorder</li><li>Milestone payments</li></ul><a class="btn btn-ghost" href="#start" data-sec="uniform">Talk to Us</a></div></article>
     </div>
   </div>
 </section>
@@ -866,6 +868,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 </section>
 <section id="start">
   <div class="wrap">
+    <div class="tx-close"><img src="img/tx/close.webp" alt="Folded towels in six colours and patterns on a white shelf" width="1376" height="590" loading="lazy"></div>
     <div class="start-box">
       <div class="side">
         <span class="kicker">Start Your Project</span>
@@ -935,16 +938,16 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classLi
 const T=s=>window.PT?PT(s):s,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SEC=[
- {k:"yarn",n:"Cotton yarn and fabrics",img:"img/tx/sec-yarn.webp",alt:"Cotton fabrics and yarn in natural colours",p:"Combed Giza cotton yarns and woven or knitted fabrics, greige or finished, for brands and garment makers.",pr:["Compact combed cotton yarn","Cotton sateen and percale","Dyed cotton and poly-cotton twill"],s:[["Typical specs","Yarn Ne 20 to 100, fabric 110 to 320 gsm"],["Sold by","Kilo and metre"]]},
- {k:"knit",n:"Knitwear",img:"img/tx/sec-knit.webp",alt:"Folded cotton jersey in grey, white and black",p:"Everyday essentials in soft cotton: T-shirts, polos, hoodies, sweatshirts, sleepwear and loungewear.",pr:["Heavyweight T-shirts","Piqué polo shirts","Brushed-fleece hoodies"],s:[["Typical specs","Combed cotton and blends, 160 to 450 gsm"],["Branding","Print, embroidery, labels"]]},
- {k:"woven",n:"Shirts, trousers and modest wear",img:"img/tx/sec-woven.webp",alt:"Sky-blue cotton poplin",p:"Crisp shirts, chinos, dresses, abayas and kaftans, cut from your pattern or ours.",pr:["Cotton poplin dress shirts","Stretch chinos","Abayas and kaftans"],s:[["Typical specs","Poplin, oxford, twill, linen blends, crepe"],["Weight","110 to 290 gsm"]]},
- {k:"denim",n:"Denim",img:"img/tx/sec-denim.webp",alt:"Dark indigo denim fabric and folded jeans",p:"Rigid and stretch jeans and jackets, with modern washes and finishing.",pr:["Straight-leg jeans","Stretch slim jeans","Denim jackets"],s:[["Typical specs","10.5 to 14.5 oz denim"],["Finishing","Washes, rivets, leather patches"]]},
- {k:"kids",n:"Kidswear and babywear",img:"img/tx/sec-kids.webp",alt:"Soft mint knitted baby blanket",p:"Soft, safety-tested cotton for babies and children, from bodysuits to school uniforms.",pr:["Baby bodysuits and rompers","Kids' pyjama sets","School uniform polos"],s:[["Typical specs","Cotton jersey and interlock, 170 to 210 gsm"],["Safety","Tested for your market's rules"]]},
- {k:"sport",n:"Sportswear and activewear",img:"img/tx/sec-sport.webp",alt:"Close-up of performance mesh fabric",p:"Training tops, joggers and leggings that stretch, breathe and recover.",pr:["Training tops","Joggers","Leggings"],s:[["Typical specs","Poly-elastane and cotton blends, 140 to 320 gsm"],["Good to know","Synthetic fabrics are often imported; we check the origin rules for each product"]]},
- {k:"uniform",n:"Uniforms and workwear",img:"img/tx/sec-uniform.webp",alt:"White chef jacket with logo",p:"Hard-wearing uniforms for hotels, kitchens, security and industry, made to survive daily washing.",pr:["Coveralls and work trousers","Chef jackets and aprons","Hi-vis and security wear"],s:[["Typical specs","Poly-cotton twill, 200 to 310 gsm"],["Extras","Logo embroidery, reflective tape, size kits"]]},
- {k:"medical",n:"Medical textiles",img:"img/tx/sec-medical.webp",alt:"Navy medical scrub set",p:"Comfortable scrubs and lab coats, and non-woven disposables for clinics, hospitals and labs.",pr:["Scrub sets","Lab coats","Patient and isolation gowns"],s:[["Typical specs","Poly-cotton and stretch blends, 165 to 220 gsm"],["Disposables","Non-woven SMS, 35 to 50 gsm"]]},
- {k:"home",n:"Home textiles",img:"img/tx/sec-home.webp",alt:"Folded white cotton sateen sheets",p:"Retail-ready bedding, bath towels, robes and curtains in long-staple Egyptian cotton.",pr:["Sheet and duvet sets","Bath towels","Bathrobes and curtains"],s:[["Typical specs","Sateen and percale 200 to 600 thread count"],["Towels","Cotton terry 500 to 650 gsm"]]},
- {k:"hotel",n:"Hotel and restaurant linen",img:"img/tx/sec-hotel.webp",alt:"Stack of white hotel towels with a navy border",p:"Commercial-grade linen for hotels, spas and restaurants, made for hundreds of industrial washes.",pr:["Hotel bed linen","Pool and spa towels","Table linen and napkins"],s:[["Typical specs","Percale 250 to 300 thread count, towels 550 to 700 gsm"],["Branding","Woven jacquard logo or embroidery"]]}
+ {k:"yarn",n:"Cotton yarn and fabrics",img:"img/tx/sec-yarn.webp",alt:"Wheel of printed, embroidered and woven fabric swatches",p:"Combed Giza cotton yarns and woven or knitted fabrics, greige or finished, for brands and garment makers.",pr:["Compact combed cotton yarn","Cotton sateen and percale","Dyed cotton and poly-cotton twill"],s:[["Typical specs","Yarn Ne 20 to 100, fabric 110 to 320 gsm"],["Sold by","Kilo and metre"]]},
+ {k:"knit",n:"Knitwear",img:"img/tx/sec-knit.webp",alt:"Printed hoodie and embroidered sweatshirt with branded packaging",p:"Everyday essentials in soft cotton: T-shirts, polos, hoodies, sweatshirts, sleepwear and loungewear.",pr:["Heavyweight T-shirts","Piqué polo shirts","Brushed-fleece hoodies"],s:[["Typical specs","Combed cotton and blends, 160 to 450 gsm"],["Branding","Print, embroidery, labels"]]},
+ {k:"woven",n:"Shirts, trousers and modest wear",img:"img/tx/sec-woven.webp",alt:"Abaya with a gold embroidered cuff and a printed resort shirt",p:"Crisp shirts, chinos, dresses, abayas and kaftans, cut from your pattern or ours.",pr:["Cotton poplin dress shirts","Stretch chinos","Abayas and kaftans"],s:[["Typical specs","Poplin, oxford, twill, linen blends, crepe"],["Weight","110 to 290 gsm"]]},
+ {k:"denim",n:"Denim",img:"img/tx/sec-denim.webp",alt:"Denim jacket with an embroidered falcon beside selvedge jeans",p:"Rigid and stretch jeans and jackets, with modern washes and finishing.",pr:["Straight-leg jeans","Stretch slim jeans","Denim jackets"],s:[["Typical specs","10.5 to 14.5 oz denim"],["Finishing","Washes, rivets, leather patches"]]},
+ {k:"kids",n:"Kidswear and babywear",img:"img/tx/sec-kids.webp",alt:"Printed baby bodysuits and pyjamas with a branded gift box",p:"Soft, safety-tested cotton for babies and children, from bodysuits to school uniforms.",pr:["Baby bodysuits and rompers","Kids' pyjama sets","School uniform polos"],s:[["Typical specs","Cotton jersey and interlock, 170 to 210 gsm"],["Safety","Tested for your market's rules"]]},
+ {k:"sport",n:"Sportswear and activewear",img:"img/tx/sec-sport.webp",alt:"Printed leggings, sports bra and zip jacket",p:"Training tops, joggers and leggings that stretch, breathe and recover.",pr:["Training tops","Joggers","Leggings"],s:[["Typical specs","Poly-elastane and cotton blends, 140 to 320 gsm"],["Good to know","Synthetic fabrics are often imported; we check the origin rules for each product"]]},
+ {k:"uniform",n:"Uniforms and workwear",img:"img/tx/sec-uniform.webp",alt:"Branded chef jackets, apron and printed scarves",p:"Hard-wearing uniforms for hotels, kitchens, security and industry, made to survive daily washing.",pr:["Coveralls and work trousers","Chef jackets and aprons","Hi-vis and security wear"],s:[["Typical specs","Poly-cotton twill, 200 to 310 gsm"],["Extras","Logo embroidery, reflective tape, size kits"]]},
+ {k:"medical",n:"Medical textiles",img:"img/tx/sec-medical.webp",alt:"Branded scrubs, scrub cap and lab coat",p:"Comfortable scrubs and lab coats, and non-woven disposables for clinics, hospitals and labs.",pr:["Scrub sets","Lab coats","Patient and isolation gowns"],s:[["Typical specs","Poly-cotton and stretch blends, 165 to 220 gsm"],["Disposables","Non-woven SMS, 35 to 50 gsm"]]},
+ {k:"home",n:"Home textiles",img:"img/tx/sec-home.webp",alt:"Floral printed bedding with a scalloped edge",p:"Retail-ready bedding, bath towels, robes and curtains in long-staple Egyptian cotton.",pr:["Sheet and duvet sets","Bath towels","Bathrobes and curtains"],s:[["Typical specs","Sateen and percale 200 to 600 thread count"],["Towels","Cotton terry 500 to 650 gsm"]]},
+ {k:"hotel",n:"Hotel and restaurant linen",img:"img/tx/sec-hotel.webp",alt:"Hotel towels with jacquard borders and an embroidered waffle robe",p:"Commercial-grade linen for hotels, spas and restaurants, made for hundreds of industrial washes.",pr:["Hotel bed linen","Pool and spa towels","Table linen and napkins"],s:[["Typical specs","Percale 250 to 300 thread count, towels 550 to 700 gsm"],["Branding","Woven jacquard logo or embroidery"]]}
 ];
 const COMMON=[["Sample","5 to 14 days"],["Minimum order","Confirmed in your offer"]];
 let SI=0;
