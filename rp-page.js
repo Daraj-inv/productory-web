@@ -10,7 +10,10 @@
   document.querySelectorAll("img[data-rp]").forEach(function(i){i.src=IMG[i.dataset.rp]||""});
 
   // category bar + index
-  $("#cbar").innerHTML=D.cats.map(function(c){var n=D.doors.filter(function(d){return d.cat===c.id}).length;return '<a class="chip" href="#c-'+c.id+'" data-c="'+c.id+'">'+esc(c.n)+' <em>'+n+'</em></a>'}).join("");
+  var SHORT={fashion:"Fashion",hometex:"Home Textiles",furniture:"Furniture",tableware:"Tableware",beauty:"Beauty",medical:"Medical",food:"Food & Drinks",packaging:"Packaging",promo:"Print & Promo",lighting:"Lighting",plastics:"Plastics",metal:"Metal",building:"Building",fabrics:"Fabrics"};
+  $("#cbar").innerHTML=D.cats.map(function(c){return '<a class="chip" href="#c-'+c.id+'" data-c="'+c.id+'" title="'+esc(c.n)+'">'+esc(SHORT[c.id]||c.n)+'</a>'}).join("")+
+    '<select aria-label="Jump to a category"><option value="">Jump to a category</option>'+D.cats.map(function(c){return '<option value="'+c.id+'">'+esc(c.n)+'</option>'}).join("")+'</select>';
+  $("#cbar select").addEventListener("change",function(e){var el=document.getElementById("c-"+e.target.value);if(el)el.scrollIntoView({block:"start"})});
   $("#cindex").innerHTML=D.cats.map(function(c){var h=HERO[c.id];
     return '<div class="ctile rv"><a href="#c-'+c.id+'" style="text-decoration:none;color:inherit" aria-label="'+esc(c.n)+'"><figure style="background:'+c.bg+'">'+(h?pic(h):'<div class="ph"><i></i><span>Photos in next batch</span></div>')+'</figure><h3>'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p></a><ul>'+
       subsOf(c.id).map(function(s){return '<li><a href="#c-'+c.id+'" data-sub="'+esc(s)+'" data-cat="'+c.id+'">'+esc(s)+'</a></li>'}).join("")+'</ul></div>'}).join("");
@@ -64,7 +67,7 @@
   var chips={};document.querySelectorAll("#cbar .chip").forEach(function(c){chips[c.dataset.c]=c});
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(chips).forEach(function(k){chips[k].classList.toggle("on",k===e.target.dataset.cat)});
-      var c=chips[e.target.dataset.cat];c&&c.parentNode.scrollTo({left:c.offsetLeft-20,behavior:"auto"})}})},{rootMargin:"-45% 0px -50% 0px"});
+      var sl=document.querySelector("#cbar select");if(sl)sl.value=e.target.dataset.cat}})},{rootMargin:"-45% 0px -50% 0px"});
     document.querySelectorAll(".csec").forEach(function(s){io.observe(s)});
     var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
     document.querySelectorAll(".rv").forEach(function(el){rv.observe(el)});
