@@ -937,6 +937,7 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classLi
 (function(){
 const T=s=>window.PT?PT(s):s,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TXR=p=>(window.TXIMG&&TXIMG[p])||p;
 const SEC=[
  {k:"yarn",n:"Cotton yarn and fabrics",img:"img/tx/sec-yarn.webp",alt:"Wheel of printed, embroidered and woven fabric swatches",p:"Combed Giza cotton yarns and woven or knitted fabrics, greige or finished, for brands and garment makers.",pr:["Compact combed cotton yarn","Cotton sateen and percale","Dyed cotton and poly-cotton twill"],s:[["Typical specs","Yarn Ne 20 to 100, fabric 110 to 320 gsm"],["Sold by","Kilo and metre"]]},
  {k:"knit",n:"Knitwear",img:"img/tx/sec-knit.webp",alt:"Printed hoodie and embroidered sweatshirt with branded packaging",p:"Everyday essentials in soft cotton: T-shirts, polos, hoodies, sweatshirts, sleepwear and loungewear.",pr:["Heavyweight T-shirts","Piqué polo shirts","Brushed-fleece hoodies"],s:[["Typical specs","Combed cotton and blends, 160 to 450 gsm"],["Branding","Print, embroidery, labels"]]},
@@ -956,7 +957,7 @@ function renderX(fade){
  $("#tx-xlist").innerHTML=SEC.map((x,i)=>`<button type="button" role="tab" id="tx-xt${i}" aria-controls="tx-xpanel" aria-selected="${i===SI}" tabindex="${i===SI?0:-1}" data-i="${i}"><i data-noi18n>${String(i+1).padStart(2,"0")}</i>${esc(T(x.n))}</button>`).join("");
  $("#tx-xpanel").setAttribute("aria-labelledby","tx-xt"+SI);
  const im=$("#tx-ximg");
- const set=()=>{im.src=s.img;im.alt=T(s.alt);im.classList.remove("fade")};
+ const set=()=>{im.src=TXR(s.img);im.alt=T(s.alt);im.classList.remove("fade")};
  if(fade&&!matchMedia("(prefers-reduced-motion: reduce)").matches){im.classList.add("fade");setTimeout(set,180)}else set();
  $("#tx-xh").textContent=T(s.n);$("#tx-xp").textContent=T(s.p);
  $("#tx-xprod").innerHTML=s.pr.map(p=>`<li>${esc(T(p))}</li>`).join("");
@@ -1047,7 +1048,7 @@ let FI=0;
 function renderF(fade){
  const f=FAB[FI];
  $("#tx-fpills").innerHTML=FAB.map((x,i)=>`<button type="button" role="radio" aria-checked="${i===FI}" tabindex="${i===FI?0:-1}" data-i="${i}">${esc(T(x.n))}</button>`).join("");
- const im=$("#tx-fimg"),set=()=>{im.src=f.img;im.alt=T(f.n);im.classList.remove("fade")};
+ const im=$("#tx-fimg"),set=()=>{im.src=TXR(f.img);im.alt=T(f.n);im.classList.remove("fade")};
  if(fade&&!matchMedia("(prefers-reduced-motion: reduce)").matches){im.classList.add("fade");setTimeout(set,180)}else set();
  $("#tx-fspec").innerHTML=[["Typical weight",f.w],["Feel",f.f],["Best for",f.b]].map(([k,v])=>`<div><dt>${esc(T(k))}</dt><dd>${esc(T(v))}</dd></div>`).join("");
 }
@@ -1076,6 +1077,7 @@ const mbar=$("#mbar");if(mbar)new IntersectionObserver(es=>es.forEach(en=>mbar.c
 </script>
 
 <script>(function(){function L(){document.querySelectorAll('.fz-tbl td[data-l]').forEach(function(t){if(!t.dataset.le)t.dataset.le=t.dataset.l;t.dataset.l=window.PT?PT(t.dataset.le):t.dataset.le})}window.addEventListener('pt:lang',L);setTimeout(L,50)})();</script>
+<script src="tx-img.js" defer></script>
 <script src="i18n.js"></script>
 </body>
 </html>
