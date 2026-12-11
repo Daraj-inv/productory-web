@@ -179,6 +179,8 @@ try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j&&j.pid&&P[j.pid])S
 const url=new URLSearchParams(location.search);
 if(url.get("p")){const q=url.get("p");const id=P[q]?q:P["tee-"+q]?"tee-"+q:"";if(id&&id!==S.pid){S=blank();S.pid=id;S.step=1;const p=P[id];S.nav={c:p.ci,s:p.si,q:"",g:""}}}
 if(url.get("c")){const c=D.cats.findIndex(x=>x.n===url.get("c"));if(c>=0){S.nav.c=c;S.step=0}}
+/* name passed from the homepage preview (?n=): goes on the label and is ready in the name and text tools */
+const preName=(url.get("n")||"").trim().slice(0,24);if(preName&&S.pid){S.lab.brand=preName;S.name=preName}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}const el=$("#sv-saved");if(el){el.textContent=T("Saved");clearTimeout(save.t);save.t=setTimeout(()=>el.textContent="",1500)}}
 const it=()=>S.pid?P[S.pid].it:null;
 let toastT;function toast(m){const t=$("#sv-toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
@@ -629,7 +631,7 @@ function openLib(){const d=$("#sv-lib"),l=lib();d.innerHTML=`<div class="sv-libi
 /* ---------- render ---------- */
 function render(){steps();foot();priceChip();document.body.classList.toggle("sv-in",S.step>0);
   $$(".sv-view").forEach(v=>v.hidden=+v.dataset.v!==S.step);
-  [rProduct,rFabric,rDesign,rLabels,rSizes,rOrder][S.step]();syncHist()}
+  [rProduct,rFabric,rDesign,rLabels,rSizes,rOrder][S.step]();syncHist();if(preName){const a=$("#sv-nm");if(a&&!a.value)a.value=preName;const t=$("#sv-tx");if(t&&!t.value)t.value=preName}}
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav]");if(!t)return;const d=t.dataset;
