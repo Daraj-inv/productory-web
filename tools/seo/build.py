@@ -205,6 +205,7 @@ def compose(page, lang, files):
     other = "ar" if lang == "en" else "en"
     keep = lambda m: "" if f'data-lang="{other}"' in m[0] else m[0].replace(PLACEHOLDER, DOMAIN)
     s = re.sub(r'<script type="application/ld\+json".*?</script>\n?', keep if DOMAIN else "", s, flags=re.S)
+    s = one_language(s, other)
     h = head(page, lang)
     s = re.sub(r"(<meta charset=[^>]*>)", lambda m: m[1] + "\n" + h, s, count=1, flags=re.I)
     attrs = f' lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}"'
@@ -222,6 +223,20 @@ def compose(page, lang, files):
     if PAGES[page].get("reserve"):  # keep the footer still while a script fills the page
         s = s.replace("</head>", f'<style>{PAGES[page]["reserve"]}{{min-height:100vh}}</style>\n</head>', 1)
     return root_paths(s, files)
+
+
+def one_language(s, other):
+    """Blog pages hold both languages in one file: drop every element marked data-l="<other>"."""
+    while m := re.search(rf'<([a-z][a-z0-9]*)\b[^>]*\bdata-l="{other}"[^>]*>', s):
+        depth, end = 0, None
+        for t in re.finditer(rf"<(/?){m[1]}\b[^>]*>", s[m.start():]):
+            depth += -1 if t[1] else 1
+            if not depth:
+                end = m.start() + t.end()
+                break
+        assert end, "a data-l element is never closed"
+        s = s[:m.start()] + s[end:]
+    return s
 
 
 def ready_top(s, page):

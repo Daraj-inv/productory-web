@@ -365,6 +365,38 @@
  ],
  "type": "page"
 },
+"blog-private-label-manufacturing-egypt.html": {
+ "short": [
+  "Private label guide",
+  "دليل التصنيع باسمك"
+ ],
+ "title": [
+  "Private Label Manufacturing in Egypt: 2027 Guide | Productory",
+  "تصنيع منتجات باسمك في مصر: دليل 2027 | Productory"
+ ],
+ "description": [
+  "How private label manufacturing in Egypt works: what it makes well, import duty, samples, order sizes, market rules and the mistakes to avoid.",
+  "كيف تصنع منتجات باسمك في مصر: ما تتقنه المصانع، الإعفاء الجمركي، العينات، أقل كمية للطلب، اشتراطات السعودية والإمارات، والأخطاء الشائعة."
+ ],
+ "type": "article",
+ "image": "img/blog/private-label-manufacturing-egypt.webp"
+},
+"blog-egypt-vs-turkey-vs-china-manufacturing.html": {
+ "short": [
+  "Egypt, Turkey or China",
+  "مصر أم تركيا أم الصين"
+ ],
+ "title": [
+  "Egypt vs Turkey vs China Manufacturing Compared | Productory",
+  "التصنيع في مصر أم تركيا أم الصين؟ مقارنة 2027 | Productory"
+ ],
+ "description": [
+  "A fair comparison of Egypt, Turkey and China: wages, import duty on 8 products, shipping time, risks, and which country suits your product.",
+  "مقارنة منصفة بين التصنيع في مصر وتركيا والصين: الأجور، والجمارك على 8 منتجات، ومدة الشحن، والمخاطر، وأي دولة تناسب منتجك."
+ ],
+ "type": "article",
+ "image": "img/blog/egypt-vs-turkey-vs-china-manufacturing.webp"
+},
 "dashboard.html": {
  "short": [
   "Client Dashboard",
