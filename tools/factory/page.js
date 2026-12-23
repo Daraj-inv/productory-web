@@ -1,5 +1,7 @@
 /* Arabic for the lines updated in December 2026 */
 Object.assign(window.PT_AR=window.PT_AR||{},{
+"Egypt has trade agreements with the European Union, the Arab world, Africa, Turkey, EFTA and Mercosur. When your product meets the origin rules, your buyers pay no import duty, while competitors from countries without a deal pay the full rate.":"لدى مصر اتفاقيات تجارية مع الاتحاد الأوروبي والعالم العربي وأفريقيا وتركيا ورابطة الإفتا وتجمع الميركوسور. عندما يستوفي منتجك قواعد المنشأ، لا يدفع المشترون منك رسوم استيراد، بينما يدفع المنافسون من الدول التي لا تملك اتفاقية الرسوم كاملة.",
+"Populations are rounded. Duty-free access applies when the product meets each agreement's rules of origin. Rates are indicative: we confirm the exact rate for your HS code in the site study. Duty into the United States is checked for each product.":"أعداد السكان تقريبية. يسري الإعفاء الجمركي عندما يستوفي المنتج قواعد المنشأ في كل اتفاقية. النسب استرشادية: نؤكد النسبة الدقيقة لكود HS الخاص بمنتجك في دراسة الموقع. أما رسوم الدخول إلى الولايات المتحدة فنراجعها لكل منتج على حدة.",
 "EGP 8,500":"8,500 جنيه",
 "private-sector minimum monthly wage from January 2027, about US$157":"الحد الأدنى للأجر الشهري في القطاع الخاص من يناير 2027، نحو 157 دولارًا",
 "Investment cost deduction, set by law":"خصم من تكلفة الاستثمار بنص القانون",
