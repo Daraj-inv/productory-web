@@ -930,6 +930,8 @@ window.PT_AR={
 "Hotel & Corporate Supplies": "مستلزمات الفنادق والشركات",
 "Furniture & Interiors": "الأثاث والديكور",
 "Building Materials & Finishes": "مواد البناء والتشطيبات",
+"Health & Medical": "الصحة والمستلزمات الطبية",
+"Dressings · masks · first aid · clinic furniture": "ضمادات · كمامات · إسعافات أولية · أثاث عيادات",
 "Packaging & Printing": "التغليف والطباعة",
 "Electrical & Industrial": "الكهرباء والصناعة",
 "Add your name and an email or WhatsApp number so we can reply.": "أضف اسمك وبريدك الإلكتروني أو رقم واتساب لنتمكن من الرد.",
