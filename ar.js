@@ -7701,5 +7701,8 @@ window.PT_AR={
 "Branded chef jackets, apron and printed scarves": "جاكيتات شيف ومريلة وأوشحة مطبوعة بالعلامة التجارية",
 "Branded scrubs, scrub cap and lab coat": "ملابس طبية وغطاء رأس ومعطف مختبر بالعلامة التجارية",
 "Floral printed bedding with a scalloped edge": "مفروشات سرير بطبعة زهور وحافة مموجة",
-"Hotel towels with jacquard borders and an embroidered waffle robe": "مناشف فندقية بحواف جاكار وروب وافل مطرز"
+"Hotel towels with jacquard borders and an embroidered waffle robe": "مناشف فندقية بحواف جاكار وروب وافل مطرز",
+"Metal, Plastics & Rubber": "المعادن والبلاستيك والمطاط",
+"Crates · aluminium profiles · seals": "صناديق · قطاعات ألومنيوم · جوانات",
+"Metal, Plastics & Rubber: Crates · aluminium profiles · seals": "المعادن والبلاستيك والمطاط: صناديق · قطاعات ألومنيوم · جوانات"
 };
