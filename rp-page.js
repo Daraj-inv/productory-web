@@ -37,19 +37,30 @@
     sec.querySelectorAll(".subs button").forEach(function(x){x.classList.toggle("on",x.dataset.s===a.dataset.sub)});apply()})});
 
   // filters: business + search + sub
-  var biz=null,q="";
+  var biz=null,q="",catName={};D.cats.forEach(function(c){catName[c.id]=c.n});
+  $("#ftext").setAttribute("data-noi18n","");window.addEventListener("pt:lang",function(){apply()});
+  var ar=function(){return !!(window.PT_lang&&PT_lang()==="ar")};
+  // search always reads the English data, plus the Arabic words once Arabic is loaded. EXTRA = other words people type
+  var EXTRA={95:"coffee tea"};
+  function match(d,cn){var h=(d.n+" "+d.i+" "+d.sub+" "+cn+" "+(EXTRA[d.c]||"")).toLowerCase();
+    return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})||!!(window.RP_AR&&RP_AR.match(d,q))}
+  function message(set,n){if(!set&&!q)return "";
+    if(!ar())return set?"Showing "+n+" products for "+bizName():n?n+" products match “"+q+"”":"Nothing matches “"+q+"” yet. Tell us what you need and we will find it.";
+    var c=RP_AR.products(n);
+    return set?PT(bizName())+": "+c:n?"نتائج البحث عن «"+q+"»: "+c:"لا توجد نتائج عن «"+q+"» حتى الآن. أخبرنا بما تحتاجه وسنجده لك."}
+  function bizName(){return D.biz.filter(function(b){return b.id===biz})[0].n}
   function apply(){var set=biz?D.biz.filter(function(b){return b.id===biz})[0].codes:null,shown=0;
     document.querySelectorAll(".csec").forEach(function(sec){var on=sec.querySelector(".subs .on"),sub=on?on.dataset.s:"",n=0;
       sec.querySelectorAll(".door").forEach(function(el){var d=byCode[el.dataset.code],ok=true;
         if(set&&set.indexOf(d.c)<0)ok=false;
-        if(q&&(d.n+" "+d.i+" "+d.sub+" "+sec.querySelector("h2").textContent).toLowerCase().indexOf(q)<0)ok=false;
+        if(q&&!match(d,catName[d.cat]))ok=false;
         if(sub&&!set&&!q&&d.sub!==sub)ok=false;
         el.classList.toggle("hide",!ok);if(ok){n++;el.classList.add("in")}});
       sec.querySelectorAll(".sgrp").forEach(function(g){g.classList.toggle("hide",!g.querySelector(".door:not(.hide)"))});
       sec.classList.toggle("hide",n===0);var s=sec.querySelector(".subs");if(s)s.classList.toggle("hide",!!(set||q));
       sec.querySelector("[data-cnt]").textContent=n+" products";shown+=n});
     var fb=$("#fbar");fb.classList.toggle("on",!!(set||q));
-    $("#ftext").textContent=set?("Showing "+shown+" products for "+D.biz.filter(function(b){return b.id===biz})[0].n):(q?(shown?shown+" products match “"+q+"”":"Nothing matches “"+q+"” yet. Tell us what you need and we will find it."):"");
+    $("#ftext").textContent=message(set,shown);
     document.querySelectorAll(".bcard").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.b===biz)})}
   document.getElementById("bgrid").addEventListener("click",function(e){var b=e.target.closest(".bcard");if(!b)return;biz=b.dataset.b;q="";$("#q").value="";apply();
     $("#fbar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});

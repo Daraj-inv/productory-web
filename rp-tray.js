@@ -4,7 +4,7 @@
   function get(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return []}}
   function save(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}paint();window.dispatchEvent(new Event("rp:tray"))}
   var el=document.createElement("div");el.className="tray";
-  el.innerHTML='<div class="tpanel" id="tpanel" role="dialog" aria-label="Your request"><h3>Your request</h3><small>One request, one reply. Your account manager answers on WhatsApp within 24 hours with your options and prices.</small><ul></ul><div class="row"><a class="btn btn-primary" href="index.html#quote">Send request</a><button type="button" class="btn btn-ghost" data-clear>Clear</button></div></div><button type="button" aria-expanded="false" aria-controls="tpanel">Your request <em>0</em></button>';
+  el.innerHTML='<div class="tpanel" id="tpanel" role="dialog" aria-label="Your request"><h3>Your request</h3><small>One request, one reply. Your account manager answers on WhatsApp within 24 hours with your options and prices.</small><ul></ul><div class="row"><a class="btn btn-primary" href="index.html#quote">Send request</a><button type="button" class="btn btn-ghost" data-clear>Clear</button></div></div><button type="button" aria-expanded="false" aria-controls="tpanel">Your request <em data-noi18n>0</em></button>';
   function paint(){var a=get();el.classList.toggle("on",a.length>0);if(!a.length)el.classList.remove("open");
     el.querySelector("em").textContent=a.length;
     el.querySelector("ul").innerHTML=a.map(function(x,i){return '<li><span>'+x.replace(/</g,"&lt;")+'</span><button type="button" data-i="'+i+'" aria-label="Remove">Remove</button></li>'}).join("")}
