@@ -1,8 +1,23 @@
 /* Productory i18n: English <-> Arabic (RTL).
-   English lives in the page. Arabic comes from window.PT_AR (ar.js): keys are English text,
-   with numbers written as {0}, {1}… so dynamic values (prices, counts) still translate. */
+   Put this in <head>, before every other script:
+     <script src="i18n.js" data-ar="ar.js"></script>            shared Arabic
+     <script src="i18n.js" data-ar="ar.js ar-page.js"></script>  shared + page Arabic
+   English lives in the page. The Arabic files are downloaded only when Arabic is needed, and the
+   button answers from the first moment, even while the page is still loading.
+   Dictionaries: Object.assign(window.PT_AR=window.PT_AR||{},{"English":"Arabic"}). Keys are the English
+   text, with numbers written as {0}, {1}… so dynamic values (prices, counts) still translate.
+   Page words win over shared words, whichever arrives first. */
 (function(){
+if(window.PT_set)return;
+var me=document.currentScript,root=document.documentElement;
+var FILES=((me&&me.getAttribute("data-ar"))||"").split(/\s+/).filter(Boolean);
 var AR=window.PT_AR||{};
+/* the shared words are kept for this visit, so later pages turn Arabic without downloading them again */
+var CK="pt-words",sharing=false;
+function keep(v){try{sessionStorage.setItem(CK,JSON.stringify({f:FILES[0],t:Date.now(),w:v}))}catch(e){}}
+function kept(){try{var c=JSON.parse(sessionStorage.getItem(CK));return c&&c.f===FILES[0]?c:null}catch(e){return null}}
+/* a file that assigns window.PT_AR={…} adds its words instead of wiping the page's own */
+try{Object.defineProperty(window,"PT_AR",{configurable:true,get:function(){return AR},set:function(v){if(!v||v===AR)return;if(sharing)keep(v);for(var k in v)if(!Object.prototype.hasOwnProperty.call(AR,k))AR[k]=v[k]}})}catch(e){}
 var INLINE={B:1,STRONG:1,EM:1,I:1,SPAN:1,BR:1,A:1,SMALL:1,SUP:1,SUB:1,TSPAN:1};
 var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,SVG:0,TEXTAREA:1,CODE:1};
 var ATTRS=["placeholder","aria-label","alt","title"];
@@ -53,21 +68,67 @@ function apply(u){
 }
 var busy=false;
 function run(root){busy=true;units(root||document.body,apply);busy=false}
-var mo=new MutationObserver(function(ms){if(busy||lang!=="ar")return;var roots=new Set();ms.forEach(function(m){var t=m.target.nodeType===3?m.target.parentNode:m.target;if(t)roots.add(t)});busy=true;roots.forEach(function(r){if(r.isConnected){units(r.nodeType===1?r:r.parentNode,apply)}});busy=false});
-function setLang(l){
-  lang=l;document.documentElement.lang=l==="ar"?"ar":"en";document.documentElement.dir=l==="ar"?"rtl":"ltr";
-  run();
-  document.querySelectorAll(".lang").forEach(function(b){b.setAttribute("data-noi18n","");b.textContent=l==="ar"?"English":"عربي";b.setAttribute("aria-label",l==="ar"?"Switch to English":"التبديل إلى العربية")});
-  try{localStorage.setItem("productory-lang",l)}catch(e){}
+var mo=new MutationObserver(function(ms){if(busy||lang!=="ar")return;var roots=new Set();ms.forEach(function(m){var t=m.target.nodeType===3?m.target.parentNode:m.target;if(t)roots.add(t)});busy=true;try{roots.forEach(function(r){var e=r.nodeType===1?r:r.parentNode;if(r.isConnected&&!e.closest("svg[data-noi18n]"))units(e,apply)})}finally{busy=false}});
+
+/* ---------- remembered choice ---------- */
+var KEY="productory-lang",canStore=true;
+function saved(){try{return localStorage.getItem(KEY)}catch(e){canStore=false;return null}}
+function remember(l){try{localStorage.setItem(KEY,l)}catch(e){canStore=false}}
+
+/* ---------- Arabic files: fetched once, on demand, in the order listed, with
+   retries. Page files run after the page is parsed, so they may use the page's own data ---------- */
+var dict=null;
+function loadFile(src,left){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.async=true;
+  s.onload=ok;s.onerror=function(){s.remove();left>0?setTimeout(function(){loadFile(src,left-1).then(ok,no)},600):no(new Error(src))};document.head.appendChild(s)})}
+function shared(){sharing=true;return loadFile(FILES[0],2).then(function(){sharing=false},function(e){sharing=false;throw e})}
+function words(){if(!dict){
+  var c=FILES.length?kept():null,first=!FILES.length?Promise.resolve():c?Promise.resolve(void(window.PT_AR=c.w)):shared();
+  /* kept words older than ten minutes are refreshed in the background for the next page */
+  if(c&&Date.now()-c.t>6e5)window.addEventListener("load",function(){setTimeout(function(){shared().catch(function(){})},3000)});
+  dict=FILES.slice(1).reduce(function(p,f){return p.then(function(){return parsed}).then(function(){return loadFile(f,2)})},first);
+  dict.catch(function(){dict=null})}return dict}
+var parsed=new Promise(function(r){if(document.readyState!=="loading")r();else document.addEventListener("DOMContentLoaded",function(){r()})});
+
+/* ---------- switching ---------- */
+var want="en",turn=0;
+function buttons(fn){document.querySelectorAll(".lang").forEach(fn)}
+function label(l,wait){buttons(function(b){b.setAttribute("data-noi18n","");b.textContent=l==="ar"?"English":"عربي";
+  b.setAttribute("aria-label",l==="ar"?"Switch to English":"التبديل إلى العربية");wait?b.setAttribute("aria-busy","true"):b.removeAttribute("aria-busy")})}
+function show(l){
+  lang=l;root.lang=l==="ar"?"ar":"en";root.dir=l==="ar"?"rtl":"ltr";
+  run();label(l);root.classList.remove("pt-wait");
   window.dispatchEvent(new Event("pt:lang"));window.dispatchEvent(new Event("resize"));
 }
-mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang");if(b){e.preventDefault();setLang(lang==="ar"?"en":"ar")}});
+function setLang(l){
+  l=l==="ar"?"ar":"en";want=l;var t=++turn;remember(l);
+  label(l,true);
+  return Promise.all([parsed,l==="ar"?words():null]).then(function(){if(t===turn)show(l)},function(){
+    if(t!==turn)return;want=lang;remember(lang);label(lang);root.classList.remove("pt-wait");root.lang="en";root.dir="ltr"});
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".lang");if(b){e.preventDefault();setLang(want==="ar"?"en":"ar");return}
+  /* browsers that block storage: carry Arabic to the next page in the link */
+  if(!canStore&&want==="ar"){var a=e.target.closest&&e.target.closest("a[href]"),h=a&&a.getAttribute("href");
+    if(h&&/^[\w-]+\.html/.test(h)&&!/[?&]lang=/.test(h)){var p=h.split("#");a.setAttribute("href",p[0]+(p[0].indexOf("?")<0?"?":"&")+"lang=ar"+(p[1]?"#"+p[1]:""))}}
+},true);
 /* collector for building the dictionary (dev only) */
 window.PT_collect=function(){var out=new Set();units(document.body,function(u){var s=u.tn?u.tn.nodeValue:u.attr?u.el.getAttribute(u.attr):(u.svg?u.el.textContent:u.el.innerHTML);s=norm(s||"");if(s&&/[A-Za-z]/.test(s))out.add(tpl(s).k)});return [...out]};
 window.PT_missing=function(){var out=new Set();units(document.body,function(u){var s=u.tn?u.tn.nodeValue:u.attr?u.el.getAttribute(u.attr):(u.svg?u.el.textContent:u.el.innerHTML);s=norm((s||"").replace(/<[^>]+>/g," "));if(/[A-Za-z]{2,}/.test(s.replace(/Productory|API|app\.productory\.com|WhatsApp|Unsplash|PDF|PNG|JPG|DWG|STEP|HS|SKU|PR-\d+|INV-\d+|PB-\d+|\bSA\b|\bKE\b|\bAE\b|\bKW\b|LED|USB|CNC|MDF|PVC|PPR|PET|HDPE|PCR|ABS|EVA|TPR|PU|PP|PC|LSZH|XLPE|RoHS|IEC|ISO|EN|BRC|BS|HACCP|FDA|SASO|EOS|G-Mark|CE|RGB|CMYK|DTF|UV|IP|DL|RAL|PEI|MSDS|CPNP|FIBC|QR|EUR|BB|GU\d+|XS|\d*XL|Low-E|T\d|AI|USD|CAGR/g,"")))out.add(s)});return [...out]};
 window.PT_set=setLang;
-var saved="en";try{saved=localStorage.getItem("productory-lang")||"en"}catch(e){}
-if(/[?&]lang=ar/.test(location.search))saved="ar";
-if(saved==="ar")setLang("ar");
+
+/* Arabic was chosen on an earlier page: lay the page out right-to-left from the first paint and
+   keep the English hidden until the Arabic is in (never longer than 4 seconds) */
+var st=document.createElement("style");st.textContent="html.pt-wait body{visibility:hidden}.lang[aria-busy=true]{opacity:.6}";document.head.appendChild(st);
+if((/[?&]lang=ar/.test(location.search)?"ar":saved())==="ar"){
+  root.lang="ar";root.dir="rtl";root.classList.add("pt-wait");
+  setTimeout(function(){root.classList.remove("pt-wait")},4000);
+  setLang("ar");
+}
+parsed.then(function(){mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS})});
+/* photos wait for the Arabic when a reader needs it (photos.js) */
+window.PT_first=function(){return want==="ar"&&lang!=="ar"?words().catch(function(){}):Promise.resolve()};
+/* English readers: fetch the Arabic quietly once the page is done, so the button is instant */
+window.addEventListener("load",function(){setTimeout(function(){if(want==="en")words().catch(function(){})},2500)});
+/* the Back button follows the last choice */
+window.addEventListener("pageshow",function(e){if(e.persisted){var s=saved()||"en";if(s!==want)setLang(s)}});
 })();

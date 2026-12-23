@@ -1,10 +1,11 @@
 /* Ready Products: one product type with all its options (varieties) */
 (function(){
-  var D=window.RP_DATA,IMG=window.RP_IMG||{},P=window.PT_PRICES||{},$=function(s){return document.querySelector(s)};
+  var D=window.RP_DATA,P=window.PT_PRICES||{},IMG={};D.doors.forEach(function(d){IMG[d.c]=PTP.src("img/rp/"+d.c+".webp")});var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var slug=new URLSearchParams(location.search).get("t")||"tshirt";
   var d=D.doors.filter(function(x){return x.s===slug})[0]||D.doors[0];
   var cat=D.cats.filter(function(c){return c.id===d.cat})[0];
+  PTP.load("photos/ready-"+d.cat+".txt").catch(function(){});
   document.title=d.n+": all options | Productory Ready Products";
   $("#tfig").style.background=cat.bg;
   $("#tfig").innerHTML=IMG[d.c]?'<img src="'+IMG[d.c]+'" alt="'+esc(d.n)+'">':'';
@@ -36,9 +37,9 @@
     '<div class="band"><div><h2>Add a ready design or your logo</h2><p>Open any option in the Design Studio to place your logo, text or one of our ready designs.</p></div><a class="btn btn-primary" href="studio.html">Open the Design Studio</a></div>';
   var g="All",sort="r";
   function draw(){var a=list.filter(function(r){return g==="All"||r.g===g});
-    if(sort==="p")a.sort(function(x,y){return base(x)-base(y)});if(sort==="n")a.sort(function(x,y){return x.n.localeCompare(y.n)});
+    if(sort==="p")a.sort(function(x,y){return base(x)-base(y)});if(sort==="n")a.sort(function(x,y){var T=window.PT||String;return T(x.n).localeCompare(T(y.n),window.PT_lang?PT_lang():"en")});
     $("#vg").innerHTML=a.map(function(r){var nm=r.n+" ("+r.g+")",on=RPT.has(nm);
-      return '<article class="var"><figure><img src="img/ts/'+r.c+'.webp" alt="'+esc(r.n)+', '+esc(r.g)+'" loading="lazy" width="500" height="500"><img class="dt" src="img/ts/'+r.c+'-d.webp" alt="" loading="lazy" onerror="this.remove()"><span class="g">'+esc(r.g)+'</span></figure>'+
+      return '<article class="var"><figure><img src="img/ts/'+r.c+'.webp" alt="'+esc(r.n)+', '+esc(r.g)+'" loading="lazy" width="500" height="500">'+(r.d?'<img class="dt" src="img/ts/'+r.c+'-d.webp" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="g">'+esc(r.g)+'</span></figure>'+
         '<h3>'+esc(r.n)+'</h3><dl><dt>Fabric</dt><dd>'+esc(r.fb)+'</dd><dt>Weight</dt><dd>'+esc(r.w)+'</dd><dt>Sizes</dt><dd>'+esc(r.sz)+'</dd>'+(r.bf?'<dt>Best for</dt><dd>'+esc(r.bf)+'</dd>':'')+'</dl>'+
         '<p class="pr">From <b data-egp="'+base(r)+'"></b> <span>per piece</span></p>'+
         '<div class="act"><button type="button" class="btn '+(on?'btn-primary added':'btn-primary')+'" data-n="'+esc(nm)+'" aria-pressed="'+on+'">'+(on?'Added':'Add to request')+'</button><a class="btn btn-ghost" href="studio.html">Customise</a></div></article>'}).join("");
@@ -47,5 +48,6 @@
     var b=e.target.closest("[data-n]");if(b){var on=RPT.toggle(b.dataset.n);b.textContent=on?"Added":"Add to request";b.classList.toggle("added",on);b.setAttribute("aria-pressed",on)}});
   $("#sort").addEventListener("change",function(e){sort=e.target.value;draw()});
   window.addEventListener("rp:tray",function(){body.querySelectorAll("[data-n]").forEach(function(b){var on=RPT.has(b.dataset.n);b.textContent=on?"Added":"Add to request";b.classList.toggle("added",on)})});
+  window.addEventListener("pt:lang",function(){if(sort==="n")draw()});
   draw();
 })();

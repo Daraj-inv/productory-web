@@ -1,7 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Productory</title>
+<meta name="claude:search" content="Website of Productory, a managed manufacturing and private label service in Egypt. Visitors browse industries, services and a product catalogue, and start a manufacturing project. Bright white site with real product photos, in English and Arabic.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Productory designs, sources and manufactures products under your brand in Egypt, and ships them worldwide.">
+<script src="i18n.js" data-ar="ar.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=Cairo:wght@600;800&family=Oswald:wght@600&display=swap">
@@ -831,7 +833,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
           <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>A full factory setup in Egypt, for foreign manufacturers</small></a>
         </div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="#industries" data-cat="5">Home &amp; Kitchen</a><a href="#industries" data-cat="6">Building Materials &amp; Finishes</a><a href="packaging.html">Packaging &amp; Printing</a><a href="#industries" data-cat="8">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
+        <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="home-kitchen.html">Home &amp; Kitchen</a><a href="#industries" data-cat="6">Building Materials &amp; Finishes</a><a href="packaging.html">Packaging &amp; Printing</a><a href="electrical-industrial.html">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="ddp">
           <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
@@ -1498,7 +1500,7 @@ if(auto)tour();else show(byId.apparel,null);
 window.addEventListener("pt:lang",()=>{if(auto){clearTimeout(timer);ai=Math.max(0,ai-1);tour()}else{input.placeholder=T("What do you want to make?")}});
 
 /* industries wall */
-function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" ${id===0?'href="textiles-apparel.html"':id==="mp"?'href="metal-plastics-rubber.html"':id===1?'href="furniture.html"':id===4?'href="food-drinks.html"':id===7?'href="packaging.html"':id===2?'href="hotel-hospitality.html"':id===3?'href="beauty-personal-care.html"':`href="#industries" data-cat="${id}"`} aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
+function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" ${id===0?'href="textiles-apparel.html"':id==="mp"?'href="metal-plastics-rubber.html"':id===1?'href="furniture.html"':id===4?'href="food-drinks.html"':id===7?'href="packaging.html"':id===5?'href="home-kitchen.html"':id===2?'href="hotel-hospitality.html"':id===3?'href="beauty-personal-care.html"':id===8?'href="electrical-industrial.html"':`href="#industries" data-cat="${id}"`} aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
 
 /* industry dialog: custom manufacturing + ready products */
 const dlg=$("#indm");
@@ -1891,6 +1893,4 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classLi
 })();
 </script>
 <script src="catalogue-data.js"></script>
-<script src="ar.js"></script>
-<script src="i18n.js"></script>
 </body></html>

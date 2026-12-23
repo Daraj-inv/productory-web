@@ -57,7 +57,7 @@ page=f'''<!doctype html>
 {navjs}
 <script src="currency.js"></script>
 <script src="rp-data.js"></script>
-<script src="rp-img.js"></script>
+<script src="photos.js"></script>
 <script src="rp-tray.js"></script>
 <script src="rp-page.js"></script>
 </body>

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Textiles & Apparel Made in Egypt | Productory</title>
 <meta name="description" content="Textiles and clothing made in Egypt, fully managed: yarn and fabrics, knitwear, denim, uniforms, medical, bedding and hotel linen. Sample first, fixed price, QC photos, duty-free access to Europe, the Gulf and Africa.">
+<script src="i18n.js" data-ar="ar.js"></script>
+<script src="photos.js" data-pack="photos/textiles.txt"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
@@ -599,7 +601,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
           <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>A full factory setup in Egypt, for foreign manufacturers</small></a>
         </div></div>
       <div class="dd"><button type="button" class="ddb cur" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html" class="cur">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="index.html#industries">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="packaging.html">Packaging &amp; Printing</a><a href="index.html#industries">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
+        <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html" class="cur">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="home-kitchen.html">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="packaging.html">Packaging &amp; Printing</a><a href="electrical-industrial.html">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="ddp">
           <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
@@ -917,7 +919,6 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 <footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="ready-products.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><a href="#start">Contact</a></nav></div></footer>
 <div class="mbar" id="mbar"><a class="btn btn-primary" href="#start">Start Your Project</a></div>
 
-<script src="ar.js"></script>
 <script>
 (()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
 const dds=[...nav.querySelectorAll(".dd")];
@@ -937,7 +938,8 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classLi
 (function(){
 const T=s=>window.PT?PT(s):s,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TXR=p=>(window.TXIMG&&TXIMG[p])||p;
+const TXK=new Set(["img/tx/f-denim.webp", "img/tx/f-fleece.webp", "img/tx/f-jacquard.webp", "img/tx/f-linen.webp", "img/tx/f-pique.webp", "img/tx/f-poplin.webp", "img/tx/f-sateen.webp", "img/tx/f-towel.webp", "img/tx/f-twill.webp", "img/tx/sec-denim.webp", "img/tx/sec-home.webp", "img/tx/sec-hotel.webp", "img/tx/sec-kids.webp", "img/tx/sec-knit.webp", "img/tx/sec-medical.webp", "img/tx/sec-sport.webp", "img/tx/sec-uniform.webp", "img/tx/sec-woven.webp"]);
+const TXR=p=>TXK.has(p)?PTP.src(p):p;
 const SEC=[
  {k:"yarn",n:"Cotton yarn and fabrics",img:"img/tx/sec-yarn.webp",alt:"Wheel of printed, embroidered and woven fabric swatches",p:"Combed Giza cotton yarns and woven or knitted fabrics, greige or finished, for brands and garment makers.",pr:["Compact combed cotton yarn","Cotton sateen and percale","Dyed cotton and poly-cotton twill"],s:[["Typical specs","Yarn Ne 20 to 100, fabric 110 to 320 gsm"],["Sold by","Kilo and metre"]]},
  {k:"knit",n:"Knitwear",img:"img/tx/sec-knit.webp",alt:"Printed hoodie and embroidered sweatshirt with branded packaging",p:"Everyday essentials in soft cotton: T-shirts, polos, hoodies, sweatshirts, sleepwear and loungewear.",pr:["Heavyweight T-shirts","Piqué polo shirts","Brushed-fleece hoodies"],s:[["Typical specs","Combed cotton and blends, 160 to 450 gsm"],["Branding","Print, embroidery, labels"]]},
@@ -1077,7 +1079,5 @@ const mbar=$("#mbar");if(mbar)new IntersectionObserver(es=>es.forEach(en=>mbar.c
 </script>
 
 <script>(function(){function L(){document.querySelectorAll('.fz-tbl td[data-l]').forEach(function(t){if(!t.dataset.le)t.dataset.le=t.dataset.l;t.dataset.l=window.PT?PT(t.dataset.le):t.dataset.le})}window.addEventListener('pt:lang',L);setTimeout(L,50)})();</script>
-<script src="tx-img.js" defer></script>
-<script src="i18n.js"></script>
 </body>
 </html>
