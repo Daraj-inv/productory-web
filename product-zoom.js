@@ -2,6 +2,7 @@
    Used by the product explorer of the industry pages.
      const PZ=ProductZoom({img:"#tx-ximg",list:"#tx-xprod",go:"#tx-xgo",src:key=>PTP.src(key)});
      PZ.show({key:"img/bp/soap.webp",alt:"…",name:"Soap",names:[…],z:[…]},fade);
+   stage: the row that holds the photo and the text (".tx-xstage" when left out).
    z has one entry for each name:
      [x,y,w,h]        the product in the same photo: centre, width and height in % of the photo
      ["key",x,y,w,h]  the product in another photo
@@ -36,7 +37,7 @@ window.ProductZoom=function(o){
   all.type="button";all.className="pz-all";all.hidden=true;all.textContent="Show the whole photo";
   more.className="pz-more";old.replaceWith(list);list.after(all,more);
   box.classList.add("pz-box");im.classList.add("pz");im.removeAttribute("loading");
-  var side=box;while(side.parentElement&&!side.parentElement.classList.contains("tx-xstage"))side=side.parentElement;side.classList.add("pz-side");
+  var side=box,stage=box.closest(o.stage||".tx-xstage");while(stage&&side.parentElement!==stage)side=side.parentElement;side.classList.add("pz-side");
   function view(){if(q<0||!cur)return null;var z=cur.z[q];return typeof z[0]==="string"?{key:z[0],b:z.slice(1)}:{key:cur.key,b:z}}
   /* the photo always covers its box; a product is made as large as the box allows, at most 3 times */
   function place(move){
