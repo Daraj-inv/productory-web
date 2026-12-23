@@ -73,22 +73,22 @@ const M={
  "leather-patch":["Leather patch","Real or faux leather, debossed with your logo.","Caps, denim and bags",1],
  "all-over":["All-over print","Your pattern covers the whole product, seam to seam.","Patterns on white polyester",1],
  "sublimation":["Sublimation","Ink turns to gas and dyes the polyester. Never cracks or peels.","All-over patterns, sportswear, mugs",0],
- "knit-in":["Knitted-in design","The design is knitted into the sock itself.","Logos and stripes on socks",0],
- "jacquard":["Jacquard woven","The pattern is woven into the fabric.","Towels and bedding with a logo",0],
+ "knit-in":["Knitted-in design","The design is knitted into the sock itself.","Logos and stripes on socks",1],
+ "jacquard":["Jacquard woven","The pattern is woven into the fabric.","Towels and bedding with a logo",1],
  "digital-print":["Digital print","Full-colour print straight onto the fabric or sheet.","Photos and detailed art",0],
  "uv-print":["UV print","Ink cured instantly with UV light. Sharp on hard surfaces.","Cases, signs, gifts and bottles",0],
  "giclee":["Fine-art print","Museum-quality pigment inks on paper or canvas.","Wall art and posters",0],
  "laser":["Laser engraving","A laser marks the surface. Permanent and elegant.","Steel bottles, pens and leather",0],
  "pad-print":["Pad print","A soft pad transfers ink onto small curved items.","Pens and small gifts",0],
- "screen-print-hard":["Screen print on bottle","Ink printed straight on the glass or plastic.","Bottles and jars, from 500 pieces",0],
- "label":["Printed label","A self-adhesive label with your design.","Bottles and amenities, any quantity",0],
- "offset":["Offset print","High-quality press print on paper and board.","Boxes, cups and print, from 1,000 pieces",0],
- "flexo":["Flexo print","Fast roll printing for cups and bags.","Big runs of cups and bags",0],
+ "screen-print-hard":["Screen print on bottle","Ink printed straight on the glass or plastic.","Bottles and jars, from 500 pieces",1],
+ "label":["Printed label","A self-adhesive label with your design.","Bottles and amenities, any quantity",1],
+ "offset":["Offset print","High-quality press print on paper and board.","Boxes, cups and print, from 1,000 pieces",1],
+ "flexo":["Flexo print","Fast roll printing for cups and bags.","Big runs of cups and bags",1],
  "embossing":["Embossing","Your logo raised up from the board.","Luxury boxes and cards",0],
  "debossing":["Debossing","Your logo pressed into the surface.","Notebooks, leather and boxes",0],
  "spot-uv":["Spot UV","A clear shiny layer on part of the design.","Premium boxes and cards",0]};
 /* method photos we have for non-apparel methods: catalogue "Print finishes" photos */
-const MPHOTO={"foil":"Print finishes|Gold hot foil","embossing":"Print finishes|Blind embossing","debossing":"Print finishes|Debossing","spot-uv":"Print finishes|Spot UV gloss"};
+const MPHOTO={"sublimation":"img:img/studio/all-over.webp","foil":"Print finishes|Gold hot foil","embossing":"Print finishes|Blind embossing","debossing":"Print finishes|Debossing","spot-uv":"Print finishes|Spot UV gloss"};
 /* materials: [id, name, about, composition, swatch photo key (catalogue Fabrics & trims) ] */
 const F=(id,n,a,c,ph)=>({id,n,a,c,ph});
 const MAT={
@@ -98,18 +98,18 @@ const MAT={
  twill:[F("twill","Poly-cotton twill","Strong, easy to wash.","65% polyester, 35% cotton","Fabrics & trims|Cotton twill"),F("canvas","Cotton canvas","Heavy and durable.","100% cotton","Fabrics & trims|Cotton canvas")],
  cap:[F("twill","Cotton twill","The classic cap fabric.","100% cotton","Fabrics & trims|Cotton twill"),F("mesh","Twill with mesh back","Cool and breathable trucker style.","Cotton front, polyester mesh","Fabrics & trims|Industrial fabric"),F("polyester","Performance polyester","Light, for running and sport.","100% polyester","img:img/studio/polyester.webp")],
  bag:[F("canvas","Cotton canvas","Thick and strong.","100% cotton, 10 to 12 oz","Fabrics & trims|Cotton canvas"),F("jute","Jute","Natural and eco-friendly.","100% jute","Bags|Jute tote"),F("non-woven","Non-woven","Light and low cost.","Polypropylene","Bags|Non-woven shopping bag"),F("polyester","Polyester","Light and water resistant.","100% polyester","img:img/studio/polyester.webp")],
- socks:[F("combed","Combed cotton","Soft everyday socks.","80% cotton, 17% polyamide, 3% elastane",""),F("bamboo","Bamboo viscose","Very soft and cool.","70% bamboo, 25% polyamide, 5% elastane",""),F("poly","Polyester (sublimation)","Needed for all-over print.","95% polyester, 5% elastane","")],
+ socks:[F("combed","Combed cotton","Soft everyday socks.","80% cotton, 17% polyamide, 3% elastane","img:img/studio/combed-cotton.webp"),F("bamboo","Bamboo viscose","Very soft and cool.","70% bamboo, 25% polyamide, 5% elastane",""),F("poly","Polyester (sublimation)","Needed for all-over print.","95% polyester, 5% elastane","img:img/studio/polyester.webp")],
  scarf:[F("chiffon","Chiffon","Light and airy.","100% polyester","Fabrics & trims|Chiffon"),F("jersey","Jersey","Stretchy and easy.","95% viscose, 5% elastane","Fabrics & trims|Single jersey"),F("satin","Satin","Smooth with a soft shine.","100% polyester","Fabrics & trims|Polyester satin")],
  towel:[F("terry","Cotton terry","Soft and absorbent.","100% cotton, 450 to 600 gsm","Fabrics & trims|Terry towelling"),F("waffle","Waffle cotton","Light, quick-drying.","100% cotton","Fabrics & trims|Waffle knit")],
  bedding:[F("percale","Cotton percale","Crisp and cool, hotel style.","100% cotton, 200 to 300 thread count","Fabrics & trims|Cotton poplin"),F("sateen","Cotton sateen","Smooth with a soft shine.","100% cotton, 300 thread count","Fabrics & trims|Cotton sateen"),F("microfibre","Microfibre","Soft and low cost.","100% polyester","")],
- mat:[F("tpe","TPE foam","Light with good grip.","TPE",""),F("rubber","Natural rubber","Heavy grip for studios.","Natural rubber","")],
- print:[F("matte","Matte paper","Deep colours, no shine.","200 gsm matte",""),F("canvas","Canvas","Stretched on a wooden frame.","Cotton canvas",""),F("acrylic","Acrylic","Glossy and modern.","5 mm acrylic","")],
- "case":[F("silicone","Soft silicone","Soft touch and grip.","Silicone",""),F("hard","Hard case","Slim and glossy.","Polycarbonate",""),F("tough","Tough double layer","Extra drop protection.","TPU and polycarbonate","")],
- mug:[F("ceramic","White ceramic","The classic mug.","Ceramic",""),F("enamel","Enamel","Light camping style.","Enamel on steel","")],
- paper:[F("single","Single wall","For cold drinks or with a sleeve.","Food-grade paper",""),F("double","Double wall","No sleeve needed for hot drinks.","Food-grade paper","")],
- bottle:[F("steel","Stainless steel","Keeps drinks hot or cold.","Stainless steel",""),F("glass","Glass","Clean and premium.","Glass",""),F("tritan","Tritan plastic","Light and strong, BPA-free.","Tritan","")],
- notebook:[F("pu","PU leather","Soft leather look.","PU",""),F("linen","Linen cover","Textured and elegant.","Linen on board",""),F("kraft","Kraft","Natural and eco.","Recycled board","")],
- board:[F("folding","Folding carton","Light printed board.","300 to 400 gsm board",""),F("rigid","Rigid board","Strong luxury box.","1.5 to 2 mm board",""),F("corrugated","Corrugated","Strong for shipping.","E-flute","")],
+ mat:[F("tpe","TPE foam","Light with good grip.","TPE","Fitness accessories|Yoga mat"),F("rubber","Natural rubber","Heavy grip for studios.","Natural rubber","")],
+ print:[F("matte","Matte paper","Deep colours, no shine.","200 gsm matte","Wall art & prints|Matte poster A2"),F("canvas","Canvas","Stretched on a wooden frame.","Cotton canvas","Wall art & prints|Stretched canvas A4"),F("acrylic","Acrylic","Glossy and modern.","5 mm acrylic","Wall art & prints|Acrylic print A4")],
+ "case":[F("silicone","Soft silicone","Soft touch and grip.","Silicone","Phone cases & accessories|Soft silicone case"),F("hard","Hard case","Slim and glossy.","Polycarbonate","Phone cases & accessories|Case for iPhone 16"),F("tough","Tough double layer","Extra drop protection.","TPU and polycarbonate","Phone cases & accessories|Tough double layer case")],
+ mug:[F("ceramic","White ceramic","The classic mug.","Ceramic","Drinkware|Ceramic mug"),F("enamel","Enamel","Light camping style.","Enamel on steel","Drinkware|Enamel mug")],
+ paper:[F("single","Single wall","For cold drinks or with a sleeve.","Food-grade paper","Food service packaging|Single wall hot cup"),F("double","Double wall","No sleeve needed for hot drinks.","Food-grade paper","Food service packaging|Double wall hot cup")],
+ bottle:[F("steel","Stainless steel","Keeps drinks hot or cold.","Stainless steel","Drinkware|Stainless steel water bottle"),F("glass","Glass","Clean and premium.","Glass","Drinkware|Glass bottle"),F("tritan","Tritan plastic","Light and strong, BPA-free.","Tritan","")],
+ notebook:[F("pu","PU leather","Soft leather look.","PU","Stationery & print|Leather diary"),F("linen","Linen cover","Textured and elegant.","Linen on board",""),F("kraft","Kraft","Natural and eco.","Recycled board","")],
+ board:[F("folding","Folding carton","Light printed board.","300 to 400 gsm board","Boxes|Folding carton"),F("rigid","Rigid board","Strong luxury box.","1.5 to 2 mm board","Luxury rigid boxes|Lid and base rigid box"),F("corrugated","Corrugated","Strong for shipping.","E-flute","Boxes|Mailer box")],
  none:[]};
 /* sizes */
 const SZ={adult:["XS","S","M","L","XL","2XL","3XL"],kids:["2-4","4-6","6-8","8-10","10-12","12-14"],baby:["0-3m","3-6m","6-12m","12-18m","18-24m"],cap:["S/M","L/XL"],socks:["35-38","39-42","43-46"],
@@ -333,13 +333,15 @@ function matsFor(x,mats){if(rules(x).mat!=="tee")return mats;const n=(x.n+" "+P[
   if(/sport|jersey|training|running|tennis|yoga|compression|swim|burkini/.test(n))return pick(["polyester","cvc-heather","combed-cotton"]);
   if(/pajama|lounge|robe|nightgown|sleep/.test(n))return pick(["combed-cotton","modal","polyester","poplin"]).concat((C.MAT.dress||[]).filter(m=>m.id==="satin"));
   return pick(["carded-cotton","combed-cotton","egyptian-cotton","cvc-heather","polyester"])}
-function rFabric(){const x=it(),r=rules(x),v=$("#sv-v1");const mats=C.MAT[r.mat]||[];if(!S.mat&&mats[0])S.mat=mats[0].id;
+/* catalogue photo bundle that holds the photos of each material group (fabrics are in Clothing) */
+const MATCAT={mat:"Sport & fitness",print:"Wall art & decor","case":"Phone & tech accessories",mug:"Corporate gifts & giveaways",bottle:"Corporate gifts & giveaways",notebook:"Corporate gifts & giveaways",paper:"Packaging & printing",board:"Packaging & printing"};
+function rFabric(){const x=it(),r=rules(x),v=$("#sv-v1");const mats=C.MAT[r.mat]||[];if(!S.mat&&mats[0])S.mat=(mats.find(m=>m.ph&&m.ph===x.k)||mats[0]).id;
   const pq=matsFor(x,mats);if(pq.length&&!pq.find(m=>m.id===S.mat)){S.mat=pq[0].id;save()}
   v.innerHTML=`<div class="sv-two"><div class="sv-prev"><canvas id="sv-fc" width="600" height="600" aria-label="${esc(T("Product preview"))}"></canvas></div><div class="sv-opts">
-   <h2>${esc(T(r.mat==="none"?"Colour":"Fabric and material"))}</h2>${pq.length?`<div class="sv-mats">${pq.map(m=>`<button type="button" class="sv-mat${S.mat===m.id?" on":""}" data-mat="${m.id}" aria-pressed="${S.mat===m.id}">${photoKey(m.ph)?`<img alt="" src="${esc(photoKey(m.ph))}" width="96" height="96">`:`<span class="sv-noph" aria-hidden="true"></span>`}<b>${esc(T(m.n))}</b><small>${esc(T(m.a))}</small><em>${esc(T(m.c))}</em></button>`).join("")}</div>`:""}
+   <h2>${esc(T(r.mat==="none"?"Colour":"Fabric and material"))}</h2>${pq.length?`<div class="sv-mats">${pq.map(m=>`<button type="button" class="sv-mat${S.mat===m.id?" on":""}" data-mat="${m.id}" aria-pressed="${S.mat===m.id}">${photoKey(m.ph)?`<img alt="" src="${esc(photoKey(m.ph))}" width="96" height="96">`:`<span class="sv-noph">${esc(T("Photo soon"))}</span>`}<b>${esc(T(m.n))}</b><small>${esc(T(m.a))}</small><em>${esc(T(m.c))}</em></button>`).join("")}</div>`:""}
    <h2>${esc(T("Colour"))}</h2>${canRecolour(x)?`<div class="sv-cols">${C.COL.map(([n,h])=>`<button type="button" class="sv-col${S.col.toUpperCase()===h?" on":""}" data-col="${h}" data-coln="${esc(n)}" style="--c:${h}" aria-label="${esc(T(n))}" aria-pressed="${S.col.toUpperCase()===h}"><span></span><small>${esc(T(n))}</small></button>`).join("")}<label class="sv-own"><input type="color" id="sv-own" value="${esc(S.col)}"><span>${esc(T("Your own colour"))}</span></label></div><p class="sv-note">${esc(T("Colours are dyed to match. We send a colour swatch with your sample."))}</p>`:`<p class="sv-note">${esc(T("This product is made in the colour shown. Ask us for other colours in the notes at the last step."))}</p>`}
   </div></div>`;
-  loadThumbs("Clothing").then(()=>{$$(".sv-mat").forEach(b=>{const m=pq.find(q=>q.id===b.dataset.mat);const s=photoKey(m.ph);const im=b.querySelector("img");if(s&&im&&!im.src.startsWith("data")&&!im.getAttribute("src"))im.src=s})});
+  Promise.all(["Clothing",MATCAT[r.mat]].filter(Boolean).map(loadThumbs)).then(()=>{$$(".sv-mat").forEach(b=>{const m=pq.find(q=>q.id===b.dataset.mat),s=m&&photoKey(m.ph),e=b.querySelector(".sv-noph");if(s&&e)e.outerHTML=`<img alt="" src="${esc(s)}" width="96" height="96">`})});
   loadImgs(S.pid).then(drawFabric)}
 async function drawFabric(){const c=$("#sv-fc");if(!c)return;const dpr=Math.min(2,window.devicePixelRatio||1);const W=Math.max(600,Math.min(1400,Math.round((c.clientWidth||600)*dpr)));if(c.width!==W){c.width=c.height=W}const pc=await productCanvas("front",W);const g=c.getContext("2d");g.clearRect(0,0,W,W);g.drawImage(pc,0,0)}
 
@@ -379,7 +381,7 @@ function ainfo(){const a=areaById(S.area);if(!a)return;const el=$("#sv-ainfo");c
 function counts(){const n={};Object.values(S.design).forEach(arr=>(arr||[]).forEach(o=>n[o.area]=(n[o.area]||0)+1));if(fc)fc.getObjects().filter(o=>!o.guide).forEach(o=>{});$$("[data-cnt]").forEach(e=>{const c=n[e.dataset.cnt]||0;e.textContent=c?c:"";e.title=c?T("{0} items").replace("{0}",c):""})}
 function methods(){const r=rules(it()),cur=S.meth[S.area]||defMeth(S.area);const ch=$("#sv-mchip");if(ch){const a=areaById(S.area);ch.textContent=a?T("Preview")+": "+T(a.l)+" · "+T(C.M[cur][0]):""}shadowFx();if(fc)fc.requestRenderAll();
   $("#sv-meths").innerHTML=r.meth.map(m=>{const d=C.M[m];if(!d)return "";const ph=d[3]?"img/studio/"+m+".webp":photoKey(C.MPHOTO[m]);
-   return `<button type="button" class="sv-meth${cur===m?" on":""}" data-meth="${m}" aria-pressed="${cur===m}">${ph?`<img alt="" src="${esc(ph)}" width="64" height="64" loading="lazy">`:`<span class="sv-noph" aria-hidden="true"></span>`}<span><b>${esc(T(d[0]))}</b><small>${esc(T(d[1]))}</small><em>${esc(T("Best for:"))} ${esc(T(d[2]))}</em></span></button>`}).join("");
+   return `<button type="button" class="sv-meth${cur===m?" on":""}" data-meth="${m}" aria-pressed="${cur===m}">${ph?`<img alt="" src="${esc(ph)}" width="64" height="64" loading="lazy">`:`<span class="sv-noph">${esc(T("Photo soon"))}</span>`}<span><b>${esc(T(d[0]))}</b><small>${esc(T(d[1]))}</small><em>${esc(T("Best for:"))} ${esc(T(d[2]))}</em></span></button>`}).join("");
   if(!C.MPHOTO.foil||!(window.PT_CIMG||{})["Print finishes|Gold hot foil"])loadThumbs("Packaging & printing").then(()=>{$$(".sv-meth").forEach(b=>{const im=b.querySelector("img");const m=b.dataset.meth;if(!C.M[m][3]&&C.MPHOTO[m]&&!im){const s=photoKey(C.MPHOTO[m]);if(s){b.querySelector(".sv-noph").outerHTML=`<img alt="" src="${esc(s)}" width="64" height="64">`}}})})}
 function helpBox(){const h=$("#sv-help");if(!h.hidden){h.hidden=true;return}const r=rules(it());
   h.hidden=false;h.innerHTML=`<p><b>${esc(T("How many pieces?"))}</b></p><div class="sv-chips"><button type="button" data-hq="few">${esc(T("1 to 49"))}</button><button type="button" data-hq="many">${esc(T("50 or more"))}</button></div><p><b>${esc(T("What is your design?"))}</b></p><div class="sv-chips"><button type="button" data-hd="photo">${esc(T("Photo or many colours"))}</button><button type="button" data-hd="flat">${esc(T("1 to 3 flat colours"))}</button><button type="button" data-hd="logo">${esc(T("Small logo or text"))}</button></div><p class="sv-hres" id="sv-hres"></p>`;h.dataset.q="";h.dataset.d=""}

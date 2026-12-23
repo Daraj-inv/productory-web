@@ -1174,13 +1174,13 @@ function bars(id,arr,col){const mx=Math.max(...arr.map(x=>x[1]));$(id).innerHTML
 /* finish switcher: zooms into one profile of the real photo */
 const FIN=[
  {n:"All finishes",c:"conic-gradient(#C9CDD3 0 14%,#DDE1E6 0 28%,#D8CBB0 0 42%,#5B4636 0 56%,#26272B 0 70%,#E2621B 0 84%,#B98A5A 0)",x:.5,y:.5,z:1,d:"Seven finishes on the same profile. Tap one to look closer.",l:"From natural metal to wood effect",b:"Windows, doors, façades, furniture and displays"},
- {n:"Mill finish",c:"#C9CDD3",x:.148,y:.64,z:2.7,d:"The natural metal, straight from the extrusion press.",l:"Raw silver metal",b:"Hidden frames, solar mounting and industrial parts"},
- {n:"Silver anodised",c:"#DDE1E6",x:.264,y:.6,z:2.7,d:"A hard, clear layer grown into the metal itself, so it cannot peel.",l:"Bright satin silver",b:"Windows, façades and display profiles"},
- {n:"Champagne anodised",c:"#D8CBB0",x:.381,y:.57,z:2.7,d:"The same hard anodised layer, in a warm light-gold tone.",l:"Soft warm gold",b:"Hotel interiors and shopfronts"},
- {n:"Bronze anodised",c:"#5B4636",x:.5,y:.55,z:2.7,d:"A deep bronze with a metallic sheen that stays even across long runs.",l:"Deep metallic bronze",b:"Villas, doors and façades"},
- {n:"Matte black",c:"#26272B",x:.618,y:.52,z:2.7,d:"A smooth matte black, anodised or powder-coated.",l:"Soft matte black",b:"Modern windows and furniture frames"},
- {n:"Powder-coated colour",c:"#E2621B",x:.733,y:.49,z:2.7,d:"A tough, even coat in any RAL colour, including your brand colour.",l:"Any RAL colour",b:"Brand colours, furniture and signage"},
- {n:"Wood effect",c:"#B98A5A",x:.852,y:.46,z:2.7,d:"A wood grain printed onto the powder coat. It looks like wood but never rots or warps.",l:"Natural wood grain",b:"Villas, outdoor areas and hotel façades"}
+ {n:"Mill finish",c:"#C9CDD3",x:.148,y:.64,z:4,d:"The natural metal, straight from the extrusion press.",l:"Raw silver metal",b:"Hidden frames, solar mounting and industrial parts"},
+ {n:"Silver anodised",c:"#DDE1E6",x:.264,y:.6,z:4,d:"A hard, clear layer grown into the metal itself, so it cannot peel.",l:"Bright satin silver",b:"Windows, façades and display profiles"},
+ {n:"Champagne anodised",c:"#D8CBB0",x:.381,y:.57,z:4,d:"The same hard anodised layer, in a warm light-gold tone.",l:"Soft warm gold",b:"Hotel interiors and shopfronts"},
+ {n:"Bronze anodised",c:"#5B4636",x:.5,y:.55,z:4,d:"A deep bronze with a metallic sheen that stays even across long runs.",l:"Deep metallic bronze",b:"Villas, doors and façades"},
+ {n:"Matte black",c:"#26272B",x:.618,y:.52,z:4,d:"A smooth matte black, anodised or powder-coated.",l:"Soft matte black",b:"Modern windows and furniture frames"},
+ {n:"Powder-coated colour",c:"#E2621B",x:.733,y:.49,z:4,d:"A tough, even coat in any RAL colour, including your brand colour.",l:"Any RAL colour",b:"Brand colours, furniture and signage"},
+ {n:"Wood effect",c:"#B98A5A",x:.852,y:.46,z:4,d:"A wood grain printed onto the powder coat. It looks like wood but never rots or warps.",l:"Natural wood grain",b:"Villas, outdoor areas and hotel façades"}
 ];
 let FI=0;
 function zoom(){const f=FIN[FI],box=$("#mp-zoom"),im=$("#mp-zimg"),W=box.clientWidth,H=box.clientHeight,iw=W,ih=W*1280/1600,z=f.z;

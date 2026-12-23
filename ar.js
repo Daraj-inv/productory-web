@@ -6443,6 +6443,7 @@ window.PT_AR={
 "Up to": "حتى",
 "{0} items": "{0} عنصر",
 "Best for:": "الأنسب لـ:",
+"Photo soon": "الصورة قريبًا",
 "1 to 49": "من 1 إلى 49",
 "50 or more": "50 أو أكثر",
 "What is your design?": "ما نوع تصميمك؟",
