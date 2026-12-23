@@ -831,7 +831,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
           <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>A full factory setup in Egypt, for foreign manufacturers</small></a>
         </div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="ddp ddp-ind"><a href="#industries" data-cat="1">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="#industries" data-cat="2">Hotel &amp; Corporate Supplies</a><a href="#industries" data-cat="3">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="#industries" data-cat="5">Home &amp; Kitchen</a><a href="#industries" data-cat="6">Building Materials &amp; Finishes</a><a href="packaging.html">Packaging &amp; Printing</a><a href="#industries" data-cat="8">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
+        <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="#industries" data-cat="5">Home &amp; Kitchen</a><a href="#industries" data-cat="6">Building Materials &amp; Finishes</a><a href="packaging.html">Packaging &amp; Printing</a><a href="#industries" data-cat="8">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="ddp">
           <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
@@ -1424,7 +1424,7 @@ const CUSTOM={name:"",ind:"Custom manufacturing",img:"img/h3/svc-private.webp",s
 const INDS=[
  ["Furniture & Interiors","Chairs · sofas · hotel and office furniture","img/h3/ind-furniture.webp",1,10],
  ["Textiles & Apparel","Shirts · uniforms · workwear · towels","img/h3/ind-apparel.webp",0,19],
- ["Hotel & Corporate Supplies","Amenities · gifts · stationery","img/h3/ind-hotel.webp",2,7],
+ ["Hotel & Hospitality Supplies","Linen · towels · amenities · tableware","img/h3/ind-hotel.webp",2,9],
  ["Beauty & Personal Care","Skincare · haircare · fragrance","img/h3/ind-beauty.webp",3,12],
  ["Food & Beverage","Olive oil · dates · coffee · spices","img/h3/ind-food.webp",4,11],
  ["Home & Kitchen","Tableware · cookware · cleaning","img/h3/ind-home.webp",5,9],
@@ -1498,7 +1498,7 @@ if(auto)tour();else show(byId.apparel,null);
 window.addEventListener("pt:lang",()=>{if(auto){clearTimeout(timer);ai=Math.max(0,ai-1);tour()}else{input.placeholder=T("What do you want to make?")}});
 
 /* industries wall */
-function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" ${id===0?'href="textiles-apparel.html"':id==="mp"?'href="metal-plastics-rubber.html"':id===4?'href="food-drinks.html"':id===7?'href="packaging.html"':`href="#industries" data-cat="${id}"`} aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
+function tiles(list){return list.map(([n,sub,img,id,c])=>`<a class="tile" ${id===0?'href="textiles-apparel.html"':id==="mp"?'href="metal-plastics-rubber.html"':id===1?'href="furniture.html"':id===4?'href="food-drinks.html"':id===7?'href="packaging.html"':id===2?'href="hotel-hospitality.html"':id===3?'href="beauty-personal-care.html"':`href="#industries" data-cat="${id}"`} aria-label="${n}: ${sub}"><img src="${img}" alt="" loading="lazy"><span class="go">↗</span><span class="tb"><b>${n}</b><small>${sub}</small><span class="cnt">${c} subcategories</span></span></a>`).join("")}
 
 /* industry dialog: custom manufacturing + ready products */
 const dlg=$("#indm");
