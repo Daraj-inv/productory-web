@@ -27,7 +27,9 @@
   "img/fd/pack_2.webp",
   "img/fd/pack_3.webp",
   "img/fd/pack_4.webp",
-  "img/fd/pack_5.webp"
+  "img/fd/pack_5.webp",
+  "img/rp/89.webp",
+  "img/cat/s-canned-jarred-food.jpg"
  ],
  "beauty": [
   "img/bp/proof_packaging.webp",
@@ -83,7 +85,10 @@
   "img/fu/sector_outdoor.webp",
   "img/fu/sector_restaurant.webp",
   "img/fu/sector_retail.webp",
-  "img/fu/sector_upholstery.webp"
+  "img/fu/sector_upholstery.webp",
+  "img/rp/64.webp",
+  "img/rp/62.webp",
+  "img/cat/s-kids-school-furniture.jpg"
  ],
  "hotel": [
   "img/hh/room.webp",
@@ -107,7 +112,12 @@
   "img/hh/spot_6.webp",
   "img/hh/spot_7.webp",
   "img/hh/spot_8.webp",
-  "img/hh/spot_9.webp"
+  "img/hh/spot_9.webp",
+  "img/rp/50.webp",
+  "img/rp/48.webp",
+  "img/tx/sec-hotel.webp",
+  "img/bp/offer_amenities_contract.webp",
+  "img/rp/75.webp"
  ],
  "metal": [
   "img/mp/macro_profile.webp",
@@ -132,7 +142,8 @@
   "img/mp/sector_profiles.webp",
   "img/mp/sector_rubber.webp",
   "img/mp/sector_sheet_metal.webp",
-  "img/mp/sector_window_system.webp"
+  "img/mp/sector_window_system.webp",
+  "img/cat/s-aluminium-glass.jpg"
  ],
  "packaging": [
   "img/pk/proof_materials.webp",
@@ -157,7 +168,9 @@
   "img/pk/macro_bagasse.webp",
   "img/pk/sector_foodservice.webp",
   "img/pk/sector_rigidgift.webp",
-  "img/pk/sector_corporate.webp"
+  "img/pk/sector_corporate.webp",
+  "img/rp/97.webp",
+  "img/rp/98.webp"
  ],
  "packaging-options": [
   "img/pk/bag_1c.webp",
@@ -241,7 +254,25 @@
   "img/tx/sec-medical.webp",
   "img/tx/sec-sport.webp",
   "img/tx/sec-uniform.webp",
-  "img/tx/sec-woven.webp"
+  "img/tx/sec-woven.webp",
+  "img/threads.jpg",
+  "img/rp/1.webp",
+  "img/rp/2.webp",
+  "img/rp/3.webp",
+  "img/rp/8.webp",
+  "img/rp/7.webp",
+  "img/rp/31.webp",
+  "img/rp/30.webp",
+  "img/rp/17.webp",
+  "img/rp/10.webp",
+  "img/rp/25.webp",
+  "img/cat/s-workwear-safety-wear.jpg",
+  "img/rp/82.webp",
+  "img/rp/46.webp",
+  "img/rp/47.webp",
+  "img/rp/51.webp",
+  "img/rp/49.webp",
+  "img/rp/54.webp"
  ],
  "branded": [
   "img/bs/room.webp",
