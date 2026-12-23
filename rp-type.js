@@ -37,7 +37,7 @@
     '<div class="band"><div><h2>Add a ready design or your logo</h2><p>Open any option in the Design Studio to place your logo, text or one of our ready designs.</p></div><a class="btn btn-primary" href="studio.html">Open the Design Studio</a></div>';
   var g="All",sort="r";
   function draw(){var a=list.filter(function(r){return g==="All"||r.g===g});
-    if(sort==="p")a.sort(function(x,y){return base(x)-base(y)});if(sort==="n")a.sort(function(x,y){return x.n.localeCompare(y.n)});
+    if(sort==="p")a.sort(function(x,y){return base(x)-base(y)});if(sort==="n")a.sort(function(x,y){var T=window.PT||String;return T(x.n).localeCompare(T(y.n),window.PT_lang?PT_lang():"en")});
     $("#vg").innerHTML=a.map(function(r){var nm=r.n+" ("+r.g+")",on=RPT.has(nm);
       return '<article class="var"><figure><img src="img/ts/'+r.c+'.webp" alt="'+esc(r.n)+', '+esc(r.g)+'" loading="lazy" width="500" height="500"><img class="dt" src="img/ts/'+r.c+'-d.webp" alt="" loading="lazy" onerror="this.remove()"><span class="g">'+esc(r.g)+'</span></figure>'+
         '<h3>'+esc(r.n)+'</h3><dl><dt>Fabric</dt><dd>'+esc(r.fb)+'</dd><dt>Weight</dt><dd>'+esc(r.w)+'</dd><dt>Sizes</dt><dd>'+esc(r.sz)+'</dd>'+(r.bf?'<dt>Best for</dt><dd>'+esc(r.bf)+'</dd>':'')+'</dl>'+
@@ -48,5 +48,6 @@
     var b=e.target.closest("[data-n]");if(b){var on=RPT.toggle(b.dataset.n);b.textContent=on?"Added":"Add to request";b.classList.toggle("added",on);b.setAttribute("aria-pressed",on)}});
   $("#sort").addEventListener("change",function(e){sort=e.target.value;draw()});
   window.addEventListener("rp:tray",function(){body.querySelectorAll("[data-n]").forEach(function(b){var on=RPT.has(b.dataset.n);b.textContent=on?"Added":"Add to request";b.classList.toggle("added",on)})});
+  window.addEventListener("pt:lang",function(){if(sort==="n")draw()});
   draw();
 })();
