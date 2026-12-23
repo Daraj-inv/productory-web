@@ -20,7 +20,7 @@ function words(html) {
   }
   return out && `<script data-words>${out}</script>`;
 }
-const HOLD = /<script\b(?![^>]*\bi18n\.js)[^>]*>[\s\S]*?<\/script>/gi;
+const HOLD = /<script\b(?![^>]*\b(?:i18n|rp-data)\.js)[^>]*>[\s\S]*?<\/script>/gi;
 
 (async () => {
   const pages = {}, left = {};

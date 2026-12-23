@@ -60,6 +60,21 @@
  ],
  "type": "service"
 },
+"corporate-gifts.html": {
+ "short": [
+  "Corporate Gifts",
+  "هدايا الشركات"
+ ],
+ "title": [
+  "Corporate Gifts Manufacturer in Egypt | Productory",
+  "هدايا شركات بشعارك من مصر | Productory"
+ ],
+ "description": [
+  "Branded corporate gifts and gift boxes for clients, staff and events, made or branded in Egypt with your logo. You see the sample before production.",
+  "هدايا وعلب هدايا للشركات والعملاء والموظفين والمناسبات، تُصنع أو تُطبع في مصر بشعارك. ترى العينة قبل بدء الإنتاج."
+ ],
+ "type": "service"
+},
 "set-up-your-factory.html": {
  "short": [
   "Set Up Your Factory in Egypt",
@@ -73,7 +88,8 @@
   "Build your factory in Egypt with one team: site study, company setup and licences, land, machines, hiring, local suppliers and first buyers.",
   "أسّس مصنعك في مصر مع فريق واحد: دراسة الموقع، وتأسيس الشركة والتراخيص، والأرض، والماكينات، والتوظيف، والموردون، وأول المشترين."
  ],
- "type": "service"
+ "type": "service",
+ "image": "img/h3/svc-factory.webp"
 },
 "textiles-apparel.html": {
  "short": [
@@ -225,6 +241,21 @@
  ],
  "type": "industry"
 },
+"health-medical.html": {
+ "short": [
+  "Health & Medical",
+  "الصحة والمستلزمات الطبية"
+ ],
+ "title": [
+  "Medical Supplies Manufacturers in Egypt | Productory",
+  "مصانع مستلزمات طبية في مصر | Productory"
+ ],
+ "description": [
+  "Wound care, protection, hygiene, lab and clinic supplies from Egypt under your brand, reordered on your schedule. Sample first and fixed price.",
+  "مستلزمات عناية بالجروح ووقاية ونظافة ومعامل وعيادات من مصر بعلامتك التجارية، مع إعادة طلب منتظمة. عينة أولًا وبسعر ثابت."
+ ],
+ "type": "industry"
+},
 "ready-products.html": {
  "short": [
   "Ready Catalogue",
@@ -253,7 +284,8 @@
   "Browse 18 industries and more than 1,400 products we can make under your brand in Egypt. Choose your options and send one request.",
   "تصفح 18 قطاعًا وأكثر من 1,400 منتج يمكننا تصنيعها بعلامتك التجارية في مصر. اختر المواصفات وأرسل طلبًا واحدًا."
  ],
- "type": "page"
+ "type": "page",
+ "reserve": "#c3"
 },
 "design-your-own.html": {
  "short": [
@@ -268,7 +300,8 @@
   "Design your own T-shirt or polo online. Pick a style and colour, add your art or text, see it live and order from one piece.",
   "صمّم تيشيرت أو بولو أونلاين. اختر الموديل واللون، وأضف رسمك أو نصك، وشاهده مباشرة، واطلب بدءًا من قطعة واحدة."
  ],
- "type": "page"
+ "type": "page",
+ "image": "img/hp/start-design.webp"
 },
 "studio.html": {
  "short": [
@@ -284,7 +317,7 @@
   "صمّم ملابس وزيًا موحدًا وحقائب وأكوابًا وتغليفًا أونلاين. اختر الخامة واللون، وصمّم كل جهة، ثم اطلب عينة أو الكمية الكاملة."
  ],
  "type": "page",
- "image": "img/hp/start-design.webp"
+ "image": "img/h3/mock-hoodie.webp"
 },
 "hub.html": {
  "short": [
@@ -315,7 +348,22 @@
   "خريطة تفاعلية لأعداد المصانع في مصر حسب القطاع والمحافظة، مع المناطق الصناعية والموانئ والطرق الرئيسية ومسارات الشحن."
  ],
  "type": "page",
- "image": "img/h3/svc-factory.webp"
+ "image": "img/h3/export.webp"
+},
+"blog.html": {
+ "short": [
+  "Blog",
+  "المدونة"
+ ],
+ "title": [
+  "Private Label & Sourcing Guides From Egypt | Productory",
+  "مدونة التصنيع والعلامة الخاصة | Productory"
+ ],
+ "description": [
+  "Practical guides to private label manufacturing, samples, minimum orders, duties and shipping from Egypt, written for brands and buyers.",
+  "أدلة عملية عن التصنيع للغير والعينات والحد الأدنى للطلب والجمارك والشحن من مصر، مكتوبة لأصحاب العلامات والمشترين."
+ ],
+ "type": "page"
 },
 "dashboard.html": {
  "short": [
@@ -380,7 +428,8 @@
   "تيشيرتات برقبة دائرية أو V وأوفرسايز وقماش ثقيل، مصنوعة في مصر وجاهزة لعلامتك. قارن الموديلات والخامات وأرسل طلبًا واحدًا."
  ],
  "type": "product",
- "ready": "tshirt"
+ "ready": "tshirt",
+ "reserve": "#body"
 },
 "ready-polo-shirts.html": {
  "short": [
@@ -396,7 +445,8 @@
   "قمصان بولو بيكيه وبأكمام طويلة وبولو لفرق العمل، مصنوعة في مصر وجاهزة لشعارك. قارن الموديلات والخامات وأرسل طلبًا واحدًا."
  ],
  "type": "product",
- "ready": "polo"
+ "ready": "polo",
+ "reserve": "#body"
 },
 "ready-kids-t-shirts.html": {
  "short": [
@@ -412,6 +462,7 @@
   "تيشيرتات أطفال ورضّع مصنوعة في مصر وجاهزة لعلامتك. قارن الموديلات والخامات وأرسل طلبًا واحدًا."
  ],
  "type": "product",
- "ready": "kids_tshirt"
+ "ready": "kids_tshirt",
+ "reserve": "#body"
 }
 }

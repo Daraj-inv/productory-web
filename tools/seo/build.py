@@ -10,7 +10,7 @@ Edit two files, never the output:
   pages.json  title, description and type of every page: [English, Arabic].
               type: home, service, industry, product, article or page. "hide": true keeps a page out
               of Google. "ready": one Ready Products type gets its own page. "image": share picture
-              (otherwise the first photo of the page).
+              (otherwise the first photo of the page). "reserve": the part a script fills later.
 
 What it adds to each page: English at /page.html and finished Arabic at /ar/page.html, canonical and
 hreflang links, share previews, structured data, sitemap.xml, robots.txt, 404.html, and photos as
@@ -38,6 +38,12 @@ def read(p):
 
 def source(page):
     return "ready-type.html" if PAGES[page].get("ready") else page
+
+
+# pages planned in pages.json but not built yet are left out until their file exists
+COMING = [p for p in PAGES if not os.path.exists(os.path.join(ROOT, source(p)))]
+for p in COMING:
+    del PAGES[p]
 
 
 def path(page, lang):
@@ -76,9 +82,6 @@ def check():
             bad.append(f"{f}: not in pages.json, so it would be missing from the website")
     parsed = {}
     for page, p in PAGES.items():
-        if not os.path.exists(os.path.join(ROOT, source(page))):
-            bad.append(f"{page}: in pages.json but the file is missing")
-            continue
         parsed[page] = Links()
         parsed[page].feed(read(source(page)))
         for i, lang in enumerate(LANGS):
@@ -210,9 +213,27 @@ def compose(page, lang, files):
     if PAGES[page].get("ready"):
         attrs += f' data-type="{PAGES[page]["ready"]}"'
     s = re.sub(r"<html[^>]*>", f"<html{attrs}>", s, count=1)
-    s = re.sub(r'<img((?:(?!\bsrc=)[^>])*?)data-ph="(img/[^"]+)"', r'<img\1src="\2"', s)
+    s = re.sub(r'<img((?:(?!\bsrc=)[^>])*?)data-ph="(img/[^"]+)"', r'<img\1src="\2" data-later', s)
+    # photos that waited for photos.js now wait for the reader to scroll near them
+    s = re.sub(r'<img(?=[^>]*\bdata-later\b)(?![^>]*\bloading=)', '<img loading="lazy"', s).replace(" data-later", "")
     s = re.sub(r'(<script[^>]*?) data-pack="[^"]*"', r"\1", s)
+    if PAGES[page].get("ready"):
+        s = ready_top(s, page)
+    if PAGES[page].get("reserve"):  # keep the footer still while a script fills the page
+        s = s.replace("</head>", f'<style>{PAGES[page]["reserve"]}{{min-height:100vh}}</style>\n</head>', 1)
     return root_paths(s, files)
+
+
+def ready_top(s, page):
+    """The name and photo that rp-type.js would add, already in the page."""
+    data = json.loads(re.search(r"window\.RP_DATA=(\{.*?\});?\s*$", read("rp-data.js"), re.S)[1])
+    d = next(x for x in data["doors"] if x["s"] == PAGES[page]["ready"])
+    for a, b in (('<h1 id="th"></h1>', f'<h1 id="th">{esc(d["n"])}</h1>'),
+                 ('<p class="lead" id="tlead"></p>', f'<p class="lead" id="tlead">{esc(d["i"])}</p>'),
+                 ('<figure id="tfig"></figure>', f'<figure id="tfig"><img src="img/rp/{d["c"]}.webp" alt="{esc(d["n"])}"></figure>')):
+        assert a in s, "ready-type.html changed, update ready_top in tools/seo/build.py"
+        s = s.replace(a, b)
+    return s
 
 
 def home_links(s, lang):
@@ -331,6 +352,8 @@ if __name__ == "__main__":
     if a.domain:
         DOMAIN = a.domain.rstrip("/")
     problems = check()
+    if COMING:
+        print("not built yet, left out: " + ", ".join(COMING))
     print("\n".join(problems) or "all pages pass the checks")
     if a.out:
         build(os.path.abspath(a.out))

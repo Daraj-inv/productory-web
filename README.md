@@ -7,5 +7,8 @@ Productory designs, sources and manufactures products under your brand in Egypt,
 - `hub.html` — Productory Hub (market intelligence): trade globe, opportunity score, AI summary, top markets, trend, radar, tenders, Egypt Advantage Simulator.
 - `i18n.js` — English / Arabic (RTL) toggle.
 
-Static site, no build step. Open `index.html` in a browser, or serve the folder with any static host.
+The pages open as they are (`index.html`), which is what the preview uses.
+
+## Launch and SEO
+`python3 tools/seo/build.py --out DIR` writes the website to put on the hosting: English at `/page.html`, Arabic at `/ar/page.html`, canonical and hreflang links, share previews, structured data, `sitemap.xml`, `robots.txt` and `404.html`. Put the web address in `tools/seo/site.json` first; titles and descriptions are in `tools/seo/pages.json` (every new page needs an entry). Without `--out` it only checks the pages.
 All figures are illustrative sample data. Factory names are never shown.
