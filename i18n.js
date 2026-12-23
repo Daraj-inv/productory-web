@@ -68,7 +68,7 @@ function apply(u){
 }
 var busy=false;
 function run(root){busy=true;units(root||document.body,apply);busy=false}
-var mo=new MutationObserver(function(ms){if(busy||lang!=="ar")return;var roots=new Set();ms.forEach(function(m){var t=m.target.nodeType===3?m.target.parentNode:m.target;if(t)roots.add(t)});busy=true;try{roots.forEach(function(r){if(r.isConnected){units(r.nodeType===1?r:r.parentNode,apply)}})}finally{busy=false}});
+var mo=new MutationObserver(function(ms){if(busy||lang!=="ar")return;var roots=new Set();ms.forEach(function(m){var t=m.target.nodeType===3?m.target.parentNode:m.target;if(t)roots.add(t)});busy=true;try{roots.forEach(function(r){var e=r.nodeType===1?r:r.parentNode;if(r.isConnected&&!e.closest("svg[data-noi18n]"))units(e,apply)})}finally{busy=false}});
 
 /* ---------- remembered choice ---------- */
 var KEY="productory-lang",canStore=true;
