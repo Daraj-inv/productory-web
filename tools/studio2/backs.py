@@ -23,21 +23,29 @@ FRONT = {SP + 'm1': {'front': 'm1_men_s_swim_shorts_a'}, SP + 'm2': {'front': 'm
          SP + 'w5': {'front': 'w5_sporty_bikini_a'}, SP + 'w6': {'front': 'w6_high_waist_bikini_a'}, SP + 'w7': {'front': 'w7_tankini_a'}, SP + 'w10': {'top': 'w10_girls_2_piece_swimsuit_top_c'},
          SP + 'k1': {'front': 'k1_kids_swim_set_a', 'top': None, 'bottom': None}}
 
+# print areas set by hand where the photo shows two garments side by side
+AREAS = {SP + 'k1': {'ff': [.09, .30, .33, .58], 'lc': [.22, .22, .32, .30], 'cc': None, 'rc': None, 'ls': None, 'rs': None}}
+
 def photo(z, name):
     zf = zipfile.ZipFile(images.Z + z)
     return Image.open(io.BytesIO(zf.read(next(n for n in zf.namelist() if n.split('/')[-2:-1] == [name] and n.lower().endswith(('jpg', 'jpeg', 'png')))))).convert('RGB')
-# cut-outs where the AI dropped a white panel: refill pixels that lie between product pixels both across and down (below y0 of the photo)
-REPAIR = {'tee-u5-back': 0, 'bags-catalogue-bags-11-back': .42, SP + 'w5-front': .5}
-import numpy as np
+# cut-outs where the AI dropped a white panel: add the pixels clearly brighter than the photo background, then close small gaps
+REPAIR = {'tee-u5-back', 'bags-catalogue-bags-11-back', SP + 'w6-front'}
+import numpy as np, scipy.ndimage as nd
 prob0 = hq.prob
 def make(im, key):
     if key not in REPAIR: return hq.make(im, key)
     def prob(q):
-        p = prob0(q); m = p > .5; y0 = int(REPAIR[key] * m.shape[0])
-        acc = np.maximum.accumulate
-        inside = acc(m, 1) & acc(m[:, ::-1], 1)[:, ::-1] & acc(m, 0) & acc(m[::-1], 0)[::-1]
-        inside[:y0] = False
-        return np.where(inside, 1, p).astype(np.float32)
+        p = prob0(q); f = np.asarray(q).astype(np.float32); m = p > .5
+        lum = nd.gaussian_filter(f.mean(2), 1.2); y, x = np.mgrid[:m.shape[0], :m.shape[1]] / 1000.0
+        far = ~nd.binary_dilation(m, iterations=25); A = np.stack([np.ones_like(x), x, y, x * x, y * y, x * y], -1)
+        k, *_ = np.linalg.lstsq(A[far][::97], lum[far][::97], rcond=None); add = lum > A @ k + 7      # smooth light fall-off of the backdrop
+        near = nd.binary_dilation(m, iterations=int(m.shape[1] * .12)); r = nd.binary_closing((m | (add & near)), iterations=5)
+        gaps = nd.binary_fill_holes(r) & ~r; lab, n = nd.label(gaps); sz = nd.sum(gaps, lab, range(1, n + 1)) if n else []
+        for i, z in enumerate(sz):
+            if z < m.size * .002: r[lab == i + 1] = True
+        r = nd.binary_opening(r, iterations=3) | m
+        return np.maximum(p, nd.gaussian_filter(r.astype(np.float32), 1))
     hq.prob = prob; r = hq.make(im, key); hq.prob = prob0; return r
 def uri(p): return 'data:image/webp;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 def view(m): return [round(x, 3) for x in m['bb']] + [1 if m['w'] else 0, m['c']]
@@ -58,6 +66,7 @@ def refit(it, n):
     ar, _ = fit(it['id'], it['t'], {v: {'bb': q[:4]} for v, q in it['v'].items()}, D, it['n'])
     ar = {k: ([float(x) for x in q] if q else None) for k, q in ar.items()}
     it.pop('ar', None)
+    if it['id'] in AREAS: ar = AREAS[it['id']]
     if ar: it['ar'] = ar
 
 for k, src in OWN.items():
@@ -72,6 +81,13 @@ for k, vs in FRONT.items():
     for v, name in vs.items():
         if not name: it['v'].pop(v, None); bundle(n).pop(f'{k}-{v}', None); continue
         im = photo(SW, name); m = make(im, f'{k}-{v}'); it['v'][v] = view(m); bundle(n)[f'{k}-{v}'] = uri(f'{D}{k}-{v}.webp')
+        if k == SP + 'w5' and v == 'front':                        # the AI cannot cut this brief out: put the clean top and bottom photos together
+            c = Image.new('RGBA', (1000, 1000), (0, 0, 0, 0)); y = 50
+            for part, w in (('top', 440), ('bottom', 420)):
+                q = Image.open(io.BytesIO(base64.b64decode(bundle(n)[f'{k}-{part}'].split(',', 1)[1]))).convert('RGBA'); q = q.crop(q.getchannel('A').getbbox())
+                q = q.resize((w, round(q.height * w / q.width)), Image.LANCZOS); c.paste(q, ((1000 - w) // 2, y)); y += q.height + 110
+            bx = c.getchannel('A').getbbox(); c.save(f'{D}{k}-{v}.webp', quality=82, method=6)
+            it['v'][v] = [round(x / 1000, 3) for x in bx] + it['v']['top'][4:]; bundle(n)[f'{k}-{v}'] = uri(f'{D}{k}-{v}.webp')
         if v == 'front':                                           # same photo in the catalogue
             th = im.copy(); bg = th.getpixel((4, 4)); th.thumbnail((360, 360), Image.LANCZOS)
             q = Image.new('RGB', (360, 360), bg); q.paste(th, ((360 - th.width) // 2, (360 - th.height) // 2)); b = io.BytesIO(); q.save(b, 'WEBP', quality=72, method=6)
