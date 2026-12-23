@@ -1,0 +1,468 @@
+{
+"index.html": {
+ "short": [
+  "Home",
+  "الرئيسية"
+ ],
+ "title": [
+  "Contract Manufacturing in Egypt Under Your Brand | Productory",
+  "التصنيع للغير بعلامتك التجارية في مصر | Productory"
+ ],
+ "description": [
+  "Productory makes products under your brand in Egypt: we find the factory, run samples and quality checks, and ship worldwide. Sample first, fixed price.",
+  "نصنع منتجاتك بعلامتك التجارية في مصر: نختار المصنع، ونجهز العينة، ونفحص الجودة، ونشحن إلى أي مكان. ترى العينة أولًا وبسعر ثابت."
+ ],
+ "type": "home",
+ "image": "img/h3/svc-brand.webp"
+},
+"launch-your-own-brand.html": {
+ "short": [
+  "Launch Your Own Brand",
+  "أطلق علامتك التجارية"
+ ],
+ "title": [
+  "Launch Your Own Product Brand, Made in Egypt | Productory",
+  "إنشاء براند خاص بك في مصر | Productory"
+ ],
+ "description": [
+  "Start your own product brand with one team. We find the manufacturer, negotiate the price, run samples and quality checks, and deliver to your door.",
+  "ابدأ علامتك التجارية مع فريق واحد: نختار المصنع، ونتفاوض على السعر، ونجهز العينات، ونفحص الجودة، ونوصل المنتج إلى بابك."
+ ],
+ "type": "service"
+},
+"manufacture-your-product.html": {
+ "short": [
+  "Private Label Your Product",
+  "منتجك بعلامتك الخاصة"
+ ],
+ "title": [
+  "Private Label Manufacturers in Egypt | Productory",
+  "تصنيع منتجات باسمك في مصر | Productory"
+ ],
+ "description": [
+  "Send your design, sample or photo. We find the right factory in Egypt, make a sample for your approval and check every batch before delivery.",
+  "أرسل تصميمك أو عينة أو صورة. نجد المصنع المناسب في مصر، ونجهز عينة لموافقتك، ونفحص كل دفعة قبل التسليم."
+ ],
+ "type": "service"
+},
+"branded-supplies.html": {
+ "short": [
+  "Branded Supplies for Hotels & Businesses",
+  "مستلزمات تحمل علامتك للفنادق والشركات"
+ ],
+ "title": [
+  "Branded Supplies for Hotels & Businesses | Productory",
+  "مستلزمات تحمل علامتك للفنادق والشركات | Productory"
+ ],
+ "description": [
+  "Branded cups, packaging, uniforms, amenities and gifts for hotels, cafés, shops, offices and clinics. Designed, made and delivered from Egypt by one team.",
+  "أكواب وتغليف وزي موحد ومستلزمات ضيافة وهدايا تحمل علامتك، للفنادق والمقاهي والمتاجر والمكاتب والعيادات. تصميم وتصنيع وتوصيل من فريق واحد."
+ ],
+ "type": "service"
+},
+"corporate-gifts.html": {
+ "short": [
+  "Corporate Gifts",
+  "هدايا الشركات"
+ ],
+ "title": [
+  "Corporate Gifts Manufacturer in Egypt | Productory",
+  "هدايا شركات بشعارك من مصر | Productory"
+ ],
+ "description": [
+  "Branded corporate gifts and gift boxes for clients, staff and events, made or branded in Egypt with your logo. You see the sample before production.",
+  "هدايا وعلب هدايا للشركات والعملاء والموظفين والمناسبات، تُصنع أو تُطبع في مصر بشعارك. ترى العينة قبل بدء الإنتاج."
+ ],
+ "type": "service"
+},
+"set-up-your-factory.html": {
+ "short": [
+  "Set Up Your Factory in Egypt",
+  "أسّس مصنعك في مصر"
+ ],
+ "title": [
+  "Set Up a Factory in Egypt: Land and Licences | Productory",
+  "تأسيس مصنع في مصر: الأرض والتراخيص | Productory"
+ ],
+ "description": [
+  "Build your factory in Egypt with one team: site study, company setup and licences, land, machines, hiring, local suppliers and first buyers.",
+  "أسّس مصنعك في مصر مع فريق واحد: دراسة الموقع، وتأسيس الشركة والتراخيص، والأرض، والماكينات، والتوظيف، والموردون، وأول المشترين."
+ ],
+ "type": "service",
+ "image": "img/h3/svc-factory.webp"
+},
+"textiles-apparel.html": {
+ "short": [
+  "Textiles & Apparel",
+  "المنسوجات والملابس"
+ ],
+ "title": [
+  "Clothing & Textile Manufacturers in Egypt | Productory",
+  "مصانع ملابس في مصر لتصنيع براندك | Productory"
+ ],
+ "description": [
+  "Private label clothing and textiles made in Egypt: knitwear, denim, uniforms, bedding and hotel linen. Sample first, fixed price and QC photos.",
+  "ملابس ومنسوجات بعلامتك التجارية من مصر: تريكو وجينز وزي موحد ومفارش وبياضات فنادق. عينة أولًا، وسعر ثابت، وصور فحص الجودة."
+ ],
+ "type": "industry"
+},
+"hotel-hospitality.html": {
+ "short": [
+  "Hotel & Hospitality Supplies",
+  "مستلزمات الفنادق والضيافة"
+ ],
+ "title": [
+  "Hotel Linen & Supplies Manufacturer in Egypt | Productory",
+  "مفروشات ومستلزمات فنادق من مصر | Productory"
+ ],
+ "description": [
+  "Hotel linen, towels, amenities, slippers, tableware and uniforms made in Egypt in your hotel's identity. Sample first, fixed price and QC photos.",
+  "مفارش وفوط ومستلزمات ضيافة وشباشب وأدوات مائدة وزي موحد بهوية فندقك، مصنوعة في مصر. عينة أولًا، وسعر ثابت، وصور فحص الجودة."
+ ],
+ "type": "industry"
+},
+"beauty-personal-care.html": {
+ "short": [
+  "Beauty & Personal Care",
+  "التجميل والعناية الشخصية"
+ ],
+ "title": [
+  "Private Label Cosmetics Manufacturers in Egypt | Productory",
+  "تصنيع مستحضرات تجميل للغير في مصر | Productory"
+ ],
+ "description": [
+  "Private label skincare, haircare, soap, fragrance and makeup made in Egypt under your brand. Sample first, fixed price and QC photos.",
+  "مستحضرات عناية بالبشرة والشعر وصابون وعطور ومكياج بعلامتك التجارية، مصنوعة في مصر. عينة أولًا، وسعر ثابت، وصور فحص الجودة."
+ ],
+ "type": "industry"
+},
+"food-drinks.html": {
+ "short": [
+  "Food & Beverage",
+  "الأغذية والمشروبات"
+ ],
+ "title": [
+  "Private Label Food Manufacturers in Egypt | Productory",
+  "تصنيع مواد غذائية للغير في مصر | Productory"
+ ],
+ "description": [
+  "Dates, frozen fruit, herbs, teas, olives, oils, sweets, honey and snacks made in Egypt under your own label. Sample first, fixed price.",
+  "تمور وفواكه مجمدة وأعشاب وشاي وزيتون وزيوت وحلويات وعسل ومقرمشات بعلامتك التجارية من مصر. عينة أولًا وبسعر ثابت."
+ ],
+ "type": "industry"
+},
+"furniture.html": {
+ "short": [
+  "Furniture & Interiors",
+  "الأثاث والديكور"
+ ],
+ "title": [
+  "Furniture Manufacturers in Egypt for Projects | Productory",
+  "مصانع أثاث في مصر للفنادق والتصدير | Productory"
+ ],
+ "description": [
+  "Hotel, restaurant, office and designer furniture made in Egypt for your project or brand. Prototype first, fixed price and QC photos.",
+  "أثاث فنادق ومطاعم ومكاتب وقطع مصممة خصيصًا لمشروعك أو علامتك، مصنوع في مصر. نموذج أولي أولًا، وسعر ثابت، وصور فحص الجودة."
+ ],
+ "type": "industry"
+},
+"home-kitchen.html": {
+ "short": [
+  "Home & Kitchen",
+  "المنزل والمطبخ"
+ ],
+ "title": [
+  "Kitchenware & Tableware Manufacturers in Egypt | Productory",
+  "تصنيع أدوات منزلية ومطبخ في مصر | Productory"
+ ],
+ "description": [
+  "Tableware, glassware, cookware, cleaning products, textiles and candles made in Egypt under your brand. Real sample first, fixed price.",
+  "أدوات مائدة وزجاجيات وأواني طهي ومنظفات ومنسوجات وشموع بعلامتك التجارية، مصنوعة في مصر. عينة حقيقية أولًا وبسعر ثابت."
+ ],
+ "type": "industry"
+},
+"building-materials.html": {
+ "short": [
+  "Building Materials & Finishes",
+  "مواد البناء والتشطيبات"
+ ],
+ "title": [
+  "Building Materials Manufacturers in Egypt | Productory",
+  "مصانع مواد بناء وسيراميك في مصر | Productory"
+ ],
+ "description": [
+  "Tiles, marble, sanitaryware, mixers and paints made in Egypt for your brand or project. Real sample first, fixed price and QC photos.",
+  "بلاط ورخام وأدوات صحية وخلاطات ودهانات مصنوعة في مصر لعلامتك أو مشروعك. عينة حقيقية أولًا، وسعر ثابت، وصور فحص الجودة."
+ ],
+ "type": "industry"
+},
+"packaging.html": {
+ "short": [
+  "Packaging & Printing",
+  "التغليف والطباعة"
+ ],
+ "title": [
+  "Custom Packaging Manufacturers in Egypt | Productory",
+  "مصانع تعبئة وتغليف في مصر | Productory"
+ ],
+ "description": [
+  "Printed cups, paper bags, mailer boxes, labels, pouches and gift boxes made in Egypt. Printed sample first, fixed price and QC photos.",
+  "أكواب مطبوعة وأكياس ورقية وعلب شحن وملصقات وأكياس مرنة وعلب هدايا مصنوعة في مصر. عينة مطبوعة أولًا، وسعر ثابت، وصور فحص الجودة."
+ ],
+ "type": "industry"
+},
+"electrical-industrial.html": {
+ "short": [
+  "Electrical & Industrial",
+  "الكهرباء والصناعة"
+ ],
+ "title": [
+  "Electrical & Lighting Manufacturers in Egypt | Productory",
+  "مصانع كابلات وإضاءة وأجهزة في مصر | Productory"
+ ],
+ "description": [
+  "Lighting, cables, switches, home appliances and control panels made in Egypt under your brand. Working sample first and fixed price.",
+  "إضاءة وكابلات ومفاتيح وأجهزة منزلية ولوحات تحكم بعلامتك التجارية، مصنوعة في مصر. عينة تعمل أولًا وبسعر ثابت."
+ ],
+ "type": "industry"
+},
+"metal-plastics-rubber.html": {
+ "short": [
+  "Metal, Plastics & Rubber",
+  "المعادن والبلاستيك والمطاط"
+ ],
+ "title": [
+  "Plastic, Metal & Rubber Manufacturers in Egypt | Productory",
+  "مصانع بلاستيك ومعادن ومطاط في مصر | Productory"
+ ],
+ "description": [
+  "Crates, pallets, rubber seals, hotelware and aluminium profiles made in Egypt to your drawing. Sample first, fixed price and QC photos.",
+  "صناديق وبالتات وجوانات مطاط ومعدات فنادق وقطاعات ألومنيوم مصنوعة في مصر حسب رسمك. عينة أولًا، وسعر ثابت، وصور فحص الجودة."
+ ],
+ "type": "industry"
+},
+"health-medical.html": {
+ "short": [
+  "Health & Medical",
+  "الصحة والمستلزمات الطبية"
+ ],
+ "title": [
+  "Medical Supplies Manufacturers in Egypt | Productory",
+  "مصانع مستلزمات طبية في مصر | Productory"
+ ],
+ "description": [
+  "Wound care, protection, hygiene, lab and clinic supplies from Egypt under your brand, reordered on your schedule. Sample first and fixed price.",
+  "مستلزمات عناية بالجروح ووقاية ونظافة ومعامل وعيادات من مصر بعلامتك التجارية، مع إعادة طلب منتظمة. عينة أولًا وبسعر ثابت."
+ ],
+ "type": "industry"
+},
+"ready-products.html": {
+ "short": [
+  "Ready Catalogue",
+  "كتالوج المنتجات الجاهزة"
+ ],
+ "title": [
+  "Ready Private Label Products From Egypt | Productory",
+  "منتجات جاهزة لعلامتك التجارية بالجملة | Productory"
+ ],
+ "description": [
+  "Finished products from Egypt, ready for your label: clothing, home textiles, furniture, beauty, food, packaging and more. Order in volume.",
+  "منتجات جاهزة من مصر تنتظر علامتك: ملابس ومفروشات وأثاث وتجميل وأغذية وتغليف والمزيد. اطلب بالكميات التي تحتاجها."
+ ],
+ "type": "page"
+},
+"catalogue.html": {
+ "short": [
+  "Full product catalogue",
+  "كتالوج المنتجات الكامل"
+ ],
+ "title": [
+  "Product Catalogue: What We Make in Egypt | Productory",
+  "كتالوج المنتجات المصنوعة في مصر | Productory"
+ ],
+ "description": [
+  "Browse 18 industries and more than 1,400 products we can make under your brand in Egypt. Choose your options and send one request.",
+  "تصفح 18 قطاعًا وأكثر من 1,400 منتج يمكننا تصنيعها بعلامتك التجارية في مصر. اختر المواصفات وأرسل طلبًا واحدًا."
+ ],
+ "type": "page",
+ "reserve": "#c3"
+},
+"design-your-own.html": {
+ "short": [
+  "Design Your Own",
+  "صمّم بنفسك"
+ ],
+ "title": [
+  "Custom T-Shirts With No Minimum Order | Productory",
+  "طباعة تيشيرتات بدون حد أدنى | Productory"
+ ],
+ "description": [
+  "Design your own T-shirt or polo online. Pick a style and colour, add your art or text, see it live and order from one piece.",
+  "صمّم تيشيرت أو بولو أونلاين. اختر الموديل واللون، وأضف رسمك أو نصك، وشاهده مباشرة، واطلب بدءًا من قطعة واحدة."
+ ],
+ "type": "page",
+ "image": "img/hp/start-design.webp"
+},
+"studio.html": {
+ "short": [
+  "Design Studio",
+  "استوديو التصميم"
+ ],
+ "title": [
+  "Online Design Studio for Clothes & Packaging | Productory",
+  "استوديو تصميم الملابس والتغليف أونلاين | Productory"
+ ],
+ "description": [
+  "Design clothes, uniforms, bags, caps, mugs and packaging online. Choose fabric and colour, design every side, then order a sample or a full run.",
+  "صمّم ملابس وزيًا موحدًا وحقائب وأكوابًا وتغليفًا أونلاين. اختر الخامة واللون، وصمّم كل جهة، ثم اطلب عينة أو الكمية الكاملة."
+ ],
+ "type": "page",
+ "image": "img/h3/mock-hoodie.webp"
+},
+"hub.html": {
+ "short": [
+  "Intelligence Hub",
+  "مركز ذكاء الأسواق"
+ ],
+ "title": [
+  "Export Market Intelligence for Your Product | Productory",
+  "مركز ذكاء أسواق التصدير لمنتجك | Productory"
+ ],
+ "description": [
+  "Know where to sell before you make it. See demand, duties, tenders and opportunities for your product, in Arabic and English.",
+  "اعرف أين تبيع قبل أن تصنع. شاهد الطلب والرسوم الجمركية والمناقصات والفرص لمنتجك، بالعربية والإنجليزية."
+ ],
+ "type": "page"
+},
+"egypt-map.html": {
+ "short": [
+  "Egypt Manufacturing Map",
+  "خريطة التصنيع في مصر"
+ ],
+ "title": [
+  "Egypt Industrial Zones & Factories Map | Productory",
+  "خريطة المصانع والمناطق الصناعية في مصر | Productory"
+ ],
+ "description": [
+  "Interactive map of Egypt's factories by sector and governorate, with industrial zones, ports, main roads and routes to market.",
+  "خريطة تفاعلية لأعداد المصانع في مصر حسب القطاع والمحافظة، مع المناطق الصناعية والموانئ والطرق الرئيسية ومسارات الشحن."
+ ],
+ "type": "page",
+ "image": "img/h3/export.webp"
+},
+"blog.html": {
+ "short": [
+  "Blog",
+  "المدونة"
+ ],
+ "title": [
+  "Private Label & Sourcing Guides From Egypt | Productory",
+  "مدونة التصنيع والعلامة الخاصة | Productory"
+ ],
+ "description": [
+  "Practical guides to private label manufacturing, samples, minimum orders, duties and shipping from Egypt, written for brands and buyers.",
+  "أدلة عملية عن التصنيع للغير والعينات والحد الأدنى للطلب والجمارك والشحن من مصر، مكتوبة لأصحاب العلامات والمشترين."
+ ],
+ "type": "page"
+},
+"dashboard.html": {
+ "short": [
+  "Client Dashboard",
+  "لوحة العميل"
+ ],
+ "title": [
+  "Client Dashboard Demo | Productory",
+  "عرض تجريبي للوحة العميل | Productory"
+ ],
+ "description": [
+  "See how Productory clients follow every order: production stages, shipments, payments, documents and messages. Demo with sample data.",
+  "شاهد كيف يتابع عملاء Productory كل طلب: مراحل الإنتاج والشحنات والمدفوعات والمستندات والرسائل. عرض تجريبي ببيانات نموذجية."
+ ],
+ "type": "page",
+ "hide": true
+},
+"hub-app.html": {
+ "short": [
+  "Intelligence Hub",
+  "مركز ذكاء الأسواق"
+ ],
+ "title": [
+  "Intelligence Hub | Productory",
+  "مركز ذكاء الأسواق | Productory"
+ ],
+ "description": [
+  "The Productory Intelligence Hub workspace.",
+  "مساحة عمل مركز ذكاء الأسواق من Productory."
+ ],
+ "type": "page",
+ "hide": true,
+ "own_language": true
+},
+"ready-type.html": {
+ "short": [
+  "Ready Products",
+  "منتجات جاهزة"
+ ],
+ "title": [
+  "Ready Products | Productory",
+  "منتجات جاهزة | Productory"
+ ],
+ "description": [
+  "Every option of this ready product, made in Egypt. Pick yours, add your brand and send one request.",
+  "كل خيارات هذا المنتج الجاهز، المصنوع في مصر. اختر ما يناسبك وأضف علامتك وأرسل طلبًا واحدًا."
+ ],
+ "type": "page",
+ "hide": true
+},
+"ready-t-shirts.html": {
+ "short": [
+  "T-shirts",
+  "تيشيرتات"
+ ],
+ "title": [
+  "Private Label T-Shirts Made in Egypt | Productory",
+  "تيشيرتات بعلامتك مصنوعة في مصر | Productory"
+ ],
+ "description": [
+  "Crew, V-neck, oversized and heavyweight T-shirts made in Egypt, ready for your label. Compare styles and fabrics and send one request.",
+  "تيشيرتات برقبة دائرية أو V وأوفرسايز وقماش ثقيل، مصنوعة في مصر وجاهزة لعلامتك. قارن الموديلات والخامات وأرسل طلبًا واحدًا."
+ ],
+ "type": "product",
+ "ready": "tshirt",
+ "reserve": "#body"
+},
+"ready-polo-shirts.html": {
+ "short": [
+  "Polo shirts",
+  "قمصان بولو"
+ ],
+ "title": [
+  "Private Label Polo Shirts Made in Egypt | Productory",
+  "قمصان بولو بشعارك مصنوعة في مصر | Productory"
+ ],
+ "description": [
+  "Piqué, long sleeve and staff polo shirts made in Egypt, ready for your logo. Compare styles and fabrics and send one request.",
+  "قمصان بولو بيكيه وبأكمام طويلة وبولو لفرق العمل، مصنوعة في مصر وجاهزة لشعارك. قارن الموديلات والخامات وأرسل طلبًا واحدًا."
+ ],
+ "type": "product",
+ "ready": "polo",
+ "reserve": "#body"
+},
+"ready-kids-t-shirts.html": {
+ "short": [
+  "Kids T-shirts",
+  "تيشيرتات أطفال"
+ ],
+ "title": [
+  "Private Label Kids T-Shirts Made in Egypt | Productory",
+  "تيشيرتات أطفال بعلامتك من مصر | Productory"
+ ],
+ "description": [
+  "Kids and baby T-shirts made in Egypt, ready for your label. Compare styles and fabrics and send one request.",
+  "تيشيرتات أطفال ورضّع مصنوعة في مصر وجاهزة لعلامتك. قارن الموديلات والخامات وأرسل طلبًا واحدًا."
+ ],
+ "type": "product",
+ "ready": "kids_tshirt",
+ "reserve": "#body"
+}
+}

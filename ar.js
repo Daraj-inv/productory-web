@@ -2837,6 +2837,7 @@ window.PT_AR={
 "14 Dec": "14 ديسمبر",
 "Yesterday": "أمس",
 "Your spend, savings, contract and documents": "إنفاقك ومدخراتك وعقدك ومستنداتك",
+"Prices start from the quantity shown and include your logo. <a href=\"ready-products.html\" style=\"color:var(--purple);font-weight:800\">Open the full Ready Catalogue</a>": "تبدأ الأسعار من الكمية الموضحة وتشمل شعارك. <a href=\"ready-products.html\" style=\"color:var(--purple);font-weight:800\">افتح كتالوج المنتجات الجاهزة كاملًا</a>",
 "Prices start from the quantity shown and include your logo. <a href=\"catalogue.html\" style=\"color:var(--purple);font-weight:800\">Open the full Ready Catalogue</a>": "تبدأ الأسعار من الكمية الموضحة وتشمل شعارك. <a href=\"catalogue.html\" style=\"color:var(--purple);font-weight:800\">افتح كتالوج المنتجات الجاهزة كاملًا</a>",
 "Prices start from the quantity shown and include your logo.": "تبدأ الأسعار من الكمية الموضحة وتشمل شعارك.",
 "Open the full Ready Catalogue": "افتح كتالوج المنتجات الجاهزة كاملًا",
