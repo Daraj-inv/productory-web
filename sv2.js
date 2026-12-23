@@ -168,8 +168,9 @@ function areasOf(it){
   r.areas.forEach(a=>{if(a.v==="back"&&!it.v.back)return;out.push(Object.assign({},a))});return fitAreas(it,out)}
 /* frames fitted to this product's real shape (sleeves on the sleeves; none when the garment has no sleeves) */
 function fitAreas(it,out){if(/sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau/i.test(it.n||""))out=out.filter(a=>!/^[tb]?[lr]s$/.test(a.id));if(!it.ar)return out;return out.filter(a=>it.ar[a.id]!==null).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a)}
-function viewsOf(it){const v=[];if(it.v.top||it.v.bottom){v.push(["front","Full set",1]);if(it.v.top)v.push(["top","Top",0]);if(it.v.bottom)v.push(["bottom","Bottom",0]);v.push(["back","Back side",it.v.back?0:2])}
-  else{v.push(["front","Front",0]);v.push(["back","Back side",it.v.back?0:2])}
+/* the Back side button shows only when the product has a real back photo */
+function viewsOf(it){const v=[];if(it.v.top||it.v.bottom){v.push(["front","Full set",1]);if(it.v.top)v.push(["top","Top",0]);if(it.v.bottom)v.push(["bottom","Bottom",0]);if(it.v.back)v.push(["back","Back side",0])}
+  else{v.push(["front","Front",0]);if(it.v.back)v.push(["back","Back side",0])}
   if(it.tee&&window.PT_VW&&PT_VW[it.tee]){if(PT_VW[it.tee].s)v.push(["side","Side",1]);if(PT_VW[it.tee].m)v.push(["model","On model",1])}
   return v}
 const canRecolour=it=>!!it.v.front[4];
