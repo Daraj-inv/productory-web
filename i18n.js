@@ -10,6 +10,9 @@
 (function(){
 if(window.PT_set)return;
 var me=document.currentScript,root=document.documentElement;
+/* on the launched site each language has its own address (tools/seo/build.py): data-other is this page in
+   the other language. Without it, as in the preview, one page holds both and the button switches in place */
+var OTHER=root.getAttribute("data-other"),FIXED=OTHER?root.lang:null;
 var FILES=((me&&me.getAttribute("data-ar"))||"").split(/\s+/).filter(Boolean);
 var AR=window.PT_AR||{};
 /* the shared words are kept for this visit, so later pages turn Arabic without downloading them again */
@@ -106,9 +109,9 @@ function setLang(l){
     if(t!==turn)return;want=lang;remember(lang);label(lang);root.classList.remove("pt-wait");root.lang="en";root.dir="ltr"});
 }
 document.addEventListener("click",function(e){
-  var b=e.target.closest&&e.target.closest(".lang");if(b){e.preventDefault();setLang(want==="ar"?"en":"ar");return}
+  var b=e.target.closest&&e.target.closest(".lang");if(b){e.preventDefault();if(OTHER){remember(FIXED==="ar"?"en":"ar");location.href=OTHER+location.search+location.hash}else setLang(want==="ar"?"en":"ar");return}
   /* browsers that block storage: carry Arabic to the next page in the link */
-  if(!canStore&&want==="ar"){var a=e.target.closest&&e.target.closest("a[href]"),h=a&&a.getAttribute("href");
+  if(!OTHER&&!canStore&&want==="ar"){var a=e.target.closest&&e.target.closest("a[href]"),h=a&&a.getAttribute("href");
     if(h&&/^[\w-]+\.html/.test(h)&&!/[?&]lang=/.test(h)){var p=h.split("#");a.setAttribute("href",p[0]+(p[0].indexOf("?")<0?"?":"&")+"lang=ar"+(p[1]?"#"+p[1]:""))}}
 },true);
 /* collector for building the dictionary (dev only) */
@@ -119,7 +122,8 @@ window.PT_set=setLang;
 /* Arabic was chosen on an earlier page: lay the page out right-to-left from the first paint and
    keep the English hidden until the Arabic is in (never longer than 4 seconds) */
 var st=document.createElement("style");st.textContent="html.pt-wait body{visibility:hidden}.lang[aria-busy=true]{opacity:.6}";document.head.appendChild(st);
-if((/[?&]lang=ar/.test(location.search)?"ar":saved())==="ar"){
+if(FIXED){if(FIXED==="ar")setLang("ar");else remember("en")}
+else if((/[?&]lang=ar/.test(location.search)?"ar":saved())==="ar"){
   root.lang="ar";root.dir="rtl";root.classList.add("pt-wait");
   setTimeout(function(){root.classList.remove("pt-wait")},4000);
   setLang("ar");
@@ -128,7 +132,7 @@ parsed.then(function(){mo.observe(document.body,{subtree:true,childList:true,cha
 /* photos wait for the Arabic when a reader needs it (photos.js) */
 window.PT_first=function(){return want==="ar"&&lang!=="ar"?words().catch(function(){}):Promise.resolve()};
 /* English readers: fetch the Arabic quietly once the page is done, so the button is instant */
-window.addEventListener("load",function(){setTimeout(function(){if(want==="en")words().catch(function(){})},2500)});
+window.addEventListener("load",function(){setTimeout(function(){if(want==="en"&&!OTHER)words().catch(function(){})},2500)});
 /* the Back button follows the last choice */
-window.addEventListener("pageshow",function(e){if(e.persisted){var s=saved()||"en";if(s!==want)setLang(s)}});
+window.addEventListener("pageshow",function(e){if(e.persisted&&!OTHER){var s=saved()||"en";if(s!==want)setLang(s)}});
 })();

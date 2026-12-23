@@ -2,11 +2,11 @@
 (function(){
   var D=window.RP_DATA,P=window.PT_PRICES||{},IMG={};D.doors.forEach(function(d){IMG[d.c]=PTP.src("img/rp/"+d.c+".webp")});var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-  var slug=new URLSearchParams(location.search).get("t")||"tshirt";
+  var slug=document.documentElement.getAttribute("data-type")||new URLSearchParams(location.search).get("t")||"tshirt";
   var d=D.doors.filter(function(x){return x.s===slug})[0]||D.doors[0];
   var cat=D.cats.filter(function(c){return c.id===d.cat})[0];
   PTP.load("photos/ready-"+d.cat+".txt").catch(function(){});
-  document.title=d.n+": all options | Productory Ready Products";
+  if(!document.documentElement.hasAttribute("data-type"))document.title=d.n+": all options | Productory Ready Products";
   $("#tfig").style.background=cat.bg;
   $("#tfig").innerHTML=IMG[d.c]?'<img src="'+IMG[d.c]+'" alt="'+esc(d.n)+'">':'';
   if(!IMG[d.c])$("#tfig").style.display="none";
