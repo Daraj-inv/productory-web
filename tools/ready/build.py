@@ -1,4 +1,4 @@
-# Builds rp-img.js (65 photos as light 4:5 webp data URIs) and rp-data.js from data.py
+# Writes img/rp/<code>.webp and rp-data.js from data.py. Then run tools/photos/build.py ready-* (photos load through photos.js).
 # usage: python3 tools/ready/build.py /mnt/project-files/photos/ready-products
 import sys,os,io,json,base64,glob
 sys.path.insert(0,os.path.dirname(__file__))

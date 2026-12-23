@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Productory Catalogue</title>
 <meta name="description" content="Browse 18 industries and more than 1,400 products Productory manufactures under your brand in Egypt, and send one request.">
+<script src="i18n.js" data-ar="ar.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
@@ -306,7 +307,6 @@ button.pph:focus-visible{outline:3px solid var(--purple-2);outline-offset:-3px}
 <dialog class="c3-dlg" id="c3-dlg" aria-labelledby="c3-dlg-t"><button type="button" class="c3-x" id="c3-dlg-x" aria-label="Close">✕</button><div id="c3-dlg-b"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="ar.js"></script>
 <script src="currency.js"></script>
 <script src="prices.js"></script>
 <script src="cat3-data.js"></script>
@@ -321,6 +321,5 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classList.contains("soon")){e.preventDefault();return}closeMenu()}));
 })();</script>
 <script src="cat3.js"></script>
-<script src="i18n.js"></script>
 </body>
 </html>

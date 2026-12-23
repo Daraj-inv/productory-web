@@ -1,6 +1,7 @@
 /* Ready Products page: category doors, business filter, search, kits */
 (function(){
-  var D=window.RP_DATA,IMG=window.RP_IMG||{},$=function(s){return document.querySelector(s)};
+  /* every product has a photo; it arrives after the page opens (photos.js) */
+  var D=window.RP_DATA,IMG={};D.doors.forEach(function(d){IMG[d.c]=PTP.src("img/rp/"+d.c+".webp")});var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var byCode={};D.doors.forEach(function(d){byCode[d.c]=d});
   var HERO={fashion:13,hometex:49,furniture:56,tableware:66,beauty:72,medical:81,food:83,packaging:95,promo:106,lighting:107,plastics:111,metal:117,building:118,fabrics:123};
@@ -8,6 +9,7 @@
   var slug=function(s){return s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
   var pic=function(c,cls){return IMG[c]?'<img src="'+IMG[c]+'" alt="" loading="lazy" decoding="async"'+(cls?' class="'+cls+'"':'')+'>':'<div class="ph"><i></i><span>Photo coming</span></div>'};
   document.querySelectorAll("img[data-rp]").forEach(function(i){i.src=IMG[i.dataset.rp]||""});
+  PTP.load("photos/ready-top.txt").catch(function(){});
 
   // category bar + index
   var SHORT={fashion:"Fashion",hometex:"Home Textiles",furniture:"Furniture",tableware:"Tableware",beauty:"Beauty",medical:"Medical",food:"Food & Drinks",packaging:"Packaging",promo:"Print & Promo",lighting:"Lighting",plastics:"Plastics",metal:"Metal",building:"Building",fabrics:"Fabrics"};
@@ -62,6 +64,12 @@
     return '<div class="kit rv"><div class="ks">'+k.codes.slice().sort(function(a,b){return (IMG[b]?1:0)-(IMG[a]?1:0)}).slice(0,3).map(function(c){return IMG[c]?'<img src="'+IMG[c]+'" alt="" loading="lazy">':'<div></div>'}).join("")+'</div><h3>'+esc(k.n)+'</h3><p>'+esc(k.d)+'</p><ul>'+it.map(function(d){return '<li>'+esc(d.n)+'</li>'}).join("")+'</ul><button type="button" class="btn btn-primary" data-k="'+i+'">Add the whole kit</button></div>'}).join("");
   $("#kgrid").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;var k=D.kits[+b.dataset.k];
     window.RPT&&RPT.add(k.codes.map(function(c){return byCode[c].n}));b.textContent="Added to your request"});
+
+  // each category fetches its own photos shortly before it is reached
+  var near=function(s){PTP.load("photos/ready-"+s.dataset.cat+".txt").catch(function(){})};
+  if("IntersectionObserver" in window){var ph=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near(e.target);ph.unobserve(e.target)}})},{rootMargin:"1500px 0px"});
+    document.querySelectorAll(".csec").forEach(function(s){ph.observe(s)})}
+  else document.querySelectorAll(".csec").forEach(near);
 
   // active chip while scrolling
   var chips={};document.querySelectorAll("#cbar .chip").forEach(function(c){chips[c.dataset.c]=c});
