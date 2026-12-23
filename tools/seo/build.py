@@ -83,7 +83,7 @@ def check():
     parsed = {}
     for page, p in PAGES.items():
         parsed[page] = Links()
-        parsed[page].feed(read(source(page)))
+        parsed[page].feed(one_language(read(source(page)), "ar"))
         for i, lang in enumerate(LANGS):
             t, d = p["title"][i], p["description"][i]
             if not t or len(t) > 62:

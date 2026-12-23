@@ -9,7 +9,9 @@ An article is a folder articles/<slug>/ with
   <lang>.html the text, written natively in that language (en.html, ar.html)
 In the text: <h2>Heading</h2> makes the contents list, and
   <ask h="Heading" p="One line" b="Talk to Us"></ask> makes the contact box.
-Photo: img/blog/<slug>.webp (1600x1067), published as a normal file.
+  <pic f="name" alt="What it shows"></pic> puts img/blog/name.webp (1400x934) in the text. List these
+  photos in tools/photos/packs.json, run tools/photos/build.py, and name that pack in meta.json ("pack").
+Main photo: img/blog/<slug>.webp (1600x1067), published as a normal file.
 
 Languages: words.json holds every fixed word of the blog, one block per language. A page carries
 all its languages and shows the one the reader chose. To add a language: add its block to
@@ -49,7 +51,7 @@ def shell():
     fonts = "\n".join(re.findall(r"<link [^>]*fonts\.[^>]*>", t))
     return css, head, t[s:t.index("</script>", s) + 9], foot, fonts
 
-def page(sh, seo, body, ld, photo=None):
+def page(sh, seo, body, ld, photo=None, pack=None):
     """seo: language -> (title, description). ld: language -> structured data."""
     css, head, navjs, foot, fonts = sh
     own = open(os.path.join(HERE, "blog.css")).read()
@@ -57,6 +59,8 @@ def page(sh, seo, body, ld, photo=None):
     hide = ",".join(f"html:not([lang={l}]) [data-l={l}]" for l in LANGS) + "{display:none!important}"
     data = "".join(f' data-t-{l}="{e(seo[l][0])}" data-d-{l}="{e(seo[l][1])}"' for l in LANGS)
     pre = f'<link rel="preload" as="image" href="{photo}">\n' if photo else ""
+    if pack:
+        pre += f'<script src="photos.js" data-pack="photos/{pack}.txt"></script>\n'
     lds = "\n".join(f'<script type="application/ld+json" data-lang="{l}">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>" for l, x in ld.items())
     return f'''<!doctype html>
 <html lang="en"{data}>
@@ -150,6 +154,7 @@ def text(a, l):
         heads.append((i, re.sub("<[^>]+>", "", m[1])))
         return f'<h2 id="{i}">{m[1]}</h2>'
     s = tables(re.sub(r"<h2>(.*?)</h2>", h2, s, flags=re.S))
+    s = re.sub(r'<pic f="([^"]*)" alt="([^"]*)"></pic>', r'<figure><img data-ph="img/blog/\1.webp" alt="\2" width="1400" height="934"></figure>', s)
     s = re.sub(r'<ask h="([^"]*)" p="([^"]*)" b="([^"]*)"></ask>',
                rf'<aside class="ask"><h3>\1</h3><p>\2</p><a class="btn btn-primary" href="{START}">\3</a></aside>', s)
     if "<ask" in s:
@@ -180,7 +185,7 @@ def article(sh, a, arts, out):
               "image": SITE + a["photo"], "datePublished": a["date"], "dateModified": upd, "inLanguage": l,
               "mainEntityOfPage": address(a["file"], l), "author": ORG, "publisher": ORG} for l in LANGS}
     seo = {l: (a[l]["seo_title"], a[l]["description"]) for l in LANGS}
-    open(os.path.join(out, a["file"]), "w").write(page(sh, seo, body, ld, a["photo"]))
+    open(os.path.join(out, a["file"]), "w").write(page(sh, seo, body, ld, a["photo"], a.get("pack")))
 
 def main():
     p = argparse.ArgumentParser()

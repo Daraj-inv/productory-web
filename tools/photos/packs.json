@@ -710,5 +710,13 @@
   "img/bm/offer_supply.webp",
   "img/bm/proof_quality.webp",
   "img/bm/closing.webp"
+ ],
+ "blog-private-label": [
+  "img/blog/made_in_egypt.webp",
+  "img/blog/sample_approval.webp"
+ ],
+ "blog-three-countries": [
+  "img/blog/ceramic.webp",
+  "img/blog/tshirts_ready.webp"
  ]
 }

@@ -82,7 +82,7 @@ html[lang=ar] .prose{line-height:1.95}
 }
 .tnote{font-size:14.5px;color:var(--muted);margin-top:.7em!important}
 .prose figure{margin-inline:0;margin-block:1.8em}
-.prose figure img{width:100%;height:auto;border-radius:22px}
+.prose figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--mist);border-radius:22px}
 .ask{background:linear-gradient(135deg,#F3EEFF,#E8F2FF);border-radius:24px;padding:clamp(22px,3vw,34px);margin-block:2em}
 .ask h3{margin:0;font-size:24px}
 .ask p{color:var(--muted);margin:.5em 0 1.1em;font-size:17px}
