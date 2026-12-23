@@ -7708,5 +7708,9 @@ window.PT_AR={
 "Hotel towels with jacquard borders and an embroidered waffle robe": "مناشف فندقية بحواف جاكار وروب وافل مطرز",
 "Metal, Plastics & Rubber": "المعادن والبلاستيك والمطاط",
 "Crates · aluminium profiles · seals": "صناديق · قطاعات ألومنيوم · جوانات",
-"Metal, Plastics & Rubber: Crates · aluminium profiles · seals": "المعادن والبلاستيك والمطاط: صناديق · قطاعات ألومنيوم · جوانات"
+"Metal, Plastics & Rubber: Crates · aluminium profiles · seals": "المعادن والبلاستيك والمطاط: صناديق · قطاعات ألومنيوم · جوانات",
+"<a href=\"ready-products.html\">Ready Catalogue</a> / Design Your Own": "<a href=\"ready-products.html\">كتالوج المنتجات الجاهزة</a> / صمّم بنفسك",
+"<b>{0}</b>Pick a product": "<b>{0}</b>اختر منتجًا",
+"<b>{0}</b>Choose simple options": "<b>{0}</b>حدد اختيارات بسيطة",
+"<b>{0}</b>Get your offer": "<b>{0}</b>استلم عرضك"
 };

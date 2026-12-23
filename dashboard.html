@@ -6,6 +6,7 @@
 <title>Client Dashboard</title>
 <meta name="description" content="See how Productory clients follow every order: production stages, shipments, payments, documents and messages in one dashboard. Demo with sample data.">
 <script src="i18n.js" data-ar="ar.js"></script>
+<script src="photos.js" data-pack="photos/dashboard.txt"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
@@ -935,6 +936,9 @@ dialog.sg .bt{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;fle
 <script src="lib/d3-geo.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
 <script>
+/* product photos that arrive after the page (photos/dashboard.txt); the rest are normal files */
+const DPH=new Set(["armchair", "ceramics", "coffeebag", "h-bottles", "h-soap", "j-ship", "oliveoil", "p-kraftbox", "p-pinkbox", "tshirts", "woodchair"]);
+const pic=n=>{const k=n.replace(/\.jpg$/,"");return DPH.has(k)?PTP.src("img/dash/"+k+".webp"):"img/"+n};
 (()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
 const dds=[...nav.querySelectorAll(".dd")];
 const closeAll=ex=>dds.forEach(d=>{if(d!==ex){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});
@@ -1015,7 +1019,7 @@ function orbit(){
  lay+=`<div class="core" style="left:${cx}px;top:${cy}px"><div><b>5</b><span>${esc(T("Active orders"))}</span><small>${esc(T("All on schedule"))}</small></div></div>`;
  $("#osvg").innerHTML=s;$("#olay").innerHTML=lay;list();
 }
-function card(o,style){return `<button type="button" class="oc ${o.alert?"alert":""}" ${style?`style="${style}"`:""} data-order="${o.id}"><img src="img/${o.img}" alt=""><span class="t"><b>${esc(T(o.n))}</b><span class="id">${o.id} · ${esc(T(STAGES[o.s]))}</span><span class="bar"><i style="width:${o.p}%"></i></span><span class="st"><span>${esc(T(o.st))}</span><span>${esc(T(o.s===5?"Delivered":"Due "+o.eta))}</span></span></span></button>`}
+function card(o,style){return `<button type="button" class="oc ${o.alert?"alert":""}" ${style?`style="${style}"`:""} data-order="${o.id}"><img src="${pic(o.img)}" alt=""><span class="t"><b>${esc(T(o.n))}</b><span class="id">${o.id} · ${esc(T(STAGES[o.s]))}</span><span class="bar"><i style="width:${o.p}%"></i></span><span class="st"><span>${esc(T(o.st))}</span><span>${esc(T(o.s===5?"Delivered":"Due "+o.eta))}</span></span></span></button>`}
 function list(){$("#olist").innerHTML=O.map(o=>card(o)).join("")}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-order]");if(c){openOrder(c.dataset.order)}});
 function openOrder(id){go("orders");toTop();setTimeout(()=>{const r=$(`.orow[data-id="${id}"]`);if(r&&!r.nextElementSibling.classList.contains("on"))r.click()},60)}
@@ -1068,7 +1072,7 @@ let of="all";
 function renderOrders(){
  const rows=O.filter(o=>of==="all"||o.f===of);
  $("#otable").innerHTML=rows.length?rows.map(o=>{const pc=o.f==="need"?"p-need":o.f==="done"?"p-done":o.f==="ship"?"p-ship":"p-prog";
-  return `<div class="orow" data-id="${o.id}" role="button" tabindex="0" aria-expanded="false"><img src="img/${o.img}" alt=""><div><b>${esc(T(o.n))}</b><small>${o.id} · ${esc(T(o.q))}</small></div><div class="c3"><span class="stt">${esc(T(o.st))}</span><div class="bar"><i style="width:${(o.s+ (o.s===5?1:o.p/100))/6*100}%"></i></div></div><div class="c4"><small>${esc(T(o.s===5?"Delivered":"Due"))}</small><b>${esc(T(o.eta))}</b></div><span class="pill ${pc}">${esc(T(STAGES[o.s]))}</span></div>
+  return `<div class="orow" data-id="${o.id}" role="button" tabindex="0" aria-expanded="false"><img src="${pic(o.img)}" alt=""><div><b>${esc(T(o.n))}</b><small>${o.id} · ${esc(T(o.q))}</small></div><div class="c3"><span class="stt">${esc(T(o.st))}</span><div class="bar"><i style="width:${(o.s+ (o.s===5?1:o.p/100))/6*100}%"></i></div></div><div class="c4"><small>${esc(T(o.s===5?"Delivered":"Due"))}</small><b>${esc(T(o.eta))}</b></div><span class="pill ${pc}">${esc(T(STAGES[o.s]))}</span></div>
   <div class="odet"><div class="trk">${STAGES.map((n,i)=>`<div class="${i<o.s||o.s===5?"d":i===o.s?"c":""}"><i></i>${esc(T(n))}</div>`).join("")}</div>
   <div class="facts"><div><small>Quantity</small><b>${esc(T(o.q))}</b></div><div><small>Ships to</small><b>${esc(T(o.to))}</b></div><div><small>Locked price</small><b>${money(o.price)}</b></div><div><small>${esc(T(o.s===5?"Delivered":"Ready by"))}</small><b>${esc(T(o.eta))}</b></div></div>
   <div class="pays">${pays(o)}</div>
@@ -1106,7 +1110,7 @@ const UP=[
 const UI={photo:["#FDE7EF","var(--rose)",'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 7"/>'],stage:["var(--lilac)","var(--purple)",'<path d="M5 12h14M13 6l6 6-6 6"/>'],qc:["#E4F6EC","var(--ok)",'<path d="M5 12l4 4 10-10"/>'],ship:["#E3EEFF","#1F5FD1",'<path d="M3 17h18l-2 4H5zM6 17V9h12v8M9 9V5h6v4"/>'],pay:["#FFF1E0","var(--amber)",'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'],done:["#E4F6EC","var(--ok)",'<path d="M5 12l4 4 10-10"/>']};
 let uf="all";
 function renderUp(){$("#feed").innerHTML=UP.filter(u=>uf==="all"||u.o===uf).map(u=>{const[bg,c,p]=UI[u.k];const o=O.find(x=>x.id===u.o);
- return `<div class="up"><span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24" style="stroke:${c}">${p}</svg></span><div><div class="h"><b>${esc(T(u.t))}</b><span class="pill p-prog">${u.o}</span>${u.need?`<span class="pill p-need">${esc(T("Needs you"))}</span>`:""}<time>${esc(T(u.when))}</time></div><p>${esc(T(o.n))}. ${esc(T(u.d))}</p>${u.pics?`<div class="ph2">${u.pics.map(i=>`<img src="img/${i}" alt="" loading="lazy">`).join("")}</div>`:""}</div></div>`}).join("")}
+ return `<div class="up"><span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24" style="stroke:${c}">${p}</svg></span><div><div class="h"><b>${esc(T(u.t))}</b><span class="pill p-prog">${u.o}</span>${u.need?`<span class="pill p-need">${esc(T("Needs you"))}</span>`:""}<time>${esc(T(u.when))}</time></div><p>${esc(T(o.n))}. ${esc(T(u.d))}</p>${u.pics?`<div class="ph2">${u.pics.map(i=>`<img src="${pic(i)}" alt="" loading="lazy">`).join("")}</div>`:""}</div></div>`}).join("")}
 INIT.updates=()=>{$("#ufilt").innerHTML=`<button type="button" data-f="all" aria-pressed="true">${esc(T("All orders"))}</button>`+O.map(o=>`<button type="button" data-f="${o.id}" aria-pressed="false">${o.id}</button>`).join("");
  $$("#ufilt button").forEach(b=>b.addEventListener("click",()=>{uf=b.dataset.f;$$("#ufilt button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderUp()}));renderUp()};
 
@@ -1118,7 +1122,7 @@ INIT.account=()=>{$("#sbars").innerHTML=MON.map((m,k)=>`<div title="${esc(T(m))}
 
 /* ---------- ready products ---------- */
 const RP=[["Cotton T-shirt with your logo","tshirts.jpg",160,300,21],["Hotel soap and amenity kit","h-soap.jpg",28,1000,25],["Kraft coffee pouch, 250 g","coffeebag.jpg",15,1000,18],["Face serum, 30 ml","b-serums.jpg",140,500,30],["Extra virgin olive oil, 500 ml","oliveoil.jpg",165,500,21],["Printed gift box","p-pinkbox.jpg",38,500,20],["Wooden dining chair","woodchair.jpg",3900,50,35],["Ceramic dinner set","ceramics.jpg",620,200,28]];
-INIT.ready=()=>{$("#rpgrid").innerHTML=RP.map(([n,img,p,moq,d])=>`<div class="pn rpc"><img src="img/${img}" alt="" loading="lazy"><div class="bd"><b>${esc(T(n))}</b><span class="pr">${esc(T("From"))} <strong>${money(p)}</strong> ${esc(T("each"))}</span><span class="mt">${esc(T("Minimum "+moq.toLocaleString("en-US")+" pieces"))}</span><span class="mt">${esc(T("Ready in "+d+" days"))}</span><div class="bt"><button type="button" class="mb g" data-toast="Sample request sent to Layla.">Order a sample</button><button type="button" class="mb p" data-add>Add to my order</button></div></div></div>`).join("");
+INIT.ready=()=>{$("#rpgrid").innerHTML=RP.map(([n,img,p,moq,d])=>`<div class="pn rpc"><img src="${pic(img)}" alt="" loading="lazy"><div class="bd"><b>${esc(T(n))}</b><span class="pr">${esc(T("From"))} <strong>${money(p)}</strong> ${esc(T("each"))}</span><span class="mt">${esc(T("Minimum "+moq.toLocaleString("en-US")+" pieces"))}</span><span class="mt">${esc(T("Ready in "+d+" days"))}</span><div class="bt"><button type="button" class="mb g" data-toast="Sample request sent to Layla.">Order a sample</button><button type="button" class="mb p" data-add>Add to my order</button></div></div></div>`).join("");
  $$("#rpgrid [data-add]").forEach(b=>b.addEventListener("click",()=>{if(b.classList.contains("done"))return;b.className="mb done";b.textContent=T("Added");toast("Added. Layla will confirm the price and date.")}))};
 
 /* ---------- intelligence deck ---------- */
@@ -1189,7 +1193,7 @@ const TH=[
  {id:"GEN",n:"General, Layla Hassan",img:"",last:"Your 2026 price-lock renewal is ready",t:"28 Nov",tags:["acc"]}
 ];
 let mf="all",th="PB-2045";const SENT={};
-function renderTh(){$("#thlist").innerHTML=TH.filter(x=>mf==="all"||(mf==="need"&&x.tags.includes("need"))||(mf==="urg"&&x.tags.includes("urg"))||(mf==="files"&&x.files)).map(x=>`<button type="button" class="th" data-th="${x.id}" ${x.id===th?'aria-current="true"':""}>${x.img?`<img src="img/${x.img}" alt="">`:`<span class="av">LH</span>`}<span><span class="l1"><b>${esc(T(x.n))}</b><time>${esc(T(x.t))}</time></span><p>${esc(T(x.last))}</p><span class="tg">${x.id!=="GEN"?`<span>${x.id}</span>`:`<span>${esc(T("Account"))}</span>`}${x.tags.includes("need")?`<span class="need">${esc(T("Needs approval"))}</span>`:""}${x.tags.includes("urg")?`<span class="urg">${esc(T("Urgent"))}</span>`:""}${x.tags.includes("wa")?`<i class="wa" title="WhatsApp"></i>`:""}</span></span></button>`).join("");
+function renderTh(){$("#thlist").innerHTML=TH.filter(x=>mf==="all"||(mf==="need"&&x.tags.includes("need"))||(mf==="urg"&&x.tags.includes("urg"))||(mf==="files"&&x.files)).map(x=>`<button type="button" class="th" data-th="${x.id}" ${x.id===th?'aria-current="true"':""}>${x.img?`<img src="${pic(x.img)}" alt="">`:`<span class="av">LH</span>`}<span><span class="l1"><b>${esc(T(x.n))}</b><time>${esc(T(x.t))}</time></span><p>${esc(T(x.last))}</p><span class="tg">${x.id!=="GEN"?`<span>${x.id}</span>`:`<span>${esc(T("Account"))}</span>`}${x.tags.includes("need")?`<span class="need">${esc(T("Needs approval"))}</span>`:""}${x.tags.includes("urg")?`<span class="urg">${esc(T("Urgent"))}</span>`:""}${x.tags.includes("wa")?`<i class="wa" title="WhatsApp"></i>`:""}</span></span></button>`).join("");
  $$("#thlist .th").forEach(b=>b.addEventListener("click",()=>{th=b.dataset.th;renderTh();renderConv()}))}
 const wave=()=>Array.from({length:34},(_,i)=>`<i style="height:${6+Math.abs(Math.sin(i*1.7))*18}px"></i>`).join("");
 function renderConv(){const x=TH.find(t=>t.id===th),o=O.find(q=>q.id===th);let h="";
@@ -1205,7 +1209,7 @@ function renderConv(){const x=TH.find(t=>t.id===th),o=O.find(q=>q.id===th);let h
  const vp=$("#vplay");if(vp)vp.addEventListener("click",()=>{const w=$("#wave"),is=[...w.children];let i=0;w.classList.add("play");const iv=setInterval(()=>{if(i<is.length)is[i++].classList.add("p");else{clearInterval(iv);is.forEach(z=>z.classList.remove("p"))}},reduce?1:70)});
  const ap=$("#apv");if(ap)ap.addEventListener("click",()=>{ap.className="mb done";ap.textContent=T("Approved");toast("Sample approved. Production starts on 9 Dec.")});
  const od=o||O[1];$("#odside").innerHTML=th==="GEN"?`<div class="ph" style="padding:0"><h2>${esc(T("Account"))}</h2></div><p style="font-size:14px;color:var(--muted);margin-top:10px">${esc(T("General messages about your account, contracts and plans."))}</p>`:
- `<div class="ph" style="padding:0"><h2>${esc(T("Order details"))}</h2><button type="button" class="more" data-order="${od.id}">${esc(T("Open order"))}</button></div><div class="prd"><img src="img/${od.img}" alt=""><div><b>${esc(T(od.n))}</b><small>${od.id} · ${esc(T(od.q))}</small></div></div><div class="trk" style="margin:0 0 14px">${STAGES.map((n,i)=>`<div class="${i<od.s||od.s===5?"d":i===od.s?"c":""}"><i></i></div>`).join("")}</div><div class="facts" style="grid-template-columns:1fr 1fr"><div><small>Ships to</small><b>${esc(T(od.to))}</b></div><div><small>Locked price</small><b>${money(od.price)}</b></div></div><div class="pays">${pays(od)}</div><div class="aisum"><b>${esc(T("AI thread summary"))}</b>${esc(T(th==="PB-2045"?"Two open items: approve sample v2, then pay milestone 1. No delay to the 6 Jan ready date.":"No open items. Everything is on schedule."))}</div>`}
+ `<div class="ph" style="padding:0"><h2>${esc(T("Order details"))}</h2><button type="button" class="more" data-order="${od.id}">${esc(T("Open order"))}</button></div><div class="prd"><img src="${pic(od.img)}" alt=""><div><b>${esc(T(od.n))}</b><small>${od.id} · ${esc(T(od.q))}</small></div></div><div class="trk" style="margin:0 0 14px">${STAGES.map((n,i)=>`<div class="${i<od.s||od.s===5?"d":i===od.s?"c":""}"><i></i></div>`).join("")}</div><div class="facts" style="grid-template-columns:1fr 1fr"><div><small>Ships to</small><b>${esc(T(od.to))}</b></div><div><small>Locked price</small><b>${money(od.price)}</b></div></div><div class="pays">${pays(od)}</div><div class="aisum"><b>${esc(T("AI thread summary"))}</b>${esc(T(th==="PB-2045"?"Two open items: approve sample v2, then pay milestone 1. No delay to the 6 Jan ready date.":"No open items. Everything is on schedule."))}</div>`}
 $$("#mfilt button").forEach(b=>b.addEventListener("click",()=>{mf=b.dataset.f;$$("#mfilt button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTh()}));
 $("#cform").addEventListener("submit",e=>{e.preventDefault();const v=$("#cin").value.trim();if(!v)return;$("#cin").value="";
  const mine=`<div class="m me"><div><div class="bb">${esc(v)}</div><div class="meta">${esc(T("Sent from the app. Also on WhatsApp"))}</div></div></div>`;(SENT[th]=SENT[th]||[]).push(mine);renderConv();

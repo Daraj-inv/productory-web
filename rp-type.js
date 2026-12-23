@@ -39,7 +39,7 @@
   function draw(){var a=list.filter(function(r){return g==="All"||r.g===g});
     if(sort==="p")a.sort(function(x,y){return base(x)-base(y)});if(sort==="n")a.sort(function(x,y){var T=window.PT||String;return T(x.n).localeCompare(T(y.n),window.PT_lang?PT_lang():"en")});
     $("#vg").innerHTML=a.map(function(r){var nm=r.n+" ("+r.g+")",on=RPT.has(nm);
-      return '<article class="var"><figure><img src="img/ts/'+r.c+'.webp" alt="'+esc(r.n)+', '+esc(r.g)+'" loading="lazy" width="500" height="500"><img class="dt" src="img/ts/'+r.c+'-d.webp" alt="" loading="lazy" onerror="this.remove()"><span class="g">'+esc(r.g)+'</span></figure>'+
+      return '<article class="var"><figure><img src="img/ts/'+r.c+'.webp" alt="'+esc(r.n)+', '+esc(r.g)+'" loading="lazy" width="500" height="500">'+(r.d?'<img class="dt" src="img/ts/'+r.c+'-d.webp" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="g">'+esc(r.g)+'</span></figure>'+
         '<h3>'+esc(r.n)+'</h3><dl><dt>Fabric</dt><dd>'+esc(r.fb)+'</dd><dt>Weight</dt><dd>'+esc(r.w)+'</dd><dt>Sizes</dt><dd>'+esc(r.sz)+'</dd>'+(r.bf?'<dt>Best for</dt><dd>'+esc(r.bf)+'</dd>':'')+'</dl>'+
         '<p class="pr">From <b data-egp="'+base(r)+'"></b> <span>per piece</span></p>'+
         '<div class="act"><button type="button" class="btn '+(on?'btn-primary added':'btn-primary')+'" data-n="'+esc(nm)+'" aria-pressed="'+on+'">'+(on?'Added':'Add to request')+'</button><a class="btn btn-ghost" href="studio.html">Customise</a></div></article>'}).join("");

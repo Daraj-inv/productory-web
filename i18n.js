@@ -12,8 +12,12 @@ if(window.PT_set)return;
 var me=document.currentScript,root=document.documentElement;
 var FILES=((me&&me.getAttribute("data-ar"))||"").split(/\s+/).filter(Boolean);
 var AR=window.PT_AR||{};
+/* the shared words are kept for this visit, so later pages turn Arabic without downloading them again */
+var CK="pt-words",sharing=false;
+function keep(v){try{sessionStorage.setItem(CK,JSON.stringify({f:FILES[0],t:Date.now(),w:v}))}catch(e){}}
+function kept(){try{var c=JSON.parse(sessionStorage.getItem(CK));return c&&c.f===FILES[0]?c:null}catch(e){return null}}
 /* a file that assigns window.PT_AR={…} adds its words instead of wiping the page's own */
-try{Object.defineProperty(window,"PT_AR",{configurable:true,get:function(){return AR},set:function(v){if(!v||v===AR)return;for(var k in v)if(!Object.prototype.hasOwnProperty.call(AR,k))AR[k]=v[k]}})}catch(e){}
+try{Object.defineProperty(window,"PT_AR",{configurable:true,get:function(){return AR},set:function(v){if(!v||v===AR)return;if(sharing)keep(v);for(var k in v)if(!Object.prototype.hasOwnProperty.call(AR,k))AR[k]=v[k]}})}catch(e){}
 var INLINE={B:1,STRONG:1,EM:1,I:1,SPAN:1,BR:1,A:1,SMALL:1,SUP:1,SUB:1,TSPAN:1};
 var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,SVG:0,TEXTAREA:1,CODE:1};
 var ATTRS=["placeholder","aria-label","alt","title"];
@@ -76,7 +80,13 @@ function remember(l){try{localStorage.setItem(KEY,l)}catch(e){canStore=false}}
 var dict=null;
 function loadFile(src,left){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.async=true;
   s.onload=ok;s.onerror=function(){s.remove();left>0?setTimeout(function(){loadFile(src,left-1).then(ok,no)},600):no(new Error(src))};document.head.appendChild(s)})}
-function words(){if(!dict){dict=FILES.reduce(function(p,f,i){return p.then(function(){return i===1?parsed:null}).then(function(){return loadFile(f,2)})},Promise.resolve());dict.catch(function(){dict=null})}return dict}
+function shared(){sharing=true;return loadFile(FILES[0],2).then(function(){sharing=false},function(e){sharing=false;throw e})}
+function words(){if(!dict){
+  var c=FILES.length?kept():null,first=!FILES.length?Promise.resolve():c?Promise.resolve(void(window.PT_AR=c.w)):shared();
+  /* kept words older than ten minutes are refreshed in the background for the next page */
+  if(c&&Date.now()-c.t>6e5)window.addEventListener("load",function(){setTimeout(function(){shared().catch(function(){})},3000)});
+  dict=FILES.slice(1).reduce(function(p,f){return p.then(function(){return parsed}).then(function(){return loadFile(f,2)})},first);
+  dict.catch(function(){dict=null})}return dict}
 var parsed=new Promise(function(r){if(document.readyState!=="loading")r();else document.addEventListener("DOMContentLoaded",function(){r()})});
 
 /* ---------- switching ---------- */

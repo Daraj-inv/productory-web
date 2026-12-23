@@ -449,5 +449,18 @@
   "img/rp/124.webp",
   "img/rp/125.webp",
   "img/rp/126.webp"
+ ],
+ "dashboard": [
+  "img/dash/armchair.webp",
+  "img/dash/ceramics.webp",
+  "img/dash/coffeebag.webp",
+  "img/dash/h-bottles.webp",
+  "img/dash/h-soap.webp",
+  "img/dash/j-ship.webp",
+  "img/dash/oliveoil.webp",
+  "img/dash/p-kraftbox.webp",
+  "img/dash/p-pinkbox.webp",
+  "img/dash/tshirts.webp",
+  "img/dash/woodchair.webp"
  ]
 }
