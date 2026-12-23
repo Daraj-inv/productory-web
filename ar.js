@@ -1,4 +1,7 @@
 window.PT_AR={
+"Hotel & Hospitality Supplies": "مستلزمات الفنادق والضيافة",
+"Linen · towels · amenities · tableware": "مفارش · فوط · مستلزمات ضيافة · أدوات مائدة",
+"Hotel & Hospitality Supplies: Linen · towels · amenities · tableware": "مستلزمات الفنادق والضيافة: مفارش · فوط · مستلزمات ضيافة · أدوات مائدة",
 "Olive oil bottle with your label beside olives and a dish of oil": "زجاجة زيت زيتون عليها ملصقك بجانب الزيتون وطبق زيت",
 "Extra virgin olive oil · Batch PR-{0}": "زيت زيتون بكر ممتاز · دفعة PR-{0}",
 "Cold-pressed olives, glass bottle": "زيتون معصور على البارد، زجاجة زجاج",
