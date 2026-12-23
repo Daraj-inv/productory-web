@@ -1,3 +1,16 @@
+/* Arabic for the lines updated in December 2026 */
+Object.assign(window.PT_AR=window.PT_AR||{},{
+"EGP 8,500":"8,500 جنيه",
+"private-sector minimum monthly wage from January 2027, about US$157":"الحد الأدنى للأجر الشهري في القطاع الخاص من يناير 2027، نحو 157 دولارًا",
+"Investment cost deduction, set by law":"خصم من تكلفة الاستثمار بنص القانون",
+"Article 11 of the Investment Law deducts 50% of the investment cost (priority areas) or 30% (other sectors) from taxable profit, for up to 7 years. It was written for companies set up by 28 October 2026. We confirm if your project still qualifies.":"تخصم المادة 11 من قانون الاستثمار 50% من تكلفة الاستثمار (المناطق ذات الأولوية) أو 30% (باقي القطاعات) من الأرباح الخاضعة للضريبة، لمدة تصل إلى 7 سنوات. وهي مقررة للشركات المؤسسة حتى 28 أكتوبر 2026، ونؤكد لك إن كان مشروعك لا يزال مستحقًا.",
+"Checked in December 2026: the law lets the Cabinet extend the Article 11 date, but we have not found a published extension. Before you decide, we confirm in writing which incentives are open to your project, including the tax cut in the Suez Canal Economic Zone.":"تمت المراجعة في ديسمبر 2026: يسمح القانون لمجلس الوزراء بمد موعد المادة 11، لكننا لم نجد قرار مد منشورًا. وقبل أن تتخذ قرارك، نؤكد لك كتابةً الحوافز المتاحة لمشروعك، ومنها التخفيض الضريبي في المنطقة الاقتصادية لقناة السويس.",
+"The three costs that decide a factory's margin. Exchange rate used: about EGP 54 per US dollar.":"التكاليف الثلاث التي تحدد هامش ربح المصنع. سعر الصرف المستخدم: نحو 54 جنيهًا للدولار.",
+"Monthly minimum wage":"الحد الأدنى للأجر الشهري",
+"Egypt: EGP 8,500 from January 2027 (about US$157). The other countries are 2025 figures: Turkey US$628 net; Morocco about US$310; Vietnam about US$170 to 200; Bangladesh about US$100 to 115.":"مصر: 8,500 جنيه من يناير 2027 (نحو 157 دولارًا). أرقام باقي الدول لعام 2025: تركيا 628 دولارًا صافيًا، والمغرب نحو 310 دولارات، وفيتنام من 170 إلى 200 دولار تقريبًا، وبنغلاديش من 100 إلى 115 دولارًا تقريبًا.",
+"High-voltage industrial electricity, about US$0.035":"كهرباء صناعية على الجهد العالي، نحو 0.035 دولار",
+"Arab Finance, minimum wage EGP 8,500 from January 2027":"أراب فاينانس، الحد الأدنى للأجور 8,500 جنيه من يناير 2027"
+});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=s=>window.PT?PT(s):s;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -55,7 +68,7 @@ const mbar=$("#mbar");new IntersectionObserver(es=>es.forEach(en=>mbar.classList
 
 /* numbers: wage bars, sea days, duty calculator */
 (function(){const T=s=>window.PT?PT(s):s;
-const W=[["Turkey",628],["Morocco",310],["Vietnam",185],["Egypt",145],["Bangladesh",108]],S=[["Jeddah, Saudi Arabia",2],["Piraeus, Greece",3],["Jebel Ali, UAE",9],["Rotterdam, Netherlands",13],["New York, USA",20]];
+const W=[["Turkey",628],["Morocco",310],["Vietnam",185],["Egypt",157],["Bangladesh",108]],S=[["Jeddah, Saudi Arabia",2],["Piraeus, Greece",3],["Jebel Ali, UAE",9],["Rotterdam, Netherlands",13],["New York, USA",20]];
 function bars(id,arr,unit,max,hi){const el=document.getElementById(id);if(!el)return;el.innerHTML=arr.map(([n,v])=>`<div class="fz-bar"><span>${T(n)}</span>${unit==="$"?`<em data-noi18n>US$${v}</em>`:`<em>${v} days</em>`}<u style="--w:${Math.round(v/max*100)}%;--c:${n===hi?"var(--purple)":"#B8B2C9"}"></u></div>`).join("")}
 const R=[[12,32,5],[17,10,5],[12,9,5],[6.5,3,5],[2.7,0,5]];
 function calc(){const p=+document.getElementById("fc-p").value,mk=+document.getElementById("fc-m").value,v=Math.max(0,+document.getElementById("fc-v").value||0);const r=R[p][mk];

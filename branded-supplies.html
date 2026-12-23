@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Branded Supplies for Hotels &amp; Businesses</title>
-<meta name="description" content="Productory designs, makes and delivers branded hotel amenities, uniforms, packaging, gifts and business supplies from Egypt, with one account manager from start to finish.">
+<meta name="description" content="Branded cups, packaging, uniforms, amenities, gifts and office supplies for hotels, cafés, restaurants, shops, offices, clinics and gyms. Designed, made and delivered from Egypt by one team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
@@ -93,12 +93,12 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
 .ticks{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:700;color:var(--ink)}
 .ticks li{display:flex;align-items:center;gap:8px}
 .ticks li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235A2BE8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.hero-photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:5/4;background:var(--mist);box-shadow:0 50px 90px -50px rgba(20,18,56,.55)}
-.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:8/5;background:var(--mist);box-shadow:0 50px 90px -50px rgba(20,18,56,.55)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
 .hero-note{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
 .hero-note b{font-size:clamp(26px,2.4vw,32px);font-weight:800;color:var(--purple);letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .hero-note span{font-size:14px;color:var(--muted);font-weight:600}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:4/3}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:8/5}}
 @media (max-width:560px){.hero-note{flex-direction:column;align-items:flex-start;gap:6px}.kpi b{font-size:19px}.kpi.main b{font-size:24px}}
 
 /* 2 JOURNEY: without vs with */
@@ -374,16 +374,6 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 
 /* branded supplies page */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.bs-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.bs-card:hover{transform:translateY(-2px);box-shadow:0 26px 50px -30px rgba(20,18,56,.35)}
-.bs-card .im{aspect-ratio:4/3;overflow:hidden;background:#F3F2F7}
-.bs-card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.bs-card:hover .im img{transform:scale(1.03)}
-.bs-card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.bs-card h3{font-size:21px;font-weight:800}
-.bs-card p{color:var(--muted);font-size:15px;margin:0}
-.bs-card .go{margin-top:auto;padding-top:6px;font-weight:800;font-size:14.5px;color:var(--purple)}
 .bs-pv{background:var(--mist)}
 .pv-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
 .pv-ctl{display:flex;flex-direction:column;gap:22px;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
@@ -422,12 +412,60 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 .faq details{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:0 22px}
 .faq summary{cursor:pointer;font-weight:800;font-size:16.5px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--purple);transition:transform .2s var(--ease)}
+.faq summary::after{content:"+";width:auto;height:auto;border:0;transform:none;font-size:22px;line-height:1;color:var(--purple);transition:transform .2s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--muted);font-size:15.5px;padding-bottom:18px;margin:0}
 @media (max-width:1100px){.bs-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.bs-prom{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.bs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-box,.bs-con-in,.bs-faq-in{grid-template-columns:1fr}.bs-dest{justify-self:start}}
-@media (max-width:600px){.bs-grid,.bs-steps,.bs-prom{grid-template-columns:1fr}.bs-card .im{aspect-ratio:16/11}}
+@media (max-width:900px){.pv-box,.bs-con-in,.bs-faq-in{grid-template-columns:1fr}.bs-dest{justify-self:start}}
+@media (max-width:600px){.bs-steps,.bs-prom{grid-template-columns:1fr}}
+
+.bs-dest{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--mist);border:1px solid var(--line)}
+.bs-dest button{border:0;background:none;border-radius:999px;padding:.6em 1.15em;font-weight:800;font-size:14.5px;min-height:44px;cursor:pointer;color:var(--muted)}
+.bs-dest button[aria-pressed=true]{background:var(--purple);color:#fff}
+/* by business */
+.by{background:var(--white)}
+.by-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.by-tabs button{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:.6em 1.1em;font-weight:800;font-size:14.5px;cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
+.by-tabs button:hover{border-color:var(--purple-2)}
+.by-tabs button[aria-selected=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.by-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.by-main{border-radius:26px;overflow:hidden;aspect-ratio:4/3;background:var(--mist)}
+.by-main img{width:100%;height:100%;object-fit:cover}
+.by-th{display:flex;gap:10px;margin-top:12px}
+.by-th:empty{display:none}
+.by-th button{all:unset;box-sizing:border-box;cursor:pointer;width:104px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid transparent;opacity:.75;transition:opacity .15s,border-color .15s}
+.by-th button:hover{opacity:1}
+.by-th button[aria-pressed=true]{border-color:var(--purple);opacity:1}
+.by-th button:focus-visible{outline:3px solid var(--purple-2);outline-offset:2px}
+.by-th img{width:100%;height:100%;object-fit:cover}
+.by-tx h3{font-size:clamp(24px,2.6vw,34px);font-weight:800;line-height:1.15}
+.by-tx>p{color:var(--muted);font-size:16.5px;margin:12px 0 20px}
+.by-tx h4{margin:0 0 10px;font-size:14.5px;font-weight:800}
+.by-list{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px}
+.by-list li{background:var(--mist);border-radius:12px;padding:.5em .9em;font-size:14.5px;font-weight:700}
+.by-list.re li{background:var(--lilac);color:#3F1DB0}
+.by-go{display:flex;flex-wrap:wrap;gap:10px}
+.by-note{margin-top:18px}
+/* four offers */
+.of{background:var(--mist)}
+.of-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.of-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.of-card .im{aspect-ratio:16/10;background:#ECEDF3;overflow:hidden}
+.of-card .im img{width:100%;height:100%;object-fit:cover}
+.of-card .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.of-card h3{font-size:clamp(21px,2vw,26px);font-weight:800}
+.of-card p{color:var(--muted);font-size:15.5px}
+.of-card .who{font-size:14px;font-weight:700;color:var(--ink)}
+.of-card .btn{align-self:flex-start;margin-top:auto}
+/* finish */
+.fi-grid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.fi-grid figure{margin:0}
+.fi-grid .im{height:clamp(240px,27vw,350px);border-radius:24px;overflow:hidden;background:var(--mist)}
+.fi-grid .im img{width:100%;height:100%;object-fit:cover}
+.fi-grid figcaption b{display:block;font-size:17px;margin-top:14px}
+.fi-grid figcaption span{color:var(--muted);font-size:15px}
+@media (max-width:900px){.by-panel,.of-grid,.fi-grid{grid-template-columns:minmax(0,1fr)}.fi-grid .im{height:auto;aspect-ratio:4/3}}
+@media (max-width:600px){.by-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.by-tabs button{flex:none}.by-go .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -468,8 +506,8 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
   <div class="wrap hero-grid">
     <div>
       <p class="crumb"><a href="index.html#services">Services</a> / Branded Supplies for Hotels &amp; Businesses</p>
-      <h1>Your brand on everything <span class="grad">your guests touch.</span></h1>
-      <p class="lead">We design, make and deliver branded hotel amenities, uniforms, packaging, gifts and business supplies from Egypt. <b>One account manager looks after you from the first message to delivery.</b></p>
+      <h1>Your brand on everything <span class="grad">your customers touch.</span></h1>
+      <p class="lead">Cups, packaging, uniforms, amenities, gifts and office supplies, designed as one set, made in Egypt and delivered to you. <b>One account manager looks after you from the first message to delivery.</b></p>
       <div class="ctas">
         <a class="btn btn-primary" href="#start">Start Your Project</a>
         <a class="btn btn-ghost" href="#start">Talk to Us</a>
@@ -481,36 +519,70 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
       </ul>
     </div>
     <div>
-      <div class="hero-photo"><img src="img/hp/hero-hotel.webp" alt="Branded hotel bathroom amenities with slippers on a stone counter" width="1200" height="896"></div>
-      <div class="hero-note"><b>One partner</b><span>Hotels, resorts, restaurants, cafés, offices, gyms and clinics.</span></div>
+      <div class="hero-photo"><img src="img/bs/hero.webp" alt="Towels, coffee cups, bottles, a shopping bag and a notebook in one coral brand" width="1376" height="768"></div>
+      <div class="hero-note"><b>One partner</b><span>Hotels, cafés, restaurants, bakeries, shops, offices, events, clinics and gyms.</span></div>
     </div>
   </div>
 </section>
 
-<!-- 2 WHAT WE MAKE -->
-<section class="bs-off" id="offer">
+<!-- 2 BY BUSINESS -->
+<section class="by" id="offer">
   <div class="wrap">
     <div class="shead">
-      <div><span class="kicker">What we can make</span><h2>Six product groups, <span class="grad">all in your brand.</span></h2></div>
-      <p>Built for hotels, resorts, restaurants, cafés, offices, gyms, clinic waiting areas and corporate gifting teams.</p>
+      <div><span class="kicker">What we can make</span><h2>Choose your business. <span class="grad">See your supplies.</span></h2></div>
+      <p>Every business runs on items it reorders again and again. We make them all in your brand, so every cup, bag and towel looks like it belongs to you.</p>
     </div>
-    <div class="bs-grid">
-      <a class="bs-card" href="catalogue.html?cat=2"><div class="im"><img src="img/hotel/amenities.webp" alt="Amenity bottles and soap on a wooden tray" loading="lazy" width="896" height="1200"></div><div class="bd"><h3>Hotel amenities</h3><p>Shampoo, soap, dental kits, slippers, bathrobes and towels.</p><span class="go">See the products</span></div></a>
-      <a class="bs-card" href="catalogue.html?cat=2"><div class="im"><img src="img/hotel/room.webp" alt="A navy key card holder with a small gold mark" loading="lazy" width="896" height="1200"></div><div class="bd"><h3>Room and table items</h3><p>Key card holders, tissue boxes, menus, coasters and napkins.</p><span class="go">See the products</span></div></a>
-      <a class="bs-card" href="catalogue.html?cat=0"><div class="im"><img src="img/hotel/uniforms.webp" alt="A navy reception suit with a small lapel pin" loading="lazy" width="896" height="1200"></div><div class="bd"><h3>Uniforms and textiles</h3><p>Staff uniforms, aprons, bed linen and towels.</p><span class="go">See the products</span></div></a>
-      <a class="bs-card" href="catalogue.html?cat=7"><div class="im"><img src="img/hotel/packaging.webp" alt="A black shopping bag with a gold pattern" loading="lazy" width="896" height="1200"></div><div class="bd"><h3>Packaging</h3><p>Branded bags, boxes, takeaway packaging and labels.</p><span class="go">See the products</span></div></a>
-      <a class="bs-card" href="catalogue.html?cat=2"><div class="im"><img src="img/hotel/gifts.webp" alt="A navy gift box with a notebook and pen" loading="lazy" width="896" height="1200"></div><div class="bd"><h3>Corporate gifts</h3><p>Welcome kits, gift boxes, mugs, bottles and branded stationery.</p><span class="go">See the products</span></div></a>
-      <a class="bs-card" href="catalogue.html?cat=2"><div class="im"><img src="img/hotel/office.webp" alt="A navy linen notebook with an embossed mark" loading="lazy" width="896" height="1200"></div><div class="bd"><h3>Office and business supplies</h3><p>Branded notebooks, pens, folders and desk items.</p><span class="go">See the products</span></div></a>
+    <div class="by-tabs" id="by-tabs" role="tablist" aria-label="Choose your business"></div>
+    <div class="by-panel" id="by-panel" role="tabpanel">
+      <div><div class="by-main"><img id="by-img" alt="" width="1200" height="896"></div><div class="by-th" id="by-th" role="group" aria-label="More photos"></div></div>
+      <div class="by-tx" aria-live="polite">
+        <h3 id="by-h"></h3><p id="by-p"></p>
+        <h4>Items you reorder often</h4><ul class="by-list re" id="by-re"></ul>
+        <h4>Items you order once, then top up</h4><ul class="by-list" id="by-on"></ul>
+        <div class="by-go"><a class="btn btn-primary" href="#start" id="by-start">Start Your Project</a><a class="btn btn-ghost" id="by-cat" href="ready-products.html">See ready products</a></div>
+      </div>
+    </div>
+    <p class="fine by-note">The brands in these photos are design examples created for this page.</p>
+  </div>
+</section>
+
+<!-- 3 FOUR OFFERS -->
+<section class="of" id="packages">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Four ways to order</span><h2>Start with one room, <span class="grad">or your whole opening.</span></h2></div>
+      <p>Each package has one account manager, one clear price and a sample you approve before production.</p>
+    </div>
+    <div class="of-grid">
+      <article class="of-card"><div class="im"><img data-bs="room" alt="Azura hotel towels, bathrobe, slippers, amenities and stationery laid out as one set" width="1200" height="896"></div><div class="bd"><h3>Hotel Room Package</h3><p>Everything one guest room needs, designed as a single set: towels, bathrobe, slippers, bathroom amenities, stationery and door signs.</p><p class="who">For hotels, resorts and serviced apartments</p><a class="btn btn-ghost" href="#start" data-plan="1" data-biz="0">Start with a room package</a></div></article>
+      <article class="of-card"><div class="im"><img data-bs="table" alt="Luma restaurant plate, menu, napkin and coaster on a white table" width="1200" height="896"></div><div class="bd"><h3>Opening Package</h3><p>Opening a new place? We design and make everything that carries your name, from uniforms and menus to packaging, and plan deliveries around your opening date.</p><p class="who">For new hotels, restaurants, cafés, shops and clinics</p><a class="btn btn-ghost" href="#start" data-plan="2">Plan my opening</a></div></article>
+      <article class="of-card"><div class="im"><img data-bs="cups" alt="Three Moka coffee cups with a printed leaf pattern" width="1200" height="896"></div><div class="bd"><h3>Monthly Supply Contract</h3><p>The items you use every day, such as cups, boxes, bags and amenities, at a fixed price and delivered on an agreed schedule.</p><p class="who">For any business that reorders every month</p><a class="btn btn-ghost" href="#contract">See how the contract works</a></div></article>
+      <article class="of-card"><div class="im"><img data-bs="gift-set" alt="Navy Orbit gift box with a bottle, notebook, pouches and a hoodie" width="1200" height="896"></div><div class="bd"><h3>Welcome and Gift Kit</h3><p>A branded box for guests, new employees, clients or event speakers, packed and ready to hand over.</p><p class="who">For hotels, companies and events</p><a class="btn btn-ghost" href="#start" data-plan="4">Create a gift kit</a></div></article>
     </div>
   </div>
 </section>
 
-<!-- 3 LOGO PREVIEW -->
+<!-- 4 FINISH -->
+<section class="fi" id="finish">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker">Quality up close</span><h2>The finish is <span class="grad">what people remember.</span></h2></div>
+      <p>You check the real finish on your sample first. Production is then checked against the sample you approved.</p>
+    </div>
+    <div class="fi-grid">
+      <figure><div class="im"><img data-bs="uniforms" alt="Five folded uniforms: a hotel blazer, a barista apron, a chef jacket, a polo shirt and clinic scrubs" width="1200" height="896"></div><figcaption><b>Uniforms for every role</b><span>Reception, kitchen, shop floor and clinic, each with your logo.</span></figcaption></figure>
+      <figure><div class="im"><img data-bs="print" alt="Close-up of copper foil on a paper cup and a navy paper bag" width="1024" height="1024"></div><figcaption><b>Foil and print</b><span>Clean lines on cups, bags and boxes.</span></figcaption></figure>
+      <figure><div class="im"><img data-bs="embroidery" alt="Close-up of embroidered initials on a white towel and green canvas" width="1024" height="1024"></div><figcaption><b>Embroidery</b><span>Dense stitching on towels, aprons and uniforms.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 LOGO PREVIEW -->
 <section class="bs-pv" id="preview">
   <div class="wrap">
     <div class="shead">
       <div><span class="kicker">See your brand on it</span><h2>Preview your logo <span class="grad">on real products.</span></h2></div>
-      <p>Upload your hotel or company logo, choose the size and finish, and see it on the product before we prepare your paid sample. Your file stays on your device.</p>
+      <p>Upload your logo, choose the size and finish, and see it on the product before we prepare your paid sample. Your file stays on your device.</p>
     </div>
     <div class="pv-box">
       <div class="pv-ctl">
@@ -547,7 +619,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
   </div>
 </section>
 
-<!-- 4 HOW IT WORKS -->
+<!-- 6 HOW IT WORKS -->
 <section class="bs-how" id="how">
   <div class="wrap">
     <div class="shead">
@@ -564,14 +636,14 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
   </div>
 </section>
 
-<!-- 5 SUPPLY CONTRACT -->
+<!-- 7 SUPPLY CONTRACT -->
 <section class="bs-con" id="contract">
   <div class="wrap bs-con-in">
     <div>
       <span class="kicker">Fixed-Rate Supply Contract</span>
       <h2>Steady stock all year, <span class="grad">at a locked price.</span></h2>
-      <p>Hotels, restaurants and offices reorder supplies every month. Instead of asking for a new quote each time, agree your terms once for the year.</p>
-      <a class="btn btn-primary" href="#start">Ask about a supply contract</a>
+      <p>Hotels, cafés, restaurants, clinics and offices reorder supplies every month. Instead of asking for a new quote each time, agree your terms once for the year.</p>
+      <a class="btn btn-primary" href="#start" data-plan="3">Ask about a supply contract</a>
     </div>
     <ul class="bs-pts">
       <li><b>Fixed quantity</b><span>Agree your yearly volume up front, so stock is always reserved for you.</span></li>
@@ -581,7 +653,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
   </div>
 </section>
 
-<!-- 6 WHY PRODUCTORY -->
+<!-- 8 WHY PRODUCTORY -->
 <section class="bs-why" id="why">
   <div class="wrap">
     <div class="shead">
@@ -597,12 +669,13 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
   </div>
 </section>
 
-<!-- 7 FAQ -->
+<!-- 9 FAQ -->
 <section class="bs-faq" id="faq">
   <div class="wrap bs-faq-in">
     <div><span class="kicker">Questions</span><h2>Straight answers <span class="grad">before you start.</span></h2></div>
     <div class="faq">
       <details><summary>What is the minimum order?</summary><p>It depends on the item. Tell us what you need, and your account manager confirms the best starting quantity in your offer.</p></details>
+      <details><summary>Do you work only with hotels?</summary><p>No. We supply any business that uses branded items: cafés, restaurants, cloud kitchens, bakeries, shops, offices, event teams, clinics and gyms.</p></details>
       <details><summary>Can I mix different products in one order?</summary><p>Yes. You can combine amenities, uniforms, packaging and room items in one order, with one account manager.</p></details>
       <details><summary>Do you design the logo and packaging for me?</summary><p>If you already have a logo, we place it cleanly on every product. If you need help with your branding or packaging layout, our design team does it for you.</p></details>
       <details><summary>How long do the sample and delivery take?</summary><p>Your paid sample takes 5 to 14 days. After production, delivery takes 1 to 2 days inside Egypt and 3 to 5 days outside Egypt.</p></details>
@@ -612,7 +685,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
   </div>
 </section>
 
-<!-- 8 START YOUR PROJECT -->
+<!-- 10 START YOUR PROJECT -->
 <section id="start">
   <div class="wrap">
     <div class="start-box">
@@ -624,17 +697,19 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
       </div>
       <form class="form" id="form" novalidate>
         <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err">Please write your name.</p></div>
-        <div class="fld"><label for="f-co">Company or hotel name</label><input id="f-co" name="company" autocomplete="organization" required><p class="err">Please write your company or hotel name.</p></div>
+        <div class="fld"><label for="f-co">Company name</label><input id="f-co" name="company" autocomplete="organization" required><p class="err">Please write your company name.</p></div>
         <div class="fld"><label for="f-contact">Email or phone</label><input id="f-contact" name="contact" autocomplete="email" required><p class="err">We need a way to reach you.</p></div>
         <div class="fld"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name"></div>
-        <div class="fld"><label for="f-prod">Product type</label>
-          <select id="f-prod" name="product"><option>Hotel amenities</option><option>Room and table items</option><option>Uniforms and textiles</option><option>Packaging</option><option>Corporate gifts</option><option>Office and business supplies</option><option>Several of these</option><option>Something else</option></select></div>
+        <div class="fld"><label for="f-biz">Type of business</label>
+          <select id="f-biz" name="business"><option>Hotel or resort</option><option>Coffee shop</option><option>Restaurant or cloud kitchen</option><option>Bakery or food shop</option><option>Shop or supermarket</option><option>Office or company</option><option>Event</option><option>Clinic</option><option>Gym or sports club</option><option>Other</option></select></div>
+        <div class="fld"><label for="f-prod">What do you need first?</label>
+          <select id="f-prod" name="product"><option>Several of these</option><option>Cups and food packaging</option><option>Bags and boxes</option><option>Uniforms</option><option>Towels and textiles</option><option>Amenities and care products</option><option>Corporate gifts</option><option>Office and business supplies</option><option>Something else</option></select></div>
         <div class="fld"><label for="f-qty">Quantity</label>
           <select id="f-qty" name="qty"><option>Not sure yet</option><option>Under 300 pieces</option><option>300 to 1,000 pieces</option><option>1,000 to 5,000 pieces</option><option>More than 5,000 pieces</option></select></div>
         <div class="fld"><label for="f-dest">Deliver to</label>
           <select id="f-dest" name="dest"><option>Inside Egypt</option><option>Outside Egypt</option></select></div>
-        <div class="fld"><label for="f-plan">How do you want to order?</label>
-          <select id="f-plan" name="plan"><option>One order</option><option>Fixed-Rate Supply Contract</option><option>Not sure yet</option></select></div>
+        <div class="fld full"><label for="f-plan">How do you want to order?</label>
+          <select id="f-plan" name="plan"><option>One order</option><option>Hotel Room Package</option><option>Opening Package</option><option>Fixed-Rate Supply Contract</option><option>Welcome and Gift Kit</option><option>Not sure yet</option></select></div>
         <div class="fld full"><label for="f-msg">Message <span class="optl">(optional)</span></label><textarea id="f-msg" name="message" placeholder="Items, colours, logo finish or a deadline"></textarea></div>
         <div class="full"><button class="btn btn-primary" type="submit">Start Your Project</button></div>
         <p class="hint full">You will sign in on the next step so you can follow your project.</p>
@@ -665,6 +740,196 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 <div class="mbar" id="mbar"><a class="btn btn-primary" href="#start">Start Your Project</a></div>
 
 <script src="ar.js"></script>
+<script>
+/* Arabic for this page */
+Object.assign(window.PT_AR=window.PT_AR||{},{
+"Your brand on everything <span class=\"grad\">your customers touch.</span>": "علامتك على كل ما <span class=\"grad\">يلمسه عملاؤك.</span>",
+"Cups, packaging, uniforms, amenities, gifts and office supplies, designed as one set, made in Egypt and delivered to you. <b>One account manager looks after you from the first message to delivery.</b>": "أكواب وتغليف وزي موحد ومستلزمات ضيافة وهدايا وأدوات مكتبية، نصممها كمجموعة واحدة ونصنعها في مصر ونوصلها إليك. <b>ويتابعك مدير حساب واحد من أول رسالة حتى التسليم.</b>",
+"Towels, coffee cups, bottles, a shopping bag and a notebook in one coral brand": "مناشف وأكواب قهوة وعبوات وحقيبة تسوق ودفتر بعلامة واحدة باللون المرجاني",
+"One partner": "شريك واحد",
+"Hotels, cafés, restaurants, bakeries, shops, offices, events, clinics and gyms.": "للفنادق والمقاهي والمطاعم والمخابز والمتاجر والمكاتب والفعاليات والعيادات والصالات الرياضية.",
+"What we can make": "ماذا نصنع لك",
+"Choose your business. <span class=\"grad\">See your supplies.</span>": "اختر نشاطك <span class=\"grad\">وشاهد مستلزماتك.</span>",
+"Every business runs on items it reorders again and again. We make them all in your brand, so every cup, bag and towel looks like it belongs to you.": "كل نشاط يعتمد على منتجات يعيد طلبها باستمرار. نصنعها كلها بعلامتك، فيحمل كل كوب وكل حقيبة وكل منشفة هويتك.",
+"Choose your business": "اختر نشاطك",
+"More photos": "صور أخرى",
+"Items you reorder often": "منتجات تعيد طلبها كثيرًا",
+"Items you order once, then top up": "منتجات تطلبها مرة ثم تستكملها عند الحاجة",
+"See ready products": "شاهد المنتجات الجاهزة",
+"The brands in these photos are design examples created for this page.": "العلامات الظاهرة في هذه الصور نماذج تصميم أُعدت لهذه الصفحة.",
+"Four ways to order": "أربع طرق للطلب",
+"Start with one room, <span class=\"grad\">or your whole opening.</span>": "ابدأ بغرفة واحدة <span class=\"grad\">أو بتجهيز افتتاحك كاملًا.</span>",
+"Each package has one account manager, one clear price and a sample you approve before production.": "لكل باقة مدير حساب واحد وسعر واحد واضح وعينة تعتمدها قبل بدء الإنتاج.",
+"Hotel Room Package": "باقة الغرفة الفندقية",
+"Everything one guest room needs, designed as a single set: towels, bathrobe, slippers, bathroom amenities, stationery and door signs.": "كل ما تحتاجه غرفة الضيف بتصميم واحد متناسق: مناشف وروب استحمام ونعال ومستلزمات حمام وأدوات مكتبية ولافتات باب.",
+"For hotels, resorts and serviced apartments": "للفنادق والمنتجعات والشقق الفندقية",
+"Start with a room package": "ابدأ بباقة غرفة",
+"Azura hotel towels, bathrobe, slippers, amenities and stationery laid out as one set": "مناشف وروب ونعال ومستلزمات وأدوات مكتبية لفندق أزورا مرتبة كمجموعة واحدة",
+"Opening Package": "باقة الافتتاح",
+"Opening a new place? We design and make everything that carries your name, from uniforms and menus to packaging, and plan deliveries around your opening date.": "تستعد لافتتاح مكان جديد؟ نصمم ونصنع كل ما يحمل اسمك، من الزي الموحد وقوائم الطعام إلى التغليف، وننسق مواعيد التسليم مع موعد افتتاحك.",
+"For new hotels, restaurants, cafés, shops and clinics": "للفنادق والمطاعم والمقاهي والمتاجر والعيادات الجديدة",
+"Plan my opening": "جهّز افتتاحي",
+"Luma restaurant plate, menu, napkin and coaster on a white table": "طبق وقائمة طعام ومنديل وقاعدة كوب لمطعم لوما على طاولة بيضاء",
+"Monthly Supply Contract": "عقد التوريد الشهري",
+"The items you use every day, such as cups, boxes, bags and amenities, at a fixed price and delivered on an agreed schedule.": "المنتجات التي تستخدمها كل يوم، مثل الأكواب والعلب والأكياس ومستلزمات الضيافة، بسعر ثابت وتسليم في مواعيد متفق عليها.",
+"For any business that reorders every month": "لكل نشاط يعيد الطلب كل شهر",
+"See how the contract works": "تعرّف على طريقة عمل العقد",
+"Three Moka coffee cups with a printed leaf pattern": "ثلاثة أكواب قهوة موكا مطبوعة بنقشة أوراق",
+"Welcome and Gift Kit": "صندوق الترحيب والهدايا",
+"A branded box for guests, new employees, clients or event speakers, packed and ready to hand over.": "صندوق بعلامتك للضيوف أو الموظفين الجدد أو العملاء أو المتحدثين في الفعاليات، مُعبأ وجاهز للتقديم.",
+"For hotels, companies and events": "للفنادق والشركات والفعاليات",
+"Create a gift kit": "صمّم صندوق هدايا",
+"Navy Orbit gift box with a bottle, notebook, pouches and a hoodie": "صندوق هدايا أوربت كحلي به زجاجة ودفتر وحقائب صغيرة وهودي",
+"Quality up close": "الجودة عن قرب",
+"The finish is <span class=\"grad\">what people remember.</span>": "دقة التشطيب <span class=\"grad\">هي ما يتذكره الناس.</span>",
+"You check the real finish on your sample first. Production is then checked against the sample you approved.": "تفحص التشطيب الحقيقي على عينتك أولًا، ثم نراجع الإنتاج على العينة التي اعتمدتها.",
+"Uniforms for every role": "زي موحد لكل وظيفة",
+"Reception, kitchen, shop floor and clinic, each with your logo.": "للاستقبال والمطبخ وصالة البيع والعيادة، وكل قطعة تحمل شعارك.",
+"Five folded uniforms: a hotel blazer, a barista apron, a chef jacket, a polo shirt and clinic scrubs": "خمس قطع زي موحد مطوية: سترة فندقية ومريلة باريستا وسترة طاهٍ وقميص بولو وزي عيادة",
+"Foil and print": "الطباعة والفويل",
+"Clean lines on cups, bags and boxes.": "خطوط نظيفة على الأكواب والأكياس والعلب.",
+"Close-up of copper foil on a paper cup and a navy paper bag": "لقطة قريبة لفويل نحاسي على كوب ورقي وحقيبة ورقية كحلية",
+"Embroidery": "التطريز",
+"Dense stitching on towels, aprons and uniforms.": "غرز كثيفة على المناشف والمرايل والزي الموحد.",
+"Close-up of embroidered initials on a white towel and green canvas": "لقطة قريبة لحروف مطرزة على منشفة بيضاء وقماش أخضر",
+"Upload your logo, choose the size and finish, and see it on the product before we prepare your paid sample. Your file stays on your device.": "ارفع شعارك واختر الحجم وطريقة التنفيذ، وشاهده على المنتج قبل أن نجهز عينتك المدفوعة. يبقى ملفك على جهازك.",
+"Hotels, cafés, restaurants, clinics and offices reorder supplies every month. Instead of asking for a new quote each time, agree your terms once for the year.": "تعيد الفنادق والمقاهي والمطاعم والعيادات والمكاتب طلب مستلزماتها كل شهر. بدلًا من طلب عرض سعر جديد في كل مرة، اتفق على الشروط مرة واحدة للعام كله.",
+"Do you work only with hotels?": "هل تعملون مع الفنادق فقط؟",
+"No. We supply any business that uses branded items: cafés, restaurants, cloud kitchens, bakeries, shops, offices, event teams, clinics and gyms.": "لا. نورّد لأي نشاط يستخدم منتجات تحمل علامته: المقاهي والمطاعم والمطابخ السحابية والمخابز والمتاجر والمكاتب وفرق الفعاليات والعيادات والصالات الرياضية.",
+"Company name": "اسم الشركة",
+"Please write your company name.": "اكتب اسم شركتك.",
+"Type of business": "نوع النشاط",
+"Hotel or resort": "فندق أو منتجع",
+"Coffee shop": "مقهى",
+"Restaurant or cloud kitchen": "مطعم أو مطبخ سحابي",
+"Bakery or food shop": "مخبز أو متجر أغذية",
+"Shop or supermarket": "متجر أو سوبرماركت",
+"Office or company": "مكتب أو شركة",
+"Event": "فعالية",
+"Clinic": "عيادة",
+"Gym or sports club": "صالة رياضية أو نادٍ رياضي",
+"Other": "أخرى",
+"What do you need first?": "ما الذي تحتاجه أولًا؟",
+"Several of these": "أكثر من نوع",
+"Cups and food packaging": "أكواب وتغليف أغذية",
+"Bags and boxes": "أكياس وعلب",
+"Uniforms": "زي موحد",
+"Towels and textiles": "مناشف ومنسوجات",
+"Amenities and care products": "مستلزمات ضيافة وعناية",
+"Corporate gifts": "هدايا الشركات",
+"Office and business supplies": "مستلزمات المكاتب والأعمال",
+"Something else": "شيء آخر",
+"One order": "طلب واحد",
+"Fixed-Rate Supply Contract": "عقد توريد بسعر ثابت",
+"Not sure yet": "لم أقرر بعد",
+"Hotels": "الفنادق",
+"Coffee shops": "المقاهي",
+"Restaurants": "المطاعم",
+"Bakeries and food shops": "المخابز ومتاجر الأغذية",
+"Shops": "المتاجر",
+"Offices": "المكاتب",
+"Events": "الفعاليات",
+"Clinics": "العيادات",
+"Gyms": "الصالات الرياضية",
+"A room your guests remember.": "غرفة يتذكرها ضيوفك.",
+"Refill amenities, linen and welcome boxes in one design, matched from the bathroom to the bedside.": "مستلزمات الحمام والمفروشات وصناديق الترحيب بتصميم واحد متناسق، من الحمام إلى جانب السرير.",
+"Your cup is your best advert.": "كوبك أفضل إعلان لك.",
+"Your cup leaves the shop in every customer's hand. We make it match your coffee bags, napkins and aprons.": "يخرج كوبك من المقهى في يد كل عميل. نصنعه متناسقًا مع أكياس القهوة والمناديل والمرايل.",
+"Delivery that still feels like your restaurant.": "طلبات توصيل تحمل روح مطعمك.",
+"Boxes, bags and bowls in one strong pattern, so your food is recognised before it is opened.": "علب وأكياس وأوعية بنقشة واحدة قوية، فيعرف العميل طعامك قبل أن يفتحه.",
+"Packaging people keep, and give.": "تغليف يحتفظ به الناس ويهدونه.",
+"Cake boxes, chocolate boxes, jars and labels that turn good food into a gift.": "علب كيك وشوكولاتة وبرطمانات وملصقات تحوّل الطعام الجيد إلى هدية.",
+"A bag that walks through the city for you.": "حقيبة تتجول في المدينة باسمك.",
+"Paper bags, cotton totes, tissue and gift cards with a design your customers want to carry.": "حقائب ورقية وقطنية وورق تغليف وبطاقات هدايا بتصميم يحب عملاؤك حمله.",
+"One brand, from the pantry to the boardroom.": "علامة واحدة، من ركن القهوة إلى قاعة الاجتماعات.",
+"Stationery, pantry supplies and gifts in one identity, for one office or many branches.": "أدوات مكتبية ومستلزمات ضيافة وهدايا بهوية واحدة، لمكتب واحد أو لعدة فروع.",
+"Everything for the day, in one delivery.": "كل ما يحتاجه يومك في شحنة واحدة.",
+"Badges, bags and giveaways designed together and delivered before your doors open.": "بطاقات تعريف وحقائب وهدايا نصممها معًا ونسلمها قبل أن تفتح أبوابك.",
+"A calm, clean look patients trust.": "مظهر هادئ ونظيف يثق به المرضى.",
+"Everyday clinic items in one clear design, from the waiting area to the treatment room.": "مستلزمات العيادة اليومية بتصميم واحد واضح، من غرفة الانتظار إلى غرفة العلاج.",
+"Gear your members show off.": "منتجات يتباهى بها أعضاؤك.",
+"Towels, bottles and bags that carry your name far beyond the gym floor.": "مناشف وزجاجات وحقائب تحمل اسمك إلى خارج الصالة.",
+"Shampoo and body wash": "شامبو وسائل استحمام",
+"Soap": "صابون",
+"Slippers": "نعال",
+"Towels": "مناشف",
+"Welcome boxes": "صناديق ترحيب",
+"Bathrobes": "أرواب استحمام",
+"Bed linen": "مفروشات سرير",
+"Key card holders": "حوافظ بطاقات الغرف",
+"Staff uniforms": "زي الموظفين",
+"Paper cups and lids": "أكواب ورقية وأغطية",
+"Cup carriers": "حوامل أكواب",
+"Coffee bags": "أكياس قهوة",
+"Napkins": "مناديل",
+"Takeaway bags": "أكياس الطلبات الخارجية",
+"Mugs": "أكواب سيراميك",
+"Travel tumblers": "أكواب حافظة للحرارة",
+"Aprons": "مرايل",
+"Loyalty cards": "بطاقات ولاء",
+"Meal boxes": "علب وجبات",
+"Burger boxes": "علب برجر",
+"Bowls and sauce cups": "أوعية وأكواب صوص",
+"Paper bags": "أكياس ورقية",
+"Wraps and napkins": "ورق لف ومناديل",
+"Menus": "قوائم طعام",
+"Plates": "أطباق",
+"Table linen": "مفارش طاولات",
+"Chef jackets": "سترات طهاة",
+"Cake and pastry boxes": "علب كيك ومعجنات",
+"Chocolate and date boxes": "علب شوكولاتة وتمور",
+"Jar labels": "ملصقات برطمانات",
+"Stickers and ribbon": "ملصقات وشرائط",
+"Gift boxes": "علب هدايا",
+"Tins": "علب معدنية",
+"Cotton tote bags": "حقائب قطنية",
+"Tissue paper": "ورق تغليف ناعم",
+"Stickers and tags": "ملصقات وبطاقات",
+"Gift cards": "بطاقات هدايا",
+"Staff polos": "قمصان بولو للموظفين",
+"Paper cups": "أكواب ورقية",
+"Water bottles": "زجاجات مياه",
+"Notebooks": "دفاتر",
+"Envelopes and letterheads": "أظرف وأوراق رسمية",
+"Folders": "ملفات",
+"Business cards": "بطاقات عمل",
+"New employee kits": "حقائب الموظفين الجدد",
+"Lanyards and badges": "شرائط وبطاقات تعريف",
+"Tote bags": "حقائب قماشية",
+"Notebooks and pens": "دفاتر وأقلام",
+"Speaker gifts": "هدايا المتحدثين",
+"Team shirts": "قمصان الفريق",
+"Signs": "لافتات",
+"Tissue boxes": "علب مناديل",
+"Hand wash and cream": "غسول يدين وكريم",
+"Patient bags": "حقائب المرضى",
+"Appointment cards": "بطاقات مواعيد",
+"Scrubs": "زي طبي",
+"Reception uniforms": "زي الاستقبال",
+"Sweat towels": "مناشف رياضية",
+"Shakers": "أكواب شيكر",
+"Bags": "حقائب",
+"Trainer uniforms": "زي المدربين",
+"Member welcome kits": "صناديق ترحيب بالأعضاء",
+"Membership cards": "بطاقات عضوية",
+"Oasis shampoo, conditioner and hand wash bottles on a green marble tray": "عبوات شامبو وبلسم وغسول يدين من أواسيس على صينية رخام خضراء",
+"Teal Azura welcome box with a water bottle, dates and a card": "صندوق ترحيب أزورا بلون أزرق مخضر به زجاجة مياه وتمر وبطاقة",
+"Moka coffee bags, a paper bag, napkins and round stickers": "أكياس قهوة موكا وحقيبة ورقية ومناديل وملصقات دائرية",
+"Moka mug, green tumbler, apron and loyalty cards": "كوب موكا وكوب حافظ أخضر ومريلة وبطاقات ولاء",
+"Sumac takeaway bag, boxes, bowl and sauce cups in an orange pattern": "حقيبة وعلب ووعاء وأكواب صوص من سماق بنقشة برتقالية",
+"Blaze burger box, fries holder, drink cup and paper bag": "علبة برجر وحامل بطاطس وكوب مشروب وحقيبة ورقية من بليز",
+"Crumb bakery boxes in pink and mint stripes with matching ribbon": "علب مخبز كرمب بخطوط وردية ونعناعية مع شريط متناسق",
+"Green Nakhla box with gold palm leaves, filled with chocolates and dates": "علبة نخلة خضراء بسعف ذهبي، بداخلها شوكولاتة وتمر",
+"Harvest jars, tins and wrapped parcels with botanical labels": "برطمانات وعلب معدنية ولفائف هارفست بملصقات نباتية",
+"Meridian shopping bags in blue and orange, in three sizes": "حقائب تسوق ميريديان بالأزرق والبرتقالي بثلاثة مقاسات",
+"Greenly cotton tote bags with a green leaf print": "حقائب قطنية من جرينلي مطبوعة بورقة شجر خضراء",
+"Navy Orbit letterheads, envelopes, folders and business cards": "أوراق رسمية وأظرف وملفات وبطاقات عمل أوربت باللون الكحلي",
+"Orbit mugs, paper cups, water bottles and napkins on a kitchen counter": "أكواب أوربت وأكواب ورقية وزجاجات مياه ومناديل على رخامة مطبخ",
+"Summit event kit with lanyards, badges, a tote bag, notebook and bottle": "طقم فعالية ساميت: شرائط وبطاقات تعريف وحقيبة قماشية ودفتر وزجاجة",
+"Nova Clinic cups, tissue box, bottles, bags and cards in soft green": "أكواب وعلبة مناديل وعبوات وحقائب وبطاقات عيادة نوفا بأخضر هادئ",
+"Black Pulse gym towels, shakers, bottles and bags with red logos": "مناشف وأكواب شيكر وزجاجات وحقائب بالس السوداء بشعارات حمراء"
+});
+</script>
 
 <script>
 (()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
@@ -683,7 +948,42 @@ const T=s=>window.PT?PT(s):s;
 const isAr=()=>window.PT_lang&&PT_lang()==="ar";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=n=>Math.round(n).toLocaleString("en-US");
-/* ---------- 3 logo preview ---------- */
+/* ---------- photos: bundled in bs-img.js ---------- */
+const photo=n=>window.BSIMG&&BSIMG[n]||"img/bs/"+n+".webp";
+function fillPhotos(){$$("img[data-bs]").forEach(i=>{i.src=photo(i.dataset.bs)})}
+/* ---------- 2 supplies by business ---------- */
+const BIZ=[{"n": "Hotels", "h": "A room your guests remember.", "p": "Refill amenities, linen and welcome boxes in one design, matched from the bathroom to the bedside.", "re": ["Shampoo and body wash", "Soap", "Slippers", "Towels", "Welcome boxes"], "on": ["Bathrobes", "Bed linen", "Key card holders", "Staff uniforms"], "im": [["amenities", "Oasis shampoo, conditioner and hand wash bottles on a green marble tray"], ["welcome", "Teal Azura welcome box with a water bottle, dates and a card"]], "cat": "beauty"},
+ {"n": "Coffee shops", "h": "Your cup is your best advert.", "p": "Your cup leaves the shop in every customer's hand. We make it match your coffee bags, napkins and aprons.", "re": ["Paper cups and lids", "Cup carriers", "Coffee bags", "Napkins", "Takeaway bags"], "on": ["Mugs", "Travel tumblers", "Aprons", "Loyalty cards"], "im": [["coffee-bags", "Moka coffee bags, a paper bag, napkins and round stickers"], ["coffee-merch", "Moka mug, green tumbler, apron and loyalty cards"]], "cat": "packaging"},
+ {"n": "Restaurants", "h": "Delivery that still feels like your restaurant.", "p": "Boxes, bags and bowls in one strong pattern, so your food is recognised before it is opened.", "re": ["Meal boxes", "Burger boxes", "Bowls and sauce cups", "Paper bags", "Wraps and napkins"], "on": ["Menus", "Plates", "Table linen", "Chef jackets"], "im": [["takeaway", "Sumac takeaway bag, boxes, bowl and sauce cups in an orange pattern"], ["burger", "Blaze burger box, fries holder, drink cup and paper bag"]], "cat": "packaging"},
+ {"n": "Bakeries and food shops", "h": "Packaging people keep, and give.", "p": "Cake boxes, chocolate boxes, jars and labels that turn good food into a gift.", "re": ["Cake and pastry boxes", "Chocolate and date boxes", "Jar labels", "Stickers and ribbon", "Paper bags"], "on": ["Gift boxes", "Tins", "Aprons"], "im": [["bakery", "Crumb bakery boxes in pink and mint stripes with matching ribbon"], ["dates", "Green Nakhla box with gold palm leaves, filled with chocolates and dates"], ["deli", "Harvest jars, tins and wrapped parcels with botanical labels"]], "cat": "packaging"},
+ {"n": "Shops", "h": "A bag that walks through the city for you.", "p": "Paper bags, cotton totes, tissue and gift cards with a design your customers want to carry.", "re": ["Paper bags", "Cotton tote bags", "Tissue paper", "Stickers and tags"], "on": ["Gift cards", "Gift boxes", "Staff polos"], "im": [["retail-bags", "Meridian shopping bags in blue and orange, in three sizes"], ["totes", "Greenly cotton tote bags with a green leaf print"]], "cat": "packaging"},
+ {"n": "Offices", "h": "One brand, from the pantry to the boardroom.", "p": "Stationery, pantry supplies and gifts in one identity, for one office or many branches.", "re": ["Paper cups", "Water bottles", "Napkins", "Notebooks", "Envelopes and letterheads"], "on": ["Mugs", "Folders", "Business cards", "New employee kits"], "im": [["stationery", "Navy Orbit letterheads, envelopes, folders and business cards"], ["pantry", "Orbit mugs, paper cups, water bottles and napkins on a kitchen counter"]], "cat": "promo"},
+ {"n": "Events", "h": "Everything for the day, in one delivery.", "p": "Badges, bags and giveaways designed together and delivered before your doors open.", "re": ["Lanyards and badges", "Tote bags", "Notebooks and pens", "Water bottles"], "on": ["Speaker gifts", "Team shirts", "Signs"], "im": [["event", "Summit event kit with lanyards, badges, a tote bag, notebook and bottle"]], "cat": "promo"},
+ {"n": "Clinics", "h": "A calm, clean look patients trust.", "p": "Everyday clinic items in one clear design, from the waiting area to the treatment room.", "re": ["Paper cups", "Tissue boxes", "Hand wash and cream", "Patient bags", "Appointment cards"], "on": ["Scrubs", "Reception uniforms", "Folders"], "im": [["clinic", "Nova Clinic cups, tissue box, bottles, bags and cards in soft green"]], "cat": "medical"},
+ {"n": "Gyms", "h": "Gear your members show off.", "p": "Towels, bottles and bags that carry your name far beyond the gym floor.", "re": ["Sweat towels", "Shakers", "Water bottles", "Bags"], "on": ["Trainer uniforms", "Member welcome kits", "Membership cards"], "im": [["gym", "Black Pulse gym towels, shakers, bottles and bags with red logos"]], "cat": "fashion"}];
+let BI=0,BP=0;
+const chips=a=>a.map(x=>`<li>${esc(T(x))}</li>`).join("");
+function renderPhoto(){const im=$("#by-img"),s=BIZ[BI].im[BP];im.src=photo(s[0]);im.alt=T(s[1]);
+ $$("#by-th button").forEach((b,i)=>b.setAttribute("aria-pressed",i===BP))}
+function renderB(){const b=BIZ[BI];
+ $("#by-tabs").innerHTML=BIZ.map((x,i)=>`<button type="button" role="tab" id="by-t${i}" aria-controls="by-panel" data-b="${i}" aria-selected="${i===BI}" tabindex="${i===BI?0:-1}">${esc(T(x.n))}</button>`).join("");
+ $("#by-panel").setAttribute("aria-labelledby","by-t"+BI);
+ $("#by-h").textContent=T(b.h);$("#by-p").textContent=T(b.p);
+ $("#by-re").innerHTML=chips(b.re);$("#by-on").innerHTML=chips(b.on);
+ $("#by-th").innerHTML=b.im.length<2?"":b.im.map((s,i)=>`<button type="button" data-i="${i}" aria-label="${esc(T(s[1]))}"><img src="${photo(s[0])}" alt=""></button>`).join("");
+ $("#by-cat").href="ready-products.html#c-"+b.cat;$("#by-start").dataset.biz=BI;
+ renderPhoto()}
+function pickB(i,focus){BI=(i+BIZ.length)%BIZ.length;BP=0;renderB();const b=$("#by-t"+BI);if(focus)b.focus();b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.offsetLeft-40,behavior:"smooth"})}
+$("#by-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b)pickB(+b.dataset.b,true)});
+$("#by-tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pickB(BI+(isAr()?-d:d),true)}});
+$("#by-th").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){BP=+b.dataset.i;renderPhoto()}});
+window.addEventListener("load",()=>{fillPhotos();renderB()});
+/* buttons that fill in the form for the visitor */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#start"]');if(!a)return;
+ if(a.dataset.biz!=null)$("#f-biz").selectedIndex=+a.dataset.biz;
+ if(a.dataset.plan!=null)$("#f-plan").selectedIndex=+a.dataset.plan});
+
+/* ---------- 5 logo preview ---------- */
 const PV=[{img:"img/hotel/pv-towel.webp",alt:"White hotel towels",x:50,y:56,w:18},{img:"img/hotel/pv-box.webp",alt:"A white gift box",x:35,y:53,w:15},{img:"img/hotel/pv-slipper.webp",alt:"White hotel slippers",x:67,y:60,w:10}];
 const MK=[
  'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M60 8l42 14v30c0 30-20 50-42 60C38 102 18 82 18 52V22z" fill="none" stroke="#1C2A44" stroke-width="6"/><circle cx="52" cy="56" r="16" fill="none" stroke="#1C2A44" stroke-width="5"/><circle cx="68" cy="56" r="16" fill="none" stroke="#1C2A44" stroke-width="5"/></svg>'),
@@ -692,7 +992,7 @@ const MK=[
 let PVp=0,PVm=0,PVf="emb",PVu=null;
 function renderPV(){const p=PV[PVp],lg=$("#pv-logo"),im=$("#pv-img");
  im.src=p.img;im.alt=T(p.alt);lg.src=PVu||MK[PVm];
- const k=+$("#pv-size").value/100;lg.style.left=p.x+"%";lg.style.top=p.y+"%";lg.style.width=(p.w*k)+"%";
+ const sz=$("#pv-size"),k=+sz.value/100;sz.style.setProperty("--fill",(sz.value-sz.min)/(sz.max-sz.min)*100+"%");lg.style.left=p.x+"%";lg.style.top=p.y+"%";lg.style.width=(p.w*k)+"%";
  lg.className="pv-logo "+PVf;
  $$("#preview [data-p]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.p===PVp));
  $$("#preview [data-m]").forEach(b=>b.setAttribute("aria-checked",!PVu&&+b.dataset.m===PVm));
@@ -701,17 +1001,17 @@ $$("#preview [data-p]").forEach(b=>b.addEventListener("click",()=>{PVp=+b.datase
 $$("#preview [data-m]").forEach(b=>b.addEventListener("click",()=>{PVm=+b.dataset.m;PVu=null;renderPV()}));
 $$("#preview [data-f]").forEach(b=>b.addEventListener("click",()=>{PVf=b.dataset.f;renderPV()}));
 $("#pv-size").addEventListener("input",renderPV);
-$("#pv-file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{PVu=r.result;renderPV()};r.readAsDataURL(f)});
+$("#pv-file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{PVu=r.result;renderPV()};r.readAsDataURL(f);e.target.value=""});
 
-/* ---------- 4 delivery toggle ---------- */
+/* ---------- 6 delivery toggle ---------- */
 let MD=0;
 function renderT(){$$(".bs-dest button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===MD));
  $("#bs-del").textContent=T(MD?"Delivered to your door in 3 to 5 days outside Egypt.":"Delivered to your door in 1 to 2 days inside Egypt.")}
 $$(".bs-dest button").forEach(b=>b.addEventListener("click",()=>{MD=+b.dataset.v;$("#f-dest").selectedIndex=MD;renderT()}));
 
-/* ---------- 8 form ---------- */
+/* ---------- 10 form ---------- */
 const ta=$("#f-msg"),taP=ta.getAttribute("placeholder");
-function all(){renderPV();renderT();ta.setAttribute("placeholder",T(taP))}
+function all(){if(document.readyState==="complete")renderB();renderPV();renderT();ta.setAttribute("placeholder",T(taP))}
 all();window.addEventListener("pt:lang",all);document.addEventListener("pt:lang",all);
 
 const form=$("#form"),dlg=$("#sign");
@@ -726,6 +1026,7 @@ $("#sg-ok").addEventListener("click",()=>dlg.close());
 const mbar=$("#mbar");new IntersectionObserver(es=>es.forEach(en=>mbar.classList.toggle("hide",en.isIntersecting)),{threshold:.15}).observe($("#start"));
 
 </script>
+<script src="bs-img.js" defer></script>
 <script src="i18n.js"></script>
 </body>
 </html>
