@@ -840,7 +840,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
           <a href="set-up-your-factory.html"><b>Set Up Your Factory in Egypt</b><small>A full factory setup in Egypt, for foreign manufacturers</small></a>
         </div></div>
       <div class="dd"><button type="button" class="ddb cur" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="home-kitchen.html" class="cur">Home &amp; Kitchen</a><a href="index.html#industries">Building Materials &amp; Finishes</a><a href="packaging.html">Packaging &amp; Printing</a><a href="electrical-industrial.html">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
+        <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="home-kitchen.html" class="cur">Home &amp; Kitchen</a><a href="building-materials.html">Building Materials &amp; Finishes</a><a href="packaging.html">Packaging &amp; Printing</a><a href="electrical-industrial.html">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="ddp">
           <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
@@ -1284,7 +1284,7 @@ $("#hk-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-i]");
 $("#hk-seg").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)goG(+b.dataset.g)});
 $("#hk-xprod").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;Q=Q===+b.dataset.q?-1:+b.dataset.q;zoom();$(".hk-stage .hk-ph").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})});
 $("#hk-xall").addEventListener("click",()=>{const b=$(`#hk-xprod [data-q="${Q}"]`);Q=-1;zoom();if(b)b.focus({preventScroll:true})});
-$("#hk-xgo").addEventListener("click",e=>{const n=e.currentTarget.dataset.note;if(n)$("#f-msg").value=T(FAM[F].r[G].n)+(isAr()?"، ":": ")+T(n)});
+$("#hk-xgo").addEventListener("click",e=>{const n=e.currentTarget.dataset.note,f=$("#f-msg");if(n&&(!f.value||f.value===f.dataset.own))f.dataset.own=f.value=T(FAM[F].r[G].n)+(isAr()?"، ":": ")+T(n)});
 arrows($("#hk-tabs"),"button",goF);arrows($("#hk-seg"),"button",goG);
 
 /* three pickers: the camera stays still, only the design changes */
