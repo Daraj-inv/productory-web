@@ -4391,6 +4391,7 @@ window.PT_AR={
 "Home Fragrance": "معطرات المنزل",
 "Home Textiles": "المفروشات المنزلية",
 "Corporate Gifts": "هدايا الشركات",
+"Gift boxes and branded gifts for teams and clients": "علب هدايا وهدايا بعلامتك للفرق والعملاء",
 "Set in your offer": "يُحدَّد في عرض السعر",
 "Get started": "ابدأ الآن",
 "How do you want <span class=\"grad\">to start?</span>": "كيف تحب <span class=\"grad\">أن تبدأ؟</span>",
