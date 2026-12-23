@@ -88,7 +88,7 @@
   "img/fu/sector_upholstery.webp",
   "img/rp/64.webp",
   "img/rp/62.webp",
-  "img/cat/s-kids-school-furniture.jpg"
+  "img/fu/x_school.webp"
  ],
  "hotel": [
   "img/hh/room.webp",
@@ -143,7 +143,10 @@
   "img/mp/sector_rubber.webp",
   "img/mp/sector_sheet_metal.webp",
   "img/mp/sector_window_system.webp",
-  "img/cat/s-aluminium-glass.jpg"
+  "img/mp/x_curtainwall.webp",
+  "img/mp/x_racking.webp",
+  "img/mp/x_bed.webp",
+  "img/mp/x_shelving.webp"
  ],
  "packaging": [
   "img/pk/proof_materials.webp",
@@ -266,13 +269,13 @@
   "img/rp/17.webp",
   "img/rp/10.webp",
   "img/rp/25.webp",
-  "img/cat/s-workwear-safety-wear.jpg",
   "img/rp/82.webp",
   "img/rp/46.webp",
   "img/rp/47.webp",
   "img/rp/51.webp",
   "img/rp/49.webp",
-  "img/rp/54.webp"
+  "img/rp/54.webp",
+  "img/tx/x_hivis.webp"
  ],
  "branded": [
   "img/bs/room.webp",
@@ -709,7 +712,15 @@
   "img/bm/offer_brand.webp",
   "img/bm/offer_supply.webp",
   "img/bm/proof_quality.webp",
-  "img/bm/closing.webp"
+  "img/bm/closing.webp",
+  "img/bm/x_bathtub.webp",
+  "img/bm/x_showertray.webp",
+  "img/bm/x_firedoor.webp",
+  "img/bm/x_partition.webp",
+  "img/bm/x_railing.webp",
+  "img/bm/x_mirror.webp",
+  "img/bm/x_waterpipes.webp",
+  "img/bm/x_drainpipes.webp"
  ],
  "health": [
   "img/hm/wound_dressings.webp",
@@ -761,7 +772,11 @@
   "img/hm/macro_knit.webp",
   "img/hm/macro_box.webp",
   "img/hm/proof_batch.webp",
-  "img/hm/closing.webp"
+  "img/hm/closing.webp",
+  "img/hm/x_scrubs.webp",
+  "img/hm/x_labcoat.webp",
+  "img/hm/x_cannulas.webp",
+  "img/hm/x_needles.webp"
  ],
  "corporate-gifts": [
   "img/cg/way_studio.webp",
@@ -828,7 +843,10 @@
   "img/cg/method_names.webp",
   "img/cg/method_print.webp",
   "img/cg/yearly_plan.webp",
-  "img/cg/closing.webp"
+  "img/cg/closing.webp",
+  "img/fd/macro_medjool.webp",
+  "img/rp/84.webp",
+  "img/rp/89.webp"
  ],
  "blog-private-label": [
   "img/blog/made_in_egypt.webp",
