@@ -1284,7 +1284,7 @@ $("#hk-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-i]");
 $("#hk-seg").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)goG(+b.dataset.g)});
 $("#hk-xprod").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;Q=Q===+b.dataset.q?-1:+b.dataset.q;zoom();$(".hk-stage .hk-ph").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})});
 $("#hk-xall").addEventListener("click",()=>{const b=$(`#hk-xprod [data-q="${Q}"]`);Q=-1;zoom();if(b)b.focus({preventScroll:true})});
-$("#hk-xgo").addEventListener("click",e=>{const n=e.currentTarget.dataset.note;if(n)$("#f-msg").value=T(FAM[F].r[G].n)+(isAr()?"، ":": ")+T(n)});
+$("#hk-xgo").addEventListener("click",e=>{const n=e.currentTarget.dataset.note,f=$("#f-msg");if(n&&(!f.value||f.value===f.dataset.own))f.dataset.own=f.value=T(FAM[F].r[G].n)+(isAr()?"، ":": ")+T(n)});
 arrows($("#hk-tabs"),"button",goF);arrows($("#hk-seg"),"button",goG);
 
 /* three pickers: the camera stays still, only the design changes */
