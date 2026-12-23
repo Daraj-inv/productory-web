@@ -126,13 +126,30 @@ def index(sh, arts, out):
     seo = {l: (W[l]["seo_title"], W[l]["description"]) for l in LANGS}
     open(os.path.join(out, "blog.html"), "w").write(page(sh, seo, body, ld))
 
+def tables(s):
+    """Label every cell with its column title, so phones can stack the rows."""
+    def one(m):
+        t = m[1]
+        cols = [re.sub("<[^>]+>", "", c) for c in re.findall(r"<th>(.*?)</th>", t.split("</thead>")[0], re.S)]
+        cells = re.findall(r"<td>(.*?)</td>", t, re.S)
+        short = sum(len(c) <= 12 for c in cells) * 2 > len(cells)
+
+        def row(r):
+            n = iter(cols[1:])
+            return re.sub(r"<td>", lambda _: f'<td data-h="{e(html.unescape(next(n)))}">', r[0])
+        head, body = t.split("</thead>")
+        body = re.sub(r"<tr>.*?</tr>", row, body, flags=re.S)
+        return f'<div class="tbl{" mini" if short else ""}"{f" style=--n:{len(cols) - 1}" if short else ""}>{head}</thead>{body}</div>'
+    return re.sub(r'<div class="tbl">(.*?)</div>', one, s, flags=re.S)
+
+
 def text(a, l):
     s, heads, w = a["src"][l], [], W[l]
     def h2(m):
         i = f"{l}-{len(heads) + 1}"
         heads.append((i, re.sub("<[^>]+>", "", m[1])))
         return f'<h2 id="{i}">{m[1]}</h2>'
-    s = re.sub(r"<h2>(.*?)</h2>", h2, s, flags=re.S)
+    s = tables(re.sub(r"<h2>(.*?)</h2>", h2, s, flags=re.S))
     s = re.sub(r'<ask h="([^"]*)" p="([^"]*)" b="([^"]*)"></ask>',
                rf'<aside class="ask"><h3>\1</h3><p>\2</p><a class="btn btn-primary" href="{START}">\3</a></aside>', s)
     if "<ask" in s:

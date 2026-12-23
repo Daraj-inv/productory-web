@@ -2428,6 +2428,7 @@ window.PT_AR={
 "Ready Catalogue": "كتالوج المنتجات الجاهزة",
 "One account manager runs every step for you. You follow it all from your dashboard.": "يتولى مدير حساب واحد كل خطوة نيابةً عنك، وأنت تتابع كل شيء من لوحة التحكم.",
 "Intelligence Hub": "مركز ذكاء الأسواق",
+"Blog": "المدونة",
 "Open Intelligence Hub →": "افتح مركز ذكاء الأسواق ←",
 "Open Intelligence Hub": "افتح مركز ذكاء الأسواق",
 "Import demand, growth, duties and open tenders for any product, with an AI summary and a landed-cost comparison from Egypt.": "اعرف حجم الطلب على الاستيراد ونموّه والرسوم الجمركية والمناقصات المفتوحة لأي منتج، مع ملخص بالذكاء الاصطناعي ومقارنة لتكلفة وصوله من مصر.",

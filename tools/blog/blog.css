@@ -73,6 +73,13 @@ html[lang=ar] .prose{line-height:1.95}
 .tbl thead th{background:var(--mist);font-weight:800}
 .tbl tbody th{font-weight:700}
 .tbl tr:last-child>*{border-bottom:0}
+@media (max-width:640px){
+.tbl table{min-width:0;display:block}.tbl thead{display:none}.tbl tbody{display:block}
+.tbl tbody tr{display:grid;gap:7px;padding:15px 16px;border-bottom:1px solid var(--line)}.tbl tbody tr:last-child{border-bottom:0}
+.tbl tbody th,.tbl td{display:block;padding:0;border:0}
+.tbl td{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px}.tbl td::before{content:attr(data-h);color:var(--muted);font-size:14px}
+.tbl.mini tbody tr{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:9px 12px}.tbl.mini tbody th{grid-column:1/-1}.tbl.mini td{display:block}.tbl.mini td::before{display:block}
+}
 .tnote{font-size:14.5px;color:var(--muted);margin-top:.7em!important}
 .prose figure{margin-inline:0;margin-block:1.8em}
 .prose figure img{width:100%;height:auto;border-radius:22px}

@@ -1,17 +1,19 @@
 {
- "date": "2026-12-23", "order": 2, "topic": "start",
+ "date": "2026-12-23",
+ "order": 2,
+ "topic": "start",
  "en": {
   "title": "Private Label Manufacturing in Egypt: The Complete Guide",
   "seo_title": "Private Label Manufacturing in Egypt: 2027 Guide",
   "description": "How private label manufacturing in Egypt works: what it makes well, import duty, samples, order sizes, market rules and the mistakes to avoid.",
   "summary": "What Egypt makes well, where it sells without import duty, how the process works, and what to prepare before you ask for a sample.",
-  "alt": "A finished private label collection with matching boxes and labels"
+  "alt": "White hotel bed linen with navy trim and an embroidered hotel name"
  },
  "ar": {
   "title": "تصنيع منتجات باسمك في مصر: الدليل الكامل",
   "seo_title": "تصنيع منتجات باسمك في مصر: دليل 2027",
   "description": "كيف تصنع منتجات باسمك في مصر: ما تتقنه المصانع، الإعفاء الجمركي، العينات، أقل كمية للطلب، اشتراطات السعودية والإمارات، والأخطاء الشائعة.",
   "summary": "ما الذي تتقنه مصر، وأين تدخل منتجاتها دون جمارك، وكيف تسير الخطوات، وماذا تجهز قبل أن تطلب عينة.",
-  "alt": "مجموعة منتجات جاهزة تحمل علامة تجارية واحدة مع علبها وملصقاتها"
+  "alt": "مفروشات سرير فندقية بيضاء بحواف كحلية واسم الفندق مطرز عليها"
  }
 }
