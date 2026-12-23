@@ -1,0 +1,52 @@
+# Which Studio products each BV_ back photo is for
+
+- BV_01 hoodie_regular: Pullover, Full zip, Heavyweight and Basic hoodie
+- BV_02 hoodie_women_fitted: Women's Fitted pullover hoodie and Fitted full zip hoodie
+- BV_03 hoodie_oversized: Oversized hoodie and Oversized boyfriend hoodie
+- BV_04 hoodie_cropped: Cropped hoodie
+- BV_05 hoodie_sleeveless: Sleeveless hoodie
+- BV_06 hoodie_long: Hoodie dress and Modest long hoodie
+- BV_07 hoodie_kids: Kids pullover hoodie and Kids full zip hoodie
+- BV_08 sweatshirt_crewneck: Men's, Women's, Kids and Basic crewneck sweatshirt
+- BV_09 sweatshirt_cropped: Cropped crewneck sweatshirt
+- BV_10 sweatshirt_raglan_grey: Raglan crewneck sweatshirt
+- BV_11 sweatshirt_stand_collar: Quarter zip sweatshirt and Half zip fleece pullover
+- BV_12 jacket_bomber: Men's and Women's bomber jacket, Kids school zip jacket
+- BV_13 jacket_varsity: Varsity jacket
+- BV_14 jacket_denim_men: Men's denim jacket
+- BV_15 jacket_denim_women: Women's denim jacket
+- BV_16 jacket_puffer: Puffer jacket
+- BV_17 jacket_puffer_cropped: Cropped puffer jacket
+- BV_18 jacket_puffer_kids_hood: Kids puffer jacket
+- BV_19 vest_puffer: Gilet puffer vest
+- BV_20 jacket_windbreaker: Windbreaker
+- BV_21 jacket_windbreaker_hood: Basic windbreaker and Kids windbreaker
+- BV_22 jacket_coach: Coach jacket
+- BV_23 jacket_stand_collar: Softshell, Fleece, Basic zip up fleece, Basic softshell and Track jacket
+- BV_24 shirt_denim: Denim shirt
+- BV_25 shirt_chambray: Chambray shirt
+- BV_26 shirt_overshirt: Overshirt
+- BV_27 shirt_western: Western shirt
+- BV_28 shirt_cuban: Cuban camp collar shirt
+- BV_29 tee_longline: Longline T-shirt
+- BV_30 tee_mock_neck: Mock neck long sleeve T-shirt
+- BV_31 sport_basketball: Basketball jersey
+- BV_32 sport_volleyball_women: Volleyball jersey
+- BV_33 sport_raglan: Handball jersey
+- BV_34 sport_cycling: Cycling jersey
+- BV_35 sport_racerback: Racerback tank and Women's tennis tank
+- BV_36 sport_bra: Sports bra
+- BV_37 sport_compression: Long sleeve compression
+- BV_38 uni_chef_long: Chef jacket
+- BV_39 uni_chef_short: Short sleeve chef jacket
+- BV_40 uni_pilot: Pilot shirt
+- BV_41 uni_security_navy: Security shirt
+- BV_42 uni_hivis_vest: Hi vis vest
+- BV_43 uni_hivis_shirt: Hi vis long sleeve shirt
+- BV_44 uni_hivis_jacket: Hi vis winter jacket
+- BV_45 uni_coverall: Facility coverall
+- BV_46 uni_staff_vest: Retail staff vest
+- BV_47 uni_lab_coat: Doctor's lab coat
+- BV_48 robe_terry: Bathrobe and Hotel waffle bathrobe
+- BV_49 robe_satin: Satin look robe
+- BV_50 robe_kids_hood: Kids hooded bathrobe
