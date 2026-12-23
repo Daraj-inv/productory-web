@@ -32,8 +32,9 @@ function areasOf(it){
   r.areas.forEach(a=>{if(a.v==="back"&&!it.v.back)return;out.push(Object.assign({},a))});return fitAreas(it,out)}
 /* frames fitted to this product's real shape (sleeves on the sleeves; none when the garment has no sleeves) */
 function fitAreas(it,out){if(/sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau/i.test(it.n||""))out=out.filter(a=>!/^[tb]?[lr]s$/.test(a.id));if(!it.ar)return out;return out.filter(a=>it.ar[a.id]!==null).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a)}
-function viewsOf(it){const v=[];if(it.v.top||it.v.bottom){v.push(["front","Full set",1]);if(it.v.top)v.push(["top","Top",0]);if(it.v.bottom)v.push(["bottom","Bottom",0]);v.push(["back","Back side",it.v.back?0:2])}
-  else{v.push(["front","Front",0]);v.push(["back","Back side",it.v.back?0:2])}
+/* the Back side button shows only when the product has a real back photo */
+function viewsOf(it){const v=[];if(it.v.top||it.v.bottom){v.push(["front","Full set",1]);if(it.v.top)v.push(["top","Top",0]);if(it.v.bottom)v.push(["bottom","Bottom",0]);if(it.v.back)v.push(["back","Back side",0])}
+  else{v.push(["front","Front",0]);if(it.v.back)v.push(["back","Back side",0])}
   if(it.tee&&window.PT_VW&&PT_VW[it.tee]){if(PT_VW[it.tee].s)v.push(["side","Side",1]);if(PT_VW[it.tee].m)v.push(["model","On model",1])}
   return v}
 const canRecolour=it=>!!it.v.front[4];
@@ -239,7 +240,7 @@ function rDesign(){
   loadImgs(S.pid).then(()=>{initCanvas();setView(S.view,true);panel();methods();ainfo()});
 }
 function areaBtn(a){const r=a.r;return `<button type="button" class="sv-area${S.area===a.id?" on":""}" data-area="${a.id}" aria-pressed="${S.area===a.id}"><svg viewBox="0 0 40 48" width="34" height="40" aria-hidden="true"><rect x="2" y="2" width="36" height="44" rx="6" class="bx"/><rect x="${2+r[0]*36}" y="${2+r[1]*44}" width="${Math.max(2,(r[2]-r[0])*36)}" height="${Math.max(2,(r[3]-r[1])*44)}" rx="1.5" class="ar"/></svg><span><b>${esc(T(a.l))}</b><small>${esc(T(a.piece||(a.v==="back"?"Back":"Front")))} · <span data-noi18n>${a.cm[0]} × ${a.cm[1]}</span> ${esc(T("cm"))}</small></span><em class="cnt" data-cnt="${a.id}"></em></button>`}
-function ainfo(){const a=areaById(S.area);if(!a)return;const el=$("#sv-ainfo");const ar_=a.cm[0]*a.cm[1];const A4=ar_>=900?T("about the size of an A3 sheet"):ar_>=300?T("about the size of an A4 sheet"):ar_>=100?T("about the size of a postcard"):ar_>=30?T("about the size of a credit card or a little bigger"):T("a small mark");
+function ainfo(){const a=areaById(S.area);if(!a)return;const ad=$("#sv-panel .sv-into b");if(ad)ad.textContent=T(a.l);const el=$("#sv-ainfo");const ar_=a.cm[0]*a.cm[1];const A4=ar_>=900?T("about the size of an A3 sheet"):ar_>=300?T("about the size of an A4 sheet"):ar_>=100?T("about the size of a postcard"):ar_>=30?T("about the size of a credit card or a little bigger"):T("a small mark");
   el.innerHTML=`<p><b>${esc(T(a.l))}</b>: ${esc(T(a.h))}. ${esc(T("Up to"))} <span data-noi18n>${a.cm[0]} × ${a.cm[1]}</span> ${esc(T("cm"))}, ${esc(A4)}.</p>`;
   $$(".sv-area").forEach(b=>{const on=b.dataset.area===S.area;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});counts()}
 function counts(){const n={};Object.values(S.design).forEach(arr=>(arr||[]).forEach(o=>n[o.area]=(n[o.area]||0)+1));if(fc)fc.getObjects().filter(o=>!o.guide).forEach(o=>{});$$("[data-cnt]").forEach(e=>{const c=n[e.dataset.cnt]||0;e.textContent=c?c:"";e.title=c?T("{0} items").replace("{0}",c):""})}
