@@ -182,7 +182,6 @@
   "img/pk/gb_foil.webp",
   "img/pk/gb_full.webp",
   "img/pk/gb_paper.webp",
-  "img/pk/gb_soft.webp",
   "img/pk/gb_uv.webp",
   "img/pk/la_1c.webp",
   "img/pk/la_2c.webp",
@@ -206,7 +205,23 @@
   "img/pk/tk_full.webp",
   "img/pk/tk_kraft.webp",
   "img/pk/tk_matte.webp",
-  "img/pk/tk_white.webp"
+  "img/pk/tk_white.webp",
+  "img/pk/cup_ripple.webp",
+  "img/pk/cup_gloss.webp",
+  "img/pk/tk_sticker.webp",
+  "img/pk/bag_gloss.webp",
+  "img/pk/bag_soft.webp",
+  "img/pk/mb_gloss.webp",
+  "img/pk/mb_uv.webp",
+  "img/pk/mb_full.webp",
+  "img/pk/po_mono.webp",
+  "img/pk/po_gloss.webp",
+  "img/pk/po_glosslogo.webp",
+  "img/pk/po_gravure.webp",
+  "img/pk/la_pp.webp",
+  "img/pk/la_pet.webp",
+  "img/pk/la_gloss.webp",
+  "img/pk/la_full.webp"
  ],
  "textiles": [
   "img/tx/f-denim.webp",
@@ -607,5 +622,24 @@
   "img/hk/offer_seasonal.webp",
   "img/hk/offer_table.webp",
   "img/hk/proof_packing.webp"
+ ],
+ "studio": [
+  "img/studio/mat-bamboo.webp",
+  "img/studio/mat-microfibre.webp",
+  "img/studio/mat-rubber.webp",
+  "img/studio/mat-tritan.webp",
+  "img/studio/mat-linen.webp",
+  "img/studio/mat-kraft.webp",
+  "img/studio/digital-print.webp",
+  "img/studio/uv-print.webp",
+  "img/studio/giclee.webp",
+  "img/studio/laser.webp",
+  "img/studio/pad-print.webp",
+  "img/studio/knit-in.webp",
+  "img/studio/jacquard.webp",
+  "img/studio/screen-print-hard.webp",
+  "img/studio/label.webp",
+  "img/studio/offset.webp",
+  "img/studio/flexo.webp"
  ]
 }

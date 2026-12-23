@@ -63,6 +63,7 @@ html = f'''<!doctype html>
 <script src="sv-model.js"></script>
 <script src="sv2.js"></script>
 <script src="i18n.js"></script>
+<script src="photos.js"></script>
 </body>
 </html>
 '''
