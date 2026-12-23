@@ -1,0 +1,34 @@
+{
+ "en": {
+  "dir": "ltr",
+  "months": "January February March April May June July August September October November December",
+  "topics": {"start": "Starting a brand", "countries": "Choosing a country", "cost": "Cost and orders", "quality": "Quality and rules", "shipping": "Shipping and customs", "industry": "Product guides"},
+  "all": "All guides", "mins": "{} min read", "updated": "Updated {}", "by": "Productory team",
+  "home": "Home", "blog": "Blog", "crumb": "Breadcrumb", "read": "Read the guide", "next": "Read next", "toc": "In this guide",
+  "start": "Start Your Project", "talk": "Talk to Us", "share": "Share", "copy": "Copy link", "copied": "Copied",
+  "h1": "Guides for making your own product",
+  "lead": "Costs, countries, samples and import rules in simple words, so you can decide before you order.",
+  "make": "What do you want to make?",
+  "close_h": "Have a product in mind?",
+  "close_p": "Tell us what you want to make, how many and where you sell. Your account manager replies within one working day, and you see a sample before you pay for production.",
+  "seo_title": "Private Label and Manufacturing Guides | Productory",
+  "description": "Simple guides on private label, making products in Egypt, costs, samples, shipping and import rules, for brands, retailers and hotels.",
+  "products": {"textiles-apparel.html": "Textiles & Apparel", "hotel-hospitality.html": "Hotel & Hospitality Supplies", "packaging.html": "Packaging & Printing", "furniture.html": "Furniture & Interiors", "beauty-personal-care.html": "Beauty & Personal Care", "food-drinks.html": "Food & Beverage", "home-kitchen.html": "Home & Kitchen", "building-materials.html": "Building Materials & Finishes", "electrical-industrial.html": "Electrical & Industrial", "metal-plastics-rubber.html": "Metal, Plastics & Rubber", "health-medical.html": "Health & Medical", "corporate-gifts.html": "Corporate Gifts"}
+ },
+ "ar": {
+  "dir": "rtl",
+  "months": "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر",
+  "topics": {"start": "إطلاق علامة تجارية", "countries": "اختيار بلد التصنيع", "cost": "التكلفة والطلبيات", "quality": "الجودة والاشتراطات", "shipping": "الشحن والجمارك", "industry": "أدلة المنتجات"},
+  "all": "كل الأدلة", "mins": "وقت القراءة: {} د", "updated": "آخر تحديث {}", "by": "فريق Productory",
+  "home": "الرئيسية", "blog": "المدونة", "crumb": "المسار", "read": "اقرأ الدليل", "next": "اقرأ أيضاً", "toc": "في هذا الدليل",
+  "start": "ابدأ مشروعك", "talk": "تحدث معنا", "share": "مشاركة", "copy": "انسخ الرابط", "copied": "تم النسخ",
+  "h1": "أدلة عملية لصناعة منتجك",
+  "lead": "التكلفة والدول والعينات واشتراطات الاستيراد بلغة بسيطة، لتقرر وأنت مطمئن قبل أن تطلب.",
+  "make": "ماذا تريد أن تصنع؟",
+  "close_h": "هل لديك منتج في بالك؟",
+  "close_p": "أخبرنا بما تريد صناعته والكمية وأين تبيع. يرد عليك مدير حسابك خلال يوم عمل واحد، وترى عينة قبل أن تدفع ثمن الإنتاج.",
+  "seo_title": "أدلة التصنيع وإطلاق العلامات التجارية | Productory",
+  "description": "أدلة بسيطة عن تصنيع المنتجات باسم علامتك في مصر: التكلفة والعينات والشحن واشتراطات الاستيراد، للعلامات التجارية والمتاجر والفنادق.",
+  "products": {"textiles-apparel.html": "المنسوجات والملابس", "hotel-hospitality.html": "مستلزمات الفنادق والضيافة", "packaging.html": "التغليف والطباعة", "furniture.html": "الأثاث والديكور", "beauty-personal-care.html": "التجميل والعناية الشخصية", "food-drinks.html": "الأغذية والمشروبات", "home-kitchen.html": "المنزل والمطبخ", "building-materials.html": "مواد البناء والتشطيبات", "electrical-industrial.html": "المنتجات الكهربائية والصناعية", "metal-plastics-rubber.html": "المعادن والبلاستيك والمطاط", "health-medical.html": "الصحة والمستلزمات الطبية", "corporate-gifts.html": "هدايا الشركات"}
+ }
+}
