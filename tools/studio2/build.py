@@ -1,4 +1,4 @@
-"""Build studio.html and sv2.js (Design Studio): sv2-config.js + mock.js + sv2.js, sv2.css inlined."""
+"""Build studio.html and sv2.js (Design Studio): sv2-config.js + mock.js + box.js + sv2.js, sv2.css inlined."""
 import re
 R = '/home/user/productory-web/'
 css = open(R + 'tools/studio2/sv2.css', encoding='utf8').read()
@@ -66,7 +66,7 @@ html = f'''<!doctype html>
 </html>
 '''
 open(R + 'studio.html', 'w', encoding='utf8').write(html)
-js = '\n'.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() for f in ('sv2-config.js', 'mock.js', 'sv2.js'))
+js = '\n'.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() for f in ('sv2-config.js', 'mock.js', 'box.js', 'sv2.js'))
 open(R + 'sv2.js', 'w', encoding='utf8').write(js)
 print('ok', len(html), len(js))
 

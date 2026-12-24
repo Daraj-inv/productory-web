@@ -192,6 +192,26 @@ body.sv{display:flex;flex-direction:column;min-height:100vh}
 @media (max-width:979px){.sz-reg{display:block}.sz-reg .sz-seg{width:auto;margin-top:8px}.ent{grid-template-columns:minmax(0,1fr)}.ent .e1{display:grid;grid-template-columns:96px minmax(0,1fr);padding:0 0 14px;gap:12px 14px}.ent .e1 img{width:96px;height:112px;min-height:0}.ent .e1 b{font-size:18px}.ent .e1 .sv-btn{grid-column:1/-1;margin:0 14px}}
 @media (min-width:980px){.sv-two.sz{grid-template-columns:minmax(0,1fr) 380px;gap:40px}.sv-two.sz h2:first-child{margin-top:4px}}@media (min-width:980px) and (max-width:1280px){.sv-two.sz{grid-template-columns:minmax(0,1fr) 300px;gap:24px}}
 
+/* the way forward: done steps are ticked, the next step is outlined, every main button names the next step */
+.sv-steps i,.or-t i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;margin-inline-end:8px;border:1.5px solid currentColor}
+.sv-steps .on i{background:#fff;color:var(--ink);border-color:#fff}.sv-steps .done,.or-t .done{color:var(--ink)}.sv-steps .done i,.or-t .done i{background:#1F7A4D;border-color:#1F7A4D;color:#fff}.sv-steps .nx{color:var(--pri);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--pri)}
+.or-t .on i{background:var(--pri);border-color:var(--pri);color:#fff}
+.go{width:18px;height:18px;flex:none}[dir=rtl] .go{transform:scaleX(-1)}
+/* packaging designer */
+.sv-lp{grid-template-columns:minmax(0,860px)}
+.bx{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;gap:28px;align-items:start}.bx h2{margin-top:0}.bx-l .sv-packs{grid-template-columns:1fr}.bx-l .sv-pack{display:flex;gap:12px;align-items:center;padding:8px}.bx-l .sv-pack img{width:84px;height:84px;flex:none}.bx-l .sv-pack b,.bx-l .sv-pack small{display:block}
+.bx-p{position:sticky;top:84px}.bx-s{position:relative;border-radius:14px;overflow:hidden;background:var(--s2);height:min(620px,calc(100vh - 290px));min-height:360px}.bx-s canvas{position:absolute;inset:0;width:100%;height:100%}
+.bx-r input[type=range]{width:100%}.bx-r input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:#fff}.bx-r h3{margin:22px 0 8px}.sv-lead2{margin:0 0 6px;color:var(--mut)}
+.bx-f{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bx-f button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:46px;font-size:17px;padding:4px;overflow:hidden;white-space:nowrap}.bx-f .on{border:2px solid var(--pri);background:#FFF7F5}
+.bx-g{grid-template-columns:repeat(4,1fr)}.ds-g .bx-no{font-weight:600;font-size:14px;background:#fff;border:1px solid var(--line)}.ds-g .bx-no.on{border:2px solid var(--pri)}.bx-u{display:flex;align-items:center;gap:14px}.bx-u img{width:84px;height:84px;object-fit:contain;background:repeating-conic-gradient(#e6eaec 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:9px}
+.bx-r>.sv-link{margin-top:18px}
+@media (min-width:980px) and (max-width:1280px){.bx{grid-template-columns:210px minmax(0,1fr) 320px;gap:18px}.bx-l .sv-pack{display:grid}.bx-l .sv-pack img{width:100%;height:auto}}
+@media (max-width:979px){.sv-lp{grid-template-columns:minmax(0,1fr)}.bx{grid-template-columns:minmax(0,1fr);gap:18px}.bx-p{top:56px;z-index:15;background:#fff;margin-inline:-14px;padding:0 14px 6px;scroll-margin-top:56px}.bx-p .sv-note{display:none}.bx-s{height:40vh;min-height:240px}
+ .bx-l .sv-packs{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.bx-l .sv-pack{flex:0 0 62%}
+ #sv-next{display:inline-flex;align-items:center;gap:4px;background:var(--pri);color:#fff!important;border-radius:9px;padding:6px 10px 6px 12px;min-height:40px;white-space:nowrap;font-size:14px}#sv-next[hidden]{display:none}#sv-next .go{width:14px;height:14px}
+ .sv-foot .sv-btn{padding:10px 14px}.sv-foot .ghost{padding:10px 12px}.sv-foot .sv-fsum{display:none}.sv-foot .sv-btn:not(.ghost){flex:1}body[data-step="0"] .sv-foot .sv-fsum{display:flex}body[data-step="0"] .sv-foot .sv-btn{flex:none}}
+@media (max-width:979px){body[data-step="1"] .sv-hd,body[data-step="2"] .sv-hd{font-size:0}}
+
 </style>
 </head>
 <body class="sv">

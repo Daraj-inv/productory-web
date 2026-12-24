@@ -66,7 +66,7 @@ function analyse(v){if(stats.has(v.key))return stats.get(v.key);const W=160,H=Ma
   mg.sort((a,b)=>a-b);const k=Math.max(.02,mg[Math.floor(mg.length*.985)]||1);const d=g.createImageData(W,H);
   for(let i=0;i<n;i++){d.data[i*4]=128+127*Math.max(-1,Math.min(1,gx[i]/k));d.data[i*4+1]=128+127*Math.max(-1,Math.min(1,gy[i]/k));d.data[i*4+2]=A[i]*255;d.data[i*4+3]=255}
   g.putImageData(d,0,0);
-  const s=mk(512,Math.round(512*v.h/v.w)),sg=s.getContext("2d");sg.fillStyle="#000";sg.fillRect(0,0,s.width,s.height);sg.globalCompositeOperation="lighter";
+  const s=mk(1024,Math.round(1024*v.h/v.w)),sg=s.getContext("2d");sg.fillStyle="#000";sg.fillRect(0,0,s.width,s.height);sg.globalCompositeOperation="lighter";
   [["L","#f00"],["R","#0f0"]].forEach(([K,co])=>{const P=v.ge&&v.ge[K];if(!P)return;sg.fillStyle=co;sg.beginPath();for(let i=0;i<P.length;i+=2)sg[i?"lineTo":"moveTo"](P[i]*s.width,P[i+1]*s.height);sg.closePath();sg.fill()});
   const o={white,disp:c,pan:s};stats.set(v.key,o);if(stats.size>14)stats.delete(stats.keys().next().value);return o}
 const pot=im=>{const k=im.__pot;if(k)return k;const c=mk(1024,1024),g=c.getContext("2d");g.imageSmoothingQuality="high";g.fillStyle="#fff";g.fillRect(0,0,1024,1024);g.drawImage(im,0,0,1024,1024);im.__pot=c;return c};
