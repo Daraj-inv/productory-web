@@ -102,10 +102,10 @@ function frame(a,sp){const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-
     const avail=t=>Math.max(8,(end-s)/u-t-6);
     const col=(t,w,h,dx)=>box(cx+(dx||0)*u,s+(t+h/2)*u,w,h);
     /* international print placement for a chest of b cm: the middle of a chest logo is level with the lower armhole, a full front starts below the collar */
-    const lv=Math.min(b*.36+deep*.6,b*.45),hood=/hood/i.test((it()||{}).n||"");
+    const lv=Math.min(b*.36+deep*.6,Math.max(b*.45,deep+b*.1)),hood=/hood/i.test((it()||{}).n||"");
     switch(id){
-      case"ff":{const t=hood?b*.2+deep:Math.min(b*.2+deep,b*.36),w=Math.min(36,b*.68),h=Math.min(w*1.3,avail(t),ge.p||99);return col(t,w,h)}
-      case"cc":{const h=Math.min(10,b*.19);return col(Math.max(lv,Math.min(b*.27+deep,b*.46))-h/2,Math.min(28,b*.52),h)}
+      case"ff":{const t=hood?b*.2+deep:Math.min(b*.2+deep,Math.max(b*.36,deep+b*.06)),w=Math.min(36,b*.68),h=Math.min(w*1.3,avail(t),ge.p||99);return col(t,w,h)}
+      case"cc":{const h=Math.min(10,b*.19);return col(Math.max(lv,Math.min(b*.27+deep,Math.max(b*.46,deep+b*.14)))-h/2,Math.min(28,b*.52),h)}
       case"lc":case"rc":{const w=Math.min(10,b*.19);
         if(b>=44&&/open.*abaya|cape abaya/i.test((it()||{}).n||""))return col(lv-4.25,8.5,8.5,(id==="lc"?1:-1)*14); /* open front: the logo stays on the cloth beside the opening */
         return col(lv-w/2,w,w,(id==="lc"?1:-1)*b*.21)}

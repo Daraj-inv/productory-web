@@ -5,7 +5,7 @@ import re, numpy as np, cv2
 def body_cm(name, g):
     n = (name + ' ' + (g or '')).lower().replace('kids & baby wear', 'kid')   # that shelf also holds clothes for bigger children
     if re.search(r'baby|toddler|sleepsuit|bodysuit|romper|newborn', n): return 27
-    if re.search(r'kid|girl|boy|child|school', n): return 38
+    if re.search(r'kid|girl|boy(?!friend)|child|school', n): return 38
     w = 47 if re.search(r'women|woman|ladies|blouse|dress|abaya|kaftan|jalabiya', n) else 54
     if re.search(r'oversize|boxy|relaxed|boyfriend', n): w += 8
     if re.search(r'hoodie|sweatshirt|jacket|coat|puffer|bomber|abaya|kaftan|thobe|kandura|robe|djellaba', n): w += 5
