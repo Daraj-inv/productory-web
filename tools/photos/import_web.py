@@ -1,10 +1,12 @@
-"""Bring the WEB 1, 2 and 3 photo sets (2026-12-24) into the site.
+"""Bring the WEB 1, 2, 3 and 4 photo sets (2026-12-24) into the site. A photo missing from the folder is skipped.
+Run WEB 4 last: it replaces two photos of WEB 1.
 Usage: python3 tools/photos/import_web.py <folder with the unzipped photos as name.jpg>
 Then rebuild the packs with tools/photos/build.py."""
 import sys, os
 import numpy as np, cv2
 from PIL import Image
 SRC = sys.argv[1]
+def has(n): return os.path.exists(f"{SRC}/{n}.jpg")
 def load(n): return Image.open(f"{SRC}/{n}.jpg").convert("RGB")
 def save(im, out, q=84):
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -25,6 +27,7 @@ W = {"bm": "floor_tile_60x60 floor_tile_60x120 outdoor_tiles window_sills counte
  "cg": "softcover_notebooks weekly_planner leather_desk_tray coin_pouches glasses_cases wash_bag sweatshirts jackets_vests drawstring_bags bakhoor_box room_spray mint_chamomile_tea date_syrup plaques award_box espresso_cups mug_gift_box sports_bottles shaker_bottles usb_drives travel_adapter leather_cable_ties"}
 for d, names in W.items():
     for n in names.split():
+        if not has(f"web_{d}_{n}"): continue
         im = load(f"web_{d}_{n}")
         if n == "concentrates_purees": im = flat(im, (1290, 700, 1375, 860))
         if n == "espresso_cups":  # the saucers carried the name of a real coffee company
@@ -39,6 +42,7 @@ for d, names in W.items():
             im = Image.fromarray(a)
         save(im.resize((1100, 880), Image.LANCZOS), f"img/{d}/x_{n}.webp")
 for n, k in [("smart_bulb", "smart"), ("floodlight", "flood"), ("garden_spike_light", "spike")]:
+    if not has("web_el_" + n): continue
     im = load("web_el_" + n)
     save(im.resize((1100, 880), Image.LANCZOS), f"img/el/lt_{k}.webp"); save(im.resize((150, 120), Image.LANCZOS), f"img/el/th_lt_{k}.webp", 80)
 
@@ -53,10 +57,11 @@ for p in glob.glob(f"{SRC}/rp_*.jpg"):
     save(im.resize((720, 900), Image.LANCZOS), f"img/rp/{c}.webp", 82)
 
 # service pages, 1100 x 780
-S = {"brand_hero": "brand-hero", "brand_hoodies": "brand-hoodies", "brand_furniture": "brand-furniture", "brand_serum": "brand-serum", "make_sketch": "mfg-brief", "make_preparation": "mfg-ready", "make_check": "mfg-check", "make_sofa": "mfg-sofa", "make_knitwear": "mfg-knit", "make_bottles": "mfg-bottles", "make_gift_box": "mfg-giftbox"}
+S = {"brand_hero": "brand-hero", "brand_hoodies": "brand-hoodies", "brand_furniture": "brand-furniture", "brand_serum": "brand-serum", "make_sketch": "mfg-brief", "make_preparation": "mfg-ready", "make_check": "mfg-check", "make_sofa": "mfg-sofa", "make_knitwear": "mfg-knit", "make_bottles": "mfg-bottles", "make_gift_box": "mfg-giftbox", "factory_documents": "mfg-papers"}
 for n, o in S.items():
+    if not has("web_sv_" + n): continue
     im = load("web_sv_" + n); h = round(1600 * 780 / 1100); t = {"make_check": 0, "make_sofa": 1280 - h, "brand_hero": 1280 - h}.get(n, (1280 - h) // 2)
     save(im.crop((0, t, 1600, t + h)).resize((1100, 780), Image.LANCZOS), f"img/{o}.jpg", 84)
 # Launch Your Own Brand: hoodie and T-shirt tiles, whole face in the square
-save(load("rp_04_hoodie").crop((60, 230, 1280, 1450)).resize((720, 720), Image.LANCZOS), "img/launch/product_1.webp")
-save(load("rp_01_t_shirt").crop((0, 200, 1280, 1480)).resize((720, 720), Image.LANCZOS), "img/launch/product_2.webp")
+if has("rp_04_hoodie"): save(load("rp_04_hoodie").crop((60, 230, 1280, 1450)).resize((720, 720), Image.LANCZOS), "img/launch/product_1.webp")
+if has("rp_01_t_shirt"): save(load("rp_01_t_shirt").crop((0, 200, 1280, 1480)).resize((720, 720), Image.LANCZOS), "img/launch/product_2.webp")
