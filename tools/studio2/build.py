@@ -60,6 +60,7 @@ html = f'''<!doctype html>
 <script src="sv2-worn.js"></script>
 <script src="sv-blobs.js"></script>
 <script src="sv-designs.js"></script>
+<script src="sv2-fit.js"></script>
 <script src="sv2.js"></script>
 </body>
 </html>
@@ -72,3 +73,10 @@ print('ok', len(html), len(js))
 import json
 a, q = (json.load(open(R + 'tools/studio2/' + f, encoding='utf8')) for f in ('ar.json', 'ar-search.json'))
 open(R + 'studio-ar.js', 'w', encoding='utf8').write('/* Arabic for the Design Studio (tools/studio2/ar.json) and Arabic search words */\nwindow.PT_AR=' + json.dumps(a, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.PT_ARQ=' + json.dumps(q, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+# size advisor: "Find my size", team orders and size chart (tools/studio2/size)
+rd = lambda f: open(R + 'tools/studio2/size/' + f, encoding='utf8').read()
+fit = ('/* Productory size advisor, built from tools/studio2/size */\nwindow.SVF=(function(){\n"use strict";\n'
+       + '\n'.join(rd(f) for f in ('logic.js', 'people.js', 'ar.js', 'profile.js')) + '\nconst CSS_TEXT=' + json.dumps(rd('style.css'), ensure_ascii=False) + ';\n' + rd('ui.js')
+       + '\nreturn {open,profile,lists,T,F,fill,numOf,SIZES,ALEN,test:{S,get root(){return R},logic:{advise,estimate,G,KIDS,BABY,kidSize,babySize,split}}};\n})();\n')
+open(R + 'sv2-fit.js', 'w', encoding='utf8').write(fit)

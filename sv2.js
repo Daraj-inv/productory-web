@@ -281,6 +281,7 @@ const PACK=(function(){
       if(r.status===206){const t=await r.text();if(t.startsWith(key+"\t")||t.startsWith('"'+key+'"')){part=true;put(f,t.replace(/\n$/,""));told&&told();if(have[key])return have[key]}part=false;told&&told();return get(url,key,off,len,grp)}
       part=false;told&&told();const q=new Promise((a,b)=>{(f.wait[key]=f.wait[key]||[]).push([a,b])});if(!f.run)stream(url,r.ok?r:null);return q})()}
   return {get,has:k=>have[k]||""}})();
+window.SV_PACK=PACK; /* the size advisor reads its photos with it */
 /* product photos */
 const photoOf=(pid,view)=>{const g=G.v&&G.v[pid+"-"+view];return g?PACK.get(G.f.replace("#",g.p),g.as||pid+"-"+view,g.o,g.n):Promise.resolve("")};
 const paintSide=()=>$$("img[data-sv]").forEach(im=>{const [,pid,v]=im.dataset.sv.match(/^(.*)-(\w+)$/);photoOf(pid,v).then(s=>{if(s)im.src=s}).catch(()=>{})});
@@ -300,7 +301,13 @@ const DES=(function(){const X=window.SVD||{kinds:{},cats:{}},by={},list=[];
 /* ---------- product rules ---------- */
 const isLong=it=>{const b=it.v.front;return it.t==="top"&&(b[3]-b[1])/(b[2]-b[0])>1.55};
 function rules(it){const t=isLong(it)?"long":it.t;return C.T[t]||C.T.flat}
-function sizeSet(it){const r=rules(it),n=(it.n+" "+(it.g||"")).toLowerCase();if(r.size==="adult"){if(/baby|toddler|sleepsuit|bodysuit|romper/.test(n))return C.SZ.baby;if(/kids|girls|boys|kid\b|school/.test(n)||it.g==="Kids")return C.SZ.kids}return C.SZ[r.size]||C.SZ.one}
+/* clothes: the size advisor knows who can wear a product and which sizes it has (tools/studio2/size) */
+const FIT={};
+function fitOf(it){if(rules(it).size!=="adult")return null;if(!(it.id in FIT)){const p=P[it.id];FIT[it.id]=SVF.profile({id:it.id,n:it.n,g:it.g||"",t:it.t,cat:p.cat,sub:p.sub})}return FIT[it.id]}
+function sizeLists(it){const r=rules(it),p=fitOf(it);return p?SVF.lists(p):[["",r.size==="adult"?C.SZ.one:C.SZ[r.size]||C.SZ.one]]}
+const sizeSet=it=>sizeLists(it).reduce((a,l)=>a.concat(l[1]),[]);
+/* sizes a product no longer has are dropped, so the total is always what the client can see */
+function cleanSizes(){if(!S.pid)return;const ok=sizeSet(it());Object.keys(S.sizes).forEach(k=>{if(!ok.includes(k))delete S.sizes[k]});if(S.order.size&&!ok.includes(S.order.size))S.order.size=""}
 const canRecolour=it=>!!it.v.front[4];
 const isSet=it=>!!(it.v.top||it.v.bottom);
 const canAop=it=>!!(rules(it).aop&&canRecolour(it));
@@ -341,9 +348,10 @@ function frame(a,sp){const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-
   return {x:b[0]*LW+(a.r[0]+a.r[2])/2*bw,y:b[1]*H+(a.r[1]+a.r[3])/2*bh,w:w/u,h:h/u,ang:0,u}}
 
 /* ---------- state ---------- */
-const blank=()=>({step:0,sub:0,pid:"",mat:"",col:"#FFFFFF",colN:"White",aop:null,design:{},meth:{},area:"",view:"front",shot:"",tool:"des",tab:"g",cat:"",lab:{type:"printed",brand:"",line:"Made in Egypt",bg:"#1C1B1A",fg:"#FFFFFF",tag:false,tagBg:"#FFFFFF",tagFg:"#1C1B1A",tagText:"",qr:true,care:true},pack:"",sizes:{},names:"",order:{kind:"sample",where:"egypt",notes:""},nav:{c:-1,s:-1,q:"",g:""},name:"My design"});
+const blank=()=>({step:0,sub:0,pid:"",mat:"",col:"#FFFFFF",colN:"White",aop:null,design:{},meth:{},area:"",view:"front",shot:"",tool:"des",tab:"g",cat:"",lab:{type:"printed",brand:"",line:"Made in Egypt",bg:"#1C1B1A",fg:"#FFFFFF",tag:false,tagBg:"#FFFFFF",tagFg:"#1C1B1A",tagText:"",qr:true,care:true},pack:"",sizes:{},slist:"",reg:"eu",alen:"",mine:null,names:"",order:{kind:"sample",where:"egypt",notes:""},nav:{c:-1,s:-1,q:"",g:""},name:"My design"});
 let S=blank();
 try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j&&j.pid&&P[j.pid])S=Object.assign(blank(),j)}catch(e){}
+setTimeout(cleanSizes)
 const url=new URLSearchParams(location.search);
 if(url.get("p")){const q=url.get("p");const id=P[q]?q:P["tee-"+q]?"tee-"+q:"";if(id&&id!==S.pid){S=blank();S.pid=id;S.step=1;const p=P[id];S.nav={c:p.ci,s:p.si,q:"",g:""}}}
 if(url.get("c")){const c=D.cats.findIndex(x=>x.n===url.get("c"));if(c>=0){S.nav.c=c;S.nav.s=-1;S.step=0}}
@@ -416,7 +424,7 @@ function paintThumbs(){$$("img[data-th]").forEach(im=>{const s=thumb(im.dataset.
 function pcard(x){const p=P[S.pid],ar=areasOf(x),r=rules(x);
   return `<div class="sv-pcard"><div class="sv-pviews">${viewsOf(x).filter(q=>!isSleeve(q[0])).map(([k,l])=>`<figure><img alt="${esc(T(x.n))}" data-sv="${S.pid}-${k}" width="300" height="300"><figcaption>${esc(T(l))}</figcaption></figure>`).join("")}</div>
    <h2 data-noi18n>${esc(T(x.n))}</h2><p class="sv-meta">${esc(T(p.cat))} · ${esc(T(p.sub))}${x.g?" · "+esc(T(x.g)):""}</p>
-   <dl><dt>${esc(T("Print areas"))}</dt><dd>${ar.map(a=>esc(T(a.l))).join(window.PT_lang&&PT_lang()==="ar"?"، ":", ")}</dd><dt>${esc(T("Decoration"))}</dt><dd>${r.meth.slice(0,5).map(m=>esc(T(C.M[m][0]))).join(window.PT_lang&&PT_lang()==="ar"?"، ":", ")}</dd><dt>${esc(T("Colours"))}</dt><dd>${esc(T(canRecolour(x)?"Any colour (white template)":"As shown in the photo"))}</dd></dl>
+   <dl><dt>${esc(T("Print areas"))}</dt><dd>${ar.map(a=>esc(T(a.l))).join(window.PT_lang&&PT_lang()==="ar"?"، ":", ")}</dd><dt>${esc(T("Decoration"))}</dt><dd>${r.meth.slice(0,5).map(m=>esc(T(C.M[m][0]))).join(window.PT_lang&&PT_lang()==="ar"?"، ":", ")}</dd><dt>${esc(T("Colours"))}</dt><dd>${esc(T(canRecolour(x)?"Any colour (white template)":"As shown in the photo"))}</dd>${fitOf(x)?`<dt>${esc(FT("Sizes"))}</dt><dd>${esc(FT(rangeOf(x)))} <button type="button" class="sv-link" data-fit="find">${esc(FT(S.mine?"Find another size":"Find my size"))}</button>${S.mine?`<b class="sv-mys">${FF("Your choice: {0}",esc(mineTxt()))}</b>`:""}</dd>`:""}</dl>
    <button type="button" class="sv-btn wide" data-act="next">${esc(T("Design this product"))}</button></div>`}
 
 /* ---------- the picture: photo + colour + pattern + print ---------- */
@@ -847,15 +855,50 @@ function rLabels(){const x=it(),r=rules(x),v=$("#or-b"),L=S.lab,packs=packsFor(x
     <section><h2>${esc(T("Packaging"))}</h2><p class="sv-note">${esc(T("Only packaging that suits this product is shown."))}</p><div class="sv-packs">${packs.map(p=>`<button type="button" class="sv-pack${S.pack===p.id?" on":""}" data-pack="${p.id}" aria-pressed="${S.pack===p.id}"><img alt="" data-pk="${esc(p.ph)}" width="160" height="160"><b>${esc(T(p.n))}</b><small>${esc(T(p.a))}</small></button>`).join("")}</div></section></div>`;
   Promise.all(["Packaging & printing","Clothing","Bags, caps & accessories"].map(loadThumbs)).then(()=>$$("img[data-pk]").forEach(im=>{const s=photoKey(im.dataset.pk);if(s)im.src=s}))}
 
-function sizeGrid(){const sz=sizeSet(it());return `<div class="sv-szt" role="group" aria-label="${esc(T("Pieces per size"))}">${sz.map(s=>`<div class="sv-szr"><span class="sv-szn" data-noi18n>${esc(T(s))}</span><button type="button" class="sv-step" data-qd="${esc(s)}" aria-label="${esc(T("Fewer"))} ${esc(T(s))}">−</button><input type="number" min="0" max="100000" inputmode="numeric" data-size="${esc(s)}" value="${S.sizes[s]||""}" placeholder="0" aria-label="${esc(T("Pieces in size"))} ${esc(T(s))}"><button type="button" class="sv-step" data-qu="${esc(s)}" aria-label="${esc(T("More"))} ${esc(T(s))}">+</button></div>`).join("")}</div>
-   <p class="sv-total">${esc(T("Total pieces"))}: <b class="sv-tq" data-noi18n>${totalQty()}</b></p>`}
-function rSizes(){const x=it(),v=$("#or-b");const top=rules(x).lab&&rules(x).size==="adult";const one=sizeSet(x).length===1;
-  v.innerHTML=`<div class="sv-two"><div><h2>${esc(T(one?"How many pieces do you need?":"How many pieces in each size?"))}</h2><p class="sv-note">${esc(T(one?"Type the number of pieces, or use the + and − buttons.":"Type the number of pieces for each size, or use the + and − buttons. Leave a size at 0 if you do not need it."))} ${esc(T("Order from 1 piece. The more you order, the lower the price per piece."))}</p>
-   ${sizeGrid()}
+/* words of the size screens live with the size advisor */
+const FT=s=>SVF.T(s),FF=(s,...a)=>SVF.F(s,...a);
+const LISTN={adult:"Adults",kid:"Children and teens",baby:"Babies"},REGS=[["eu","Europe"],["us","America"],["uk","UK"]];
+const ltr=s=>`<bdi dir="ltr">${esc(s)}</bdi>`,yrs=k=>k.replace("-","–"),mos=k=>k.replace("-","–").replace(/m$/,"");
+const listFor=k=>/m$/.test(k)&&/\d/.test(k)?"baby":/^\d+-\d+$/.test(k)?"kid":"adult";
+const babyU=k=>ar()&&+mos(k).split("–")[1]<11?"أشهر":FT("months");
+/* one size in plain text, for lists, menus and labels */
+const sizeTxt=(k,x)=>{if(!fitOf(x||it()))return T(k);const l=listFor(k);return l==="kid"?yrs(k)+" "+FT("years"):l==="baby"?mos(k)+" "+babyU(k):k};
+const rangeOf=x=>{const p=fitOf(x);return p.adult?(p.top===9?"XS to 6XL":"XS to 3XL"):p.kid?(p.baby?"Baby to 16 years":"2 to 16 years"):"0 to 24 months"};
+const mineTxt=()=>S.mine.len?S.mine.len+" / "+S.mine.k:sizeTxt(S.mine.k);
+function sizeGrid(){const x=it(),p=fitOf(x),ls=sizeLists(x);if(!ls.some(l=>l[0]===S.slist))S.slist=ls[0][0];const l=S.slist,sz=ls.find(q=>q[0]===l)[1];
+  const sg=(at,opts,v)=>`<div class="sz-seg" role="group">${opts.map(([k,n])=>`<button type="button" data-${at}="${k}" aria-pressed="${k===v}">${n}</button>`).join("")}</div>`;
+  const cnt=q=>q[1].reduce((n,k)=>n+(+S.sizes[k]||0),0);
+  return `${ls.length>1?sg("sl2",ls.map(q=>[q[0],esc(FT(LISTN[q[0]]))+(cnt(q)?` <small>${cnt(q)}</small>`:"")]),l):""}
+   ${l==="adult"?`<div class="sz-reg" data-noi18n><span><b>${esc(FT("Size labels for"))}</b><small>${esc(FT("An American L and a European L are not the same size."))}</small></span>${sg("rg",REGS.map(([k,n])=>[k,esc(FT(n))]),S.reg)}</div>`:l?`<p class="sv-note" data-noi18n>${esc(FT(l==="baby"?"Sizes in months. Length and weight decide, not the age.":"Sizes in years. Height and weight decide, not the age."))}</p>`:""}
+   <div class="sv-szt" role="group" aria-label="${esc(T("Pieces per size"))}">${sz.map(s=>{const n=esc(p?sizeTxt(s,x):T(s));return `<div class="sv-szr${S.mine&&S.mine.k===s?" on":""}"><span class="sv-szn" data-noi18n>${l==="adult"?`${ltr(s)} <small>${ltr(SVF.numOf(p,S.reg,SVF.SIZES.indexOf(s)))}</small>`:l==="kid"?`${ltr(yrs(s))} <small>${esc(FT("years"))}</small>`:l==="baby"?`${ltr(mos(s))} <small>${esc(babyU(s))}</small>`:esc(T(s))}</span><button type="button" class="sv-step" data-qd="${esc(s)}" aria-label="${esc(T("Fewer"))} ${n}">−</button><input type="number" min="0" max="100000" inputmode="numeric" data-size="${esc(s)}" value="${S.sizes[s]||""}" placeholder="0" aria-label="${esc(T("Pieces in size"))} ${n}"><button type="button" class="sv-step" data-qu="${esc(s)}" aria-label="${esc(T("More"))} ${n}">+</button></div>`}).join("")}</div>
+   <p class="sv-total">${esc(T("Total pieces"))}: <b class="sv-tq" data-noi18n>${totalQty()}</b></p>
+   ${p&&p.ab?`<div class="sz-len" data-noi18n><h3>${esc(FT("Abaya length"))}</h3><div class="sz-pl" role="group" aria-label="${esc(FT("Abaya length"))}">${SVF.ALEN.map(n=>`<button type="button" data-al="${n}" aria-pressed="${+S.alen===n}"><b>${n}</b><small>${ltr(Math.round(n*2.54)+" cm")}</small></button>`).join("")}</div><p class="sv-note">${esc(FT("The number is the length from the shoulder to the hem, in inches."))} ${esc(FT("If you need more than one length, write it in the notes."))}</p></div>`:""}`}
+/* the three doors to the size advisor */
+function fitCards(p){const kids=!p.adult,ph=p.ph==="a"?"a_build_2":!p.adult&&!p.kid?"baby":kids?"g_age_09":p.sex==="m"?"m_polo":"w_wear_2",im=k=>`<img alt="" data-fk="${k}_c">`;
+  return `<div class="ent" data-noi18n><button type="button" data-fit="find" class="e1">${im(ph)}<span><b>${esc(FT("Not sure about the size?"))}</b><small>${esc(FT(p.kid&&p.adult?"Enter height and weight, and we suggest the nearest size. For you, your team or your child.":"Enter height and weight, and we suggest the size."))}</small></span><span class="sv-btn">${esc(FT(S.mine?"Find another size":"Find my size"))}</span></button>
+   ${p.team?`<button type="button" data-fit="team" class="e2">${im(kids?"b_age_09":ph==="m_polo"?"m_build_3":"m_polo")}<span><b>${esc(FT(kids?"School order":p.kid?"Team or school order":"Team order"))}</b><small>${esc(FT("Enter the total, get the sizes"))}</small></span></button>`:""}
+   <button type="button" data-fit="chart" class="e3"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 20h52v20H4zM12 20v8M20 20v12M28 20v8M36 20v12M44 20v8M52 20v12" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span><b>${esc(FT("Size chart"))}</b><small>${esc(FT("All the measurements"))}</small></span></button></div>
+   ${S.mine?`<p class="sz-mine" data-noi18n>${FF("Your choice: {0}",`<b>${esc(mineTxt())}</b>`)}. ${esc(FT("We added one piece."))}</p>`:""}`}
+/* products with the same cut have the same size for the same body */
+function sameSize(x,p){if(!S.mine||listFor(S.mine.k)!=="adult"||p.ab)return "";const s=D.cats[P[x.id].ci].subs[P[x.id].si].items.filter(i=>i.id!==x.id&&fitOf(i)).filter(i=>{const q=fitOf(i);return q.adult&&q.gar===p.gar&&q.top===p.top}).slice(0,2);
+  return s.length?`<div class="sz-same" data-noi18n><h3>${esc(FT("Your size on other products"))}</h3>${s.map(i=>`<div><img alt="" data-th="${i.id}" width="64" height="64"><span><b>${esc(T(i.n))}</b><small>${FF("Your size: {0}",ltr(S.mine.k))}</small></span></div>`).join("")}</div>`:""}
+function openFit(view){const x=it(),p=fitOf(x);if(!p)return;SVF.open(p,{name:T(x.n),view,reg:S.reg,use(r){S.reg=r.reg;S.slist=r.list;
+    if(r.kind==="team"){Object.keys(S.sizes).forEach(k=>{if(listFor(k)===r.list)delete S.sizes[k]});Object.assign(S.sizes,r.sizes);S.mine=null;S.order.kind="order"}
+    else{S.sizes[r.key]=(+S.sizes[r.key]||0)+1;S.mine={k:r.key,len:r.len};S.order.size=r.key;if(r.len)S.alen=r.len}
+    save();if(S.step===0){rProduct();toast(FF("Your choice: {0}",mineTxt()))}else render();foot();priceChip()}})}
+function rSizes(){const x=it(),v=$("#or-b"),p=fitOf(x);const top=rules(x).lab&&!!(p&&p.adult);const one=sizeSet(x).length===1;
+  v.innerHTML=`<div class="sv-two sz"><div><h2>${esc(T(one?"How many pieces do you need?":"How many pieces in each size?"))}</h2>${p?fitCards(p):""}<p class="sv-note">${esc(T(one?"Type the number of pieces, or use the + and − buttons.":"Type the number of pieces for each size, or use the + and − buttons. Leave a size at 0 if you do not need it."))} ${esc(T("Order from 1 piece. The more you order, the lower the price per piece."))}</p>
+   <div id="sz-g">${sizeGrid()}</div>
    ${top?`<h2>${esc(T("Team names (optional)"))}</h2><label class="sv-lab" for="sv-names">${esc(T("One per line: name, number, size"))}</label><textarea id="sv-names" rows="5" placeholder="Laila, 7, M&#10;Omar, 10, L">${esc(S.names)}</textarea>`:""}</div>
-   <div class="sv-pricecard" id="sv-pcard"></div></div>`;pcardPrice()}
+   <div class="sz-side"><div class="sv-pricecard" id="sv-pcard"></div>${p?sameSize(x,p):""}</div></div>`;pcardPrice();SVF.fill(v);if(p&&S.mine)loadThumbs(P[x.id].cat).then(paintThumbs)}
+/* the grid is on the sizes screen and in the full order: draw it again where it is, keep the focus */
+function regridSizes(sel){const b=$("#sz-g");if(!b)return;b.innerHTML=sizeGrid();const e=$(sel,b);if(e)e.focus({preventScroll:true})}
+const alenTxt=()=>S.alen?ltr(S.alen+" ("+Math.round(S.alen*2.54)+" cm)"):esc(FT("Not chosen yet"));
+/* the sizes as they go to the team, for example "M × 3, L × 2 (America)" */
+function sizeSum(){const x=it(),q=S.order.kind==="sample"?[[S.order.size||sizeLists(x)[0][1][Math.min(2,sizeLists(x)[0][1].length-1)],1]]:sizeSet(x).filter(k=>+S.sizes[k]).map(k=>[k,S.sizes[k]]);if(!q.length)return esc(FT("Not chosen yet"));
+  const reg=q.some(([k])=>listFor(k)==="adult")?" ("+esc(FT(REGS.find(r=>r[0]===S.reg)[1]))+")":"";return q.map(([k,n])=>`<bdi dir="${ar()&&listFor(k)!=="adult"?"rtl":"ltr"}">${esc(sizeTxt(k,x))} × ${n}</bdi>`).join(ar()?"، ":", ")+reg}
 function bumpSize(s,d){S.sizes[s]=Math.max(0,(+S.sizes[s]||0)+d);save();$$("[data-size]").forEach(i=>{if(i.dataset.size===s)i.value=S.sizes[s]||""});qtyChanged()}
-function qtyChanged(){$$(".sv-tq").forEach(e=>e.textContent=totalQty());pcardPrice();priceChip()}
+function qtyChanged(){const u=$("#sz-sum");if(u)u.innerHTML=sizeSum();$$(".sv-tq").forEach(e=>e.textContent=totalQty());pcardPrice();priceChip()}
 function pcardPrice(){const el=$("#sv-pcard");if(!el)return;const q=totalQty();
   el.innerHTML=`<h3>${esc(T("Your price"))}</h3>${q?`<p class="big"><b data-noi18n>${esc(money(unit(q)))}</b> ${esc(T("per piece"))}</p><p>${esc(T("Total for {0} pieces").replace("{0}",q))}: <b data-noi18n>${esc(money(unit(q)*q))}</b></p>`:`<p class="sv-note">${esc(T("Enter quantities to see your price."))}</p>`}
    <table><caption>${esc(T("Price per piece by quantity"))}</caption><thead><tr><th>${esc(T("Pieces"))}</th><th>${esc(T("From"))}</th></tr></thead><tbody>${BR.map((b,i)=>`<tr class="${q&&bi(q)===i?"on":""}"><td data-noi18n>${b}+</td><td data-noi18n>${esc(money(unit(b)))}</td></tr>`).join("")}</tbody></table>
@@ -865,11 +908,11 @@ async function rOrder(){const x=it(),v=$("#or-b"),o=S.order,q=totalQty();
   const vs=viewsOf(x).filter(q=>!isSleeve(q[0]));
   v.innerHTML=`<div class="sv-two"><div><h2>${esc(T("Your design"))}</h2><div class="sv-sum">${vs.map(([k,l])=>`<figure><canvas data-sum="${k}" width="480" height="480"></canvas><figcaption>${esc(T(l))}</figcaption></figure>`).join("")}</div>
    <dl class="sv-dl"><dt>${esc(T("Product"))}</dt><dd data-noi18n>${esc(T(x.n))}</dd><dt>${esc(T("Fabric"))}</dt><dd>${esc(T(((C.MAT[rules(x).mat]||[]).find(m=>m.id===S.mat)||{n:"-"}).n))}</dd><dt>${esc(T("Colour"))}</dt><dd>${esc(T(S.colN))}${S.aop?" · "+esc(T("All-over print")):""}</dd>
-   <dt>${esc(T("Print areas"))}</dt><dd>${usedAreas().map(a=>esc(T((areaById(a)||{}).l||a))+" ("+esc(T(C.M[S.meth[a]||defMeth(a)][0]))+")").join(window.PT_lang&&PT_lang()==="ar"?"، ":", ")||esc(T("No design yet"))}</dd><dt>${esc(T("Pieces"))}</dt><dd data-noi18n>${o.kind==="sample"?"1":`<span class="sv-tq">${q}</span>`}</dd></dl></div>
+   <dt>${esc(T("Print areas"))}</dt><dd>${usedAreas().map(a=>esc(T((areaById(a)||{}).l||a))+" ("+esc(T(C.M[S.meth[a]||defMeth(a)][0]))+")").join(window.PT_lang&&PT_lang()==="ar"?"، ":", ")||esc(T("No design yet"))}</dd><dt>${esc(T("Pieces"))}</dt><dd data-noi18n>${o.kind==="sample"?"1":`<span class="sv-tq">${q}</span>`}</dd>${fitOf(x)?`<dt>${esc(FT("Sizes"))}</dt><dd id="sz-sum" data-noi18n>${sizeSum()}</dd>${fitOf(x).ab?`<dt>${esc(FT("Abaya length"))}</dt><dd data-noi18n id="sz-al">${alenTxt()}</dd>`:""}`:""}</dl></div>
    <div><h2>${esc(T("Sample or full order?"))}</h2><div class="sv-cards">
     <button type="button" class="sv-card${o.kind==="sample"?" on":""}" data-ok="sample" aria-pressed="${o.kind==="sample"}"><b>${esc(T("Order a sample first"))}</b><small>${esc(T("One finished piece to check fit, colour and print. Ready in 5 to 14 days. The sample fee is credited to your order."))}</small></button>
     <button type="button" class="sv-card${o.kind==="order"?" on":""}" data-ok="order" aria-pressed="${o.kind==="order"}"><b>${esc(T("Place the full order"))}</b><small>${esc(T("We confirm the final price and timeline with you before production starts."))}</small></button></div>
-    ${o.kind==="sample"?`<div class="sv-obox"><label class="sv-lab" for="sv-ssz">${esc(T("Size of your sample piece"))}</label><select id="sv-ssz">${sizeSet(x).map(z=>`<option value="${esc(z)}" ${(o.size||sizeSet(x)[Math.min(2,sizeSet(x).length-1)])===z?"selected":""}>${esc(T(z))}</option>`).join("")}</select><p class="sv-note">${esc(T("One piece, made exactly like your design. After you approve it, you place the full order."))}</p></div>`:`<div class="sv-obox"><h3>${esc(T("How many pieces in each size?"))}</h3>${sizeGrid()}<p class="sv-note">${esc(T("You can change the quantities until we confirm your order."))}</p></div>`}
+    ${o.kind==="sample"?`<div class="sv-obox"><label class="sv-lab" for="sv-ssz">${esc(T("Size of your sample piece"))}</label><select id="sv-ssz" data-noi18n>${((ls,df)=>ls.map(([l,zs])=>{const o2=zs.map(z=>`<option value="${esc(z)}" ${(o.size||df)===z?"selected":""}>${esc(sizeTxt(z,x))}</option>`).join("");return ls.length>1?`<optgroup label="${esc(FT(LISTN[l]))}">${o2}</optgroup>`:o2}).join(""))(sizeLists(x),sizeLists(x)[0][1][Math.min(2,sizeLists(x)[0][1].length-1)])}</select><p class="sv-note">${esc(T("One piece, made exactly like your design. After you approve it, you place the full order."))}</p></div>`:`<div class="sv-obox"><h3>${esc(T("How many pieces in each size?"))}</h3><div id="sz-g">${sizeGrid()}</div><p class="sv-note">${esc(T("You can change the quantities until we confirm your order."))}</p></div>`}
     <h2>${esc(T("Delivery"))}</h2><div class="sv-cards"><button type="button" class="sv-card${o.where==="egypt"?" on":""}" data-ow="egypt" aria-pressed="${o.where==="egypt"}"><b>${esc(T("Inside Egypt"))}</b><small>${esc(T("1 to 2 days after it is ready."))}</small></button><button type="button" class="sv-card${o.where==="abroad"?" on":""}" data-ow="abroad" aria-pressed="${o.where==="abroad"}"><b>${esc(T("Outside Egypt"))}</b><small>${esc(T("3 to 5 days after it is ready."))}</small></button></div>
     <label class="sv-lab" for="sv-notes">${esc(T("Notes for our team (optional)"))}</label><textarea id="sv-notes" rows="3">${esc(o.notes)}</textarea>
     </div></div>`;
@@ -948,6 +991,10 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(d.pack){S.pack=d.pack;save();$$(".sv-pack").forEach(b=>{const on=b.dataset.pack===d.pack;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});return}
   if(d.qu!=null){bumpSize(d.qu,1);return}
   if(d.qd!=null){bumpSize(d.qd,-1);return}
+  if(d.fit){openFit(d.fit);return}
+  if(d.sl2){S.slist=d.sl2;save();regridSizes(`[data-sl2="${d.sl2}"]`);return}
+  if(d.rg){S.reg=d.rg;save();regridSizes(`[data-rg="${d.rg}"]`);qtyChanged();return}
+  if(d.al){S.alen=S.alen===d.al?"":d.al;save();regridSizes(`[data-al="${d.al}"]`);const u=$("#sz-al");if(u)u.innerHTML=alenTxt();return}
   if(d.ok){S.order.kind=d.ok;save();rOrder();return}
   if(d.ow){S.order.where=d.ow;save();rOrder();return}
   if(d.open!=null){const x=lib()[+d.open];if(x&&P[x.pid]){$("#sv-lib").close();x.step=1;reset(Object.assign(blank(),x))}return}
@@ -955,7 +1002,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(t.id==="sv-mine"){openLib();return}
 });
 function fresh(){live={};liveFor="";hist=[];hidx=-1;aopImg=null;aopFor="";sp0=null;shotSp=null;methOpen=false}
-function reset(s){S=s;fresh();save();render()}
+function reset(s){S=s;cleanSizes();fresh();save();render()}
 document.addEventListener("input",e=>{const t=e.target;
   if(t.id==="sv-q"){S.nav.q=t.value.trim();clearTimeout(t._t);t._t=setTimeout(()=>{save();const pos=t.selectionStart;rProduct();steps();const n=$("#sv-q");n.focus();try{n.setSelectionRange(pos,pos)}catch(err){}},250);return}
   if(t.id==="sv-dq"){query=t.value;clearTimeout(t._t);t._t=setTimeout(regrid,200);return}
@@ -975,7 +1022,7 @@ document.addEventListener("input",e=>{const t=e.target;
   if(t.hasAttribute("data-lbg-own")||t.hasAttribute("data-lfg-own")||t.hasAttribute("data-tbg-own")){if(t.hasAttribute("data-lbg-own"))S.lab.bg=t.value;if(t.hasAttribute("data-lfg-own"))S.lab.fg=t.value;if(t.hasAttribute("data-tbg-own"))S.lab.tagBg=t.value;save();const l=$(".lab");if(l){l.style.setProperty("--bg",S.lab.bg);l.style.setProperty("--fg",S.lab.fg)}const g=$(".tag");if(g)g.style.setProperty("--bg",S.lab.tagBg)}
 });
 document.addEventListener("change",e=>{const t=e.target;
-  if(t.id==="sv-ssz"){S.order.size=t.value;save();return}
+  if(t.id==="sv-ssz"){S.order.size=t.value;save();qtyChanged();return}
   if(t.id==="sv-file"){upload(t.files[0]);t.value="";return}
   if(t.id==="sv-tag"){S.lab.tag=t.checked;save();rLabels();return}
   if(t.id==="sv-qr"){S.lab.qr=t.checked;save();rLabels();return}});
