@@ -127,5 +127,9 @@ for b, l in per.items():
 # products of the same cut that share one back photo
 for k, src in json.load(open(R + 'tools/studio2/shared-backs.json')).items():
     V[k] = dict(V[src]); V[k]['as'] = src
+    it = next(((i, q['n']) for c in D['cats'] for q in c['subs'] for i in q['items'] if k.rsplit('-', 1)[0] == i['id']), None); g = V[src].get('ge')
+    if it and g and g.get('b'):   # same photo, other size of garment (kids): real cm change
+        b = body_cm(it[0]['n'] + ' ' + it[1], it[0].get('g')); r = b / g['b']
+        V[k]['ge'] = {**g, 'b': b, 'k': round(g['k'] / r, 5), **{q: round(g[q] * r, 1) for q in ('lw', 'll', 'rw', 'rl') if q in g}}
 open(R + 'sv2-geo.js', 'w').write('/* product photos: place in photos/p-NN.txt and garment shape (tools/studio2/geo.py) */\nwindow.SVG2=' + json.dumps({'f': 'photos/p-#.txt', 'v': V}, separators=(',', ':')) + ';\n')
 print(len(V), sum('ge' in v for v in V.values()), sorted((b, os.path.getsize(R + f'photos/p-{b}.txt') // 1024) for b in per), os.path.getsize(R + 'sv2-geo.js') // 1024)
