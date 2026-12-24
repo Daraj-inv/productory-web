@@ -27,7 +27,7 @@ function thumb(id){const p=P[id];if(p.it.tee)return "img/ts/"+p.it.tee+".webp";r
    Asks only for the bytes of one picture when the server allows it; otherwise reads the file as it
    arrives and hands over each picture the moment its line is complete. */
 const PACK=(function(){
-  const have={},files={};let part=null;
+  const have={},files={};let part=null,probe=null;
   const blob=uri=>{const c=uri.indexOf(","),b=atob(uri.slice(c+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:uri.slice(5,uri.indexOf(";"))}))};
   function put(f,l){const t=l.indexOf("\t");if(t<1)return;const k=l.slice(0,t);if(!have[k])try{have[k]=blob(l.slice(t+1).trim())}catch(e){return}(f.wait[k]||[]).forEach(w=>w[0](have[k]));delete f.wait[k]}
   async function eat(f,r){if(!r.body||!r.body.getReader){(await r.text()).split("\n").forEach(l=>put(f,l))}
@@ -43,9 +43,12 @@ const PACK=(function(){
       /* another big file nobody waits for any more: stop it, so this one gets the whole line */
       if(grp)Object.values(files).forEach(o=>{if(o!==f&&o.grp===grp&&o.run&&o.ctl&&!Object.keys(o.wait).length){o.stop=true;o.ctl.abort()}});
       stream(url)}});
-    return (async()=>{let r;try{r=await fetch(url,{headers:{Range:"bytes="+off+"-"+(off+len-1)}})}catch(e){part=false;return get(url,key,off,len,grp)}
-      if(r.status===206){const t=await r.text();if(t.startsWith(key+"\t")){part=true;put(f,t.replace(/\n$/,""));if(have[key])return have[key]}part=false;return get(url,key,off,len,grp)}
-      part=false;const q=new Promise((a,b)=>{(f.wait[key]=f.wait[key]||[]).push([a,b])});if(!f.run)stream(url,r.ok?r:null);return q})()}
+    /* the first call finds out if the server can send a piece of a file; the others wait for its answer */
+    if(part===null&&probe)return probe.then(()=>get(url,key,off,len,grp));
+    let told;if(part===null)probe=new Promise(r=>told=()=>{probe=null;r()});
+    return (async()=>{let r;try{r=await fetch(url,{headers:{Range:"bytes="+off+"-"+(off+len-1)}})}catch(e){part=false;told&&told();return get(url,key,off,len,grp)}
+      if(r.status===206){const t=await r.text();if(t.startsWith(key+"\t")){part=true;put(f,t.replace(/\n$/,""));told&&told();if(have[key])return have[key]}part=false;told&&told();return get(url,key,off,len,grp)}
+      part=false;told&&told();const q=new Promise((a,b)=>{(f.wait[key]=f.wait[key]||[]).push([a,b])});if(!f.run)stream(url,r.ok?r:null);return q})()}
   return {get,has:k=>have[k]||""}})();
 /* product photos */
 const photoOf=(pid,view)=>{const g=G.v&&G.v[pid+"-"+view];return g?PACK.get(G.f.replace("#",g.p),g.as||pid+"-"+view,g.o,g.n):Promise.resolve("")};
@@ -532,7 +535,7 @@ function side(){const r=$("#sv-right");if(!r||!sp0)return;const x=it(),o=sel();
   price()}
 const psNote=()=>esc(T("One repeat is {0} cm wide on the product.")).replace("{0}",cmTxt(S.aop.cm));
 function areaInfo(){const a=areaById(S.area);if(!a||a.v!==sp0.side)return "";const F=frame(a,sp0);return `<p class="sm">${esc(T(a.h))}. ${esc(T("Up to"))} <span data-noi18n>${Math.round(F.w)} × ${Math.round(F.h)}</span> ${esc(T("cm"))}.</p>`}
-function layersBox(){const l=allObjs();return l.length?`<div><h3>${esc(T("On this product"))}</h3><div class="ds-l">${l.map((o,i)=>`<button type="button" data-layer="${i}"><b>${esc(/text/.test(o.type)?(o.text||"").replace(/\n/g," ").slice(0,22):o.dk?T(DES.by[o.dk]?DES.by[o.dk].n:"Graphic"):T(o.kind==="name"?"Name":"Your file"))}</b><small>${esc(T((areaById(o.area)||{}).l||""))}</small></button>`).join("")}</div></div>`:""}
+function layersBox(){const l=allObjs();return l.length?`<div><h3>${esc(T("On this product"))}</h3><div class="ds-l">${l.map((o,i)=>`<button type="button" data-layer="${i}"><b>${esc(/text/.test(o.type)?(o.text||"").replace(/\n/g," ").slice(0,22):o.dk?(DES.by[o.dk]?nameOf(DES.by[o.dk]):T("Graphic")):T(o.kind==="name"?"Name":"Your file"))}</b><small>${esc(T((areaById(o.area)||{}).l||""))}</small></button>`).join("")}</div></div>`:""}
 
 function helpBox(){const h=$("#sv-help");if(!h.hidden){h.hidden=true;return}const r=rules(it());
   h.hidden=false;h.innerHTML=`<p><b>${esc(T("How many pieces?"))}</b></p><div class="sv-chips"><button type="button" data-hq="few">${esc(T("1 to 49"))}</button><button type="button" data-hq="many">${esc(T("50 or more"))}</button></div><p><b>${esc(T("What is your design?"))}</b></p><div class="sv-chips"><button type="button" data-hd="photo">${esc(T("Photo or many colours"))}</button><button type="button" data-hd="flat">${esc(T("1 to 3 flat colours"))}</button><button type="button" data-hd="logo">${esc(T("Small logo or text"))}</button></div><p class="sv-hres" id="sv-hres"></p>`;h.dataset.q="";h.dataset.d=""}
