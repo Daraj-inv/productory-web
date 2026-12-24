@@ -61,7 +61,7 @@ function photoKey(k){if(!k)return "";if(k.startsWith("img:"))return k.slice(4);i
 const DES=(function(){const X=window.SVD||{kinds:{},cats:{}},by={},list=[];
   Object.keys(X.kinds).forEach(kind=>X.kinds[kind].split("\n").forEach(l=>{if(!l)return;const a=l.split("|");
     const d={key:a[0],n:a[1],cats:a[2].split(","),fl:a[3],ar:+a[4]||1,f:[+a[5],+a[6],+a[7]],t:[+a[8],+a[9],+a[10]],kind};by[d.key]=d;list.push(d)}));
-  const url=(p,t)=>"photos/"+(t?"dt-":"d-")+String(p).padStart(2,"0")+".txt";
+  const url=(p,t)=>!t&&window.SVB&&SVB[p-1]?"/_blob/"+SVB[p-1]:"photos/"+(t?"dt-":"d-")+String(p).padStart(2,"0")+".txt";
   return {by,list,cats:X.cats,full:k=>{const d=by[k];return d?PACK.get(url(d.f[0]),k,d.f[1],d.f[2],"d"):Promise.resolve("")},thumb:k=>{const d=by[k];return d?PACK.get(url(d.t[0],1),"t:"+k,d.t[1],d.t[2]):Promise.resolve("")}}})();
 
 /* ---------- product rules ---------- */
