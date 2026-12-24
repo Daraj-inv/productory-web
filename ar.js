@@ -5372,7 +5372,6 @@ window.PT_AR={
 "Two-layer chiffon abaya": "عباية شيفون بطبقتين",
 "Kaftan abaya": "عباية قفطان",
 "Embroidered abaya": "عباية مطرزة",
-"Bisht-style abaya": "عباية بقصة البشت",
 "Butterfly abaya batwing sleeve": "عباية فراشة بأكمام واسعة",
 "Kimono abaya kimono sleeve": "عباية كيمونو بأكمام كيمونو",
 "Open front abaya front edge": "عباية مفتوحة من الأمام بحافة أمامية",
