@@ -68,7 +68,7 @@ function stage(){const el=$("#fig"),fit=P.tops&&S.grp==="adult"?S.view==="wear"?
  $("#cap").innerHTML=cap()}
 /* the cards carry photos only when tight, normal and loose really look different (STUDIO 10) */
 const wearPh=()=>P.tops&&S.grp==="adult"&&HAVE.has(who()+"_fit_1");
-const wearPic=v=>first(who()+"_fit_"+(v+2),who()+"_wear_"+(v>0?3:2),who());
+const wearPic=v=>first(who()+"_fit_"+(v+2),who());
 function cap(){return S.view==="chart"&&mode()==="adult"?T(bot()?"Measure around these two lines.":"Measure around these three lines."):""}
 
 /* a number with its word, right in both languages */
@@ -158,7 +158,7 @@ function vTeam(){const q=teamN(),mx=Math.max(...q,1),sc=school(),L=teamL();retur
  <div class="bars">${L.map((s,i)=>`<div class="br"><b>${nb(s)}</b><i><u style="width:${(q[i]/mx*100).toFixed(1)}%"></u></i><button type="button" data-tq="${i}" data-d="-1" aria-label="${T("Fewer")} ${s}">−</button><input id="tq-${i}" type="number" inputmode="numeric" min="0" value="${q[i]}" aria-label="${T("Pieces in size")} ${s}"><button type="button" data-tq="${i}" data-d="1" aria-label="${T("More")} ${s}">+</button></div>`).join("")}</div>
  <p class="sum">${T("Total")}: <b>${nb(total(q))}</b> ${S.teamQ?`<button type="button" class="link" data-act="resplit">${T("Go back to our suggestion")}</button>`:""}</p>
  <p class="note">${T(sc?"We count the same number of children in every age, at the usual height for that age. If you have a class list with heights, use that instead.":P.top===9?"Our suggestion follows how groups usually order. Add the sizes 4XL to 6XL yourself, so every employee is covered. If you have a staff list with sizes, use that instead.":"Our suggestion follows how groups usually order. If you have a staff list with sizes, use that instead.")}</p>`}
-function teamStage(){const L=school()?["b_age_09","g_age_09"]:P.sex==="w"?["w_wear_2","a_build_2","w_build_2","w_wear_3"]:P.sex==="m"?["m_polo","m_wear_2","m_build_2","m_wear_3"]:["m_polo","w_wear_2","m_wear_2","a_build_2"];const el=$("#fig");el.dataset.k="team";el.innerHTML=`<div class="row n${L.length}">${L.map(k=>`<img src="${src(k)}" data-fk="${k}" alt="">`).join("")}</div>`;$("#chip").innerHTML=$("#lines").innerHTML="";$("#cap").innerHTML=F("{0} pieces, split by size",nb(total(teamN())))}
+function teamStage(){const L=school()?["b_age_09","g_age_09"]:P.sex==="w"?["w_fit_2","a_build_2","w_build_2","w_fit_3"]:P.sex==="m"?["m_polo","m_fit_2","m_build_2","m_fit_3"]:["m_polo","w_fit_2","m_fit_2","a_build_2"];const el=$("#fig");el.dataset.k="team";el.innerHTML=`<div class="row n${L.length}">${L.map(k=>`<img src="${src(k)}" data-fk="${k}" alt="">`).join("")}</div>`;$("#chip").innerHTML=$("#lines").innerHTML="";$("#cap").innerHTML=F("{0} pieces, split by size",nb(total(teamN())))}
 /* ---------- frame ---------- */
 const REGN={eu:"EU number",us:"US number",uk:"UK number"};
 const teamName=()=>!P.adult?"School order":P.kid?"Team or school":"Team order";

@@ -59,3 +59,5 @@ header{position:relative}#ttl{color:var(--mut);font-weight:600;margin-inline-sta
 @media(min-width:980px){.shp{margin-bottom:6px}.shp img,.shp .miss{height:62px}}
 @media(max-width:979px){.sa[data-v=wear] #stage img{object-position:50% 0}}
 #pan>.link{display:block}#pan>.link+.link{margin-top:0}
+/* fit photos: head and hem always in the picture */
+.sa .wear img,.sa .wear .miss{height:auto;aspect-ratio:.74;object-fit:cover;object-position:50% 0}.fit.wear strong{margin-top:4px}@media(max-width:979px){.sa .fit.wear{gap:8px}.sa .fit.wear button{padding:6px 6px 10px}}

@@ -62,5 +62,10 @@ if new:
         if k[0]=='a' or k[1:3]=='_a' or k[2:4]=='_a': Q[k]=(im,(.2,.06,.8,.5) if k[0]=='a' else HEAD)
     Q['baby']=(P['baby'],(.12,.17,.88,.88))
     for k,(im,c) in Q.items(): put(k,im,c)
+# STUDIO 10: the same person in a tight, a normal and a loose T-shirt (first zip; in the second one the woman's tight T-shirt is too short)
+z=Z+'stitch_t_shirt_fit_guide_photography.zip'
+for n in sorted(zipfile.ZipFile(z).namelist()):
+    m=re.search(r'/sa_([mw]_fit_\d)[^/]*/screen',n)
+    if m: put(m[1],Image.open(io.BytesIO(zipfile.ZipFile(z).read(n))).convert('RGB'),(.05,.02,.95,.93))
 open('/home/user/sa/people.js','w').write('/* made by imgs.py: the photos we have */\nconst HAVE=new Set('+json.dumps(have)+');\n')
 print(have)
