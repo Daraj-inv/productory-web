@@ -6,7 +6,7 @@ var SVK=(function(){
 const VS="attribute vec2 p;varying vec2 o;void main(){o=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
 const FS=`precision highp float;varying vec2 o;
 uniform sampler2D uP,uM,uL,uS,uD,uT,uF;
-uniform vec4 uV;uniform vec2 uPx,uO,uR,uTc,uDsp;uniform vec3 uC;uniform float uW,uMode,uK,uFlat,uSl,uAs,uFs,uFa,uDark,uHas;
+uniform vec4 uV;uniform vec2 uPx,uO,uR,uTc,uDsp;uniform vec3 uC;uniform float uW,uMode,uK,uFlat,uSl,uAs,uFs,uFa,uDark,uHas,uOnly;
 float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
 vec3 tile(vec2 p,float a){vec2 q=vec2(p.x*cos(a)+p.y*sin(a),-p.x*sin(a)+p.y*cos(a));return texture2D(uT,q/uTc).rgb;}
 void main(){
@@ -33,14 +33,14 @@ void main(){
  if(uFa>0.){vec2 q=texture2D(uF,uv*vec2(1.,uAs)*uFs).rg;c*=1.-q.r*uFa;c+=q.g*uFa*.6*(1.-c);}
  if(uHas>.5){vec2 q=s+dsp*.8/uV.zw;vec4 d=texture2D(uD,q);c=c*(1.-d.a)+d.rgb*mix(1.,clamp(sh,.4,1.02),.6)*f;}
  c=clamp(c,0.,1.);
- if(uFlat>.5)gl_FragColor=vec4(c*m,m);else gl_FragColor=vec4(mix(ph.rgb,c,m),1.);
+ if(uFlat>.5||uOnly>.5)gl_FragColor=vec4(c*m,m);else gl_FragColor=vec4(mix(ph.rgb,c,m),1.);
 }`;
 let gl=null,cv=null,U={},bad=false,TX={};
 function init(){if(gl||bad)return !!gl;try{cv=document.createElement("canvas");gl=cv.getContext("webgl",{premultipliedAlpha:true,preserveDrawingBuffer:true,antialias:false});if(!gl)throw 0;
   const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const at=gl.getAttribLocation(p,"p");gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
-  "uP uM uL uS uD uT uF uV uPx uO uR uTc uDsp uC uW uMode uK uFlat uSl uAs uFs uFa uDark uHas".split(" ").forEach(n=>U[n]=gl.getUniformLocation(p,n));
+  "uP uM uL uS uD uT uF uV uPx uO uR uTc uDsp uC uW uMode uK uFlat uSl uAs uFs uFa uDark uHas uOnly".split(" ").forEach(n=>U[n]=gl.getUniformLocation(p,n));
   "uP uM uL uS uD uT uF".split(" ").forEach((n,i)=>gl.uniform1i(U[n],i));
   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();gl=null;U={};TX={};stats.clear()});
  }catch(e){bad=true;gl=null;if(window.console)console.warn("mockup: no WebGL",e&&e.message)}return !!gl}
@@ -73,6 +73,7 @@ const pot=im=>{const k=im.__pot;if(k)return k;const c=mk(1024,1024),g=c.getConte
 let blank=null;
 const hex=h=>{const m=String(h).match(/[0-9a-f]{2}/gi)||["ff","ff","ff"];return m.slice(0,3).map(x=>parseInt(x,16)/255)};
 /* v: {key,img,mask,w,h,flat,ge}; o: {w,h,view:[x,y,w,h] fractions,col,aop:{key,img,cm,ar,sleeves},layer,fab:{key,img,a,sc}} -> canvas (valid until the next call) */
+/* o.only: just the garment, see-through around it (second piece of a set) */
 function draw(v,o){if(!init())return flat(v,o);if(!blank)blank=mk(1,1);const st=analyse(v),ge=v.ge||{};
   if(cv.width!==o.w||cv.height!==o.h){cv.width=o.w;cv.height=o.h}gl.viewport(0,0,o.w,o.h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   tex(0,v.img,{key:"p:"+v.key,mip:false});tex(1,v.mask||blank,{key:v.mask?"m:"+v.key:"one"});tex(2,st.disp,{key:"l:"+v.key});tex(3,st.pan,{key:"s:"+v.key});
@@ -82,10 +83,10 @@ function draw(v,o){if(!init())return flat(v,o);if(!blank)blank=mk(1,1);const st=
   gl.uniform4f(U.uV,V[0],V[1],V[2],V[3]);gl.uniform2f(U.uPx,1/v.w,1/v.h);gl.uniform2f(U.uO,ge.cx==null?.5:ge.cx,ge.s==null?.1:ge.s);gl.uniform2f(U.uR,(ge.la||0)*rd,(ge.ra||0)*rd);
   gl.uniform3f(U.uC,c[0],c[1],c[2]);gl.uniform1f(U.uW,st.white);gl.uniform1f(U.uMode,o.aop?2:(o.col&&o.col.toUpperCase()!=="#FFFFFF"?1:0));gl.uniform1f(U.uK,k);gl.uniform1f(U.uFlat,v.flat?1:0);gl.uniform1f(U.uAs,v.h/v.w);
   gl.uniform1f(U.uSl,o.aop&&o.aop.sleeves===false?0:1);gl.uniform2f(U.uTc,o.aop?o.aop.cm:1,o.aop?o.aop.cm*(o.aop.ar||1):1);gl.uniform2f(U.uDsp,v.bend==null?.0052:v.bend,(v.bend==null?.0052:v.bend)*v.w/v.h);
-  gl.uniform1f(U.uFs,o.fab?1/(k*o.fab.sc):1);gl.uniform1f(U.uFa,o.fab?o.fab.a:0);gl.uniform1f(U.uDark,1-lum);gl.uniform1f(U.uHas,o.layer?1:0);
+  gl.uniform1f(U.uFs,o.fab?1/(k*o.fab.sc):1);gl.uniform1f(U.uFa,o.fab?o.fab.a:0);gl.uniform1f(U.uDark,1-lum);gl.uniform1f(U.uHas,o.layer?1:0);gl.uniform1f(U.uOnly,o.only?1:0);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return cv}
 let fcv=null;
-function flat(v,o){const c=fcv||(fcv=mk(1,1));c.width=o.w;c.height=o.h;const g=c.getContext("2d"),V=o.view||[0,0,1,1];const put=(x,im)=>x.drawImage(im,-V[0]/V[2]*o.w,-V[1]/V[3]*o.h,o.w/V[2],o.h/V[3]);put(g,v.img);
+function flat(v,o){const c=fcv||(fcv=mk(1,1));c.width=o.w;c.height=o.h;const g=c.getContext("2d"),V=o.view||[0,0,1,1];const put=(x,im)=>x.drawImage(im,-V[0]/V[2]*o.w,-V[1]/V[3]*o.h,o.w/V[2],o.h/V[3]);if(!o.only)put(g,v.img);
   if(v.flat&&(o.aop||o.col)){const t=mk(o.w,o.h),q=t.getContext("2d");if(o.aop){const s=o.aop.cm*((v.ge||{}).k||1/70)*o.w/V[2],z=mk(Math.max(8,s),Math.max(8,s*(o.aop.ar||1)));z.getContext("2d").drawImage(o.aop.img,0,0,z.width,z.height);q.fillStyle=q.createPattern(z,"repeat")}else q.fillStyle=o.col;q.fillRect(0,0,o.w,o.h);q.globalCompositeOperation="destination-in";put(q,v.img);g.globalCompositeOperation="multiply";g.drawImage(t,0,0);g.globalCompositeOperation="source-over"}
   if(o.layer)g.drawImage(o.layer,0,0,o.w,o.h);return c}
 return {draw,ok:init};

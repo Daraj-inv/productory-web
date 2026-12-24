@@ -3,7 +3,7 @@ geom(mask, kind) -> dict in fractions of the picture: w = body width in cm, k = 
 s = [shoulder y], cx, L/R = sleeve outline, la/ra = sleeve direction (degrees), lc/rc = sleeve print centre."""
 import re, numpy as np, cv2
 def body_cm(name, g):
-    n = (name + ' ' + (g or '')).lower()
+    n = (name + ' ' + (g or '')).lower().replace('kids & baby wear', 'kid')   # that shelf also holds clothes for bigger children
     if re.search(r'baby|toddler|sleepsuit|bodysuit|romper|newborn', n): return 27
     if re.search(r'kid|girl|boy|child|school', n): return 38
     w = 47 if re.search(r'women|woman|ladies|blouse|dress|abaya|kaftan|jalabiya', n) else 54
@@ -21,7 +21,8 @@ def run(row, cx):
     z = np.where(~row[:x])[0]; a = z[-1] + 1 if len(z) else 0
     z = np.where(~row[x:])[0]; b = x + z[0] - 1 if len(z) else len(row) - 1
     return a, b
-def geom(mask, cm, sleeveless=False, low=.78):
+def geom(mask, cm, sleeveless=False, low=.78, arm=None):
+    """arm = known underarms (left x, right x, y in fractions), for a photo where the arms touch the body"""
     H0, W0 = mask.shape; k = 600 / W0; m = cv2.resize(mask, (600, round(H0 * k)), interpolation=cv2.INTER_AREA) > 127
     m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5))) > 0
     H, W = m.shape; ys, xs = np.where(m)
@@ -41,6 +42,9 @@ def geom(mask, cm, sleeveless=False, low=.78):
         i = best[1] + J; return (R[i][1] if side else R[i][0]), y0 + i - J // 2
     out = {}; ul, ur = under(0), under(1)
     if sleeveless: ul = ur = None
+    elif arm:
+        uy = arm[2] * H; q = [x for x in R[max(0, int(uy - y0 + H * .03)):int(uy - y0 + H * .16)] if x]; e = [np.min([x[0] for x in q]), np.max([x[1] for x in q])] if q else [0, 0]
+        ul, ur = ((e[i] + (-2, 2)[i] if abs(e[i] - arm[i] * W) < W * .035 else arm[i] * W, uy) for i in (0, 1))   # clear of the body when the arm hangs free
     if ul and ur and abs(ul[1] - ur[1]) > hh * .2:   # one side misread: mirror the more likely one
         t = min(ul, ur, key=lambda p: p[1]); ul, ur = ((t, (2 * cx - t[0], t[1])) if t is ul else ((2 * cx - t[0], t[1]), t))
     if ul is None and ur: ul = (2 * cx - ur[0], ur[1])
@@ -79,3 +83,26 @@ def geom(mask, cm, sleeveless=False, low=.78):
     nc = np.where(m[:, int(np.clip(cx, 0, W - 1))])[0]
     if len(nc): out['nk'] = round(float((nc[0] / H - out.get('s', y0 / H)) * H / pc), 1)
     out.update(cx=round(float(cx) / W, 4), k=round(float(pc) / W, 5), y=[round(y0 / H, 4), round(y1 / H, 4)]); return out
+SLEEVELESS = r'sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau'
+def deep(n, sub):
+    n = n.lower()
+    if 'wide strap' in n: return 13
+    if 'sports bra' in n: return 9
+    if re.search('racerback|tennis dress', n): return 8
+    if n.startswith('swim dress burkini'): return 24
+    if re.search(r'scoop|v-neck', n) and not re.search(r'hood', n): return 8
+    if re.search(r'hood|zip', n): return 5
+    if re.search(r'polo|henley|v-neck|collar|shirt dress', n) and not re.search(r't-shirt dress', n): return 5
+    if re.search(r'scrub|kaftan|jalabiya|abaya|thobe|kandura|dishdasha', n): return 9
+    return 0
+def shape(mask, n, sub, gender, back=False, arm=None):
+    """everything the Studio needs to place prints on one garment: geom() + body cm, neck depth, pocket limit"""
+    b = body_cm(n + ' ' + sub, gender); long = re.search(r'dress|gown|abaya|kaftan|jalabiya|thobe|kandura|dishdasha|bisht', n + ' ' + sub, re.I) and not re.search('t-shirt', sub, re.I)
+    g = geom(mask, b, bool(re.search(SLEEVELESS, n, re.I)), .42 if long else .78, arm)
+    if not g: return None
+    g['b'] = b; nk = g.pop('nk', 0); dd = max(deep(n, sub), min(20, round(nk - (5.5 if b >= 44 else 3.5), 1)))
+    if dd > 0 and not back: g['d'] = dd
+    if back and nk > (7 if b >= 44 else 5): g['d'] = min(20, round(nk - 5, 1))   # low cut back: the print starts under it
+    if back and re.search('racerback|tennis tank', n, re.I): g['d'] = 14
+    if re.search(r'hood', n, re.I) and not back: g['p'] = 26 if b > 44 else 18
+    return g

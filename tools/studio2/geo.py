@@ -4,20 +4,8 @@ v: {"<product>-<view>": {p file, o start, n length, ge shape}}"""
 import json, os, re, base64, sys, glob
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from geom import geom, body_cm
+from geom import geom, body_cm, deep, shape, SLEEVELESS
 R = '/home/user/productory-web/'; D = json.load(open('/tmp/svd.json')); V = {}; per = {}
-SLEEVELESS = r'sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau'
-def deep(n, sub):
-    n = n.lower()
-    if 'wide strap' in n: return 13
-    if 'sports bra' in n: return 9
-    if re.search('racerback|tennis dress', n): return 8
-    if n.startswith('swim dress burkini'): return 24
-    if re.search(r'scoop|v-neck', n) and not re.search(r'hood', n): return 8
-    if re.search(r'hood|zip', n): return 5
-    if re.search(r'polo|henley|v-neck|collar|shirt dress', n) and not re.search(r't-shirt dress', n): return 5
-    if re.search(r'scrub|kaftan|jalabiya|abaya|thobe|kandura|dishdasha', n): return 9
-    return 0
 def fill(f):
     """small see-through spots the cut-out left inside a garment"""
     im = cv2.imread(f, -1); m = (im[..., 3] < 200).astype(np.uint8); n, l, st, _ = cv2.connectedComponentsWithStats(m); H, W = m.shape; hit = False
@@ -90,6 +78,13 @@ def unhang(f):
     for _ in range(16 if 'tee-k2' in f else 0):
         edge = (cv2.erode((im[..., 3] > 60).astype(np.uint8), np.ones((3, 3))) == 0) & (im[..., 3] > 0) & (g < 226); edge[:, 230:770] = False; im[edge, 3] = 0
     cv2.imwrite(f, im, [cv2.IMWRITE_WEBP_QUALITY, 92])
+def mirror(f, y, cx):
+    """one side of a skirt was lost in its own shadow: rebuild it from the other side"""
+    im = cv2.imread(f, -1); w = min(cx, im.shape[1] - cx); im[y:, cx:cx + w] = im[y:, cx - w:cx][:, ::-1]; im[y:, cx + w:, 3] = 0; cv2.imwrite(f, im, [cv2.IMWRITE_WEBP_QUALITY, 92])
+MIRROR = {'blank-dress-pro-dr-12-back': (388, 500)}
+OPEN = {'blank-dress-pro-dr-37-back': [(360, 0), (360, 60), (367, 78), (386, 247), (500, 261), (614, 245), (635, 78), (640, 0)]}   # open neck that was left filled with wall
+def unfill(f, poly):
+    im = cv2.imread(f, -1); m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(poly)], 255, cv2.LINE_AA); im[..., 3] = np.minimum(im[..., 3], 255 - m); cv2.imwrite(f, im, [cv2.IMWRITE_WEBP_QUALITY, 92])
 for c in D['cats']:
     for s in c['subs']:
         for it in s['items']:
@@ -99,16 +94,15 @@ for c in D['cats']:
                 if f"{it['id']}-{v}" in MEND: mend(f, *MEND[f"{it['id']}-{v}"])
                 if not os.path.exists(f): continue
                 if f"{it['id']}-{v}" in PATCH: patch(f, PATCH[f"{it['id']}-{v}"])
+                if f"{it['id']}-{v}" in MIRROR: mirror(f, *MIRROR[f"{it['id']}-{v}"])
+                if f"{it['id']}-{v}" in OPEN: unfill(f, OPEN[f"{it['id']}-{v}"])
                 a = {'p': s['b']}
                 if it['t'] == 'top' and v in ('front', 'back', 'top'):
                     im = fill(f); n = it['n']; b = body_cm(n + ' ' + s['n'], it.get('g'))
                     set_ = 'top' in it['v'] or 'bottom' in it['v']
                     if not (set_ and v == 'front'):
-                        g = geom(im[..., 3], b, bool(re.search(SLEEVELESS, n, re.I)), .42 if re.search(r'dress|gown|abaya|kaftan|jalabiya|thobe|kandura|dishdasha|bisht', n + ' ' + s['n'], re.I) and not re.search('t-shirt', s['n'], re.I) else .78)
+                        g = shape(im[..., 3], n, s['n'], it.get('g'), v == 'back')
                         if g:
-                            g['b'] = b; dd = max(deep(n, s['n']), min(20, round(g.pop('nk', 0) - (5.5 if b >= 44 else 3.5), 1)))
-                            if dd > 0 and v != 'back': g['d'] = dd
-                            if re.search(r'hood', n, re.I) and v != 'back': g['p'] = 26 if b > 44 else 18
                             a['ge'] = {k: ([round(q, 3) for q in x] if k in 'LR' else x) for k, x in g.items()}
                 if it['t'] != 'top' and s['n'] != 'Caps & hats' and s['n'] != 'Wall art & prints':
                     al = cv2.imread(f, -1); al = al[..., 3] if al.shape[2] == 4 else np.full(al.shape[:2], 255, np.uint8)
@@ -133,3 +127,4 @@ for k, src in json.load(open(R + 'tools/studio2/shared-backs.json')).items():
         V[k]['ge'] = {**g, 'b': b, 'k': round(g['k'] / r, 5), **{q: round(g[q] * r, 1) for q in ('lw', 'll', 'rw', 'rl') if q in g}}
 open(R + 'sv2-geo.js', 'w').write('/* product photos: place in photos/p-NN.txt and garment shape (tools/studio2/geo.py) */\nwindow.SVG2=' + json.dumps({'f': 'photos/p-#.txt', 'v': V}, separators=(',', ':')) + ';\n')
 print(len(V), sum('ge' in v for v in V.values()), sorted((b, os.path.getsize(R + f'photos/p-{b}.txt') // 1024) for b in per), os.path.getsize(R + 'sv2-geo.js') // 1024)
+import geopair; print(len(geopair.main()), 'corrected from the other side')

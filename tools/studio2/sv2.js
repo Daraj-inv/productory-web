@@ -98,9 +98,9 @@ function frame(a,sp){const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-
       case"ff":{const t=(b>=44?8:b>=34?6:4.5)+deep,w=Math.min(mx[0],b*.62),h=Math.min(mx[1],avail(t),ge.p||99);return col(t,w,h)}
       case"cc":return col(6+deep,Math.min(25,b*.5),b>=44?10:6);
       case"lc":case"rc":{const w=b>=44?10:b*.2;return col(6+deep*.6,w,w,(id==="lc"?1:-1)*b*.2)}
-      case"bf":{const t=7;return col(t,Math.min(mx[0],b*.62),Math.min(mx[1],avail(t)))}
-      case"bu":return col(4,Math.min(30,b*.6),b>=44?8:5);
-      case"bn":return col(-.5,b>=44?8:5,b>=44?4:2.5);
+      case"bf":{const t=7+deep;return col(t,Math.min(mx[0],b*.62),Math.min(mx[1],avail(t)))}
+      case"bu":return col(4+deep,Math.min(30,b*.6),b>=44?8:5);
+      case"bn":return col(deep?deep+3.5:-.5,b>=44?8:5,b>=44?4:2.5);
       case"bl":{const h=8,w=Math.min(20,b*.42);return box(cx,end-(5+h/2)*u,w,h)}
       case"ls":case"rs":{const K=id==="ls"?"R":"L",k=K.toLowerCase(),c=ge[k+"c"];if(!c)break;const long=ge[k+"l"]>34,sw=ge[k+"w"],w=long?clamp(sw*.62,3.5,8):clamp(sw*.6,4,12),h=long?w*2.6:clamp(ge[k+"l"]*.5,3.5,9),ang=ge[k+"a"]||0,t=ang*Math.PI/180;
         if(!long)return box(c[0]*LW+(K==="R"?1:-1)*sw*.11*u,c[1]*H+sw*.05*u,w,h,ang*.5); /* short sleeve: middle of the outer side, level with the hem */
@@ -196,9 +196,12 @@ function img(src){if(!src)return Promise.resolve(null);if(imgCache.has(src))retu
 const specs={};
 async function spec(view){const id=S.pid+"-"+view;if(specs[id])return specs[id];const x=it(),src=await photoOf(x.id,view);const im=await img(src);if(!im)return null;
   const g=gv(x.id,view)||{};return specs[id]={key:id,img:cleanEdge(im),w:im.naturalWidth,h:im.naturalHeight,flat:true,ge:g.ge&&g.ge.k?g.ge:Object.assign(flatGe(x,view,im),g.ge||{}),box:x.v[view],side:view}}
-function flatGe(x,view,im){const b=x.v[view],a=areasOf(x).find(q=>q.v===view)||areasOf(x)[0];const u=a?((a.r[2]-a.r[0])*(b[2]-b[0]))/a.cm[0]:1/60;return {k:u,cx:(b[0]+b[2])/2,s:b[1]}}
-async function wornSpec(w){const id="w:"+w.id;if(specs[id])return specs[id];const [a,m]=await Promise.all([PACK.get(w.f,w.id,w.o,w.n),PACK.get(w.f,w.id+":m",w.mo,w.mn)]);const [im,mk]=await Promise.all([img(a),img(m)]);if(!im||!mk)return null;
-  return specs[id]={key:id,img:im,mask:mk,w:im.naturalWidth,h:im.naturalHeight,flat:false,ge:w.ge,side:w.side,worn:w}}
+function flatGe(x,view,im,b){b=b||x.v[view];const as=areasOf(x),a=as.find(q=>q.v===view)||as[0];const u=a?((a.r[2]-a.r[0])*(b[2]-b[0]))/a.cm[0]:1/60;return {k:u,cx:(b[0]+b[2])/2,s:b[1]}}
+/* a photo on a person or in use. A set has a second mask for its lower piece (low) */
+async function wornSpec(w){const x=it(),id="w:"+w.id+x.id;if(specs[id])return specs[id];const at=(k,o,n)=>PACK.get(w.f,w.id+k,o,n).then(img);const [im,mk,mb]=await Promise.all([at("",w.o,w.n),at(":m",w.mo,w.mn),w.bn?at(":b",w.bo,w.bn):null]);if(!im||!mk)return null;
+  const g=w.ge.k?Object.assign({},w.ge):Object.assign(flatGe(x,w.side,im,w.box),w.ge),pg=(gv(x.id,w.side)||{}).ge||{};if(w.ge.k&&pg.b)["b","p","lw","ll","rw","rl"].forEach(k=>{if(pg[k]&&(g[k]||k==="p"))g[k]=pg[k]}); /* print areas keep the size, in cm, that they have on the product */
+  const q={key:id,img:im,mask:mk,w:im.naturalWidth,h:im.naturalHeight,flat:false,ge:g,box:w.box,side:w.side,worn:w};
+  if(mb)q.low=Object.assign({},q,{key:id+":b",mask:mb,ge:{k:g.k,cx:g.cx,s:w.bx[1]},box:w.bx,side:w.side==="top"?"bottom":"-",low:null});return specs[id]=q}
 /* trim the soft halo of a cut-out by one pixel, so colour never shows outside the product */
 function cleanEdge(im){const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(im,0,0);const d=g.getImageData(0,0,w,h),p=d.data,n=w*h,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=p[i*4+3];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!a[i])continue;const m=Math.min(a[i],x?a[i-1]:0,x<w-1?a[i+1]:0,y?a[i-w]:0,y<h-1?a[i+w]:0);p[i*4+3]=m<128?Math.max(0,(m-70)*2.2):Math.min(255,m<235?128+(m-128)*1.18:255)}
@@ -209,7 +212,8 @@ async function readyAop(){if(!S.aop){aopImg=null;aopFor="";return}if(aopFor===S.
 function look(){const x=it(),o={col:canRecolour(x)?S.col:"#FFFFFF"};if(S.aop&&aopImg)o.aop={key:aopFor,img:aopImg,cm:S.aop.cm,ar:(DES.by[S.aop.key]||{ar:1}).ar,sleeves:S.aop.sleeves!==false};
   const f=fabTile(curMat());if(f&&rules(x).mat!=="none")o.fab=f;return o}
 /* view = [x,y,w,h] of the photo (fractions) to show on a W x H picture */
-function paintOn(cv,sp,W,H,view,opt){const o=Object.assign(look(),opt||{},{w:W,h:H,view});o.layer=hasPrint(sp.side)?layer(sp,view,W,H):null;const r=SVK.draw(sp,o);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext("2d");g.clearRect(0,0,W,H);if(opt&&opt.bg){g.fillStyle=opt.bg;g.fillRect(0,0,W,H)}g.drawImage(r,0,0)}
+function paintOn(cv,sp,W,H,view,opt){const o=Object.assign(look(),opt||{},{w:W,h:H,view});o.layer=hasPrint(sp.side)?layer(sp,view,W,H):null;const r=SVK.draw(sp,o);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext("2d");g.clearRect(0,0,W,H);if(opt&&opt.bg){g.fillStyle=opt.bg;g.fillRect(0,0,W,H)}g.drawImage(r,0,0);
+  if(sp.low&&SVK.ok()){const l=sp.low;o.layer=hasPrint(l.side)?layer(l,view,W,H):null;o.only=1;g.drawImage(SVK.draw(l,o),0,0)}}
 /* whole photo (or one part) centred in a W x H frame */
 function fitView(sp,W,H,part,pad){const p=part||[0,0,1,1],A=sp.w/sp.h,pw=p[2]-p[0],ph=(p[3]-p[1])/A,k=(pad||1)*Math.max(pw/W,ph/H),w=k*W,h=k*H*A;return [(p[0]+p[2])/2-w/2,(p[1]+p[3])/2-h/2,w,h]}
 const hasPrint=side=>(live[side]||[]).length>0;
@@ -747,6 +751,6 @@ document.addEventListener("click",e=>{if(e.target.id==="sg-x"||e.target.id==="sg
 window.addEventListener("pt:lang",()=>{if(S.step===1)keepView();render()});
 window.addEventListener("pt:cur",()=>{price();if(S.step===3){foot();pcardPrice()}});
 window.addEventListener("pt:cimg",paintThumbs);
-window.SV2_TEST={S:()=>S,go,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,shotsOf:()=>shotsOf(it())};
+window.SV2_TEST={S:()=>S,go,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,wornSpec,shotsOf:()=>shotsOf(it())};
 render();
 })();
