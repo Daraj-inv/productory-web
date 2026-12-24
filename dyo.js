@@ -66,7 +66,7 @@ function draw(){
       var l2=a.filter(function(p){return g==="All"||p.g===g});
       H=crumb+'<div class="ptop"><div><h2>'+esc(T(sub.n))+'</h2><p>'+count(l2.length)+'</p></div>'+(gs.length>1?'<div class="gfil" role="group" aria-label="'+esc(T("Who it is for"))+'">'+["All"].concat(gs).map(function(x){return '<button type="button" data-g="'+x+'" aria-pressed="'+(x===g)+'">'+esc(T(x))+'</button>'}).join("")+'</div>':'')+'</div>'+chips+cards(l2)}}
   $("#pick").innerHTML=H;
-  var on=$(".pchips .on"),row=$(".pchips");if(on&&row.scrollWidth>row.clientWidth)row.scrollLeft+=on.getBoundingClientRect().left-row.getBoundingClientRect().left-20}
+  var on=$(".pchips .on"),row=$(".pchips");if(on&&row.scrollWidth>row.clientWidth){var a=on.getBoundingClientRect(),b=row.getBoundingClientRect();row.scrollLeft+=a.left+a.width/2-b.left-b.width/2}}
 
 /* the hash moves the page: land at the top of the products, with working Back */
 var pos={},here=location.hash;

@@ -15,7 +15,7 @@
   /* neighbours: same group, or the whole category when the group is small */
   var near=D.doors.filter(function(x){return x.cat===d.cat&&x.sub===d.sub});if(near.length<4)near=D.doors.filter(function(x){return x.cat===d.cat});
   $("#sibs").innerHTML=near.map(function(x){return '<a class="chip'+(x===d?' on" aria-current="page':'')+'" href="ready-type.html?t='+x.s+'">'+esc(x.n)+'</a>'}).join("");
-  var cur=$("#sibs .on"),row=$("#sibs");if(cur&&row.scrollWidth>row.clientWidth)row.scrollLeft+=cur.getBoundingClientRect().left-row.getBoundingClientRect().left-20;
+  var cur=$("#sibs .on"),row=$("#sibs");if(cur&&row.scrollWidth>row.clientWidth){var a=cur.getBoundingClientRect(),b=row.getBoundingClientRect();row.scrollLeft+=a.left+a.width/2-b.left-b.width/2};
 
   /* photo, name, who, Studio product, price */
   function price(k){var a=k.split("."),v=(P[a[0]]||{})[a[1]];return a[0]==="from"?{e:v[0],u:v[1]}:{e:v[v.length-1],u:"piece"}}
