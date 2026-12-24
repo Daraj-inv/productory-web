@@ -39,20 +39,29 @@ const BOTTOM=[
  A("lo","Left leg, outer side","A long print down the outer side of the leg","front",[.80,.15,.90,.85],[6,70]),
  A("ro","Right leg, outer side","A long print down the outer side of the leg","front",[.10,.15,.20,.85],[6,70]),
  A("wb","Waistband","Across the front waistband","front",[.25,.01,.75,.07],[25,4]),
- A("bp","Back pocket","Over the back pocket","back",[.55,.12,.75,.26],[8,8])];
+ A("bp","Back pocket","Over the back pocket","back",[.55,.12,.75,.26],[8,8]),
+ A("kl","Back of left leg","On the back of the left leg","back",[.20,.40,.45,.65],[10,25]),
+ A("kr","Back of right leg","On the back of the right leg","back",[.55,.40,.80,.65],[10,25])];
+/* jeans: both back pockets and the patch on the waistband, placed on each photo (tools/studio2/denim-pockets.json) */
+const DENIM=[
+ A("bp","Right back pocket","Over the right back pocket","back",[.66,.15,.90,.25],[10,10]),
+ A("kq","Left back pocket","Over the left back pocket","back",[.10,.15,.34,.25],[10,10]),
+ A("kw","Waist patch at the back","On the waistband, above the right back pocket","back",[.60,.005,.85,.045],[8,4])].concat(BOTTOM.filter(a=>a.id!=="bp"));
 const CAP=[A("ff","Front panel","The front of the crown","front",[.28,.22,.72,.60],[12,6]),A("sd","Side","The left side panel","front",[.70,.40,.88,.62],[6,4]),A("bk","Back side","Above the strap","back",[.35,.45,.65,.65],[8,3])];
 const BAG=[A("ff","Front","The front of the bag","front",[.18,.30,.82,.85],[35,35]),A("bf","Back side","The back of the bag","back",[.18,.30,.82,.85],[35,35])];
 const FLAT=(cm)=>[A("ff","Main face","The whole visible face","front",[.08,.08,.92,.92],cm||[40,40]),A("lg","Corner logo","A small logo in the corner","front",[.70,.74,.90,.92],[8,8])];
 const T={
  top:{areas:TOP,meth:["screen-print","dtf","dtg","embroidery","puff-embroidery","vinyl","puff-print","discharge","foil","woven-patch","rubber-patch","chenille-patch"],aop:1,lab:1,mat:"tee",size:"adult",pack:"apparel"},
  long:{areas:LONG,meth:["embroidery","dtf","screen-print","foil","woven-patch","dtg"],aop:1,lab:1,mat:"dress",size:"adult",pack:"apparel-premium"},
+ denim:{areas:DENIM,meth:["embroidery","leather-patch","dtf","screen-print","puff-embroidery","discharge","woven-patch","rubber-patch","chenille-patch","vinyl"],aop:1,lab:1,mat:"bottom",size:"adult",pack:"apparel"},
  bottom:{areas:BOTTOM,meth:["dtf","embroidery","screen-print","vinyl","woven-patch","rubber-patch"],aop:1,lab:1,mat:"bottom",size:"adult",pack:"apparel"},
  apron:{areas:[A("ff","Chest","On the bib","front",[.30,.16,.70,.38],[22,12]),A("pk","Pocket","Above the front pocket","front",[.30,.55,.70,.72],[22,10])],meth:["embroidery","screen-print","dtf","woven-patch"],lab:1,mat:"twill",size:"one",pack:"apparel"},
  cap:{areas:CAP,meth:["embroidery","puff-embroidery","woven-patch","rubber-patch","leather-patch","dtf"],lab:1,mat:"cap",size:"cap",pack:"cap"},
  bag:{areas:BAG,meth:["screen-print","dtf","embroidery","woven-patch"],lab:1,mat:"bag",size:"one",pack:"bag"},
  socks:{areas:[A("ff","Leg","The outside of the leg","front",[.22,.04,.78,.55],[8,15])],meth:["knit-in","sublimation"],aop:1,lab:0,mat:"socks",size:"socks",pack:"socks"},
  scarf:{areas:FLAT([60,60]),meth:["sublimation","embroidery"],aop:1,lab:1,mat:"scarf",size:"one",pack:"textile"},
- towel:{areas:[A("bd","Border","A band near the end","front",[.06,.78,.94,.90],[40,8]),A("lg","Corner logo","A small logo in the corner","front",[.66,.62,.90,.76],[10,8])],meth:["embroidery","jacquard","sublimation"],lab:1,mat:"towel",size:"towel",pack:"textile"},
+ /* aop: towels printed edge to edge */
+ towel:{aop:1,areas:[A("bd","Border","A band near the end","front",[.06,.78,.94,.90],[40,8]),A("lg","Corner logo","A small logo in the corner","front",[.66,.62,.90,.76],[10,8])],meth:["embroidery","jacquard","sublimation"],lab:1,mat:"towel",size:"towel",pack:"textile"},
  bedding:{areas:FLAT([50,50]),meth:["embroidery","digital-print","jacquard"],aop:1,lab:1,mat:"bedding",size:"bed",pack:"textile"},
  pillow:{areas:FLAT([40,40]),meth:["digital-print","embroidery","sublimation"],aop:1,lab:1,mat:"bedding",size:"pillow",pack:"textile"},
  mat:{areas:FLAT([60,170]),meth:["uv-print","sublimation"],aop:1,lab:0,mat:"mat",size:"one",pack:"bag"},
@@ -98,8 +107,18 @@ const M={
  "embossing":["Embossing","Your logo raised up from the board.","Luxury boxes and cards",0],
  "debossing":["Debossing","Your logo pressed into the surface.","Notebooks, leather and boxes",0],
  "spot-uv":["Spot UV","A clear shiny layer on part of the design.","Premium boxes and cards",0]};
+/* flat pieces (sheets, towels, scarves, cards...): the print areas of one piece of w x h cm, as shares of its outline. full = to the edges, so a printing method and not a logo method */
+const PCS=(function(){const area=(id,l,h,r,full)=>({id,l,h,r,full}),mid=(w,h)=>{const q=Math.min(w*.46,h*.4,40);return [.5-q/2/w,.5-q/2/h,.5+q/2/w,.5+q/2/h]};
+  const corner=(w,h)=>{const a=Math.min(14,w*.3),b=Math.min(10,h*.2),e=Math.min(4,w*.05);return [1-(a+e)/w,1-(b+e)/h,1-e/w,1-e/h]},band=(w,h)=>[.05,1-Math.min(10,h*.12)/h-.03,.95,.97];
+  const ff=(r,l)=>area("ff",l||"Whole face","One design over the whole piece, edge to edge",r,1);
+  const cloth=(w,h)=>[ff([.04,.03,.96,.97]),area("cn","Centre","A design in the middle","MID"),area("lg","Corner logo","A small logo in the bottom corner","COR"),area("bd","Bottom border","A band along the bottom edge","BAND")].map(a=>Object.assign(a,a.r==="MID"?{r:mid(w,h)}:a.r==="COR"?{r:corner(w,h)}:a.r==="BAND"?{r:band(w,h)}:{}));
+  return {cloth,towel:cloth,tag:(w,h,r)=>[ff(r,"Printed face")],face:()=>[ff([.07,.07,.93,.93],"Printed face")],small:()=>[ff([.16,.3,.84,.7],"Print area")],low:()=>[ff([.2,.52,.8,.92],"Print area")],bib:()=>[ff([.18,.5,.82,.9],"Print area")],
+    body:()=>[ff([.3,.3,.7,.62],"Big front print"),area("lc","Left chest logo","Small logo over the heart",[.56,.26,.68,.36])],legs:()=>[area("rl","Right leg","On the front of the leg",[.12,.42,.42,.8]),area("ll","Left leg","On the front of the leg",[.58,.42,.88,.8])],
+    wear:()=>[area("cc","Centre chest","A wide line across the chest",[.36,.2,.64,.28]),area("lc","Left chest logo","Small logo over the heart",[.56,.17,.66,.22]),area("rl","Right leg","On the front of the leg",[.27,.6,.45,.85]),area("ll","Left leg","On the front of the leg",[.55,.6,.73,.85])],look:()=>[]}})();
 /* print sizes by method, in cm: [widest, tallest, smallest side]. Usual machine sizes (DTG table 40 x 53, DTF film 56 wide, jumbo screen 55 x 70, jacket-back embroidery 30);
    the team replaces them with the sizes of our own printers */
+/* shirts and jackets with buttoned pocket flaps: the top edge of the flaps in each photo (share of the height). Chest logos and names sit above them */
+const FLAP={"e-commerce-appa-shirts-m5":.325,"e-commerce-appa-shirts-m6":.318,"e-commerce-appa-shirts-m12":.318,"e-commerce-appa-shirts-m15":.31,"e-commerce-appa-shirts-w15":.305,"e-commerce-appa-shirts-k6":.285,"e-commerce-appa-shirts-u4":.33,"apparel-photogr-jackets-m2":.3,"apparel-photogr-jackets-w2":.292,"denim-trucker-jacket":.312,"denim-oversized-jacket":.31,"denim-kids-jacket":.318,"uniform-catalog-av2":.275,"uniform-catalog-x1":.285,"uniform-catalog-wt10":.315,"uniform-catalog-ww7":.295,"uniform-catalog-cn5":.305,wm_17:.41,ww_16:.4,wf_19:.279,wu_09:.42};
 const LIM={"screen-print":[55,70,2],"dtf":[55,100,2],"dtg":[40,53,2],"embroidery":[30,30,1.5],"puff-embroidery":[25,15,2],"vinyl":[48,100,2],"puff-print":[35,45,3],"discharge":[55,70,3],"foil":[35,45,3],"woven-patch":[19,19,2.5],"rubber-patch":[10,10,1.5],"chenille-patch":[30,40,2.5],"leather-patch":[12,10,3]};
 /* method photos we have for non-apparel methods: catalogue "Print finishes" photos */
 const MPHOTO={"digital-print":"ph:img/studio/digital-print.webp","uv-print":"ph:img/studio/uv-print.webp","giclee":"ph:img/studio/giclee.webp","laser":"ph:img/studio/laser.webp","pad-print":"ph:img/studio/pad-print.webp","knit-in":"ph:img/studio/knit-in.webp","jacquard":"ph:img/studio/jacquard.webp","screen-print-hard":"ph:img/studio/screen-print-hard.webp","label":"ph:img/studio/label.webp","offset":"ph:img/studio/offset.webp","flexo":"ph:img/studio/flexo.webp","sublimation":"img:img/studio/all-over.webp","foil":"Print finishes|Gold hot foil","embossing":"Print finishes|Blind embossing","debossing":"Print finishes|Debossing","spot-uv":"Print finishes|Spot UV gloss"};
@@ -128,22 +147,72 @@ const MAT={
 /* sizes */
 const SZ={adult:["XS","S","M","L","XL","2XL","3XL"],kids:["2-4","4-6","6-8","8-10","10-12","12-14"],baby:["0-3m","3-6m","6-12m","12-18m","18-24m"],cap:["S/M","L/XL"],socks:["35-38","39-42","43-46"],
  towel:["Hand","Bath","Beach"],bed:["Single","Double","Queen","King"],pillow:["40 x 40 cm","50 x 50 cm","50 x 75 cm"],mug:["11 oz","15 oz"],print:["A4","A3","A2","A1"],cup:["8 oz","12 oz","16 oz"],one:["One size"]};
-/* packaging per product family: [id, name, about, photo key] */
-const P=(id,n,a,ph)=>({id,n,a,ph});
-const PK={
- "apparel":[P("polybag","Clear polybag","Folded in a clear recyclable bag.","img:img/studio/pack-polybag.webp"),P("poly-mailer","Printed mailer bag","Your logo on a strong postal bag.","Boxes|Poly mailer"),P("tissue","Tissue wrap and sticker","Wrapped in tissue with your sticker seal.","img:img/studio/pack-tissue.webp"),P("mailer-box","Printed mailer box","For online shops: your colours and logo, inside and out.","Boxes|Mailer box")],
- "apparel-premium":[P("garment-bag","Garment bag","Hung and covered, ready for the shop.","Bags|Garment bag"),P("tissue","Tissue wrap and sticker","Wrapped in tissue with your sticker seal.","img:img/studio/pack-tissue.webp"),P("rigid-box","Rigid gift box","A premium box for gifts and launches.","Luxury rigid boxes|Lid and base rigid box"),P("magnetic-box","Magnetic gift box","Luxury box with a magnetic lid.","Luxury rigid boxes|Magnetic closure rigid box"),P("polybag","Clear polybag","Folded in a clear recyclable bag.","img:img/studio/pack-polybag.webp")],
- "uniform":[P("polybag","Clear polybag","Each piece folded in a clear bag, with its size sticker.","img:img/studio/pack-polybag.webp"),P("carton","Shipping carton by size","Packed in cartons sorted by size or by staff name.","Boxes|Shipping carton")],
- "cap":[P("polybag","Clear polybag","Each cap in its own bag.","img:img/studio/pack-polybag.webp"),P("mailer-box","Printed mailer box","Keeps the shape of the cap.","Boxes|Mailer box")],
- "bag":[P("polybag","Clear polybag","Folded flat in a clear bag.","img:img/studio/pack-polybag.webp"),P("belly-band","Paper belly band","A printed paper band with your brand.","Boxes|Belly band sleeve")],
- "socks":[P("header-card","Header card","A printed card on top, ready to hang.","Boxes|Hang tags"),P("belly-band","Paper belly band","A printed paper band around the pair.","Boxes|Belly band sleeve"),P("window-box","Window box","A gift box with a clear window.","Boxes|Window box")],
- "textile":[P("belly-band","Paper belly band","A printed band around the folded item.","Boxes|Belly band sleeve"),P("drawstring","Fabric drawstring bag","A reusable cloth bag.","Bags|Fabric drawstring gift bag"),P("window-box","Window box","A gift box with a clear window.","Boxes|Window box"),P("polybag","Clear polybag","Folded in a clear recyclable bag.","img:img/studio/pack-polybag.webp")],
- "print":[P("tube","Postal tube","Rolled for posters.","Luxury rigid boxes|Round tube box"),P("carton","Shipping carton with corners","Framed art, protected.","Boxes|Shipping carton")],
- "mug":[P("white-box","White printed box","A simple box with your logo.","Boxes|Folding carton"),P("window-box","Window box","Shows the product inside.","Boxes|Window box"),P("gift-box","Rigid gift box","For gifts and VIP kits.","Luxury rigid boxes|Lid and base rigid box")],
- "small":[P("pillow-box","Pillow box","A small curved box.","Boxes|Pillow box"),P("white-box","White printed box","A simple box with your logo.","Boxes|Folding carton")],
- "carton":[P("carton","Shipping carton","Packed in bulk, ready to ship.","Boxes|Shipping carton")]};
+/* packaging. PKD = every pack we can show: name, what it is, photo (a product id or a picture). PACKS = which packs fit which product, by shape, size and how easily it breaks.
+   The first line that matches wins; the first pack in it is the one we suggest */
+const PKD={
+ "polybag":["Clear polybag","A clear recyclable bag that keeps dust and moisture out.","img:img/studio/pack-polybag.webp"],
+ "zip-bag":["Clear zip bag","A strong clear bag with a zip, sized for the folded product.","packaging-produ-pk-22"],
+ "poly-mailer":["Printed mailer bag","Your logo on a strong postal bag.","blank-packaging-pk-16"],
+ "bubble-mailer":["Bubble mailer","A padded envelope for small and flat things sent by post.","blank-packaging-pk-17"],
+ "tissue":["Tissue wrap and sticker","Wrapped in tissue with your sticker seal.","img:img/studio/pack-tissue.webp"],
+ "belly-band":["Paper belly band","A printed paper band around the product.","blank-packaging-pk-28"],
+ "header-card":["Header card","A printed card on top, ready to hang in a shop.","blank-packaging-pk-24"],
+ "drawstring":["Fabric drawstring bag","A cloth bag the customer can use again.","bags-catalogue-bags-29"],
+ "garment-bag":["Garment bag","Hung and covered, ready for the shop.","bags-catalogue-bags-24"],
+ "mailer-box":["Printed mailer box","For online shops: your colours and logo, inside and out.","blank-packaging-pk-02"],
+ "white-box":["White printed box","A light board box made to the size of the product.","blank-packaging-pk-03"],
+ "window-box":["Window box","Shows the product inside.","blank-packaging-pk-04"],
+ "pillow-box":["Pillow box","A small curved box for light things.","blank-packaging-pk-05"],
+ "bottle-box":["Tall slim box","For bottles, pens and other long things.","blank-packaging-pk-09"],
+ "tube":["Round tube box","For round and rolled things: bottles, posters, wallpaper.","luxury-packagin-pl-34"],
+ "gift-box":["Rigid gift box","A strong lidded box for gifts and launches.","luxury-packagin-pl-31"],
+ "magnetic-box":["Magnetic gift box","A flat luxury box with a magnetic lid.","luxury-packagin-pl-30"],
+ "gift-bag":["Luxury paper bag","A strong paper bag with rope handles, for the shop.","luxury-packagin-pl-42"],
+ "art-box":["Flat art box","A slim, strong box made to the size of the piece, with foam corners inside.","luxury-packagin-pl-30"],
+ "crate":["Wooden crate","A slim wooden case. The safest choice for glass, mirrors and large frames.","luxury-packagin-pl-39"],
+ "carton":["Shipping carton","A strong brown carton. Every piece is protected inside.","blank-packaging-pk-01"]};
+const PACKS=[
+ /* wall art: only soft sheets can be rolled. Everything stiff travels flat */
+ [/roll up banner/,"carton"],
+ [/poster(?! frame)/,"tube art-box",/framed/],[/wallpaper|wall sticker|growth chart/,"tube carton"],[/tapestry|wall flag/,"tube polybag poly-mailer"],
+ [/acrylic print|mirror|framed poster|calligraphy canvas/,"art-box crate carton"],[/canvas a4|round canvas|panoramic|gallery set|aluminium print|wood print|name sign/,"art-box carton"],[/photo frame/,"white-box art-box gift-box"],
+ /* fitness */
+ [/yoga mat|pilates mat/,"belly-band drawstring carton"],[/foam roller/,"polybag carton"],[/dumbbell/,"white-box carton"],[/resistance band|skipping rope/,"drawstring white-box header-card"],[/yoga block/,"belly-band polybag"],[/gym gloves|headband|wristband|under cap|neck gaiter|swim turban/,"header-card polybag"],
+ /* bedding and towels: big and soft */
+ [/mattress|topper|filled duvet|duvet comforter|filled pillow|foam pillow|fibre.*pillow|down pillow|neck pillow|body pillow|kids pillow|weighted|electric/,"zip-bag carton"],
+ [/duvet cover|sheet|bedding set|sateen|pillowcase|bed skirt|pillow protector|curtain/,"zip-bag belly-band drawstring",/mask/],
+ [/hoodie blanket|wearable/,"zip-bag drawstring mailer-box"],[/baby|swaddle|receiving/,"belly-band gift-box window-box",/sun hat|kids baseball|kimono|romper|sleepsuit|onesie|dress/],[/blanket|throw|bedspread|coverlet/,"belly-band zip-bag drawstring"],
+ [/bathrobe|robe\b/,"gift-box drawstring zip-bag"],[/bath mat/,"belly-band polybag"],[/towel/,"belly-band drawstring polybag"],[/napkin/,"belly-band window-box polybag"],[/cushion/,"zip-bag belly-band polybag"],
+ /* phones and small electronics */
+ [/laptop skin|phone strap|tablet case/,"bubble-mailer white-box polybag"],[/power bank|charger|charging|speaker|usb|earbuds|cable organiser/,"white-box magnetic-box bubble-mailer"],[/phone case|case for|silicone case|magsafe|case with|layer case|flip case|phone grip/,"white-box window-box bubble-mailer header-card"],
+ /* drinks: tall ones in tall boxes, mugs and cups in padded cube boxes */
+ [/bottle bag/,"polybag belly-band"],
+ [/water bottle|sports bottle|glass bottle|steel bottle|shaker|tumbler|tall drinking glass/,"bottle-box tube gift-box carton",/aftershave|packag|drinks/],[/mug|glass cup|can cup|coaster|^ceramic/,"white-box window-box gift-box carton"],
+ /* desk and gifts */
+ [/pen gift set|executive gift/,"magnetic-box gift-box gift-bag"],[/\bpen\b/,"bottle-box pillow-box",/eyeliner|notepad/],[/welcome kit|gift box|food box|hamper/,"gift-bag carton tissue",/packag|boxes/],
+ [/calendar|desk planner/,"polybag art-box carton"],[/notebook|diary|hard cover/,"belly-band magnetic-box polybag"],[/wallet|card holder|passport|luggage tag/,"pillow-box magnetic-box drawstring"],[/desk organiser/,"white-box carton"],[/sticky notes/,"polybag white-box"],[/mouse pad/,"belly-band polybag bubble-mailer"],
+ [/umbrella/,"bottle-box polybag drawstring"],[/keychain|magnet|badge/,"header-card pillow-box polybag",/case/],[/lanyard/,"polybag header-card carton"],[/sticker/,"polybag header-card bubble-mailer"],[/jigsaw|puzzle/,"polybag gift-bag carton"],
+ /* things people wear */
+ [/\btie\b|bow tie/,"pillow-box bottle-box magnetic-box",/blouse/],[/apron/,"polybag belly-band carton"],[/surgical|chef|security cap|head scarf/,"polybag carton"],[/fedora|panama|wide brim|beret/,"mailer-box carton"],[/messenger|briefcase|laptop bag|duffel|weekender|conference|lunch/,"drawstring polybag carton"],[/hijab|scarf|shawl|shayla$|pashmina|niqab|khimar|wrap$/,"tissue magnetic-box pillow-box polybag",/abaya|dress|burkini/],
+ [/tote|jute bag|shopping bag|laundry|gym sack|drawstring|shoe bag|garment bag|gift bag|non woven/,"polybag belly-band carton",/leather|women/],[/pouch|pencil case|laptop sleeve|document/,"polybag belly-band drawstring",/food|packag|coffee|nuts|fruit/],
+ /* beauty */
+ [/perfume|oud|body mist|aftershave|beard oil|setting spray|foundation/,"bottle-box magnetic-box gift-bag",/packag|box/],[/bakhoor/,"gift-bag drawstring carton"],[/sachet|sheet mask/,"white-box carton"],[/soap/,"white-box belly-band carton"],[/lip|mascara|eyeliner|concealer|deodorant|brush/,"bottle-box window-box pillow-box",/slipper/],[/palette|compact|nail polish|hair wax/,"white-box window-box magnetic-box"]];
+/* when no line matches, by the family of the product */
+const PACKT={premium:"garment-bag tissue gift-box magnetic-box polybag",uniform:"polybag carton",suit:"garment-bag polybag carton",swim:"zip-bag drawstring mailer-box",jacket:"garment-bag polybag poly-mailer mailer-box",baby:"tissue gift-box polybag",shoes:"mailer-box drawstring carton",
+ apparel:"polybag poly-mailer tissue mailer-box",cap:"polybag mailer-box carton",bag:"drawstring gift-box polybag",socks:"header-card belly-band window-box",textile:"belly-band drawstring polybag",small:"white-box pillow-box",mug:"white-box gift-box carton",print:"art-box carton",carton:"carton"};
+const FRAGILE=/acrylic print|mirror|framed|photo frame|calligraphy|glass|ceramic|(?<!enamel |enamel camping )\bmug|coaster|perfume|foundation|dropper|nail polish|jar\b|roll.?on|oil roller|syrup|aftershave|compact|palette/;
+function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),t=T[x.t]?x.t:"flat";
+  if(/^Packaging/.test(cat))return /label|sticker|tissue|tag|card|sachet|mailer(?! box)|pouch/.test(n)?["polybag","carton"]:["carton"];
+  if(/^Food/.test(cat)||/Welcome/.test(sub))return /box|tray|pack|tin/.test(n)&&!/sachet|bottle|capsule|bar/.test(n)?["gift-bag","carton"]:/jar/.test(n)?["carton","window-box","gift-box"]:["carton"];
+  if(/^Hotel/.test(cat))return /laundry/.test(n)?["polybag","carton"]:["carton"];
+  const wear=/^(top|bottom)$/.test(t);
+  if(/^Uniforms/.test(cat)&&wear)return PACKT[/blazer|suit|waistcoat|jacket|coat(?!s)|pilot|abaya/.test(n)&&!/lab coat|scrub|chef|padded|hi vis/.test(n)?"suit":"uniform"].split(" ");
+  if(!wear||/robe|under cap|gaiter|turban|headband|swim hijab|blanket/.test(n)&&!/burkini|kimono abaya/.test(n))for(const [q,l,no] of PACKS)if(q.test(n)&&!(no&&no.test(m)))return l.split(" ");
+  if(wear)return PACKT[/shoe|slipper|sandal|slide|clog|boot/.test(n)?"shoes":/\bbaby\b|newborn|romper|sleepsuit|bodysuit/.test(n)?"baby":/burkini|swim|bikini|tankini|rash guard/.test(m)&&!/tennis/.test(n)?"swim":/abaya|kaftan|caftan|jalabiya|jellaba|galabeya|bisht|thobe|kandura|dishdasha|evening|dress|takchita|gown|gandoura|burnous|jabador|daraa/.test(n)&&!/tennis/.test(n)?"premium":/jacket|coat|blazer|parka|puffer/.test(n)?"jacket":"apparel"].split(" ");
+  if(/shoe|slipper|sandal|slide|clog|boot/.test(n))return PACKT.shoes.split(" ");
+  return (PACKT[(T[t]||T.flat).pack]||PACKT.carton).split(" ")}
 /* colours for white templates */
 const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Charcoal","#4A4B50"],["Heather grey","#B6B8BD"],["Navy","#26345E"],["Royal blue","#2F57B8"],["Sky blue","#A9C8E8"],["Bottle green","#2F5240"],["Olive","#6B7550"],["Sage","#B9C4A8"],["Sand","#D9CBB0"],["Camel","#B58A5A"],["Burgundy","#7A2433"],["Red","#C8322F"],["Coral","#E8674F"],["Blush","#E9C3C0"],["Mustard","#D7A532"]];
 const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];
-return {TRIM,T,M,LIM,MPHOTO,MAT,SZ,PK,COL,LABELS};
+return {TRIM,T,M,LIM,FLAP,MPHOTO,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
 })();

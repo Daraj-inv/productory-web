@@ -38,6 +38,6 @@ window.PT_PRICES={
     mug:[220,160,95,82,72,65,60],cup:[6,5,3.2,2.6,2.1,1.8,1.6],bottle:[380,280,180,158,140,128,120],notebook:[260,190,120,104,92,84,78],small:[90,60,30,24,20,17,15],
     flat:[160,120,70,60,52,46,42],box:[95,70,32,26,21,18,16],amenity:[30,22,9,7,6,5,4.5]},
   method2:{"sublimation":60,"knit-in":12,"jacquard":40,"digital-print":55,"uv-print":35,"giclee":120,"laser":30,"pad-print":6,"screen-print-hard":5,"label":3,"offset":4,"flexo":1.2,"embossing":8,"debossing":8,"spot-uv":6},
-  pack2:{"polybag":3,"poly-mailer":9,"tissue":12,"mailer-box":45,"rigid-box":95,"magnetic-box":140,"garment-bag":38,"belly-band":6,"header-card":4,"window-box":28,"drawstring":22,"tube":30,"carton":8,"white-box":14,"gift-box":90,"pillow-box":9},
+  pack2:{"polybag":3,"zip-bag":9,"bubble-mailer":7,"bottle-box":14,"gift-bag":22,"art-box":40,"crate":160,"poly-mailer":9,"tissue":12,"mailer-box":45,"rigid-box":95,"magnetic-box":140,"garment-bag":38,"belly-band":6,"header-card":4,"window-box":28,"drawstring":22,"tube":30,"carton":8,"white-box":14,"gift-box":90,"pillow-box":9},
   sampleFee:250   /* added to the one-piece price; credited to your order */
 };

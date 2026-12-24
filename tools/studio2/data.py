@@ -35,8 +35,8 @@ def refine(p):
     if 'babouche' in n or 'slipper' in n: return 'small'
     if re.search(r'pants|trousers|leggings|shorts|joggers|skirt$|sirwal|sarouel|wizar', n) and not re.search(r'set|suit|kit', n): return 'bottom'
     if 'apron' in n: return 'apron'
-    if re.search(r'\bcap\b|hat|beanie|toque|visor', n): return 'cap'
-    if re.search(r'\btie\b|scarf|bandana|shayla|gaiter', n): return 'scarf'
+    if re.search(r'\bcap\b|hat|beanie|toque|\bvisor', n): return 'cap'
+    if 'blouse' not in n and re.search(r'\btie\b|scarf|bandana|shayla|gaiter', n): return 'scarf'
     if t == 'promo' or t == 'mug':
         if re.search(r'mug|cup', n): return 'mug'
         if re.search(r'bottle|tumbler|glass', n): return 'bottle'

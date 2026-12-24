@@ -138,7 +138,7 @@ const AR={"Europe":"أوروبا","America":"أمريكا","UK":"بريطاني�
    grp: who can wear it. sex: fixed by the product, or null = we ask. cut: whose size table it follows.
    gar: how it is cut (logic.js, G). top: index of the last size, 6 = 3XL, 9 = 6XL. */
 const MAIN=/^(T-shirts & polos|Shirts & blouses|Sweatshirts & hoodies|Abayas)$/;
-const TEENS=/^(T-shirts & polos|Shirts & blouses|Sweatshirts & hoodies|Jackets & coats|Sportswear)$/;
+const TEENS=/^(T-shirts & polos|Shirts & blouses|Sweatshirts & hoodies|Jackets & coats|Jeans & denim|Sportswear)$/;
 const STRETCH=/^(Sportswear|Yoga, gym & fitness|Swimwear & burkinis)$/; /* stretchy, so a tight size is fine */
 const FAMILY=["tee-m1","tee-m8","apparel-photogr-m1","apparel-photogr-m4"],WITHBABY=["tee-m1","tee-u1","tee-k1"];
 const isKids=(n,g)=>g==="Kids"||/\b(kids?|girls?|boys?|school)\b/.test(n),isBaby=n=>/\b(baby|toddler|sleepsuit|bodysuit|romper)\b/.test(n);

@@ -1,4 +1,4 @@
-"""Worn photos (zips STUDIO 1-5, unpacked to /tmp/st/1..5) -> photos/w-<set>.txt + part of sv2-worn.js.
+"""Worn photos (zips STUDIO 1-5, unpacked to /tmp/st/1..5; wf = STUDIO 11, whole people from head to shoes, made 900 x 1200 in /tmp/st/8) -> photos/w-<set>.txt + part of sv2-worn.js.
 masks: who is in the photo (isnet) minus skin, hair, dark or grey clothes and shoes = the white garment the design goes on.
 python3 worn.py            masks, shapes, packs
 python3 worn.py sheet      only a contact sheet of the masks in /tmp/w/worn-*.jpg"""
@@ -6,7 +6,7 @@ import sys, os, re, glob, json, base64, cv2, numpy as np
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geom import shape, SLEEVELESS
-R = '/home/user/productory-web/'; DIR = {'wm': 1, 'ww': 2, 'wk': 3, 'wg': 4, 'wu': 5}
+R = '/home/user/productory-web/'; DIR = {'wm': 1, 'ww': 2, 'wk': 3, 'wg': 4, 'wu': 5, 'wf': 8}
 A, J, SH, SP, U, PJ, MF, MM, AB, WD, BD, DP, HJ = 'apparel-photogr-', 'apparel-photogr-jackets-', 'e-commerce-appa-shirts-', 'sportswear-prod-', 'uniform-catalog-', 'sportswear-prod-pajamas-', 'modest-fashion-', 'moroccan-modest-', 'abaya-product-c-ab-', 'white-dress-cat-', 'blank-dress-pro-dr-', 'dress-product-c-dr-', 'hijab-e-commerc-'
 # photo: products of the same cut
 USE = {'wm_01': ['tee-m1', 'tee-u1'], 'wm_02': ['tee-m2'], 'wm_03': ['tee-m3'], 'wm_04': ['tee-m4'], 'wm_05': ['tee-m5'], 'wm_06': ['tee-m7'], 'wm_07': ['tee-m8', 'tee-u3'], 'wm_08': ['tee-m9'], 'wm_09': ['tee-u2', 'tee-u7'], 'wm_10': ['tee-u5'],
@@ -23,9 +23,14 @@ NEW = {'ww_22': 'skater-tee-dress', 'ww_24': 'maxi-tee-dress', 'wg_02': 'straigh
  'wg_26': 'embroidered-abaya', 'wg_27': 'cape-abaya', 'wg_28': 'oversized-abaya', 'wg_29': 'closed-butterfly', 'wg_30': 'abaya-shayla',   # STUDIO 9
  'wu_08': 'coverall-buttoned', 'wu_10': 'zip-work-jacket', 'wu_12': 'crew-football', 'wu_13': 'mesh-basketball', 'wu_20': 'women-34-shirt'}   # products of newprods.py
 USE.update({k: ['new-' + v] for k, v in NEW.items()})
+# STUDIO 11: 10 men, 10 women, 2 boys, 3 girls, first in the list of every product of the same cut
+USE = {'wf_01': ['tee-m1', 'tee-u1', 'tee-u2'], 'wf_02': ['tee-m4'], 'wf_03': ['tee-m3'], 'wf_04': ['tee-m8', 'tee-u3'], 'wf_05': [A+'m1', A+'m6', A+'u1'], 'wf_06': [A+'m3'], 'wf_07': [A+'m2'], 'wf_08': [A+'m4', A+'u2'], 'wf_09': [J+'m1'], 'wf_10': USE['wm_21'],
+ 'wf_11': ['tee-w1'], 'wf_12': ['tee-w5'], 'wf_13': ['tee-w4'], 'wf_14': ['tee-w8'], 'wf_15': [A+'w1', A+'u1'], 'wf_16': [A+'w3'], 'wf_17': [A+'w4', A+'u2'], 'wf_18': [A+'w6'], 'wf_19': [J+'w2'], 'wf_20': [SH+'w1'],
+ 'wf_21': ['tee-k1', SP+'k2'], 'wf_22': [A+'k1'], 'wf_23': ['tee-k1', SP+'k2'], 'wf_24': ['tee-k3'], 'wf_25': [A+'k1']} | USE
+fam = lambda k: k[:2] if k[:2] != 'wf' else 'wm' if int(k[3:5]) < 11 else 'ww' if int(k[3:5]) < 21 else 'wk'
 # line between top and bottom, and end of the garment above the shoes: (front, back) in px of the 1200 px photo
 SPLIT = {'wm_25': (655, 655), 'ww_25': (645, 655), 'wk_08': (680, 690), 'wk_09': (678, 690), 'wk_11': (655, 665), 'wk_19': (658, 655), 'wk_20': (668, 678), 'wg_15': (760, 762), 'wg_16': (792, 803), 'wg_17': (740, 745), 'wg_18': (805, 805), 'wu_04': (648, 655), 'wu_12': (650, 660), 'wu_13': (660, 668), 'wu_15': (620, 622), 'wu_16': (660, 660), 'wu_17': (660, 660), 'wu_19': (638, 645), 'wu_21': (640, 645), 'wu_25': (605, 610)}
-END = {'wm_24': (1072, 1085), 'wm_25': (1097, 1122), 'ww_25': (1100, 1120), 'wk_08': (1075, 1085), 'wk_09': (1090, 1120), 'wk_11': (850, 850), 'wk_12': (1088, 1100), 'wk_19': (1055, 1070), 'wk_20': (1080, 1122), 'wk_22': (1104, 1100), 'wk_23': (1078, 1105), 'wk_25': (1118, 1113), 'wg_01': (1130, 1135), 'wg_02': (1130, 1140), 'wg_03': (1140, 1145), 'wg_04': (1130, 1138), 'wg_05': (1125, 1132), 'wg_06': (1140, 1143), 'wg_10': (1125, 1128), 'wg_11': (1140, 1145), 'wg_12': (1138, 1145), 'wg_14': (1130, 1138), 'wg_15': (1120, 1135), 'wg_16': (1120, 1120), 'wg_17': (1105, 1118), 'wg_18': (1112, 1122), 'wg_22': (1125, 1132), 'wg_23': (1122, 1135), 'wg_24': (1125, 1148), 'wg_25': (1118, 1130), 'wg_26': (1080, 1083), 'wg_27': (1082, 1085), 'wg_28': (1081, 1085), 'wg_29': (1081, 1085), 'wg_30': (1079, 1090), 'wu_04': (1115, 1130), 'wu_12': (850, 850), 'wu_13': (900, 900), 'wu_15': (1100, 1113), 'wu_16': (1108, 1125), 'wu_17': (1110, 1125), 'wu_19': (1112, 1125), 'wu_21': (1110, 1122), 'wu_25': (1095, 1130)}
+END = {'wf_22': (690, 684), 'wm_24': (1072, 1085), 'wm_25': (1097, 1122), 'ww_25': (1100, 1120), 'wk_08': (1075, 1085), 'wk_09': (1090, 1120), 'wk_11': (850, 850), 'wk_12': (1088, 1100), 'wk_19': (1055, 1070), 'wk_20': (1080, 1122), 'wk_22': (1104, 1100), 'wk_23': (1078, 1105), 'wk_25': (1118, 1113), 'wg_01': (1130, 1135), 'wg_02': (1130, 1140), 'wg_03': (1140, 1145), 'wg_04': (1130, 1138), 'wg_05': (1125, 1132), 'wg_06': (1140, 1143), 'wg_10': (1125, 1128), 'wg_11': (1140, 1145), 'wg_12': (1138, 1145), 'wg_14': (1130, 1138), 'wg_15': (1120, 1135), 'wg_16': (1120, 1120), 'wg_17': (1105, 1118), 'wg_18': (1112, 1122), 'wg_22': (1125, 1132), 'wg_23': (1122, 1135), 'wg_24': (1125, 1148), 'wg_25': (1118, 1130), 'wg_26': (1080, 1083), 'wg_27': (1082, 1085), 'wg_28': (1081, 1085), 'wg_29': (1081, 1085), 'wg_30': (1079, 1090), 'wu_04': (1115, 1130), 'wu_12': (850, 850), 'wu_13': (900, 900), 'wu_15': (1100, 1113), 'wu_16': (1108, 1125), 'wu_17': (1110, 1125), 'wu_19': (1112, 1125), 'wu_21': (1110, 1122), 'wu_25': (1095, 1130)}
 # grey clothes worn with the white product: strokes on them
 SCARF = [[(395, 95), (500, 95), (500, 240), (395, 240)], [(408, 255), (470, 250), (512, 266), (530, 279), (518, 284), (485, 293), (450, 298), (420, 293), (399, 284), (394, 274)]]; SCARF_B = [[(395, 95), (495, 95), (495, 240), (395, 240)], [(418, 240), (480, 240), (472, 260), (425, 260)]]
 SMALL = [SCARF[0], [(418, 242), (478, 242), (450, 270)]]; bar = lambda x0, y0, x1, y1, w=9: [(x0 - w, y0), (x0 + w, y0), (x1 + w, y1), (x1 - w, y1)]
@@ -42,6 +47,8 @@ CUT['wg_26b'] = [(366, 275), (372, 271), (394, 252), (395, 185), (505, 185), (50
 CUT['wu_05f'] = [(409, 215), (406, 247), (419, 283), (435, 327), (449, 369), (453, 361), (468, 322), (485, 283), (497, 249), (499, 215)]
 CUT['wg_03b'] = [(395, 185), (430, 185), (430, 275), (412, 272), (388, 268), (400, 255), (407, 245)]
 CUT['wg_16f'] = [(541, 453), (565, 444), (582, 437), (640, 420), (640, 565), (551, 565), (545, 500)]; CUT['wg_16b'] = [(544, 452), (590, 438), (640, 420), (640, 565), (550, 565), (546, 500)]
+CUT['wf_07f'] = [(270 + x / 2, 192 + y / 2) for x, y in [(290, 140), (300, 158), (325, 166), (360, 169), (412, 154), (408, 182), (374, 225), (363, 236), (347, 208), (318, 182)]]   # the T-shirt under the open zip
+CUT['wf_20b'] = [(497, 511), (536, 511), (536, 531), (497, 531)]
 SHOES = {'wm_25b': [[(320, 1095), (341, 1095), (345, 1115), (355, 1136), (355, 1160), (320, 1160)], [(566, 1095), (600, 1095), (600, 1160), (548, 1160), (548, 1138), (560, 1118)]],
  'wk_09b': [[(320, 1080), (341, 1080), (344, 1105), (352, 1128), (352, 1160), (320, 1160)], [(564, 1088), (620, 1088), (620, 1160), (553, 1160), (553, 1130), (562, 1110)]],
  'wk_20b': [[(340, 1082), (364, 1082), (369, 1100), (384, 1131), (384, 1160), (340, 1160)], [(542, 1082), (575, 1082), (575, 1160), (526, 1160), (526, 1133), (538, 1105)]],
@@ -81,9 +88,9 @@ def masks(n):
     near = cv2.dilate((p > .5).astype(np.uint8), np.ones((17, 17))) > 0; far = (cv2.dilate((p > .2).astype(np.uint8), np.ones((41, 41))) == 0).astype(np.float32); q = lambda z: cv2.resize(cv2.GaussianBlur(cv2.resize(z.astype(np.float32), (112, 150), interpolation=cv2.INTER_AREA), (0, 0), 6), im.shape[1::-1])
     back = q(L * far) / (q(far) + 1e-3); per = p > .5
     if k[:2] == 'wg': per |= near & (abs(a) < 8) & (L > back + 15) & (np.arange(im.shape[0])[:, None] < 620)   # light fabric at the edge that the outline missed
-    dark = 86 if (k[:2] in ('wm', 'ww', 'wk') and k not in ('wm_24', 'wk_23', 'wk_24')) or k in ('wu_01', 'wu_06', 'wu_10', 'wu_11', 'wu_14', 'wu_20', 'wu_22', 'wu_23') else 118   # fabric in deep shade is still lighter than the trousers
-    skin = ((a > (7 if k[:2] == 'wm' else 4)) & (b > (12 if k[:2] == 'wm' else 10)) & (L < (225 if k[:2] == 'wm' else 243))) | ((a + b > 21) & (L < 150)); yy = np.arange(im.shape[0])[:, None] * np.ones(im.shape[1], int)
-    if k in ('wm_17', 'ww_16'): m = per & ~skin & ((b < -7) | (L > 118)); m = (cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((25, 25))) > 0) & per & ~skin
+    dark = 86 if (fam(k) in ('wm', 'ww', 'wk') and k not in ('wm_24', 'wk_23', 'wk_24')) or k in ('wu_01', 'wu_06', 'wu_10', 'wu_11', 'wu_14', 'wu_20', 'wu_22', 'wu_23') else 118   # fabric in deep shade is still lighter than the trousers
+    skin = ((a > (7 if fam(k) == 'wm' else 4)) & (b > (12 if fam(k) == 'wm' else 10)) & (L < (225 if fam(k) == 'wm' else 243))) | ((a + b > 21) & (L < 150)); yy = np.arange(im.shape[0])[:, None] * np.ones(im.shape[1], int)
+    if k in ('wm_17', 'ww_16', 'wf_19'): m = per & ~skin & ((b < -7) | (L > 118)); m = (cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((25, 25))) > 0) & per & ~skin
     elif k == 'wu_09': m = per & ~skin & (b < -5); m = (cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((31, 31))) > 0) & per & ~skin & ((yy < 790) | (b < -5)) & (yy > 230)
     elif k == 'wu_07': m = per & ((b > 45) | ((L > 138) & (yy > 480))) & (a < 3)
     else: m = per & ~skin & ((L > 118) | ((L > dark) & (a + b > 4)))
@@ -115,14 +122,14 @@ def one(n):
     im, m, b = masks(n); return n, m, b
 RECT = {'wg_19f': [.49, .42, .67, .85], 'wg_19b': [.28, .42, .45, .85], 'wg_20f': [.33, .42, .45, .75], 'wg_20b': [.36, .28, .64, .6], 'wg_21f': [.38, .39, .62, .56], 'wg_21b': [.35, .2, .66, .55]}   # the plain part of a hijab
 WHO = {'wm': 'On a man', 'ww': 'On a woman', 'wg': 'On a woman', 'wu': 'On a man', 'wk': 'On a boy'}
-def who(n): i = int(n[3:5]); return 'On a man' if n[:2] == 'wg' and 21 < i < 26 else 'On a woman' if n[:2] == 'wu' and i > 15 else 'On a girl' if n[:2] == 'wk' and i > 12 else WHO[n[:2]]
+def who(n): i = int(n[3:5]); return f'On a {"man" if i < 11 else "woman" if i < 21 else "boy" if i < 23 else "girl"}, full body' if n[:2] == 'wf' else 'On a man' if n[:2] == 'wg' and 21 < i < 26 else 'On a woman' if n[:2] == 'wu' and i > 15 else 'On a girl' if n[:2] == 'wk' and i > 12 else WHO[n[:2]]
 # the same people in the same place: underarms (left x, right x, y) and picture widths per cm, for close and full-length photos
-ARM = {'wmH': (.326, .674, .512, .0063), 'wmF': (.382, .616, .348, .0043), 'wwH': (.338, .668, .468, .0070), 'wwF': (.393, .612, .309, .0048), 'boyH': (.318, .684, .53, .0094), 'boyF': (.376, .611, .356, .0061), 'girlH': (.328, .682, .522, .0091), 'girlF': (.4, .606, .366, .0053),
+ARM = {'wwN': (.395, .610, .332, .0046), 'boyN': (.376, .620, .36, .0061), 'girlN': (.392, .608, .37, .0055), 'wmH': (.326, .674, .512, .0063), 'wmF': (.382, .616, .348, .0043), 'wwH': (.338, .668, .468, .0070), 'wwF': (.393, .612, .309, .0048), 'boyH': (.318, .684, .53, .0094), 'boyF': (.376, .611, .356, .0061), 'girlH': (.328, .682, .522, .0091), 'girlF': (.4, .606, .366, .0053),
  'wgwF': (.39, .611, .325, .0047), 'wgmF': (.38, .624, .33, .0044), 'wumH': (.325, .682, .528, .0065), 'wumF': (.38, .618, .35, .0044), 'wuwF': (.394, .622, .331, .0043), 'wuwH': (.336, .674, .463, .0070)}
 FULL = {'wm': (24, 25), 'ww': (21, 23, 25), 'wk': (8, 9, 11, 12, 19, 20, 21, 22, 23, 24, 25), 'wg': range(31), 'wu': (2, 3, 4, 5, 12, 13, 15, 16, 17, 18, 19, 21, 25)}
 def place(m, n, it, sub, back):
     """garment shape on a person: own outline when it reads well, else the known underarms; one scale for all photos of a person"""
-    s, i = n[:2], int(n[3:5]); c = {'wk': 'girl' if i > 12 else 'boy', 'wg': 'wgm' if 21 < i < 26 else 'wgw', 'wu': 'wuw' if i > 15 else 'wum'}.get(s, s) + ('F' if i in FULL[s] else 'H'); xl, xr, y, k = ARM[c]
+    s, i = fam(n), int(n[3:5]); c = ('wmF' if i < 11 else 'wwN' if i < 21 else 'boyN' if i < 23 else 'girlN') if n[:2] == 'wf' else {'wk': 'girl' if i > 12 else 'boy', 'wg': 'wgm' if 21 < i < 26 else 'wgw', 'wu': 'wuw' if i > 15 else 'wum'}.get(s, s) + ('F' if i in FULL[s] else 'H'); xl, xr, y, k = ARM[c]
     if re.search('hood|sweat|jacket|fleece|coat|oversize|puffer|bomber|boyfriend|zip', it['n'] + ' ' + sub, re.I) and c[-1] == 'H': d = .03 if re.search('oversize|boyfriend', it['n'], re.I) else .014; xl, xr, y = xl - d, xr + d, y + .035
     g = shape(m, it['n'], sub, it.get('g'), back)
     if g is None: return None
@@ -176,5 +183,7 @@ if __name__ == '__main__':
     if sys.argv[1:2] != ['sheet']:
         D = json.load(open('/tmp/svd.json')); P = {i['id']: i for c in D['cats'] for q in c['subs'] for i in q['items']}; sub = {i['id']: q['n'] for c in D['cats'] for q in c['subs'] for i in q['items']}
         bad = [i for v in USE.values() for i in v if i not in P]; assert not bad, bad
+        if sys.argv[1:2] == ['pack']:   # python3 worn.py pack wf : only these photos, the others stay as they are
+            t = open(R + 'sv2-worn.js').read(); i = t.index('window.SVW=') + 11; w = pack(res, P, sub); ids = {x['id'] for x in w}; w += [x for x in json.loads(t[i:].rstrip().rstrip(';')) if x['id'] not in ids]; open(R + 'sv2-worn.js', 'w').write(t[:i] + json.dumps(w, separators=(',', ':')) + ';\n'); sys.exit(print(len(w)))
         w = pack(res, P, sub); f = '/tmp/st/inuse.json'; w += json.load(open(f)) if os.path.exists(f) else []   # inuse.py: products in use
         open(R + 'sv2-worn.js', 'w').write('/* photos on people and in use (tools/studio2/worn.py, inuse.py) */\nwindow.SVW=' + json.dumps(w, separators=(',', ':')) + ';\n'); print(len(w), len({i for x in w for i in x['p']}), 'products')

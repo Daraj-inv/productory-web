@@ -33,7 +33,7 @@ def snap(s, P, kind, r):
     for i in range(n - 1, 0, -1): j += B[i, j]; J.append(j)
     J = o[np.array(J[::-1])]; J = np.convolve(np.pad(J, 2, mode='edge'), np.ones(5) / 5, 'valid'); return np.stack([X, Y], 1) + N * J[:, None]
 def simp(p, e=.7): return cv2.approxPolyDP(np.float32(p).reshape(-1, 1, 2), e, False)[:, 0]
-def cut(im, m, L, ge, dress):
+def cut(im, m, L, ge, dress, small=False):   # small: a whole person, the garment is a third of the photo
     H, W = m.shape; s = maps(im, m); r = W * .009; Q = {'h': [], 'p': [], 'r': [], 's': []}; out = lambda p: [round(float(v) / b, 4) for q in p for v, b in ((q[0], W), (q[1], H))]
     for k, P in L:
         if k == 'H':
@@ -42,12 +42,12 @@ def cut(im, m, L, ge, dress):
             p = simp(snap(s, P, 'A', r * .8)); a, b = p[0], p[-1]; sg = -1 if P[0, 0] < .5 else 1; far = W * (.5 + sg * .55); t = min(a[1], p[1, 1]) - H * .05
             ge['L' if sg < 0 else 'R'] = out(np.vstack([[[a[0] + (a[0] - p[1, 0]) * .3, t]], p, [[b[0], b[1] + H * .16], [far, b[1] + H * .16], [far, t]]]))
         elif k in 'BC':
-            p = simp(snap(s, P, 'B', r)); a, b = p[0], p[-1]; h = H * .16; i = W * (.002 if dress else .02); o = W * .025; wa, wb = (W * .003, W * .003) if k == 'B' else (o, i) if P[0, 0] < .5 else (i, o)
+            p = simp(snap(s, P, 'B', r)); a, b = p[0], p[-1]; h = H * .16; i = W * (.002 if dress or small else .02); o = W * .025; wa, wb = (W * .003, W * .003) if k == 'B' else (o, i) if P[0, 0] < .5 else (i, o)
             Q['r'].append(out(np.vstack([[[a[0] - wa, a[1]]], p, [[b[0] + wb, b[1]], [b[0] + wb, b[1] + h], [a[0] - wa, a[1] + h]]])))
         elif k == 'P':
             q = []; n = len(P)
             for i in range(n):
-                g = P[[i, (i + 1) % n]]; q.append(simp(snap(s, g, 'P', r * .7)) if np.hypot(*((g[1] - g[0]) * [W, H])) > 30 else g * [W, H])
+                g = P[[i, (i + 1) % n]]; q.append(simp(snap(s, g, 'P', r * .7)) if not small and np.hypot(*((g[1] - g[0]) * [W, H])) > 30 else g * [W, H])
             Q['p'].append(out(np.vstack(q)))
         else:
             w = P[0, 0] * W / 2; c = P[1:] * [W, H]; y = np.linspace(c[0, 1], c[-1, 1], 24); z = np.stack([np.interp(y, c[:, 1], c[:, 0]), y], 1); z[1:-1] = (z[:-2] + 2 * z[1:-1] + z[2:]) / 4; z = simp(z, .25)
@@ -76,12 +76,14 @@ def show(im, m, ge):
     for k in 'rhps':
         for P in ge['Q'].get(k, []): f(P, SC[k])
     a = (m[..., None] / 255.); return (o * (1 - a) + a * o * lab / 235.).clip(0, 255).astype(np.uint8)
-def main(sheet):
+def main(sheet, only=''):
     D = read(); a, G, z = load_js('sv2-geo.js'); V = G['v']; a2, W_, z2 = load_js('sv2-worn.js'); S = []; cache = {}; n = 0
     full = lambda k: ('blank-dress-pro-' if k[:2] == 'dr' else 'apparel-photogr-') + k; H = {}
-    for k, v in K.items(): scale(V[full(k)]['ge'], v / V[full(k)]['ge']['k'])
+    if only: V, K_ = {}, {}   # only some photos on people: the products stay as they are
+    else: K_ = K
+    for k, v in K_.items(): scale(V[full(k)]['ge'], v / V[full(k)]['ge']['k'])
     for k in D:
-        if k[0] == 'w' and k[2] == '_': continue
+        if only or k[0] == 'w' and k[2] == '_': continue
         e = V[full(k)]; im = pic(G['f'].replace('#', str(e['p'])), e['o'], e['n']); al = im[..., 3]; rgb = (im[..., :3] * (al[..., None] / 255.) + 225 * (1 - al[..., None] / 255.)).astype(np.uint8)
         q = cut(rgb, al, D[k], e['ge'], DR(k))
         if k[:2] != 'm7': arms(al, D[k], e['ge'])
@@ -91,9 +93,9 @@ def main(sheet):
         if k.rsplit('-', 1)[0] in ids and k.endswith('-back') and k not in {full(x) for x in D}:
             al = pic(G['f'].replace('#', str(e['p'])), e['o'], e['n'])[..., 3]; q, g = H[hashlib.md5(al.tobytes()).hexdigest()]; e['ge'].update({K: g[K] for K in 'LR' if K in g}, Q=q); n += 1
     for w in W_:
-        if w['id'] not in D: continue
+        if w['id'] not in D or not w['id'].startswith(only): continue
         im = pic(w['f'], w['o'], w['n'])[..., :3]; m = pic(w['f'], w['mo'], w['mn']); m = m[..., 0] if m.ndim == 3 else m; m = cv2.resize(m, (im.shape[1], im.shape[0]))
-        w['ge']['Q'] = cut(im, m, D[w['id']], w['ge'], DR(w['id'])); S.append((w['id'], show(im, m, w['ge'])))
+        w['ge']['Q'] = cut(im, m, D[w['id']], w['ge'], DR(w['id']), w['id'][:2] == 'wf'); S.append((w['id'], show(im, m, w['ge'])))
     print(len(S), 'photos,', n, 'shared backs')
     if sheet:
         for p in range(0, len(S), 6):
@@ -103,4 +105,4 @@ def main(sheet):
                 i = cv2.resize(i, None, fx=660 / max(i.shape), fy=660 / max(i.shape), interpolation=cv2.INTER_AREA); c = np.full((670, 670, 3), 255, np.uint8); c[:i.shape[0], :i.shape[1]] = i; cv2.putText(c, k, (5, 660), 0, .6, (0, 0, 220), 2); C.append(c)
             C += [C[0] * 0] * (6 - len(C)); cv2.imwrite(f'/tmp/hp/r{p // 6}.jpg', np.vstack([np.hstack(C[:3]), np.hstack(C[3:])]))
     for f, h, d, t in (('sv2-geo.js', a, G, z), ('sv2-worn.js', a2, W_, z2)): open(R + f, 'w').write(h + json.dumps(d, separators=(',', ':')) + t)
-if __name__ == '__main__': main('sheet' in sys.argv)
+if __name__ == '__main__': main('sheet' in sys.argv, next((a for a in sys.argv[1:] if a[:1] == 'w'), ''))   # hoodparts.py wf = only the photos wf_*
