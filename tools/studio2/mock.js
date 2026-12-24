@@ -31,7 +31,7 @@ void main(){
    t=(t*.95+.03)*sh*f*(1.-sd*.22);col=t;}
   c=col;}
  if(uFa>0.){vec2 q=texture2D(uF,uv*vec2(1.,uAs)*uFs).rg;c*=1.-q.r*uFa;c+=q.g*uFa*.6*(1.-c);}
- if(uHas>.5){vec2 q=s+dsp*.8/uV.zw;vec4 d=texture2D(uD,q);c=c*(1.-d.a)+d.rgb*clamp(sh,.58,1.02)*f;}
+ if(uHas>.5){vec2 q=s+dsp*.8/uV.zw;vec4 d=texture2D(uD,q);c=c*(1.-d.a)+d.rgb*mix(1.,clamp(sh,.4,1.02),.6)*f;}
  c=clamp(c,0.,1.);
  if(uFlat>.5)gl_FragColor=vec4(c*m,m);else gl_FragColor=vec4(mix(ph.rgb,c,m),1.);
 }`;

@@ -4,6 +4,7 @@ import zipfile,json,re,io,os,sys,glob,collections
 import numpy as np,cv2
 from multiprocessing import Pool
 D='/mnt/user-data/uploads/Claude/Productory Photos/';O='/tmp/lib/';os.makedirs(O+'f',exist_ok=True);os.makedirs(O+'t',exist_ok=True)
+SKIP=('d1_slubjpg','d1_kids_k1_crew_neck_t_shirt_ajpg')
 rows=json.load(open('/tmp/w/rows.json'))
 B=[('all_over_seamless','p','d9'),('gulf_modern','p','r2'),('heritage_all_over','p','h1'),('heritage_textile','p','d10'),('luxury_seamless','p','d11'),('maximalist','p','r3'),('minimalist_textile','p','r4'),('seamless_pattern_design','p','d9'),('seamless_textile','p','r1'),
 ('contemporary_fine','a','w2'),('curated_gallery','a','w3'),('fine_art_print','a','w4'),('luxury_wall','a','w1'),('modern_wall_art_collection2','a','d7'),('modern_wall_art_collection.','a','d7'),
@@ -22,7 +23,7 @@ def plan():
         if re.search(r'^d1_pat',code): kind='p'
         if z.endswith('collection2.zip') and '_seamless_' in nm: kind='p'
         key=re.sub(r'[^a-z0-9_]','',code)
-        if key in out: continue
+        if key in out or key in SKIP: continue
         out[key]=dict(z=z,n=n,bg=k,kind=kind,b=b[2])
     return out
 _z={}
@@ -70,6 +71,12 @@ def cut(im,bg):
     fl=(d<20).astype(np.uint8);fl=cv2.erode(fl,np.ones((3,3)));n,l=cv2.connectedComponents(fl);b=np.unique(np.r_[l[0],l[-1],l[:,0],l[:,-1]]);out=np.isin(l,b[b>0]);
     out=cv2.dilate(out.astype(np.uint8),np.ones((3,3)))>0;enc=(~out)
     a=np.where(enc,np.maximum(key,np.maximum(sol,(m>.25))),key)
+    # white areas inside a drawing (bowls, eyes, cups): keep them when the AI sees them as part of the subject
+    lb=np.zeros((h,w),np.uint8);lb[(d<20)&enc]=1;q,ll,st,_=cv2.connectedComponentsWithStats(lb)
+    for i in range(1,q):
+        if st[i,4]>60:
+            z=ll==i
+            if m[z].mean()>.06: a[cv2.dilate(z.astype(np.uint8),np.ones((5,5)))>0]=1
     a=np.clip(a,0,1);a=np.where(cv2.GaussianBlur(enc.astype(np.float32),(0,0),1)>.95,np.maximum(a,cv2.GaussianBlur(a.astype(np.float32),(0,0),.8)),a)
     # un-mix background colour from soft edge pixels
     al=np.maximum(a,.02)[...,None];col=np.clip((f-c*(1-al))/al,0,255);col=np.where(a[...,None]>.98,f,col)
@@ -87,7 +94,9 @@ def one(a):
         if k=='p':
             im=im[...,:3] if im.shape[2]==3 or im[...,3].min()>250 else (im[...,:3]*(im[...,3:]/255.)+255*(1-im[...,3:]/255.)).astype(np.uint8)
             s0=sc(im);r['s0']=round(s0,2)
-            if s0>1.25:
+            if key in('r2_38_ombr_abaya_field','d10_32_moroccan_beni_ourain_diamonds'):
+                im=np.vstack([im,im[::-1]]);im=np.hstack([im,im[:,::-1]]);r['s1']=1.0;r['mir']=1
+            elif s0>1.25:
                 j=fixax(im);j=fixax(j.transpose(1,0,2)).transpose(1,0,2);s1=sc(j);r['s1']=round(s1,2)
                 if s1<s0*.95: im=np.ascontiguousarray(j)
             h,w=im.shape[:2];r['ar']=round(h/w,3);wr(O+f'f/{key}.webp',fit(im,768),76);q=min(h,w);t=im[:q,:q];r['l']=round(float(im.mean()))
