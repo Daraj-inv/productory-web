@@ -22,7 +22,7 @@ function profile(x){const n=x.n.toLowerCase(),wear=x.sub==="Kids & baby wear";
  /* men's and unisex T-shirts, polos and hoodies are worn by everybody, so we ask who it is for */
  const sex=women?"w":uni||base||!men?null:"m";
  return {id:x.id,grp:["adult"].concat(TEENS.test(x.sub)&&!/bra\b/.test(n)?["teen"]:[],fam?["child"]:[],WITHBABY.includes(x.id)?["baby"]:[]),sex,cut,uni:!women&&!men,
-  gar:ab?"abaya":bot?"bot_"+cut:modest&&!/burkini|swim/.test(n)?(cut==="w"?"abaya":"loose_m"):"tee_"+cut,tee:x.sub==="T-shirts & polos",
+  gar:ab?"abaya":bot?"bot_"+cut:modest&&!/burkini|swim/.test(n)?(cut==="w"?"abaya":"loose_m"):"tee_"+cut,tee:x.sub==="T-shirts & polos",stiff:!base&&!modest&&x.sub!=="Sportswear",
   top:main?9:6,adult:true,kid:fam,baby:WITHBABY.includes(x.id),ab,ph:modest&&cut==="w"?"a":"",tops:!modest&&!bot&&x.t==="top",team:!ab}}
 /* the number printed next to the letter. Men's trousers in America and the UK carry the waist in inches. */
 const numOf=(p,reg,i)=>p.gar==="bot_m"&&reg!=="eu"?TABLE[reg].m.waist[i].map(c=>Math.round(c/2.54)).join("–"):NUM[reg][p.cut][i];
