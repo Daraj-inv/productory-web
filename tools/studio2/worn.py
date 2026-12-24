@@ -119,7 +119,7 @@ def who(n): i = int(n[3:5]); return 'On a man' if n[:2] == 'wg' and 21 < i < 26 
 # the same people in the same place: underarms (left x, right x, y) and picture widths per cm, for close and full-length photos
 ARM = {'wmH': (.326, .674, .512, .0063), 'wmF': (.382, .616, .348, .0043), 'wwH': (.338, .668, .468, .0070), 'wwF': (.393, .612, .309, .0048), 'boyH': (.318, .684, .53, .0094), 'boyF': (.376, .611, .356, .0061), 'girlH': (.328, .682, .522, .0091), 'girlF': (.4, .606, .366, .0053),
  'wgwF': (.39, .611, .325, .0047), 'wgmF': (.38, .624, .33, .0044), 'wumH': (.325, .682, .528, .0065), 'wumF': (.38, .618, .35, .0044), 'wuwF': (.394, .622, .331, .0043), 'wuwH': (.336, .674, .463, .0070)}
-FULL = {'wm': (24, 25), 'ww': (21, 23, 25), 'wk': (8, 9, 11, 12, 19, 20, 21, 22, 23, 24, 25), 'wg': range(31), 'wu': (2, 3, 4, 5, 15, 16, 17, 18, 19, 21, 25)}
+FULL = {'wm': (24, 25), 'ww': (21, 23, 25), 'wk': (8, 9, 11, 12, 19, 20, 21, 22, 23, 24, 25), 'wg': range(31), 'wu': (2, 3, 4, 5, 12, 13, 15, 16, 17, 18, 19, 21, 25)}
 def place(m, n, it, sub, back):
     """garment shape on a person: own outline when it reads well, else the known underarms; one scale for all photos of a person"""
     s, i = n[:2], int(n[3:5]); c = {'wk': 'girl' if i > 12 else 'boy', 'wg': 'wgm' if 21 < i < 26 else 'wgw', 'wu': 'wuw' if i > 15 else 'wum'}.get(s, s) + ('F' if i in FULL[s] else 'H'); xl, xr, y, k = ARM[c]
