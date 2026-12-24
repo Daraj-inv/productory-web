@@ -164,3 +164,6 @@ body.sv{display:flex;flex-direction:column;min-height:100vh}
  .ds-pan>.ds-ch:not(.wrap){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.ds-pan>.ds-ch:not(.wrap) button{flex:none}.ds-g{grid-template-columns:repeat(4,1fr);gap:8px}
  .pv{display:flex;flex-direction:column;height:auto;min-height:0;padding:0 0 20px;gap:0}.pv-b{order:1;height:62vh;border-radius:0}.pv-t{order:2;display:flex;gap:8px;padding:10px 14px;margin:0;background:var(--s2);flex:none}.pv-t button{flex:none;width:84px}.pv-r{order:3;padding:16px;overflow:visible}.pv-r>canvas{display:none}
 }
+
+#sv-etx{margin-bottom:12px}
+@media (max-width:979px){body[data-step="0"] #sv-back:not([hidden])~.sv-logo{display:none}body[data-step="0"] #sv-back:not([hidden])~.sv-tools{margin-inline-start:auto}}

@@ -6,6 +6,7 @@
 <title>Design Your Own</title>
 <meta name="description" content="Design your own T-shirt or polo in the Productory Studio. Pick a style and colour, add your art, see it live, and order from one piece.">
 <script src="i18n.js" data-ar="ar.js"></script>
+<script src="photos.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
@@ -526,7 +527,9 @@ function paint(){
 }
 function grid(){
   const list=P.filter(p=>g==="All"||p[2]===g);
-  $("#dgrid").innerHTML=list.map((p,i)=>{const t=TINT[P.indexOf(p)%TINT.length];return `<a class="dcard" href="studio.html?p=${p[0]}"><span class="ph"><img src="img/ts/${p[0]}-s.webp" alt="" width="500" height="500" loading="lazy"><span class="tint" style="background:${t};-webkit-mask-image:url(img/ts/${p[0]}-m.webp);mask-image:url(img/ts/${p[0]}-m.webp)"></span></span><span class="tx"><small>${esc(T(p[2]))}</small><b>${esc(T(p[1]))}</b><span class="go">${esc(T("Design this"))}</span></span></a>`}).join("");
+  $("#dgrid").innerHTML=list.map((p,i)=>{const t=TINT[P.indexOf(p)%TINT.length];return `<a class="dcard" href="studio.html?p=${p[0]}"><span class="ph"><img src="img/ts/${p[0]}-s.webp" alt="" width="500" height="500" loading="lazy"><span class="tint" data-m="img/ts/${p[0]}-m.webp" style="background:${t};visibility:hidden"></span></span><span class="tx"><small>${esc(T(p[2]))}</small><b>${esc(T(p[1]))}</b><span class="go">${esc(T("Design this"))}</span></span></a>`}).join("");
+  /* the colour masks arrive together in one file */
+  PTP.load("photos/dyo.txt").then(()=>document.querySelectorAll("#dgrid .tint[data-m]").forEach(e=>{const u=`url(${PTP.src(e.dataset.m)})`;e.style.webkitMaskImage=u;e.style.maskImage=u;e.style.visibility=""})).catch(()=>{});
 }
 $$(".dsty .gfil button").forEach(b=>b.onclick=()=>{g=b.dataset.g;$$(".dsty .gfil button").forEach(x=>x.setAttribute("aria-pressed",x===b));grid()});
 function all(){hero();grid()}

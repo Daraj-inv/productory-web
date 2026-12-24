@@ -390,7 +390,7 @@ function rProduct(){
   if(n.q){const q=n.q.toLowerCase();const hits=Object.keys(P).filter(id=>{const p=P[id];return (p.it.n+" "+T(p.it.n)+" "+p.sub+" "+T(p.sub)).toLowerCase().includes(q)});
     const cats=[...new Set(hits.map(id=>P[id].cat))];Promise.all(cats.map(loadThumbs)).then(()=>{if(S.nav.q===n.q)paintThumbs()});
     body=`<p class="sv-count">${esc(T("{0} products found").replace("{0}",hits.length))}</p>`+grid(hits.slice(0,120))}
-  else if(n.c<0){body=`<div class="sv-cats">${D.cats.map((c,i)=>{const cnt=c.subs.reduce((a,s)=>a+s.items.length,0);const ids=c.subs.slice(0,4).map(s=>s.items[0].id);
+  else if(n.c<0){body=`<div class="sv-cats">${D.cats.map((c,i)=>{const cnt=c.subs.reduce((a,s)=>a+s.items.length,0);const ids=c.subs.map(s=>s.items[0].id).concat(c.subs.flatMap(s=>s.items.slice(2,4).map(i=>i.id))).slice(0,4);
       return `<button type="button" class="sv-cat" data-c="${i}"><span class="sv-mos">${ids.map(id=>`<img alt="" data-th="${id}" width="140" height="140">`).join("")}</span><b>${esc(T(c.n))}</b><small>${esc(T("{0} subcategories · {1} products").replace("{0}",c.subs.length).replace("{1}",cnt))}</small></button>`}).join("")}</div>`;
     D.cats.forEach(c=>loadThumbs(c.n).then(paintThumbs))}
   else if(n.s<0){const c=D.cats[n.c];body=`<div class="sv-subs">${c.subs.map((s,i)=>`<button type="button" class="sv-sub" data-s="${i}"><img alt="" data-th="${s.items[0].id}" width="200" height="200"><b>${esc(T(s.n))}</b><small>${esc(T("{0} products").replace("{0}",s.items.length))}</small></button>`).join("")}</div>`;loadThumbs(c.n).then(paintThumbs)}
@@ -552,8 +552,8 @@ const setOnly=()=>curView==="front"&&isSet(it());
 function defMeth(aid,os){const r=rules(it()).meth;const a=areaById(aid);if(!a)return r[0];const pic=(os||(live[a.v]||[]).filter(o=>o.area===aid)).some(o=>o.dk||o.kind==="image"||o.kind==="patch");
   if(!pic&&/lc|rc|bn|lg|sd|bk/.test(a.id.slice(-2))&&r.includes("embroidery"))return "embroidery";if(r.includes("dtf"))return "dtf";return pic&&r.find(m=>/digital|sublimation|uv-print|giclee|offset|dtg/.test(m))||r[0]}
 const TOOLS=[["des","Designs",'<path d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.200 6-5.300-3-5.300 3 1.200-6L3.400 9.300l6-.700z"/>'],["text","Text",'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],["up","Upload",'<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>'],["names","Names",'<path d="M4 5h16v14H4zM8 15c1-3 7-3 8 0M12 11a2 2 0 100-4 2 2 0 000 4"/>'],["col","Colour",'<path d="M12 3c4 5 6 7.500 6 11a6 6 0 01-12 0c0-3.500 2-6 6-11z"/>']];
-function rDesign(){const x=it(),vs=viewsOf(x),al=areaList();
-  if(!areaById(S.area)){const op=/jacket|coat|blazer|bomber|windbreaker|cardigan|full zip|zip hoodie|\bshirt\b|waistcoat|gilet/i.test(x.n)&&al.find(a=>/^t?lc$/.test(a.id));S.area=(op||al[0]||{}).id}if(!vs.find(q=>q[0]===S.view))S.view=vs[0][0];
+function rDesign(){document.body.dataset.toolFirst=1;const x=it(),vs=viewsOf(x),al=areaList();
+  if(!areaById(S.area)){const op=/jacket|coat|blazer|bomber|windbreaker|cardigan|full zip|zip hoodie|(?<!t-)\bshirt\b|waistcoat|gilet/i.test(x.n)&&al.find(a=>/^t?lc$/.test(a.id));S.area=(op||al[0]||{}).id}if(!vs.find(q=>q[0]===S.view))S.view=vs[0][0];
   if(!S.mat){const m=matsFor(x,C.MAT[rules(x).mat]||[]);if(m[0])S.mat=(m.find(q=>q.ph&&q.ph===x.k)||m[0]).id}
   $("#sv-v1").innerHTML=`<div class="ds">
    <nav class="ds-rail" aria-label="${esc(T("Design tools"))}">${TOOLS.map(([k,l,p])=>`<button type="button" data-tool="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${esc(T(l))}</button>`).join("")}</nav>
@@ -587,6 +587,8 @@ function commit(){keepView();snap();price()}
 function closeCanvas(){if(!fc)return;swapping=true;try{fc.discardActiveObject();fc.remove(...fc.getObjects());fc.dispose()}catch(e){}fc=null;swapping=false}
 function initCanvas(){closeCanvas();
   fabric.Object.prototype.set({cornerColor:"#fff",cornerStrokeColor:"#C92A0F",borderColor:"#C92A0F",cornerSize:phone()?16:12,touchCornerSize:34,transparentCorners:false,cornerStyle:"circle",borderScaleFactor:1.5});
+  /* only corner handles, so a design can never be stretched out of shape */
+  ["mt","mb","ml","mr"].forEach(k=>{[fabric.Object,fabric.IText].forEach(c=>{if(c&&c.prototype.controls&&c.prototype.controls[k])c.prototype.controls[k].visible=false})});
   fc=new fabric.Canvas("sv-cv",{preserveObjectStacking:true,selection:false,skipOffscreen:false,renderOnAddRemove:false,targetFindTolerance:6});
   /* the design itself is drawn by the mockup renderer; Fabric draws only handles and the print frame */
   fc._renderObjects=(ctx,os)=>os.forEach(o=>{if(o&&o.guide)o.render(ctx)});
@@ -596,7 +598,7 @@ function initCanvas(){closeCanvas();
   fc.on("object:scaling",e=>{const o=e.target,a=areaById(o.area);if(!a||!sp0)return;const F=frame(a,sp0),side_=turned(o,F),mx=Math.min(F.w*F.u/(side_?o.height:o.width),F.h*F.u/(side_?o.width:o.height))*1.35;if(o.scaleX>mx||o.scaleY>mx){const k=mx/Math.max(o.scaleX,o.scaleY);o.scaleX*=k;o.scaleY*=k}const s=$("#sv-sz");if(s){const c=o.getScaledWidth()/F.u;s.value=c;sizeNote(c)}});
   let pan=null,pinch=null;
   fc.on("mouse:down",e=>{if(!e.target&&zoom>1.01){const p=e.e.touches?e.e.touches[0]:e.e;pan=[p.clientX,p.clientY,cen[0],cen[1]]}});
-  fc.on("mouse:move",e=>{if(!pan||pinch)return;const p=e.e.touches?e.e.touches[0]:e.e;const v=vrect(),el=fc.upperCanvasEl;cen=[pan[2]-(p.clientX-pan[0])/el.clientWidth*v[2],pan[3]-(p.clientY-pan[1])/el.clientHeight*v[3]];place0()});fc.on("mouse:up",()=>{pan=null});
+  fc.on("mouse:move",e=>{if(!pan||pinch)return;const p=e.e.touches?e.e.touches[0]:e.e;const v=vrect(),el=fc.upperCanvasEl;cen=[pan[2]-(p.clientX-pan[0])/el.clientWidth*v[2],pan[3]-(p.clientY-pan[1])/el.clientHeight*v[3]];place0()});fc.on("mouse:up",e=>{pan=null;if(e.target&&!e.target.guide)document.body.removeAttribute("data-tool-first")});
   fc.on("mouse:wheel",o=>{const e=o.e;if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();setZoom(zoom*(e.deltaY<0?1.12:.89))});
   const w=$(".ds-fc"),dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
   w.addEventListener("touchstart",e=>{if(e.touches.length===2){pinch=[dist(e.touches),zoom];pan=null;fc.discardActiveObject()}},{passive:true});
@@ -664,10 +666,13 @@ function pool(){const wall=/^(print|flat)$/.test(it().t);return DES.list.filter(
 const catsOf=l=>{const n={};l.forEach(d=>d.cats.forEach(c=>{if((c[0]==="@")===(S.tab==="c"))n[c]=(n[c]||0)+1}));return Object.keys(DES.cats).filter(c=>n[c])};
 const fold=s=>String(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 let query="";
-function found(){const l=pool(),q=fold(query.trim());return l.filter(d=>(!S.cat||d.cats.includes(S.cat))&&(!q||q.split(/\s+/).every(w=>fold(d.n+" "+T(d.n)+" "+d.cats.map(c=>DES.cats[c]+" "+T(DES.cats[c])).join(" ")).includes(w))))}
-function gridHtml(){const l=found();return l.length?`<div class="ds-g">${l.slice(0,shown).map(d=>`<button type="button" data-des="${d.key}" class="${d.kind}${S.aop&&S.aop.key===d.key?" on":""}" aria-label="${esc(T(d.n))}" title="${esc(T(d.n))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("")}</div>${l.length>shown?`<div id="sv-more" class="ds-more"></div>`:""}`:`<p class="sv-note">${esc(T("Nothing found. Try another word, or press All."))}</p>`}
+/* design names are English; in Arabic they read as "Animals, design 12", and common Arabic words find the English names */
+const nameOf=d=>!ar()?d.n:T(d.cats[0]?DES.cats[d.cats[0]]:"Designs")+"، "+T("Design")+" "+(DES.list.indexOf(d)+1);
+const words=w=>{const q=window.PT_ARQ||{},k=Object.keys(q).filter(x=>{const f=fold(x);return f===w||"ال"+f===w||(w.length>2&&f.startsWith(w))});return [w,...k.map(x=>q[x])]};
+function found(){const l=pool(),q=fold(query.trim()),qs=q.split(/\s+/).map(words);return l.filter(d=>(!S.cat||d.cats.includes(S.cat))&&(!q||qs.every(ws=>{const h=fold(d.n+" "+d.cats.map(c=>DES.cats[c]+" "+T(DES.cats[c])).join(" "));return ws.some((w,i)=>i?(" "+h).includes(" "+w):h.includes(w))})))}
+function gridHtml(){const l=found();return l.length?`<div class="ds-g">${l.slice(0,shown).map(d=>`<button type="button" data-des="${d.key}" class="${d.kind}${S.aop&&S.aop.key===d.key?" on":""}" aria-label="${esc(nameOf(d))}" title="${esc(nameOf(d))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("")}</div>${l.length>shown?`<div id="sv-more" class="ds-more"></div>`:""}`:`<p class="sv-note">${esc(T("Nothing found. Try another word, or press All."))}</p>`}
 let io=null;
-function wireGrid(){const p=$("#sv-panel");$$("img[data-dt]",p).forEach(im=>{if(im.src)return;DES.thumb(im.dataset.dt).then(s=>{im.src=s}).catch(()=>{})});if(io)io.disconnect();const m=$("#sv-more");if(m){io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();const from=shown;shown+=60;const l=found().slice(from,shown),g=$(".ds-g",p),t=document.createElement("div");t.innerHTML=l.map(d=>`<button type="button" data-des="${d.key}" class="${d.kind}" aria-label="${esc(T(d.n))}" title="${esc(T(d.n))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("");while(t.firstChild)g.appendChild(t.firstChild);if(found().length<=shown)m.remove();wireGrid()}},{root:phone()?null:p,rootMargin:"400px"});io.observe(m)}}
+function wireGrid(){const p=$("#sv-panel");$$("img[data-dt]",p).forEach(im=>{if(im.src)return;DES.thumb(im.dataset.dt).then(s=>{im.src=s}).catch(()=>{})});if(io)io.disconnect();const m=$("#sv-more");if(m){io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();const from=shown;shown+=60;const l=found().slice(from,shown),g=$(".ds-g",p),t=document.createElement("div");t.innerHTML=l.map(d=>`<button type="button" data-des="${d.key}" class="${d.kind}" aria-label="${esc(nameOf(d))}" title="${esc(nameOf(d))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("");while(t.firstChild)g.appendChild(t.firstChild);if(found().length<=shown)m.remove();wireGrid()}},{root:phone()?null:p,rootMargin:"400px"});io.observe(m)}}
 function regrid(){shown=60;$("#sv-grid").innerHTML=gridHtml();wireGrid()}
 const swatches=(name,cur)=>{const cs=["#1C1B1A","#FFFFFF","#C92A0F","#FF4D2E","#B8902F","#26345E","#2F57B8","#2F5240","#7A2433","#E9C3C0","#D7A532","#6B7550"];return `<div class="sv-sw">${cs.map(c=>`<button type="button" data-${name}="${c}" style="--c:${c}" class="${cur===c?"on":""}" aria-label="${c}"></button>`).join("")}<input type="color" data-${name}-own value="${/^#\w{6}$/.test(cur)?cur:"#1C1B1A"}" aria-label="${esc(T("Your own colour"))}"></div>`};
 const colours=()=>`<div class="sv-cols">${C.COL.map(([n,h])=>`<button type="button" class="sv-col${S.col.toUpperCase()===h?" on":""}" data-col="${h}" data-coln="${esc(n)}" style="--c:${h}" aria-pressed="${S.col.toUpperCase()===h}"><span></span><small>${esc(T(n))}</small></button>`).join("")}<label class="sv-own"><input type="color" id="sv-own" value="${esc(S.col)}"><span>${esc(T("Your own colour"))}</span></label></div>`;
@@ -685,7 +690,7 @@ function panel(){const k=S.tool,p=$("#sv-panel");if(!p)return;const x=it();$$(".
     ${x.t==="top"&&!isSet(x)?`<h3>${esc(T("Ready layouts"))}</h3><div class="sv-tpls">${TPL.map((t,i)=>`<button type="button" data-tpl="${i}"><b>${esc(T(t.n))}</b><small>${esc(T(t.d))}</small></button>`).join("")}</div>`:""}`;
   else if(k==="names"){const fr=DES.list.filter(d=>d.kind==="n");p.innerHTML=`<h2>${esc(T("Names"))}</h2><label class="sv-lab" for="sv-nm">${esc(T("Name"))}</label><input id="sv-nm" type="text" maxlength="24" value="${esc(nameTx)}" placeholder="${esc(T("e.g. Laila or ليلى"))}">
     <p class="sv-lab">${esc(T("Press a style to add the name"))}</p><div class="sv-nstyles">${NST.map((s,i)=>`<button type="button" data-nst="${i}"><span style="font-family:'${s.f}';color:${s.c==="#FFFFFF"?"#1C1B1A":s.c}">${esc(s.demo)}</span><small>${esc(T(s.n))}</small></button>`).join("")}</div>
-    <h3>${esc(T("Name frames"))}</h3><p class="sv-note">${esc(T("Your name goes inside the frame."))}</p><div class="ds-g">${fr.map(d=>`<button type="button" data-frame="${d.key}" class="g" aria-label="${esc(T(d.n))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("")}</div>
+    <h3>${esc(T("Name frames"))}</h3><p class="sv-note">${esc(T("Your name goes inside the frame."))}</p><div class="ds-g">${fr.map(d=>`<button type="button" data-frame="${d.key}" class="g" aria-label="${esc(nameOf(d))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("")}</div>
     <p class="sv-note">${esc(T("Team order? Add a list of names at the Sizes step. We print each name on its own piece."))}</p>`;wireGrid()}
   else if(k==="up")p.innerHTML=`<h2>${esc(T("Upload"))}</h2><p class="sv-note">${esc(T("Your logo or artwork"))}</p><label class="sv-chk"><input type="checkbox" id="sv-rights"> ${esc(T("I own this artwork or have the right to print it"))}</label><label class="sv-chk"><input type="checkbox" id="sv-rmbg" checked> ${esc(T("Remove a plain background"))}</label>
     <label class="sv-drop"><input type="file" id="sv-file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><b>${esc(T("Choose a file"))}</b><small>${esc(T("PNG with a clear background is best. JPG, WebP and SVG work too."))}</small></label><p class="sv-note">${esc(T("For a sharp print, use at least 300 dpi at print size. We check every file before printing."))}</p>`;
@@ -781,7 +786,7 @@ async function rPreview(){const x=it(),v=$("#sv-v2"),sh=shotsOf(x);if(!sh.find(s
   for(const s of sh){if(S.step!==step)return;const c=$(`[data-shot="${s.id}"] canvas`);const q=await shotSpec(s);if(c&&q)paintOn(c,q,248,196,shotRect(s,q,248,196,1),{bg:"#EDF1F3"})}
   wirePv()}
 const shotSpec=s=>s.w?wornSpec(s.w):spec(s.view);
-function shotRect(s,q,W,H,small){if(s.zoom){const F=frame(areaById(s.zoom),q),LH=LW*q.h/q.w,m=s.close?.62:1.7,w=Math.max(F.w,F.h*W/H*.9)*F.u*m;const cw=w/LW,ch=w*H/W/LH;return [F.x/LW-cw/2,(F.y-(s.close?F.h*F.u*.12:0))/LH-ch/2,cw,ch]}
+function shotRect(s,q,W,H,small){if(s.zoom){const F=frame(areaById(s.zoom),q),LH=LW*q.h/q.w,m=s.close?.8:2.3,w=Math.max(F.w,F.h*W/H*.9)*F.u*m;const cw=w/LW,ch=w*H/W/LH;return [F.x/LW-cw/2,(F.y-(s.close?F.h*F.u*.12:0))/LH-ch/2,cw,ch]}
   if(s.w){const A=q.w/q.h,k=Math.min(1,A/(W/H));/* cover */const w=W/H>A?1:H?(W/H)/A:1,h=W/H>A?A/(W/H):1;const top=s.w.top||0;return [clamp((q.ge.cx||.5)-w/2,0,1-w),clamp(small?top:(1-h)*.12,0,1-h),w,h]}
   return fitView(q,W,H,q.box,1.12)}
 async function openShot(id){const s=shotsOf(it()).find(q=>q.id===id);if(!s)return;S.shot=id;save();$$("[data-shot]").forEach(b=>b.classList.toggle("on",b.dataset.shot===id));$("#pv-load").hidden=false;const q=await shotSpec(s);if(S.step!==2||S.shot!==id||!q)return;$("#pv-load").hidden=true;shot=s;shotSp=q;pz=1;pc_=null;rShot();const F=!s.w&&!s.zoom&&areaById(usedAreas().find(i=>(areaById(i)||{}).v===s.view)||"")?null:null;lens(.5,.42)}
@@ -891,7 +896,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(d.z!=null){const z=+d.z;if(z===0){zoom=1;place0()}else setZoom(z>0?zoom*1.35:zoom/1.35);return}
   if(d.mat){S.mat=d.mat;commit();panel();redraw();return}
   if(d.col){S.col=d.col;S.colN=d.coln;commit();$$("[data-col]").forEach(b=>b.classList.toggle("on",b.dataset.col===d.col));guides();redraw();return}
-  if(d.tool){S.tool=d.tool;save();panel();$("#sv-panel").scrollTop=0;return}
+  if(d.tool){S.tool=d.tool;save();document.body.dataset.toolFirst=1;panel();$("#sv-panel").scrollTop=0;if(phone())scrollTo(0,0);return}
   if(d.tab){S.tab=d.tab;S.cat="";save();panel();return}
   if(d.cat!=null&&t.closest(".ds-ch")){S.cat=d.cat;save();$$(".ds-ch [data-cat]").forEach(b=>b.classList.toggle("on",b===t));regrid();return}
   if(d.des){pick(d.des);return}

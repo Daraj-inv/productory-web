@@ -23,7 +23,7 @@ html = f'''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Design Studio | Productory</title>
 <meta name="description" content="Design your own products: clothes, abayas, uniforms, bags, caps, mugs, packaging and more. Choose the product, fabric and colour, design every side, add labels and packaging, then order a sample or the full run.">
-<script src="i18n.js" data-ar="ar.js"></script>
+<script src="i18n.js" data-ar="ar.js studio-ar.js"></script>
 <script src="photos.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,3 +67,7 @@ open(R + 'studio.html', 'w', encoding='utf8').write(html)
 js = '\n'.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() for f in ('sv2-config.js', 'mock.js', 'sv2.js'))
 open(R + 'sv2.js', 'w', encoding='utf8').write(js)
 print('ok', len(html), len(js))
+
+import json
+a, q = (json.load(open(R + 'tools/studio2/' + f, encoding='utf8')) for f in ('ar.json', 'ar-search.json'))
+open(R + 'studio-ar.js', 'w', encoding='utf8').write('/* Arabic for the Design Studio (tools/studio2/ar.json) and Arabic search words */\nwindow.PT_AR=' + json.dumps(a, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.PT_ARQ=' + json.dumps(q, ensure_ascii=False, separators=(',', ':')) + ';\n')
