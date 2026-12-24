@@ -13,6 +13,15 @@ const TOP=[
  A("bu","Upper back","A name or line across the shoulders","back",[.30,.13,.70,.22],[30,8]),
  A("bn","Back neck","A small mark under the collar","back",[.43,.06,.57,.12],[8,4]),
  A("bl","Lower back","Near the hem on the back","back",[.36,.66,.64,.76],[20,8])];
+/* long garments (abayas, kaftans, thobes): the places where embroidery goes */
+const TRIM=[
+ A("nk","Neckline","Below the neck, at the centre front","front",[.36,.05,.64,.25],[22,24]),
+ A("ol","Left front edge","A long border down the left side of the opening","front",[.51,.12,.57,.95],[6,110]),
+ A("or","Right front edge","A long border down the right side of the opening","front",[.43,.12,.49,.95],[6,110]),
+ A("lk","Left cuff","Around the end of the left sleeve","front",[.86,.5,.98,.58],[18,7]),
+ A("rk","Right cuff","Around the end of the right sleeve","front",[.02,.5,.14,.58],[18,7]),
+ A("hm","Hem border","A band along the bottom edge","front",[.10,.86,.90,.96],[90,10]),
+ A("bh","Back hem border","A band along the bottom edge","back",[.10,.86,.90,.96],[90,10])];
 const LONG=[
  A("ff","Big front print","The main print on the bodice","front",[.30,.14,.70,.40],[30,40]),
  A("cc","Centre chest","A wide line across the chest","front",[.35,.13,.65,.21],[25,10]),
@@ -25,8 +34,10 @@ const LONG=[
  A("bn","Back neck","A small mark under the collar","back",[.43,.03,.57,.07],[8,4]),
  A("bh","Back hem border","A band along the bottom edge","back",[.10,.86,.90,.96],[60,10])];
 const BOTTOM=[
- A("ll","Left leg","On the upper left thigh","front",[.55,.10,.80,.30],[10,25]),
- A("rl","Right leg","On the upper right thigh","front",[.20,.10,.45,.30],[10,25]),
+ A("ll","Left leg","On the front of the left leg","front",[.55,.10,.80,.30],[10,25]),
+ A("rl","Right leg","On the front of the right leg","front",[.20,.10,.45,.30],[10,25]),
+ A("lo","Left leg, outer side","A long print down the outer side of the leg","front",[.80,.15,.90,.85],[6,70]),
+ A("ro","Right leg, outer side","A long print down the outer side of the leg","front",[.10,.15,.20,.85],[6,70]),
  A("wb","Waistband","Across the front waistband","front",[.25,.01,.75,.07],[25,4]),
  A("bp","Back pocket","Over the back pocket","back",[.55,.12,.75,.26],[8,8])];
 const CAP=[A("ff","Front panel","The front of the crown","front",[.28,.22,.72,.60],[12,6]),A("sd","Side","The left side panel","front",[.70,.40,.88,.62],[6,4]),A("bk","Back side","Above the strap","back",[.35,.45,.65,.65],[8,3])];
@@ -131,5 +142,5 @@ const PK={
 /* colours for white templates */
 const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Charcoal","#4A4B50"],["Heather grey","#B6B8BD"],["Navy","#26345E"],["Royal blue","#2F57B8"],["Sky blue","#A9C8E8"],["Bottle green","#2F5240"],["Olive","#6B7550"],["Sage","#B9C4A8"],["Sand","#D9CBB0"],["Camel","#B58A5A"],["Burgundy","#7A2433"],["Red","#C8322F"],["Coral","#E8674F"],["Blush","#E9C3C0"],["Mustard","#D7A532"]];
 const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];
-return {T,M,MPHOTO,MAT,SZ,PK,COL,LABELS};
+return {TRIM,T,M,MPHOTO,MAT,SZ,PK,COL,LABELS};
 })();

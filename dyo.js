@@ -11,7 +11,7 @@ var COVER={
 var COVERS={
 "T-shirts & polos":"wm_01","Shirts & blouses":"ww_18","Sweatshirts & hoodies":"ww_12","Jackets & coats":"wm_18","Dresses":"ww_23","Sleepwear & loungewear":"ww_25","Kids & baby wear":"wk_16","Socks":"bg_08",
 "Abayas":"wg_27","Kaftans & modest wear":"wg_12","Gulf & traditional wear":"wg_22","Hijabs & scarves":"wg_19",
-"Sportswear":"wu_22","Swimwear & burkinis":"wg_18","Fitness accessories":"img/rf/gym2.webp",
+"Yoga, gym & fitness":"wu_23","Sportswear":"wu_22","Swimwear & burkinis":"wg_18","Fitness accessories":"img/rf/gym2.webp",
 "Hotel":"wu_16","Restaurant & kitchen":"wu_03","Corporate & airline":"wu_19","Healthcare":"wu_05","School":"wk_24","Security, retail & service":"wu_09","Workwear & safety":"wu_07",
 "Caps & hats":"hd_01","Bags":"bg_02","Bedding & pillows":"hm_03","Towels & bathrobes":"hm_07","Cushions & curtains":"hm_02","Table & kitchen linen":"hm_09","Blankets & throws":"hm_05","Baby bedding":"img/rf/E36.webp",
 "Skin, hair & body care":"img/rf/C48.webp","Fragrance":"img/rf/C4.webp","Men's grooming":"img/rf/C45.webp","Makeup":"img/rf/C24.webp",
