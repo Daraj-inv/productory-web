@@ -153,7 +153,7 @@ const SZ={adult:["XS","S","M","L","XL","2XL","3XL"],kids:["2-4","4-6","6-8","8-1
    The first line that matches wins; the first pack in it is the one we suggest */
 const PKD={
  "polybag":["Clear polybag","A clear recyclable bag that keeps dust and moisture out.","img:img/studio/pack-polybag.webp"],
- "zip-bag":["Clear zip bag","A strong clear bag with a zip, sized for the folded product.","packaging-produ-pk-22"],
+ "zip-bag":["Clear zip bag","A strong clear bag with a zip, made to the size of the product.","packaging-produ-pk-22"],
  "poly-mailer":["Printed mailer bag","Your logo on a strong postal bag.","blank-packaging-pk-16"],
  "bubble-mailer":["Bubble mailer","A padded envelope for small and flat things sent by post.","blank-packaging-pk-17"],
  "tissue":["Tissue wrap and sticker","Wrapped in tissue with your sticker seal.","img:img/studio/pack-tissue.webp"],
@@ -191,7 +191,7 @@ const PACKS=[
  [/bottle bag/,"polybag belly-band"],
  [/water bottle|sports bottle|glass bottle|steel bottle|shaker|tumbler|tall drinking glass/,"bottle-box tube gift-box carton",/aftershave|packag|drinks/],[/mug|glass cup|can cup|coaster|^ceramic/,"white-box window-box gift-box carton"],
  /* desk and gifts */
- [/pen gift set|executive gift/,"magnetic-box gift-box gift-bag"],[/\bpen\b/,"bottle-box pillow-box",/eyeliner|notepad/],[/welcome kit|gift box|food box|hamper/,"gift-bag carton tissue",/packag|boxes/],
+ [/pen gift set|executive gift/,"magnetic-box gift-box gift-bag"],[/\bpen\b/,"bottle-box pillow-box",/eyeliner|notepad/],[/welcome kit|gift box|food box|hamper/,"gift-bag carton",/packag|boxes/],
  [/calendar|desk planner/,"polybag art-box carton"],[/notebook|diary|hard cover/,"belly-band magnetic-box polybag"],[/wallet|card holder|passport|luggage tag/,"pillow-box magnetic-box drawstring"],[/desk organiser/,"white-box carton"],[/sticky notes/,"polybag white-box"],[/mouse pad/,"belly-band polybag bubble-mailer"],
  [/umbrella/,"bottle-box polybag drawstring"],[/keychain|magnet|badge/,"header-card pillow-box polybag",/case/],[/lanyard/,"polybag header-card carton"],[/sticker/,"polybag header-card bubble-mailer"],[/jigsaw|puzzle/,"polybag gift-bag carton"],
  /* things people wear */
@@ -203,16 +203,18 @@ const PACKS=[
 const PACKT={premium:"garment-bag tissue gift-box magnetic-box polybag",uniform:"polybag carton",suit:"garment-bag polybag carton",swim:"zip-bag drawstring mailer-box",jacket:"garment-bag polybag poly-mailer mailer-box",baby:"tissue gift-box polybag",shoes:"mailer-box drawstring carton",
  apparel:"polybag poly-mailer tissue mailer-box",cap:"polybag mailer-box carton",bag:"drawstring gift-box polybag",socks:"header-card belly-band window-box",textile:"belly-band drawstring polybag",small:"white-box pillow-box",mug:"white-box gift-box carton",print:"art-box carton",carton:"carton"};
 const FRAGILE=/acrylic print|mirror|framed|photo frame|calligraphy|glass|ceramic|(?<!enamel |enamel camping )\bmug|coaster|perfume|foundation|dropper|nail polish|jar\b|roll.?on|oil roller|syrup|aftershave|compact|palette/;
+/* the polybag photo shows a folded T-shirt, so only clothes use it; everything else gets the empty clear bag */
+const bagOf=l=>[...new Set(l.replace("polybag","zip-bag").split(" "))];
 function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),t=T[x.t]?x.t:"flat";
-  if(/^Packaging/.test(cat))return /label|sticker|tissue|tag|card|sachet|mailer(?! box)|pouch/.test(n)?["polybag","carton"]:["carton"];
+  if(/^Packaging/.test(cat))return /label|sticker|tissue|tag|card|sachet|mailer(?! box)|pouch/.test(n)?["zip-bag","carton"]:["carton"];
   if(/^Food/.test(cat)||/Welcome/.test(sub))return /box|tray|pack|tin/.test(n)&&!/sachet|bottle|capsule|bar/.test(n)?["gift-bag","carton"]:/jar/.test(n)?["carton","window-box","gift-box"]:["carton"];
-  if(/^Hotel/.test(cat))return /laundry/.test(n)?["polybag","carton"]:["carton"];
+  if(/^Hotel/.test(cat))return /laundry/.test(n)?["zip-bag","carton"]:["carton"];
   const wear=/^(top|bottom)$/.test(t);
   if(/^Uniforms/.test(cat)&&wear)return PACKT[/blazer|suit|waistcoat|jacket|coat(?!s)|pilot|abaya/.test(n)&&!/lab coat|scrub|chef|padded|hi vis/.test(n)?"suit":"uniform"].split(" ");
-  if(!wear||/robe|under cap|gaiter|turban|headband|swim hijab|blanket/.test(n)&&!/burkini|kimono abaya/.test(n))for(const [q,l,no] of PACKS)if(q.test(n)&&!(no&&no.test(m)))return l.split(" ");
+  if(!wear||/robe|under cap|gaiter|turban|headband|swim hijab|blanket/.test(n)&&!/burkini|kimono abaya/.test(n))for(const [q,l,no] of PACKS)if(q.test(n)&&!(no&&no.test(m)))return bagOf(l);
   if(wear)return PACKT[/shoe|slipper|sandal|slide|clog|boot/.test(n)?"shoes":/\bbaby\b|newborn|romper|sleepsuit|bodysuit/.test(n)?"baby":/burkini|swim|bikini|tankini|rash guard/.test(m)&&!/tennis/.test(n)?"swim":/abaya|kaftan|caftan|jalabiya|jellaba|galabeya|bisht|thobe|kandura|dishdasha|evening|dress|takchita|gown|gandoura|burnous|jabador|daraa/.test(n)&&!/tennis/.test(n)?"premium":/jacket|coat|blazer|parka|puffer/.test(n)?"jacket":"apparel"].split(" ");
   if(/shoe|slipper|sandal|slide|clog|boot/.test(n))return PACKT.shoes.split(" ");
-  return (PACKT[(T[t]||T.flat).pack]||PACKT.carton).split(" ")}
+  return bagOf(PACKT[(T[t]||T.flat).pack]||PACKT.carton)}
 /* colours for white templates */
 const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Charcoal","#4A4B50"],["Heather grey","#B6B8BD"],["Navy","#26345E"],["Royal blue","#2F57B8"],["Sky blue","#A9C8E8"],["Bottle green","#2F5240"],["Olive","#6B7550"],["Sage","#B9C4A8"],["Sand","#D9CBB0"],["Camel","#B58A5A"],["Burgundy","#7A2433"],["Red","#C8322F"],["Coral","#E8674F"],["Blush","#E9C3C0"],["Mustard","#D7A532"]];
 const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];

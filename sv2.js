@@ -153,7 +153,7 @@ const SZ={adult:["XS","S","M","L","XL","2XL","3XL"],kids:["2-4","4-6","6-8","8-1
    The first line that matches wins; the first pack in it is the one we suggest */
 const PKD={
  "polybag":["Clear polybag","A clear recyclable bag that keeps dust and moisture out.","img:img/studio/pack-polybag.webp"],
- "zip-bag":["Clear zip bag","A strong clear bag with a zip, sized for the folded product.","packaging-produ-pk-22"],
+ "zip-bag":["Clear zip bag","A strong clear bag with a zip, made to the size of the product.","packaging-produ-pk-22"],
  "poly-mailer":["Printed mailer bag","Your logo on a strong postal bag.","blank-packaging-pk-16"],
  "bubble-mailer":["Bubble mailer","A padded envelope for small and flat things sent by post.","blank-packaging-pk-17"],
  "tissue":["Tissue wrap and sticker","Wrapped in tissue with your sticker seal.","img:img/studio/pack-tissue.webp"],
@@ -191,7 +191,7 @@ const PACKS=[
  [/bottle bag/,"polybag belly-band"],
  [/water bottle|sports bottle|glass bottle|steel bottle|shaker|tumbler|tall drinking glass/,"bottle-box tube gift-box carton",/aftershave|packag|drinks/],[/mug|glass cup|can cup|coaster|^ceramic/,"white-box window-box gift-box carton"],
  /* desk and gifts */
- [/pen gift set|executive gift/,"magnetic-box gift-box gift-bag"],[/\bpen\b/,"bottle-box pillow-box",/eyeliner|notepad/],[/welcome kit|gift box|food box|hamper/,"gift-bag carton tissue",/packag|boxes/],
+ [/pen gift set|executive gift/,"magnetic-box gift-box gift-bag"],[/\bpen\b/,"bottle-box pillow-box",/eyeliner|notepad/],[/welcome kit|gift box|food box|hamper/,"gift-bag carton",/packag|boxes/],
  [/calendar|desk planner/,"polybag art-box carton"],[/notebook|diary|hard cover/,"belly-band magnetic-box polybag"],[/wallet|card holder|passport|luggage tag/,"pillow-box magnetic-box drawstring"],[/desk organiser/,"white-box carton"],[/sticky notes/,"polybag white-box"],[/mouse pad/,"belly-band polybag bubble-mailer"],
  [/umbrella/,"bottle-box polybag drawstring"],[/keychain|magnet|badge/,"header-card pillow-box polybag",/case/],[/lanyard/,"polybag header-card carton"],[/sticker/,"polybag header-card bubble-mailer"],[/jigsaw|puzzle/,"polybag gift-bag carton"],
  /* things people wear */
@@ -203,16 +203,18 @@ const PACKS=[
 const PACKT={premium:"garment-bag tissue gift-box magnetic-box polybag",uniform:"polybag carton",suit:"garment-bag polybag carton",swim:"zip-bag drawstring mailer-box",jacket:"garment-bag polybag poly-mailer mailer-box",baby:"tissue gift-box polybag",shoes:"mailer-box drawstring carton",
  apparel:"polybag poly-mailer tissue mailer-box",cap:"polybag mailer-box carton",bag:"drawstring gift-box polybag",socks:"header-card belly-band window-box",textile:"belly-band drawstring polybag",small:"white-box pillow-box",mug:"white-box gift-box carton",print:"art-box carton",carton:"carton"};
 const FRAGILE=/acrylic print|mirror|framed|photo frame|calligraphy|glass|ceramic|(?<!enamel |enamel camping )\bmug|coaster|perfume|foundation|dropper|nail polish|jar\b|roll.?on|oil roller|syrup|aftershave|compact|palette/;
+/* the polybag photo shows a folded T-shirt, so only clothes use it; everything else gets the empty clear bag */
+const bagOf=l=>[...new Set(l.replace("polybag","zip-bag").split(" "))];
 function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),t=T[x.t]?x.t:"flat";
-  if(/^Packaging/.test(cat))return /label|sticker|tissue|tag|card|sachet|mailer(?! box)|pouch/.test(n)?["polybag","carton"]:["carton"];
+  if(/^Packaging/.test(cat))return /label|sticker|tissue|tag|card|sachet|mailer(?! box)|pouch/.test(n)?["zip-bag","carton"]:["carton"];
   if(/^Food/.test(cat)||/Welcome/.test(sub))return /box|tray|pack|tin/.test(n)&&!/sachet|bottle|capsule|bar/.test(n)?["gift-bag","carton"]:/jar/.test(n)?["carton","window-box","gift-box"]:["carton"];
-  if(/^Hotel/.test(cat))return /laundry/.test(n)?["polybag","carton"]:["carton"];
+  if(/^Hotel/.test(cat))return /laundry/.test(n)?["zip-bag","carton"]:["carton"];
   const wear=/^(top|bottom)$/.test(t);
   if(/^Uniforms/.test(cat)&&wear)return PACKT[/blazer|suit|waistcoat|jacket|coat(?!s)|pilot|abaya/.test(n)&&!/lab coat|scrub|chef|padded|hi vis/.test(n)?"suit":"uniform"].split(" ");
-  if(!wear||/robe|under cap|gaiter|turban|headband|swim hijab|blanket/.test(n)&&!/burkini|kimono abaya/.test(n))for(const [q,l,no] of PACKS)if(q.test(n)&&!(no&&no.test(m)))return l.split(" ");
+  if(!wear||/robe|under cap|gaiter|turban|headband|swim hijab|blanket/.test(n)&&!/burkini|kimono abaya/.test(n))for(const [q,l,no] of PACKS)if(q.test(n)&&!(no&&no.test(m)))return bagOf(l);
   if(wear)return PACKT[/shoe|slipper|sandal|slide|clog|boot/.test(n)?"shoes":/\bbaby\b|newborn|romper|sleepsuit|bodysuit/.test(n)?"baby":/burkini|swim|bikini|tankini|rash guard/.test(m)&&!/tennis/.test(n)?"swim":/abaya|kaftan|caftan|jalabiya|jellaba|galabeya|bisht|thobe|kandura|dishdasha|evening|dress|takchita|gown|gandoura|burnous|jabador|daraa/.test(n)&&!/tennis/.test(n)?"premium":/jacket|coat|blazer|parka|puffer/.test(n)?"jacket":"apparel"].split(" ");
   if(/shoe|slipper|sandal|slide|clog|boot/.test(n))return PACKT.shoes.split(" ");
-  return (PACKT[(T[t]||T.flat).pack]||PACKT.carton).split(" ")}
+  return bagOf(PACKT[(T[t]||T.flat).pack]||PACKT.carton)}
 /* colours for white templates */
 const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Charcoal","#4A4B50"],["Heather grey","#B6B8BD"],["Navy","#26345E"],["Royal blue","#2F57B8"],["Sky blue","#A9C8E8"],["Bottle green","#2F5240"],["Olive","#6B7550"],["Sage","#B9C4A8"],["Sand","#D9CBB0"],["Camel","#B58A5A"],["Burgundy","#7A2433"],["Red","#C8322F"],["Coral","#E8674F"],["Blush","#E9C3C0"],["Mustard","#D7A532"]];
 const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];
@@ -1471,7 +1473,7 @@ function pcardPrice(){const el=$("#sv-pcard");if(!el)return;const q=totalQty();
 async function rOrder(){fixPack();const x=it(),v=$("#or-b"),o=S.order,q=totalQty();
   const vs=viewsOf(x).filter(q=>!isSleeve(q[0]));
   v.innerHTML=`<div class="sv-two"><div><h2>${esc(T("Your design"))}</h2><div class="sv-sum">${vs.map(([k,l])=>`<figure><canvas data-sum="${k}" width="480" height="480"></canvas><figcaption>${esc(T(l))}</figcaption></figure>`).join("")}<figure><canvas id="or-bx" width="480" height="480"></canvas><figcaption>${esc(T("Packaging"))}</figcaption></figure></div>
-   <dl class="sv-dl"><dt>${esc(T("Product"))}</dt><dd data-noi18n>${esc(T(x.n))}</dd><dt>${esc(T("Fabric"))}</dt><dd>${esc(T(((C.MAT[rules(x).mat]||[]).find(m=>m.id===S.mat)||{n:"-"}).n))}</dd><dt>${esc(T("Colour"))}</dt><dd>${S.parts&&partsOf(x).length?partsOf(x).map(([k,l])=>`<span class="pt-o"><i style="--c:${partCol(k)[0]}"></i>${esc(T(l))}: ${esc(T(partCol(k)[1]))}</span>`).join("")+(x.pcs?"":`<small class="pt-n">${esc(T("Cut and sewn in parts. We confirm the minimum quantity and the price with you."))}</small>`):esc(T(S.colN))}${S.aop?`<span class="pt-o">${esc(T(aopTxt()))}</span>${S.aop.cuts?cutsOf(x).map(([k,l])=>`<span class="pt-o">${esc(T(l))}: ${esc(cutKey(k)&&DES.by[cutKey(k)]?nameOf(DES.by[cutKey(k)]):T("Plain"))}</span>`).join(""):""}`:""}</dd>
+   <dl class="sv-dl"><dt>${esc(T("Product"))}</dt><dd data-noi18n>${esc(T(x.n))}</dd>${(m=>m?`<dt>${esc(T("Fabric"))}</dt><dd>${esc(T(m.n))}</dd>`:"")((C.MAT[rules(x).mat]||[]).find(m=>m.id===S.mat))}<dt>${esc(T("Colour"))}</dt><dd>${S.parts&&partsOf(x).length?partsOf(x).map(([k,l])=>`<span class="pt-o"><i style="--c:${partCol(k)[0]}"></i>${esc(T(l))}: ${esc(T(partCol(k)[1]))}</span>`).join("")+(x.pcs?"":`<small class="pt-n">${esc(T("Cut and sewn in parts. We confirm the minimum quantity and the price with you."))}</small>`):esc(T(S.colN))}${S.aop?`<span class="pt-o">${esc(T(aopTxt()))}</span>${S.aop.cuts?cutsOf(x).map(([k,l])=>`<span class="pt-o">${esc(T(l))}: ${esc(cutKey(k)&&DES.by[cutKey(k)]?nameOf(DES.by[cutKey(k)]):T("Plain"))}</span>`).join(""):""}`:""}</dd>
    ${beltOn()?`<dt>${esc(T("Belt"))}</dt><dd>${beltTxt()}</dd>`:""}<dt>${esc(T("Print areas"))}</dt><dd>${usedAreas().map(a=>`<span class="pt-o">${esc(areaName(areaById(a))||a)} (${esc(T(C.M[S.meth[a]||defMeth(a)][0]))})<small class="fr-t">${frameTxt(a)}</small></span>`).join("")||esc(T(S.aop?aopTxt():"No design yet"))}</dd>${rules(x).lab?`<dt>${esc(T("Brand label"))}</dt><dd data-noi18n>${esc(T(C.LABELS.find(l=>l[0]===S.lab.type)[1]))}${S.lab.type!=="none"&&S.lab.brand?" · "+esc(S.lab.brand):""}${S.lab.tag?" · "+esc(T("Hang tag")):""}</dd>`:""}<dt>${esc(T("Packaging"))}</dt><dd data-noi18n>${esc(packTxt())}</dd><dt>${esc(T("Pieces"))}</dt><dd data-noi18n>${o.kind==="sample"?"1":`<span class="sv-tq">${q}</span>`}</dd>${fitOf(x)?`<dt>${esc(FT("Sizes"))}</dt><dd id="sz-sum" data-noi18n>${sizeSum()}</dd>${fitOf(x).ab?`<dt>${esc(FT("Abaya length"))}</dt><dd data-noi18n id="sz-al">${alenTxt()}</dd>`:""}`:""}</dl></div>
    <div><h2>${esc(T("Sample or full order?"))}</h2><div class="sv-cards">
     <button type="button" class="sv-card${o.kind==="sample"?" on":""}" data-ok="sample" aria-pressed="${o.kind==="sample"}"><b>${esc(T("Order a sample first"))}</b><small>${esc(T("One finished piece to check fit, colour and print. Ready in 5 to 14 days. The sample fee is credited to your order."))}</small></button>
