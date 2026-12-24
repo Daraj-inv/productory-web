@@ -192,9 +192,9 @@ var T={
 "One request, one reply. Your account manager answers on WhatsApp within 24 hours with your options and prices.":"أرسل كل اختياراتك في طلب واحد، ويرد عليك مدير حسابك على واتساب خلال 24 ساعة بالخيارات والأسعار.",
 "Send request":"أرسل الطلب","Clear":"مسح الكل","Remove":"حذف","Added to your request":"أُضيف إلى طلبك",
 "Who it is for":"الفئة",
-"Add to request":"أضف إلى الطلب","Added":"أُضيف","Customise":"خصّصه","From":"يبدأ من\u00a0","Weight":"الوزن","Best for":"يناسب","per piece":"للقطعة",
+"Add to request":"أضف إلى الطلب","Added":"أُضيف","Add your logo":"أضف شعارك","From":"يبدأ من\u00a0","Weight":"الوزن","Best for":"يناسب","per piece":"للقطعة",
 "Prices are sample \"From\" prices for large orders. Your final price depends on material, quantity and branding method, and we compare up to 5 factory quotes for every product. Minimum order is confirmed with your offer.":"الأسعار المعروضة أمثلة لأقل سعر في الطلبات الكبيرة. ويتحدد سعرك النهائي حسب الخامة والكمية وطريقة إضافة علامتك، ونقارن لك حتى 5 عروض من المصانع لكل منتج. ونؤكد لك الحد الأدنى للطلب مع عرض السعر.",
-"Men":"رجالي","Women":"نسائي","Kids":"أطفال","Baby":"مواليد","Unisex":"للجنسين","Talk to Us":"تحدث معنا","Start Your Project":"ابدأ مشروعك","Design Your Own":"صمّم بنفسك",
+"Men":"رجالي","Women":"نسائي","Kids":"أطفال","Baby":"مواليد","Unisex":"للجنسين","Talk to Us":"تحدث معنا","Send Your Request":"أرسل طلبك","Design Your Own":"صمّم بنفسك",
 "per pair":"للزوج","per box":"للعلبة","per pack":"للعبوة","per metre":"للمتر","per litre":"للتر","per m²":"للمتر المربع",
 "See it larger":"عرض الصورة أكبر","Close":"إغلاق","Product":"المنتج","Similar products":"منتجات مشابهة","Your logo, colours and packaging":"شعارك وألوانك وتغليفك",
 /* short names in the sticky category bar */
@@ -209,7 +209,7 @@ Object.keys(SUBS).forEach(function(k){A[k]=SUBS[k]});
 function count(n,one,two,few,many,hundred){var r=n%100;return n===0?"0 "+hundred:n===1?one:n===2?two:r>=3&&r<=10?n+" "+few:r>=11?n+" "+many:n+" "+hundred}
 var products=function(n){return count(n,"منتج واحد","منتجان","منتجات","منتجًا","منتج")};
 var ready=function(n){return count(n,"منتج جاهز","منتجان جاهزان","منتجات جاهزة","منتجًا جاهزًا","منتج جاهز")};
-for(var i=0;i<=D.doors.length;i++)A[i+" products"]=products(i);
+for(var i=0,all=D.doors.reduce(function(n,d){return n+d.q},0);i<=all;i++)A[i+" products"]=products(i);
 
 var catOf={};
 D.cats.forEach(function(c){var a=CATS[c.id];catOf[c.id]=c;A[c.n]=a[0];A[c.d]=a[1];A[c.n+" types"]="أنواع المنتجات في قسم "+a[0]});

@@ -35,6 +35,8 @@ function tr(s){
   var p=tpl(t);if(p.n.length&&AR[p.k]!=null)return AR[p.k].replace(/\{(\d+)\}/g,function(_,i){return p.n[+i]});
   return null;
 }
+/* a loose text next to a number or a link keeps the spaces around it, so words never stick together */
+function gaps(en,ar){return (/^\s/.test(en)&&/^[\p{L}\p{N}(]/u.test(ar)?" ":"")+ar+(/\s$/.test(en)&&/[^\s]$/.test(ar)?" ":"")}
 window.PT=function(s){if(lang!=="ar")return s;var r=tr(s);return r==null?s:r};
 window.PT_lang=function(){return lang};
 /* segmentation: an element whose direct children are text + inline tags only is one unit */
@@ -60,7 +62,7 @@ function units(root,cb){
   }
 }
 function apply(u){
-  if(u.tn){var n=u.tn;if(lang==="ar"&&n.__ar!=null&&n.nodeValue===n.__ar)return;if(n.__ar!==n.nodeValue)n.__en=n.nodeValue;if(lang==="ar"){var r=tr(n.__en);if(r!=null){n.nodeValue=r;n.__ar=r}}else if(n.__en!=null&&n.nodeValue===n.__ar){n.nodeValue=n.__en}return}
+  if(u.tn){var n=u.tn;if(lang==="ar"&&n.__ar!=null&&n.nodeValue===n.__ar)return;if(n.__ar!==n.nodeValue)n.__en=n.nodeValue;if(lang==="ar"){var r=tr(n.__en);if(r!=null){r=gaps(n.__en,r);n.nodeValue=r;n.__ar=r}}else if(n.__en!=null&&n.nodeValue===n.__ar){n.nodeValue=n.__en}return}
   var el=u.el;
   if(u.attr){var key="__en_"+u.attr,v=el.getAttribute(u.attr);if(lang==="ar"&&el["__ar_"+u.attr]!=null&&v===el["__ar_"+u.attr])return;if(el["__ar_"+u.attr]!==v)el[key]=v;if(lang==="ar"){var r2=tr(el[key]);if(r2!=null){el.setAttribute(u.attr,r2);el["__ar_"+u.attr]=r2}}else if(el[key]!=null&&v===el["__ar_"+u.attr])el.setAttribute(u.attr,el[key]);return}
   var cur=u.svg?el.textContent:el.innerHTML;

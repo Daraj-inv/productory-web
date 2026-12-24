@@ -1146,7 +1146,7 @@
       // =========================================================
       const state = {
         lang: (function(){try{if(/[?&]lang=ar/.test(location.search))return 'ar';return localStorage.getItem('productory-lang')==='ar'?'ar':'en'}catch(e){return 'en'}})(),
-        screen: 'morning-brief',
+        screen: /^#adv$/.test(location.hash) ? 'tariff-checker' : 'morning-brief',
         expandedGroups: new Set(['today', 'opportunities', 'buyers', 'moves']),
         product: '630260',
         country: 'SA',
@@ -1201,7 +1201,7 @@
         WB: 'World Bank Open Data',
         TED: 'EU TED',
         WTO: 'WTO tariffs',
-        GULF: 'Gulf official tender portals'
+        get GULF() { return state.lang === 'ar' ? 'بوابات المناقصات الخليجية الرسمية' : 'Gulf official tender portals'; }
       };
 
       function sourceLine(sourceName, dateEn, dateAr) {
@@ -1432,11 +1432,9 @@
         {
           id: 'buyers',
           icon: 'users',
-          en: 'Buyers & Tenders',
-          ar: 'المشترون والمناقصات',
+          en: 'Tenders',
+          ar: 'المناقصات',
           items: [
-            { id: 'buyer-finder', en: 'Buyer Finder', ar: 'الباحث عن المشترين', tagEn: 'Soon', tagAr: 'قريباً' },
-            { id: 'new-buyers', en: 'New Buyers Today', ar: 'مشترون جدد اليوم', tagEn: 'Soon', tagAr: 'قريباً' },
             { id: 'tender-alerts', en: 'Tender Alerts', ar: 'تنبيهات المناقصات' }
           ]
         },
@@ -1504,13 +1502,13 @@
           periodQ4: 'Q4 2026 snapshot',
           aiInsightTitle: 'AI insight — what this means and what to do next',
           upgradeBtn: 'Upgrade',
-          comingSoonPrice: 'Pricing coming soon',
+          priceOnRequest: 'Price on request',
           designerTitle: 'Designer notes — improvements implemented',
           noData: 'No matching product, HS code or country found.'
         },
         ar: {
           brandName: 'Productory',
-          brandSub: 'مركز ذكاء التصدير',
+          brandSub: 'مركز ذكاء الأسواق',
           searchPlaceholder: 'ابحث عن منتج أو رمز جمركي أو دولة',
           askAi: 'اسأل المحلل الذكي',
           aiSub: 'حسابات تجارية موثقة وإجابات مرتبة بالأولوية',
@@ -1529,7 +1527,7 @@
           periodQ4: 'ملخص الربع الرابع 2026',
           aiInsightTitle: 'رؤية الذكاء الاصطناعي — ماذا تعني الأرقام وما الخطوة التالية',
           upgradeBtn: 'ترقية الباقة',
-          comingSoonPrice: 'الأسعار ستُعلن قريباً',
+          priceOnRequest: 'السعر عند الطلب',
           designerTitle: 'ملاحظات المصمم — التحسينات المنفّذة في التجربة',
           noData: 'لم يتم العثور على منتج أو رمز جمركي أو دولة مطابقة.'
         }
@@ -1648,6 +1646,18 @@
         if (fd) fd.addEventListener('change', e => { state.period = e.target.value; renderCurrentScreen(false); });
       }
 
+      // small change labels under the big numbers, written in English in the data
+      const DELTA_AR = [[/vs last period/, 'عن الفترة السابقة'], [/new this week/, 'جديدة هذا الأسبوع'], [/vs last week/, 'عن الأسبوع الماضي'], [/vs last month/, 'عن الشهر الماضي'], [/this week/, 'هذا الأسبوع'],
+        [/pts vs Q3/, 'نقاط عن الربع الثالث'], [/pts 5Y/, 'نقطة في 5 سنوات'], [/vs Oct/, 'عن أكتوبر'], [/vs Nov/, 'عن نوفمبر'], [/5Y avg/, 'متوسط 5 سنوات'], [/5Y/, 'في 5 سنوات'], [/CAGR/, 'نمو سنوي'], [/YoY/, 'سنوياً'], [/MoM/, 'شهرياً'],
+        [/pipeline/, 'في القيمة'], [/new$/, 'جديدة'], [/share$/, 'من الإجمالي'], [/above avg/, 'فوق المتوسط'], [/Avg score (\d+)/, 'متوسط الدرجة $1'], [/avg$/, 'في المتوسط'], [/of alerts/, 'من التنبيهات'], [/Before vs after/, 'قبل وبعد'], [/band$/, 'نطاق التذبذب'],
+        [/high-impact/, 'عالية التأثير'], [/positive$/, 'إيجابية'], [/caution$/, 'تستدعي الحذر'], [/Q4 2026 edition/, 'إصدار الربع الرابع 2026'], [/6-year series/, 'سلسلة 6 سنوات'], [/edge$/, 'فارق لصالحك'], [/with pre-check/, 'مع الفحص المسبق'],
+        [/Alexandria > Jeddah/, 'من الإسكندرية إلى جدة'], [/Damietta > Hamburg/, 'من دمياط إلى هامبورغ'], [/total$/, 'إجمالاً'], [/official sources/, 'مصادر رسمية'], [/faster research/, 'أسرع في البحث'], [/^GCC$/, 'الخليج'], [/^Pro$/, 'الاحترافية']];
+      function deltaText(v) {
+        if (state.lang !== 'ar' || !/[A-Za-z]/.test(v)) return v;
+        const hit = DELTA_AR.find(([re]) => re.test(v));
+        return hit ? String(v).replace(hit[0], hit[1]).replace(/^[+\-−±]?[$\d.]+[%M]?(?= )/, '<bdi dir="ltr">$&</bdi>') : v;
+      }
+
       function renderKpis(items) {
         return `<div class="kpi-grid">${items.map(k => {
           const cls = k.dir === 'up' ? 'delta-up' : (k.dir === 'down' ? 'delta-down' : 'delta-neutral');
@@ -1655,8 +1665,8 @@
             <div class="kpi-card">
               <div class="kpi-label">${k.label}</div>
               <div class="kpi-row">
-                <span class="kpi-value">${k.val}</span>
-                <span class="kpi-delta ${cls}">${k.delta}</span>
+                <span class="kpi-value">${deltaText(k.val)}</span>
+                <span class="kpi-delta ${cls}">${deltaText(k.delta)}</span>
               </div>
               <div class="kpi-foot">${k.foot}</div>
             </div>
@@ -1777,7 +1787,7 @@
               <div class="screen-head">
                 <div>
                   <div class="screen-breadcrumb">${tr('Today · Morning Brief', 'اليوم · الموجز الصباحي')}</div>
-                  <h1 class="screen-title">${tr('Good morning — your export pulse for Dec 4, 2026', 'صباح الخير — نبض صادراتك ليوم 4 ديسمبر 2026')}</h1>
+                  <h1 class="screen-title">${tr('Good morning, here is your export pulse', 'صباح الخير، إليك نبض صادراتك')}</h1>
                   <p class="screen-subtitle">${tr(`Watching ${pName} across GCC, Africa and EU markets.`, `متابعة ${pName} عبر أسواق الخليج وإفريقيا والاتحاد الأوروبي.`)}</p>
                 </div>
               </div>
@@ -2892,184 +2902,7 @@
           }
 
           // -------------------------------------------------------
-          // GROUP 3: BUYERS & TENDERS — 10. Buyer Finder (Coming soon)
-          // -------------------------------------------------------
-          case 'buyer-finder': {
-            const kpis = [
-              { label: tr('Mapped verified importers', 'مستوردون موثقون في الدليل'), val: '1,420', delta: tr('Across 12 countries', 'في 12 دولة'), foot: tr('Preview count for active HS codes', 'تقدير لرموزك النشطة'), dir: 'up' },
-              { label: tr('Active sector demand', 'الطلب القطاعي النشط'), val: `$${c.demandM.toFixed(1)}M`, delta: `+${c.growth5y}% CAGR`, foot: countryName(c), dir: 'up' },
-              { label: tr('Repeat importers share', 'نسبة المستوردين المتكررين'), val: '64%', delta: '+5% YoY', foot: tr('3+ shipments per year', '3+ شحنات سنوياً'), dir: 'up' },
-              { label: tr('Release status', 'حالة الإطلاق'), val: tr('Coming soon', 'قريباً'), delta: tr('Early access list', 'قائمة الوصول المبكر'), foot: tr('Q1 2027 rollout', 'الإطلاق في الربع الأول 2027'), dir: 'neutral' }
-            ];
-            const html = `
-              <div class="screen-head">
-                <div>
-                  <div class="screen-breadcrumb">${tr('Buyers & Tenders · Buyer Finder', 'المشترون والمناقصات · الباحث عن المشترين')}</div>
-                  <h1 class="screen-title">${tr('Buyer Finder — verified importer directory preview', 'الباحث عن المشترين — معاينة دليل المستوردين الموثقين')}</h1>
-                  <p class="screen-subtitle">${tr('Discover verified distributors and wholesale importers buying your exact HS code.', 'اكتشف الموزعين والمستوردين الموثقين الذين يشترون نفس الرمز الجمركي لمنتجك.')}</p>
-                </div>
-              </div>
-              ${renderFilterBar()}
-              ${renderKpis(kpis)}
-              <div class="grid-2">
-                ${renderChartCard({
-                  id: 'ch-bf-region',
-                  title: tr('GCC and EU hubs host 74% of active repeat importers for Egyptian goods', 'يتركز 74% من المستوردين المتكررين للبضائع المصرية في الخليج وأوروبا'),
-                  source: SOURCES.BACI,
-                  dateEn: 'Dec 2026',
-                  dateAr: 'ديسمبر 2026'
-                })}
-                ${renderChartCard({
-                  id: 'ch-bf-freq',
-                  title: tr('Monthly importer sourcing inquiries grew 23% heading into Q1 contracts', 'ارتفعت استفسارات التوريد الشهرية بنسبة 23% استعداداً لعقود الربع الأول'),
-                  source: SOURCES.WB,
-                  dateEn: 'Dec 2026',
-                  dateAr: 'ديسمبر 2026'
-                })}
-              </div>
-              <div class="lock-wrap">
-                <div class="lock-blur">
-                  <div class="grid-2">
-                    <table class="data-table">
-                      <thead><tr><th>${tr('Importer', 'المستورد')}</th><th>${tr('Country', 'الدولة')}</th><th>${tr('Annual Volume', 'الحجم السنوي')}</th><th>${tr('Match', 'التطابق')}</th></tr></thead>
-                      <tbody>
-                        <tr><td>Gulf Hospitality Distribution</td><td>Saudi Arabia</td><td>420 tons</td><td>94%</td></tr>
-                        <tr><td>NordWest Textil Import GmbH</td><td>Germany</td><td>310 tons</td><td>91%</td></tr>
-                        <tr><td>EastAfrica Agro Wholesale</td><td>Kenya</td><td>185 tons</td><td>87%</td></tr>
-                        <tr><td>Al-Madar Retail Group</td><td>UAE</td><td>260 tons</td><td>86%</td></tr>
-                      </tbody>
-                    </table>
-                    <div style="height:180px;background:#EFF6FF;border-radius:10px;border:1px solid var(--blue-border);display:grid;place-items:center;color:var(--blue);font-weight:700;">
-                      ${tr('Importer Cluster Map Preview', 'معاينة خريطة تركز المستوردين')}
-                    </div>
-                  </div>
-                </div>
-                <div class="lock-overlay">
-                  <div class="lock-card">
-                    <span class="pill pill-blue">${tr('Coming soon', 'قريباً')}</span>
-                    <h3 style="margin:0;font-size:17px;color:var(--ink);">${tr('Verified Buyer Directory & Importer Map', 'دليل المشترين الموثقين وخريطة المستوردين')}</h3>
-                    <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.5;">
-                      ${tr('Buyer Finder will match your 6-digit HS code against verified importer registries, showing purchase frequency, destination ports, and procurement contacts.', 'سيربط الباحث عن المشترين رمزك الجمركي بسجلات المستوردين الموثقين لعرض وتيرة الشراء وموانئ الوصول وبيانات المشتريات.')}
-                    </p>
-                    <button type="button" class="btn btn-primary" onclick="alert('${tr('You are added to Buyer Finder early access.', 'تم تسجيلك في قائمة الوصول المبكر للباحث عن المشترين.')}')">${tr('Request early access', 'طلب الوصول المبكر')}</button>
-                  </div>
-                </div>
-              </div>
-              ${renderAiInsight(tr(
-                `While Buyer Finder's direct contact directory rolls out next quarter, you can already engage institutional buyers in ${countryName(c)} through Tender Alerts and Smart Matching.`,
-                `بينما ينطلق دليل جهات الاتصال المباشرة للمشترين في الربع القادم، يمكنك البدء فوراً بالتواصل مع المشترين المؤسسيين عبر تنبيهات المناقصات والمطابقة الذكية في ${countryName(c)}.`
-              ))}
-            `;
-
-            return {
-              html,
-              afterRender: () => {
-                registerChart(document.getElementById('ch-bf-region'), {
-                  type: 'bar',
-                  data: {
-                    labels: isAr ? ['السعودية', 'ألمانيا', 'الإمارات', 'هولندا', 'كينيا', 'المغرب'] : ['Saudi Arabia', 'Germany', 'UAE', 'Netherlands', 'Kenya', 'Morocco'],
-                    datasets: [{ label: tr('Estimated active importers', 'عدد المستوردين النشطين'), data: [340, 295, 260, 190, 175, 160], backgroundColor: '#1D4ED8', borderRadius: 6 }]
-                  },
-                  options: { responsive: true, maintainAspectRatio: false }
-                });
-                registerChart(document.getElementById('ch-bf-freq'), {
-                  type: 'line',
-                  data: {
-                    labels: isAr ? ['يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] : ['Jul','Aug','Sep','Oct','Nov','Dec'],
-                    datasets: [{ label: tr('Sourcing index', 'مؤشر طلبات التوريد'), data: [100, 104, 109, 115, 119, 123], borderColor: '#0D9488', backgroundColor: 'rgba(13,148,136,0.12)', fill: true, tension: 0.35 }]
-                  },
-                  options: { responsive: true, maintainAspectRatio: false }
-                });
-              }
-            };
-          }
-
-          // -------------------------------------------------------
-          // GROUP 3: BUYERS & TENDERS — 11. New Buyers Today (Coming soon)
-          // -------------------------------------------------------
-          case 'new-buyers': {
-            const kpis = [
-              { label: tr('New buyers detected (30d)', 'مشترون جدد رُصدوا (30 يوماً)'), val: '68', delta: '+14% vs Oct', foot: tr('First-time Egyptian corridor buyers', 'مستوردون جدد من مصر'), dir: 'up' },
-              { label: tr('Top onboarding region', 'أعلى منطقة استقطاباً'), val: tr('GCC & East Africa', 'الخليج وشرق إفريقيا'), delta: '62% share', foot: tr('Led by hospitality & retail', 'بقيادة الضيافة والتجزئة'), dir: 'up' },
-              { label: tr('Typical starter order', 'متوسط أول طلبية'), val: '18 tons', delta: tr('Container trial', 'حاوية تجريبية'), foot: tr('Across watched HS codes', 'للرموز الجمركية المتابعة'), dir: 'up' },
-              { label: tr('Feature rollout', 'حالة الإتاحة'), val: tr('Coming soon', 'قريباً'), delta: tr('Daily feed preview', 'معاينة التحديث اليومي'), foot: tr('Included in Pro & Business', 'ضمن باقة الاحترافي والأعمال'), dir: 'neutral' }
-            ];
-            const html = `
-              <div class="screen-head">
-                <div>
-                  <div class="screen-breadcrumb">${tr('Buyers & Tenders · New Buyers Today', 'المشترون والمناقصات · مشترون جدد اليوم')}</div>
-                  <h1 class="screen-title">${tr('New Buyers Today — daily importer entry feed preview', 'مشترون جدد اليوم — معاينة قائمة المستوردين الجدد يومياً')}</h1>
-                  <p class="screen-subtitle">${tr('Spot buyers who started importing your HS category for the first time.', 'رصد المستوردين الذين بدؤوا استيراد نفس فئة منتجك لأول مرة.')}</p>
-                </div>
-              </div>
-              ${renderFilterBar()}
-              ${renderKpis(kpis)}
-              <div class="grid-2">
-                ${renderChartCard({
-                  id: 'ch-nb-sector',
-                  title: tr('Hospitality textiles and agro-food account for 67% of new importer entries', 'منسوجات الضيافة والأغذية تشكلان 67% من المستوردين الجدد'),
-                  source: SOURCES.BACI,
-                  dateEn: 'Dec 2026',
-                  dateAr: 'ديسمبر 2026'
-                })}
-                ${renderChartCard({
-                  id: 'ch-nb-trend',
-                  title: tr('New buyer entries rose steadily every month since August 2026', 'ارتفع دخول المشترين الجدد شهرياً بثبات منذ أغسطس 2026'),
-                  source: SOURCES.WB,
-                  dateEn: 'Dec 2026',
-                  dateAr: 'ديسمبر 2026'
-                })}
-              </div>
-              <div class="lock-wrap">
-                <div class="lock-blur">
-                  <div style="display:flex;flex-direction:column;gap:10px;">
-                    <div style="padding:12px;border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;"><span>Jeddah Medical Linen Importer · Registered Dec 4</span><span>HS 630260 · 22 tons</span></div>
-                    <div style="padding:12px;border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;"><span>Mombasa Retail Tile Buyer · Registered Dec 4</span><span>HS 690721 · 48 tons</span></div>
-                    <div style="padding:12px;border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;"><span>Munich Organic Tea & Herbs · Registered Dec 3</span><span>HS 121190 · 9 tons</span></div>
-                  </div>
-                </div>
-                <div class="lock-overlay">
-                  <div class="lock-card">
-                    <span class="pill pill-blue">${tr('Coming soon', 'قريباً')}</span>
-                    <h3 style="margin:0;font-size:17px;color:var(--ink);">${tr('Daily New Buyer Alerts & Map', 'تنبيهات المشترين الجدد اليومية والخريطة')}</h3>
-                    <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.5;">
-                      ${tr('Receive a fresh morning feed of newly registered importers sourcing your HS codes, before competing suppliers reach them.', 'احصل كل صباح على قائمة بالمستوردين المسجلين حديثاً لمنتجاتك قبل أن يصل إليهم المنافسون.')}
-                    </p>
-                    <button type="button" class="btn btn-soft" onclick="navigateTo('plans')">${tr('View plans', 'استعراض الباقات')}</button>
-                  </div>
-                </div>
-              </div>
-              ${renderAiInsight(tr(
-                `New buyer formations in ${countryName(c)} spiked ahead of Q1 inventory cycles. Preparing sample kits and 1-page multilingual spec sheets now puts you first in line once live buyer feeds open.`,
-                `تشهد السوق في ${countryName(c)} زيادة في دخول مستوردين جدد قبل دورات مخزون الربع الأول. تجهيز حقائب العينات وملفات المواصفات المختصرة يضعك في الصدارة عند إطلاق البث المباشر.`
-              ))}
-            `;
-
-            return {
-              html,
-              afterRender: () => {
-                registerChart(document.getElementById('ch-nb-sector'), {
-                  type: 'doughnut',
-                  data: {
-                    labels: isAr ? ['منسوجات الضيافة', 'أغذية وأعشاب', 'مواد البناء', 'تعبئة وتغليف'] : ['Hospitality textiles', 'Agro-food & herbs', 'Building materials', 'Packaging'],
-                    datasets: [{ data: [38, 29, 21, 12], backgroundColor: ['#1D4ED8', '#0D9488', '#D97706', '#94A3B8'], borderWidth: 0 }]
-                  },
-                  options: { responsive: true, maintainAspectRatio: false, cutout: '58%' }
-                });
-                registerChart(document.getElementById('ch-nb-trend'), {
-                  type: 'line',
-                  data: {
-                    labels: isAr ? ['يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] : ['Jul','Aug','Sep','Oct','Nov','Dec'],
-                    datasets: [{ label: tr('New buyers / month', 'مشترون جدد / شهر'), data: [42, 46, 51, 57, 62, 68], borderColor: '#1D4ED8', backgroundColor: 'rgba(29,78,216,0.1)', fill: true, tension: 0.35 }]
-                  },
-                  options: { responsive: true, maintainAspectRatio: false }
-                });
-              }
-            };
-          }
-
-          // -------------------------------------------------------
-          // GROUP 3: BUYERS & TENDERS — 12. Tender Alerts
+          // GROUP 3: TENDERS — 10. Tender Alerts
           // -------------------------------------------------------
           case 'tender-alerts': {
             const kpis = [
@@ -3082,7 +2915,7 @@
             const html = `
               <div class="screen-head">
                 <div>
-                  <div class="screen-breadcrumb">${tr('Buyers & Tenders · Tender Alerts', 'المشترون والمناقصات · تنبيهات المناقصات')}</div>
+                  <div class="screen-breadcrumb">${tr('Tenders · Tender Alerts', 'المناقصات · تنبيهات المناقصات')}</div>
                   <h1 class="screen-title">${tr('Live public & institutional tenders across GCC and EU', 'مناقصات حكومية ومؤسسية مباشرة في الخليج والاتحاد الأوروبي')}</h1>
                   <p class="screen-subtitle">${tr('Verified opportunities from Gulf official tender portals and EU TED.', 'مناقصات موثقة من بوابات المناقصات الخليجية الرسمية وEU TED.')}</p>
                 </div>
@@ -3366,7 +3199,7 @@
               { label: tr('Egypt market share (2026)', 'حصة مصر السوقية (2026)'), val: `${p.egyptShare}%`, delta: `+${(comp.Egypt[4]-comp.Egypt[0]).toFixed(1)} pts 5Y`, foot: tr('Gaining share every year', 'نمو متواصل في الحصة'), dir: 'up' },
               { label: tr('Top rival supplier', 'أكبر منافس حالي'), val: tr('China', 'الصين'), delta: `${(comp.China[4]-comp.China[0]).toFixed(1)} pts 5Y`, foot: tr('Share declining since 2022', 'تراجع مستمر منذ 2022'), dir: 'up' },
               { label: tr('Fastest rising rival', 'أسرع منافس صاعد'), val: tr('India', 'الهند'), delta: `+${(comp.India[4]-comp.India[0]).toFixed(1)} pts 5Y`, foot: tr('Price-focused volume play', 'تركيز على الأحجام السعرية'), dir: 'down' },
-              { label: tr('Plan access', 'صلاحية الوصول'), val: 'Pro', delta: tr('Preview active', 'معاينة نشطة'), foot: T[state.lang].comingSoonPrice, dir: 'neutral' }
+              { label: tr('Plan access', 'صلاحية الوصول'), val: 'Pro', delta: tr('Preview active', 'معاينة نشطة'), foot: T[state.lang].priceOnRequest, dir: 'neutral' }
             ];
 
             const html = `
@@ -3415,7 +3248,7 @@
                     <span class="pill pill-blue">${ICONS.lock} Pro</span>
                     <h3 style="margin:0;font-size:17px;color:var(--ink);">${tr('Unlock SKU-level Competitor Price & Port Breakdown', 'افتح تفاصيل أسعار المنافسين وحصص الموانئ')}</h3>
                     <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.5;">
-                      ${tr('Upgrade to Pro to inspect per-country CIF unit price benchmarks and port-level competitor share shifts. Pricing coming soon.', 'قم بالترقية إلى باقة الاحترافي لاستعراض مؤشرات الأسعار التفصيلية وتحركات المنافسين لكل دولة. الأسعار ستُعلن قريباً.')}
+                      ${tr('Upgrade to Pro to inspect per-country CIF unit price benchmarks and port-level competitor share shifts. Ask us for a price.', 'قم بالترقية إلى باقة الاحترافي لاستعراض مؤشرات الأسعار التفصيلية وتحركات المنافسين لكل دولة. تحدث معنا لمعرفة السعر.')}
                     </p>
                     <button type="button" class="btn btn-primary" onclick="navigateTo('plans')">${T[state.lang].upgradeBtn}</button>
                   </div>
@@ -3570,7 +3403,7 @@
               { label: tr('Published sector playbooks', 'تقارير القطاعات المنشورة'), val: '12', delta: 'Q4 2026 edition', foot: tr('GCC, EU & Africa deep dives', 'تحليلات معمقة للأسواق'), dir: 'up' },
               { label: tr('Data horizon', 'أفق التوقعات'), val: '2022–2028', delta: '6-year series', foot: tr('Historical + AI forecast', 'بيانات تاريخية وتوقعات'), dir: 'up' },
               { label: tr('Top forecasted growth', 'أعلى نمو متوقع'), val: '+21.5%', delta: tr('East Africa & GCC', 'شرق إفريقيا والخليج'), foot: tr('2027 sector CAGR', 'معدل النمو السنوي 2027'), dir: 'up' },
-              { label: tr('Access tier', 'مستوى الوصول'), val: 'Pro', delta: T[state.lang].comingSoonPrice, foot: tr('Soft preview unlocked below', 'معاينة الأغلفة متاحة أدناه'), dir: 'neutral' }
+              { label: tr('Access tier', 'مستوى الوصول'), val: 'Pro', delta: T[state.lang].priceOnRequest, foot: tr('Soft preview unlocked below', 'معاينة الأغلفة متاحة أدناه'), dir: 'neutral' }
             ];
 
             const html = `
@@ -3595,7 +3428,7 @@
                     <div class="chart-box short" style="background:#F8FAFC;border-radius:8px;padding:6px;border:1px solid #E2E8F0;"><canvas id="ch-rep-thumb-${i}"></canvas></div>
                     <div style="font-size:11px;color:var(--muted);">${sourceLine(SOURCES.BACI, 'Dec 2026', 'ديسمبر 2026')}</div>
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                      <span style="font-size:11.5px;color:var(--muted);">${T[state.lang].comingSoonPrice}</span>
+                      <span style="font-size:11.5px;color:var(--muted);">${T[state.lang].priceOnRequest}</span>
                       <button type="button" class="btn btn-soft" style="height:30px;font-size:12px;" onclick="navigateTo('plans')">${T[state.lang].upgradeBtn}</button>
                     </div>
                   </div>
@@ -3913,21 +3746,21 @@
           case 'plans': {
             const plans = [
               { name: tr('Free', 'المجانية'), badge: tr('Current plan', 'الباقة الحالية'), desc: tr('3 product/country searches per month, Morning Brief & Daily Tip.', '3 عمليات بحث شهرياً، الموجز الصباحي ومعلومة التصدير اليومية.'), features: [tr('3 searches / month (2 of 3 used)', '3 عمليات بحث / شهر (تم استخدام 2 من 3)'), tr('Morning Brief & Tender Countdown', 'الموجز الصباحي وعدّاد المناقصات'), tr('Ask the AI Analyst preview', 'معاينة المحلل الذكي')], cta: tr('Active plan', 'مفعّلة حالياً'), active: true },
-              { name: tr('Pro', 'الاحترافية (Pro)'), badge: T[state.lang].comingSoonPrice, desc: tr('Unlimited Opportunity Finder, Competitor Watch & Sector Reports.', 'بحث غير محدود، مراقبة المنافسين وتقارير القطاعات.'), features: [tr('Unlimited searches & Market Entry Packs', 'بحث غير محدود وحزم دخول الأسواق'), tr('Competitor Watch 5Y share & price trends', 'مراقبة المنافسين واتجاهات الأسعار'), tr('Sector Reports PDF downloads', 'تنزيل تقارير القطاعات التنفيذية')], cta: T[state.lang].upgradeBtn },
-              { name: tr('Business', 'الأعمال (Business)'), badge: T[state.lang].comingSoonPrice, desc: tr('Team seats, custom tender feeds & Buyer Finder early access.', 'حسابات متعددة، تنبيهات مناقصات مخصصة وأولوية الباحث عن المشترين.'), features: [tr('Up to 10 export team seats', 'حتى 10 مستخدمين لفريق التصدير'), tr('Priority Buyer Finder & New Buyers rollout', 'أولوية الوصول لدليل المشترين'), tr('Dedicated AI Analyst batch reports', 'تقارير مخصصة من المحلل الذكي')], cta: T[state.lang].upgradeBtn }
+              { name: tr('Pro', 'الاحترافية (Pro)'), badge: tr('For exporters', 'للمصدّرين'), desc: tr('Unlimited Opportunity Finder, Competitor Watch & Sector Reports.', 'بحث غير محدود، مراقبة المنافسين وتقارير القطاعات.'), features: [tr('Unlimited searches & Market Entry Packs', 'بحث غير محدود وحزم دخول الأسواق'), tr('Competitor Watch 5Y share & price trends', 'مراقبة المنافسين واتجاهات الأسعار'), tr('Sector Reports PDF downloads', 'تنزيل تقارير القطاعات التنفيذية')], cta: tr('Talk to Us', 'تحدث معنا') },
+              { name: tr('Business', 'الأعمال (Business)'), badge: tr('For teams', 'لفرق العمل'), desc: tr('Team seats, custom tender feeds and batch reports.', 'حسابات متعددة وتنبيهات مناقصات مخصصة وتقارير مجمّعة.'), features: [tr('Up to 10 export team seats', 'حتى 10 مستخدمين لفريق التصدير'), tr('Tender feeds set up for your products', 'تنبيهات مناقصات مضبوطة على منتجاتك'), tr('Dedicated AI Analyst batch reports', 'تقارير مخصصة من المحلل الذكي')], cta: tr('Talk to Us', 'تحدث معنا') }
             ];
             const kpis = [
               { label: tr('Current plan', 'الباقة الحالية'), val: tr('Free', 'مجانية'), delta: tr('2 of 3 searches used', '2 من 3 عمليات بحث'), foot: tr('Resets Jan 1, 2027', 'يتجدد 1 يناير 2027'), dir: 'neutral' },
-              { label: tr('Pro features previewed', 'مزايا احترافية تمت معاينتها'), val: '4', delta: tr('Competitor & Reports', 'المنافسون والتقارير'), foot: T[state.lang].comingSoonPrice, dir: 'up' },
+              { label: tr('Pro features previewed', 'مزايا احترافية تمت معاينتها'), val: '4', delta: tr('Competitor & Reports', 'المنافسون والتقارير'), foot: T[state.lang].priceOnRequest, dir: 'up' },
               { label: tr('Estimated time saved', 'الوقت الموفر شهرياً'), val: tr('14 hrs/mo', '14 ساعة/شهر'), delta: '+38% faster research', foot: tr('Automated trade dossiers', 'ملفات تجارية جاهزة'), dir: 'up' },
-              { label: tr('Pricing schedule', 'جدول الأسعار'), val: tr('Coming soon', 'قريباً'), delta: tr('Early-bird priority', 'أولوية للمسجلين مبكراً'), foot: tr('No charges today', 'دون أي رسوم حالياً'), dir: 'neutral' }
+              { label: tr('Pro and Business', 'الاحترافية والأعمال'), val: tr('On request', 'عند الطلب'), delta: tr('Talk to us', 'تحدث معنا'), foot: tr('No charges today', 'دون أي رسوم حالياً'), dir: 'neutral' }
             ];
             const html = `
               <div class="screen-head">
                 <div>
                   <div class="screen-breadcrumb">${tr('Workspace · Plans', 'مساحة العمل · الباقات')}</div>
                   <h1 class="screen-title">${tr('Plans built for growing Egyptian exporters', 'باقات مصممة لنمو المصدرين المصريين')}</h1>
-                  <p class="screen-subtitle">${tr('Start with Free (3 searches/month). Pro and Business pricing coming soon.', 'ابدأ بالباقة المجانية (3 عمليات بحث شهرياً). أسعار باقتي الاحترافية والأعمال قريباً.')}</p>
+                  <p class="screen-subtitle">${tr('Start with Free (3 searches/month). For Pro or Business, talk to us and we send you a price.', 'ابدأ بالباقة المجانية (3 عمليات بحث شهرياً). ولباقتي الاحترافية والأعمال، تحدث معنا لنرسل لك السعر.')}</p>
                 </div>
               </div>
               ${renderFilterBar()}
@@ -3939,12 +3772,12 @@
                       <h3 class="chart-conclusion" style="font-size:17px;">${pl.name}</h3>
                       <span class="pill ${pl.active?'pill-teal':'pill-blue'}">${pl.badge}</span>
                     </div>
-                    <div style="font-size:20px;font-weight:700;color:var(--ink);">${pl.active ? tr('Free forever', 'مجانية') : tr('Coming soon', 'قريباً')}</div>
+                    <div style="font-size:20px;font-weight:700;color:var(--ink);">${pl.active ? tr('Free forever', 'مجانية') : T[state.lang].priceOnRequest}</div>
                     <p style="margin:0;font-size:13px;color:var(--muted);">${pl.desc}</p>
                     <ul style="margin:4px 0;padding-inline-start:18px;font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px;">
                       ${pl.features.map(f => `<li>${f}</li>`).join('')}
                     </ul>
-                    <button type="button" class="btn ${pl.active?'btn-soft':'btn-primary'}" style="margin-top:auto;" onclick="alert('${tr('Upgrade waitlist confirmed — pricing coming soon.', 'تم تسجيل اهتمامك بالترقية — الأسعار ستُعلن قريباً.')}')">${pl.cta}</button>
+                    ${pl.active ? `<span class="btn btn-soft" style="margin-top:auto;cursor:default;">${pl.cta}</span>` : `<a class="btn btn-primary" style="margin-top:auto;text-decoration:none;" href="index.html#quote">${pl.cta}</a>`}
                   </div>
                 `).join('')}
               </div>
@@ -3965,8 +3798,8 @@
                 })}
               </div>
               ${renderAiInsight(tr(
-                `You have 1 Free search remaining for December 2026. Pro and Business tiers unlock unlimited Opportunity Finder queries, Competitor Watch and Sector Reports — pricing will be announced soon with early-user priority.`,
-                `يتبقى لك بحث مجاني واحد لشهر ديسمبر 2026. تفتح باقتا الاحترافية والأعمال عمليات بحث غير محدودة ومراقبة المنافسين وتقارير القطاعات — وستُعلن الأسعار قريباً بأولوية للمستخدمين الأوائل.`
+                `You have 1 Free search remaining for December 2026. Pro and Business tiers unlock unlimited Opportunity Finder queries, Competitor Watch and Sector Reports — talk to us and we send you a price.`,
+                `يتبقى لك بحث مجاني واحد لشهر ديسمبر 2026. تفتح باقتا الاحترافية والأعمال عمليات بحث غير محدودة ومراقبة المنافسين وتقارير القطاعات — تحدث معنا لنرسل لك السعر.`
               ))}
             `;
             return {
@@ -4603,7 +4436,7 @@
       document.getElementById('avatar-btn').addEventListener('click', () => navigateTo('settings'));
 
       function demoBar(){const ar=state.lang==='ar';document.getElementById('demo-bar').innerHTML=ar
-        ?'<span>أنت تشاهد نسخة تجريبية ببيانات نموذجية. يفتح مركزك الخاص بعد تسجيل الدخول.</span><span class="dl"><a href="hub.html">ما هو مركز المعلومات؟</a><a href="index.html">العودة إلى Productory</a></span>'
+        ?'<span>أنت تشاهد نسخة تجريبية ببيانات نموذجية. يفتح مركزك الخاص بعد تسجيل الدخول.</span><span class="dl"><a href="hub.html">ما هو مركز ذكاء الأسواق؟</a><a href="index.html">العودة إلى Productory</a></span>'
         :'<span>You are viewing a demo with sample data. Your own Hub opens after you sign in.</span><span class="dl"><a href="hub.html">What is the Intelligence Hub?</a><a href="index.html">Back to Productory</a></span>'}
       // Initial render
       renderCurrentScreen(true);demoBar();

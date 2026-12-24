@@ -50,7 +50,7 @@ page=f'''<!doctype html>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="close">
  <div><h2>Need something made to your design?</h2><p>Tell us your idea, a photo or a sample. We find the right factory and make it under your brand.</p></div>
- <div class="ctas"><a class="btn btn-primary" href="index.html#quote">Start Your Project</a><a class="btn btn-ghost" href="index.html#quote">Talk to Us</a></div>
+ <div class="ctas"><a class="btn btn-primary" href="index.html#quote">Send Your Request</a><a class="btn btn-ghost" href="index.html#quote">Talk to Us</a></div>
 </div></div></section>
 </main>
 {foot}

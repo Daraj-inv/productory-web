@@ -3,6 +3,8 @@
   /* every product has a photo; it arrives after the page opens (photos.js) */
   var D=window.RP_DATA,IMG={};D.doors.forEach(function(d){IMG[d.c]=PTP.src(d.p||"img/rp/"+d.c+".webp")});var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  // how many real products stand behind these doors
+  var total=function(ds){return ds.reduce(function(n,d){return n+d.q},0)};
   var byCode={};D.doors.forEach(function(d){byCode[d.c]=d});
   var HERO={fashion:13,hometex:49,furniture:56,tableware:66,beauty:72,medical:81,food:83,packaging:90,promo:106,lighting:107,plastics:111,metal:117,building:118,fabrics:122};
   var subsOf=function(cid){var s=[];D.doors.forEach(function(d){if(d.cat===cid&&s.indexOf(d.sub)<0)s.push(d.sub)});return s};
@@ -22,12 +24,12 @@
 
   // business cards
   $("#bgrid").innerHTML=D.biz.map(function(b){var withImg=b.codes.filter(function(c){return IMG[c]}).slice(0,2);while(withImg.length<2)withImg.push(0);
-    return '<button type="button" class="bcard rv" data-b="'+b.id+'">'+withImg.map(function(c){return c?'<img src="'+IMG[c]+'" alt="" loading="lazy">':'<span class="bph"></span>'}).join("")+'<span class="bt"><b>'+esc(b.n)+'</b><small>'+b.codes.length+' products</small></span></button>'}).join("");
+    return '<button type="button" class="bcard rv" data-b="'+b.id+'">'+withImg.map(function(c){return c?'<img src="'+IMG[c]+'" alt="" loading="lazy">':'<span class="bph"></span>'}).join("")+'<span class="bt"><b>'+esc(b.n)+'</b><small>'+total(b.codes.map(function(c){return byCode[c]}))+' products</small></span></button>'}).join("");
 
   // category sections
   $("#cats").innerHTML=D.cats.map(function(c,i){var ds=D.doors.filter(function(d){return d.cat===c.id}),ss=subsOf(c.id);
     return '<section class="csec" id="c-'+c.id+'" data-cat="'+c.id+'"><div class="wrap">'+
-      '<div class="chead"><span class="num" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><div><h2>'+esc(c.n)+'</h2><p>'+esc(c.d)+'</p></div><span class="cnt" data-cnt>'+ds.length+' products</span></div>'+
+      '<div class="chead"><span class="num" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><div><h2>'+esc(c.n)+'</h2><p>'+esc(c.d)+'</p></div><span class="cnt" data-cnt>'+total(ds)+' products</span></div>'+
       (ss.length>1?'<div class="subs" role="group" aria-label="'+esc(c.n)+' types"><button type="button" class="chip on" data-s="">All</button>'+ss.map(function(s){return '<button type="button" class="chip" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("")+'</div>':'')+
       (ds.length>=8?ss:[""]).map(function(sb){var grp=ds.length>=8,g=grp?ds.filter(function(d){return d.sub===sb}):ds;return '<div class="sgrp" data-sub="'+esc(sb)+'">'+(grp&&ss.length>1?'<h3 class="sh">'+esc(sb)+' <span>'+g.length+'</span></h3>':'')+'<div class="grid">'+g.map(function(d){return '<a class="door rv" href="ready-type.html?t='+d.s+'" data-code="'+d.c+'"><figure style="background:'+c.bg+'">'+pic(d.c)+'</figure>'+(grp?'':'<span class="tag">'+esc(d.sub)+'</span>')+'<h3>'+esc(d.n)+'</h3><p>'+esc(d.i)+'</p><span class="go">See '+d.q+' products</span></a>'}).join("")+'</div></div>'}).join("")+'</div></section>'}).join("");
 
@@ -57,7 +59,7 @@
         if(set&&set.indexOf(d.c)<0)ok=false;
         if(q&&!match(d,catName[d.cat]))ok=false;
         if(sub&&!set&&!q&&d.sub!==sub)ok=false;
-        el.classList.toggle("hide",!ok);if(ok){n++;el.classList.add("in")}});
+        el.classList.toggle("hide",!ok);if(ok){n+=d.q;el.classList.add("in")}});
       sec.querySelectorAll(".sgrp").forEach(function(g){g.classList.toggle("hide",!g.querySelector(".door:not(.hide)"))});
       sec.classList.toggle("hide",n===0);var s=sec.querySelector(".subs");if(s)s.classList.toggle("hide",!!(set||q));
       sec.querySelector("[data-cnt]").textContent=n+" products";shown+=n});

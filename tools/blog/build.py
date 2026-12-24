@@ -83,7 +83,7 @@ def page(sh, seo, body, ld, photo=None, pack=None):
 {body}
 </main>
 {foot}
-<div class="mbar" id="mbar"><a class="btn btn-primary" href="{START}">Start Your Project</a></div>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="{START}">Send Your Request</a></div>
 {navjs}
 <script>
 {js}</script>
@@ -93,7 +93,7 @@ def page(sh, seo, body, ld, photo=None, pack=None):
 
 def closer():
     return f'''<section><div class="wrap"><div class="closer"><div>{word("close_h", "h2")}{word("close_p", "p")}</div>
-<div class="ctas"><a class="btn btn-primary" href="{START}">Start Your Project</a><a class="btn btn-ghost" href="{START}">Talk to Us</a></div></div></div></section>'''
+<div class="ctas"><a class="btn btn-primary" href="{START}">Send Your Request</a><a class="btn btn-ghost" href="{START}">Talk to Us</a></div></div></div></section>'''
 
 def photo(a, attr):
     """One photo; its description follows the language (page.js)."""

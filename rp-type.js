@@ -24,11 +24,11 @@
   var body=$("#body"),g="All";
   var acts=function(r){var on=RPT.has(r.n);
     return '<div class="act"><button type="button" class="btn btn-primary'+(on?' added':'')+'" data-n="'+esc(r.n)+'" aria-pressed="'+on+'">'+(on?'Added':'Add to request')+'</button>'+
-      (r.st?'<a class="btn btn-ghost" href="studio.html?p='+encodeURIComponent(r.st)+'">Customise</a>':'<a class="btn btn-ghost" href="index.html#quote">Talk to Us</a>')+'</div>'};
+      (r.st?'<a class="btn btn-ghost" href="studio.html?p='+encodeURIComponent(r.st)+'">Add your logo</a>':'<a class="btn btn-ghost" href="index.html#quote">Talk to Us</a>')+'</div>'};
   var cost=function(r){return '<p class="pr">From <b data-egp="'+r.e+'"></b> <span>per '+esc(r.u)+'</span></p>'};
   body.innerHTML=(who.length>1?'<div class="tool"><div class="subs" role="group" aria-label="Who it is for">'+["All"].concat(who).map(function(x,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-g="'+x+'" aria-pressed="'+!i+'">'+x+'</button>'}).join("")+'</div></div>':'')+
     '<div class="vgrid" id="vg"></div><p class="note">Prices are sample "From" prices for large orders. Your final price depends on material, quantity and branding method, and we compare up to 5 factory quotes for every product. Minimum order is confirmed with your offer.</p>'+
-    '<div class="band"><div><h2>Need something made to your design?</h2><p>Tell us your idea, a photo or a sample. We find the right factory and make it under your brand.</p></div><div class="ctas"><a class="btn btn-primary" href="index.html#quote">Start Your Project</a>'+(list.some(function(r){return r.st})?'<a class="btn btn-ghost" href="design-your-own.html">Design Your Own</a>':'')+'</div></div>';
+    '<div class="band"><div><h2>Need something made to your design?</h2><p>Tell us your idea, a photo or a sample. We find the right factory and make it under your brand.</p></div><div class="ctas"><a class="btn btn-primary" href="index.html#quote">Send Your Request</a>'+(list.some(function(r){return r.st})?'<a class="btn btn-ghost" href="design-your-own.html">Design Your Own</a>':'')+'</div></div>';
   function draw(){
     $("#vg").innerHTML=list.filter(function(r){return g==="All"||r.g===g}).map(function(r){
       return '<article class="var"><button type="button" class="pic" data-v="'+r.i+'" aria-label="See it larger"><img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700"></button><h3>'+esc(r.n)+'</h3>'+cost(r)+acts(r)+'</article>'}).join("");
