@@ -1,4 +1,11 @@
 window.PT_AR={
+"A young brand with a matching bag, T-shirt, coffee, serum and gift box": "علامة تجارية جديدة بشنطة وتيشيرت وقهوة وسيروم وعلبة هدايا بتصميم واحد",
+"A chair drawing on a tablet beside a small wooden model": "رسم كرسي على تابلت وبجانبه نموذج خشبي صغير",
+"Shirt pattern pieces, fabric, buttons and a finished striped shirt": "قطع باترون قميص وقماش وأزرار وقميص مقلّم جاهز",
+"Measuring a wooden chair joint with a calliper": "قياس وصلة كرسي خشبي بالقدمة",
+"A green velvet sofa on a walnut base": "كنبة قطيفة خضراء على قاعدة من خشب الجوز",
+"Two folded cable-knit jumpers in cream and brick red": "بلوفران تريكو مطويان، كريمي وأحمر طوبي",
+"A green gift box tied with a coral ribbon": "علبة هدايا خضراء بشريط مرجاني",
 "Hotel & Hospitality Supplies": "مستلزمات الفنادق والضيافة",
 "Linen · towels · amenities · tableware": "مفارش · فوط · مستلزمات ضيافة · أدوات مائدة",
 "Hotel & Hospitality Supplies: Linen · towels · amenities · tableware": "مستلزمات الفنادق والضيافة: مفارش · فوط · مستلزمات ضيافة · أدوات مائدة",

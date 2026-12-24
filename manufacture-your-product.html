@@ -517,7 +517,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
         <p class="mq-foot">Photos and video go to your dashboard before the final payment.</p>
       </div>
     </div>
-    <div class="mq-ph"><img src="img/mfg-check.jpg" alt="Checking the assembly of a wooden part by hand" width="1100" height="780" loading="lazy"></div>
+    <div class="mq-ph"><img src="img/mfg-check.jpg" alt="Measuring a wooden chair joint with a calliper" width="1100" height="780" loading="lazy"></div>
   </div>
 </section>
 
@@ -612,8 +612,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const num=n=>Math.round(n).toLocaleString("en-US");
 /* ---------- 2 journey ---------- */
 const STG=[
- {img:"img/mfg-brief.jpg",alt:"A product sketch on a tablet",h:"Start with what you already have.",p:"A technical drawing, a hand sketch with sizes, a photo, or a product you want to improve. We turn it into a clear brief the factory can follow: materials, sizes, colours and quantity.",f:[["What you can send","Drawing, sketch, photo or sample"],["Your idea stays private","We sign an NDA before sharing anything"]]},
- {img:"img/mfg-ready.jpg",alt:"Wooden cutting patterns hanging in a workshop",h:"We prepare everything before money is spent on production.",p:"Our team checks that your product can be made well and at the right cost: the wood and the joints of a chair, the fabric and the stitching of a shirt, the board and the print of a box. Then you get a clear plan and a fixed price.",f:[["What you get","A clear plan and a fixed price"],["Moulds and patterns","Made for your product and owned by you"]]},
+ {img:"img/mfg-brief.jpg",alt:"A chair drawing on a tablet beside a small wooden model",h:"Start with what you already have.",p:"A technical drawing, a hand sketch with sizes, a photo, or a product you want to improve. We turn it into a clear brief the factory can follow: materials, sizes, colours and quantity.",f:[["What you can send","Drawing, sketch, photo or sample"],["Your idea stays private","We sign an NDA before sharing anything"]]},
+ {img:"img/mfg-ready.jpg",alt:"Shirt pattern pieces, fabric, buttons and a finished striped shirt",h:"We prepare everything before money is spent on production.",p:"Our team checks that your product can be made well and at the right cost: the wood and the joints of a chair, the fabric and the stitching of a shirt, the board and the print of a box. Then you get a clear plan and a fixed price.",f:[["What you get","A clear plan and a fixed price"],["Moulds and patterns","Made for your product and owned by you"]]},
  {img:"img/mfg-make.jpg",alt:"A worker running an embroidery machine",h:"You approve a real sample, then production starts.",p:"Nothing is made in quantity before you hold the sample and say yes. During production we follow materials, output and finish on the factory floor and share photos with you.",f:[["Custom sample","5 to 14 days"],["Updates","Photos from the production line in your dashboard"]]},
  {img:"img/mfg-ship.jpg",alt:"Packed goods on shelves in a large warehouse",h:"Checked, packed and delivered to your door.",p:"Every batch is checked before it leaves the factory. We pack it to travel safely, prepare the shipping papers and deliver it to you, inside Egypt or abroad.",f:[["Inside Egypt","Delivery in 1 to 2 days"],["Outside Egypt","Express delivery in 3 to 5 days"]]}
 ];
@@ -628,10 +628,10 @@ $$(".mj-tabs button").forEach(b=>b.addEventListener("click",()=>{SI=+b.dataset.s
 
 /* ---------- 4 inside a product ---------- */
 const PRD=[
- {img:"img/mfg-sofa.jpg",alt:"A tan leather sofa",parts:[["Wooden frame","Cut and joined by a carpentry workshop"],["Foam and springs","Chosen for comfort and long life"],["Leather or fabric cover","Cut and sewn by upholsterers"],["Packing for shipping","Corners protected and wrapped for the journey"]]},
- {img:"img/mfg-knit.jpg",alt:"A person wearing a chunky cream knit sweater",parts:[["Yarn","Chosen and dyed in your colours"],["Knitting","Knitted to your pattern and sizes"],["Sewing and finishing","Seams, your labels and care tags"],["Folding and packing","Folded, bagged and boxed with your branding"]]},
+ {img:"img/mfg-sofa.jpg",alt:"A green velvet sofa on a walnut base",parts:[["Wooden frame","Cut and joined by a carpentry workshop"],["Foam and springs","Chosen for comfort and long life"],["Leather or fabric cover","Cut and sewn by upholsterers"],["Packing for shipping","Corners protected and wrapped for the journey"]]},
+ {img:"img/mfg-knit.jpg",alt:"Two folded cable-knit jumpers in cream and brick red",parts:[["Yarn","Chosen and dyed in your colours"],["Knitting","Knitted to your pattern and sizes"],["Sewing and finishing","Seams, your labels and care tags"],["Folding and packing","Folded, bagged and boxed with your branding"]]},
  {img:"img/mfg-bottles.jpg",alt:"Two pump bottles in red and yellow",parts:[["Formula","Made and filled by a licensed cosmetics maker"],["Bottle and pump","Shape and colour chosen to fit your brand"],["Printed label","Your design in Arabic and English"],["Carton box","Printed box that protects the bottle"]]},
- {img:"img/mfg-giftbox.jpg",alt:"A pink gift box tied with a gold ribbon",parts:[["Rigid board","Strong board cut to your size"],["Printing","Your colours and artwork"],["Logo finish","Gold foil, embossing or a soft-touch coating"],["Insert","Holds your products neatly in place"]]}
+ {img:"img/mfg-giftbox.jpg",alt:"A green gift box tied with a coral ribbon",parts:[["Rigid board","Strong board cut to your size"],["Printing","Your colours and artwork"],["Logo finish","Gold foil, embossing or a soft-touch coating"],["Insert","Holds your products neatly in place"]]}
 ];
 let PI=0;
 function renderP(){const p=PRD[PI];

@@ -46,8 +46,8 @@ fam=re.findall(r'\{n:"[^"]+",img:"(\w+)"(?:,stc?:"[^"]*")?,a:"[^"]*",p:"[^"]*",i
 assert len(fam)==18,len(fam)
 files=["way_studio","way_set","way_team"]+["t_"+f for f in fam]+["family_"+f for f in fam]
 rest=sorted(f[:-5] for f in os.listdir(R+"img/cg") if f!="hero.webp" and f[:-5] not in files)
-order=["occasion","set","box","brand","method","yearly","closing"]
+order=["occasion","set","box","brand","method","yearly","closing","x"]
 files+=sorted(rest,key=lambda x:(order.index(x.split("_")[0]),x))
-p["corporate-gifts"]=[f"img/cg/{f}.webp" for f in files]
+p["corporate-gifts"]=[f"img/cg/{f}.webp" for f in files]+["img/fd/macro_medjool.webp","img/rp/84.webp","img/rp/89.webp"]
 open(R+"tools/photos/packs.json","w").write(json.dumps(p,indent=1,ensure_ascii=False)+"\n")
 print(len(files))

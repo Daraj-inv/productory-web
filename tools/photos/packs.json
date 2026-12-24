@@ -29,7 +29,12 @@
   "img/fd/pack_4.webp",
   "img/fd/pack_5.webp",
   "img/rp/89.webp",
-  "img/cat/s-canned-jarred-food.jpg"
+  "img/cat/s-canned-jarred-food.jpg",
+  "img/fd/x_mango_pomegranate_frozen.webp",
+  "img/fd/x_concentrates_purees.webp",
+  "img/fd/x_syrups_hibiscus.webp",
+  "img/fd/x_roasted_peanuts_seeds.webp",
+  "img/fd/x_pickles_lemons.webp"
  ],
  "beauty": [
   "img/bp/proof_packaging.webp",
@@ -60,7 +65,9 @@
   "img/bp/pack_3.webp",
   "img/bp/pack_4.webp",
   "img/bp/pack_5.webp",
-  "img/bp/pack_6.webp"
+  "img/bp/pack_6.webp",
+  "img/bp/x_body_hair_mist.webp",
+  "img/bp/x_micellar_water.webp"
  ],
  "furniture": [
   "img/fu/macro_joinery.webp",
@@ -88,7 +95,8 @@
   "img/fu/sector_upholstery.webp",
   "img/rp/64.webp",
   "img/rp/62.webp",
-  "img/fu/x_school.webp"
+  "img/fu/x_school.webp",
+  "img/fu/x_waiting_seating.webp"
  ],
  "hotel": [
   "img/hh/room.webp",
@@ -146,7 +154,10 @@
   "img/mp/x_curtainwall.webp",
   "img/mp/x_racking.webp",
   "img/mp/x_bed.webp",
-  "img/mp/x_shelving.webp"
+  "img/mp/x_shelving.webp",
+  "img/mp/x_solar_rails.webp",
+  "img/mp/x_kiosk_display.webp",
+  "img/mp/x_metal_signage.webp"
  ],
  "packaging": [
   "img/pk/proof_materials.webp",
@@ -173,7 +184,9 @@
   "img/pk/sector_rigidgift.webp",
   "img/pk/sector_corporate.webp",
   "img/rp/97.webp",
-  "img/rp/98.webp"
+  "img/rp/98.webp",
+  "img/pk/x_shelf_ready_display_box.webp",
+  "img/pk/x_printed_roll_film.webp"
  ],
  "packaging-options": [
   "img/pk/bag_1c.webp",
@@ -258,7 +271,6 @@
   "img/tx/sec-sport.webp",
   "img/tx/sec-uniform.webp",
   "img/tx/sec-woven.webp",
-  "img/threads.jpg",
   "img/rp/1.webp",
   "img/rp/2.webp",
   "img/rp/3.webp",
@@ -275,7 +287,8 @@
   "img/rp/51.webp",
   "img/rp/49.webp",
   "img/rp/54.webp",
-  "img/tx/x_hivis.webp"
+  "img/tx/x_hivis.webp",
+  "img/tx/x_cotton_yarn.webp"
  ],
  "branded": [
   "img/bs/room.webp",
@@ -604,7 +617,13 @@
   "img/el/o_light.webp",
   "img/el/o_made.webp",
   "img/el/macro.webp",
-  "img/el/closing.webp"
+  "img/el/closing.webp",
+  "img/el/th_lt_smart.webp",
+  "img/el/th_lt_flood.webp",
+  "img/el/th_lt_spike.webp",
+  "img/el/lt_smart.webp",
+  "img/el/lt_flood.webp",
+  "img/el/lt_spike.webp"
  ],
  "home-kitchen": [
   "img/hk/t_cleaning.webp",
@@ -675,7 +694,9 @@
   "img/studio/screen-print-hard.webp",
   "img/studio/label.webp",
   "img/studio/offset.webp",
-  "img/studio/flexo.webp", "img/studio/mat-nida.webp", "img/studio/mat-cap-mesh.webp"
+  "img/studio/flexo.webp",
+  "img/studio/mat-nida.webp",
+  "img/studio/mat-cap-mesh.webp"
  ],
  "building": [
   "img/bm/family_tiles.webp",
@@ -720,7 +741,24 @@
   "img/bm/x_railing.webp",
   "img/bm/x_mirror.webp",
   "img/bm/x_waterpipes.webp",
-  "img/bm/x_drainpipes.webp"
+  "img/bm/x_drainpipes.webp",
+  "img/bm/x_floor_tile_60x60.webp",
+  "img/bm/x_floor_tile_60x120.webp",
+  "img/bm/x_outdoor_tiles.webp",
+  "img/bm/x_window_sills.webp",
+  "img/bm/x_countertops.webp",
+  "img/bm/x_wall_cladding.webp",
+  "img/bm/x_floor_standing_toilet.webp",
+  "img/bm/x_pedestal_basin.webp",
+  "img/bm/x_cisterns.webp",
+  "img/bm/x_kitchen_mixer.webp",
+  "img/bm/x_concealed_shower_set.webp",
+  "img/bm/x_paper_holder.webp",
+  "img/bm/x_exterior_paint.webp",
+  "img/bm/x_primers_sealers.webp",
+  "img/bm/x_waterproofing.webp",
+  "img/bm/x_frosted_glass.webp",
+  "img/bm/x_gypsum_boards.webp"
  ],
  "health": [
   "img/hm/wound_dressings.webp",
@@ -776,7 +814,17 @@
   "img/hm/x_scrubs.webp",
   "img/hm/x_labcoat.webp",
   "img/hm/x_cannulas.webp",
-  "img/hm/x_needles.webp"
+  "img/hm/x_needles.webp",
+  "img/hm/x_gauze_rolls.webp",
+  "img/hm/x_visitor_coats.webp",
+  "img/hm/x_pull_up_pants.webp",
+  "img/hm/x_dry_wipes.webp",
+  "img/hm/x_hand_soap.webp",
+  "img/hm/x_absorbent_pads.webp",
+  "img/hm/x_headrest_covers.webp",
+  "img/hm/x_calf_sleeves.webp",
+  "img/hm/x_thumb_supports.webp",
+  "img/hm/x_waiting_seats.webp"
  ],
  "corporate-gifts": [
   "img/cg/way_studio.webp",
@@ -844,6 +892,28 @@
   "img/cg/method_print.webp",
   "img/cg/yearly_plan.webp",
   "img/cg/closing.webp",
+  "img/cg/x_award_box.webp",
+  "img/cg/x_bakhoor_box.webp",
+  "img/cg/x_coin_pouches.webp",
+  "img/cg/x_date_syrup.webp",
+  "img/cg/x_drawstring_bags.webp",
+  "img/cg/x_espresso_cups.webp",
+  "img/cg/x_glasses_cases.webp",
+  "img/cg/x_jackets_vests.webp",
+  "img/cg/x_leather_cable_ties.webp",
+  "img/cg/x_leather_desk_tray.webp",
+  "img/cg/x_mint_chamomile_tea.webp",
+  "img/cg/x_mug_gift_box.webp",
+  "img/cg/x_plaques.webp",
+  "img/cg/x_room_spray.webp",
+  "img/cg/x_shaker_bottles.webp",
+  "img/cg/x_softcover_notebooks.webp",
+  "img/cg/x_sports_bottles.webp",
+  "img/cg/x_sweatshirts.webp",
+  "img/cg/x_travel_adapter.webp",
+  "img/cg/x_usb_drives.webp",
+  "img/cg/x_wash_bag.webp",
+  "img/cg/x_weekly_planner.webp",
   "img/fd/macro_medjool.webp",
   "img/rp/84.webp",
   "img/rp/89.webp"
