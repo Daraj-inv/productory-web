@@ -3,7 +3,7 @@ Cut-outs -> /tmp/sv/<id>-<view>.webp; `add` also writes them into sv2-data.js, c
 python3 newprods.py cut [code ...]   python3 newprods.py add        then: geo.py, worn.py, inuse.py, build.py"""
 import sys, os, re, glob, json, base64, cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-R = '/home/user/productory-web/'; G = '/tmp/ax/stitch_modest_fashion_catalog_guidelines/%s/screen.jpeg'
+R = '/home/user/productory-web/'; G = '/tmp/ax/stitch_modest_fashion_catalog_guidelines/%s/screen.jpeg'; X = '/tmp/ax9/stitch_modern_abaya_catalogue_photoshoot/ax_%s/screen.jpeg'   # X = STUDIO 9
 AB, KA, GU = ('Modest & Gulf wear', 'Abayas', 'Abayas', 'top'), ('Modest & Gulf wear', 'Kaftans & modest wear', 'Modest wear', 'top'), ('Modest & Gulf wear', 'Gulf & traditional wear', 'Gulf & traditional wear', 'top')
 DR, HE, WO, SPO, CO = ('Clothing', 'Dresses', 'Dresses', 'top'), ('Uniforms & workwear', 'Healthcare', 'Healthcare uniforms', 'top'), ('Uniforms & workwear', 'Workwear & safety', 'Workwear & safety wear', 'top'), ('Sport & fitness', 'Sportswear', 'Sportswear & activewear', 'top'), None
 TO, DK, PH = ('Home textiles', 'Towels & bathrobes', 'Home textiles', 'towel'), ('Corporate gifts & giveaways', 'Drinkware', 'Drinkware', 'bottle'), ('Phone & tech accessories', 'Phone cases & tech accessories', 'Phone & tech accessories', 'case')
@@ -11,10 +11,13 @@ TO, DK, PH = ('Home textiles', 'Towels & bathrobes', 'Home textiles', 'towel'), 
 N = {
  'belted-abaya': ('Belted abaya', 'عباية بحزام', AB, G % 'w5_belted_abaya_hero', 'wg_05b', ''),
  'kaftan-abaya': ('Kaftan abaya', 'عباية قفطان', AB, G % 'w12_kaftan_abaya_hybrid_hero', 'wg_06b', ''),
- 'oversized-abaya': ('Oversized abaya', 'عباية واسعة', AB, G % 'w7_oversized_minimal_abaya_hero', None, ''),
- 'closed-butterfly': ('Closed butterfly abaya', 'عباية فراشة مغلقة', AB, G % 'w3_butterfly_abaya_hero', None, ''),
- 'straight-open-abaya': ('Straight open abaya', 'عباية مفتوحة بقصة مستقيمة', AB, 'wg_02f', 'wg_02b', ''),
- 'abaya-shayla': ('Gulf abaya with shayla', 'عباية خليجية مع شيلة', GU, G % 'g11_gulf_abaya_with_shayla_hero', None, ''),
+ 'oversized-abaya': ('Oversized abaya', 'عباية واسعة', AB, G % 'w7_oversized_minimal_abaya_hero', X % '04b_oversized_abaya', ''),
+ 'closed-butterfly': ('Closed butterfly abaya', 'عباية فراشة مغلقة', AB, 'neck', X % '05b_closed_butterfly_abaya', ''),
+ 'straight-open-abaya': ('Straight open abaya', 'عباية مفتوحة بقصة مستقيمة', AB, X % '03f_straight_open_abaya', X % '03b_straight_open_abaya', ''),
+ 'abaya-shayla': ('Gulf abaya with shayla', 'عباية خليجية مع شيلة', GU, G % 'g11_gulf_abaya_with_shayla_hero', X % '06b_abaya_with_shayla', ''),
+ 'embroidered-abaya': ('Embroidered abaya', 'عباية مطرزة', AB, X % '01f_embroidered_abaya', X % '01b_embroidered_abaya', ''),
+ 'cape-abaya': ('Cape abaya', 'عباية كاب', AB, '/tmp/ax9/cape_front.png', X % '02b_bisht_abaya', ''),   # front: capefront.py
+ 'womens-leggings': ("Women's sports leggings", 'ليغنز رياضي نسائي', ('Sport & fitness', 'Sportswear', 'Sportswear & activewear', 'bottom'), X % '07f_womens_leggings', X % '07b_womens_leggings', 'Women'),
  'prayer-hood': ('One-piece prayer dress with hood', 'إسدال صلاة قطعة واحدة بغطاء رأس', KA, 'wg_14f', 'wg_14b', ''),
  'skater-tee-dress': ('Skater T-shirt dress', 'فستان تيشيرت بتنورة واسعة', DR, 'ww_22f', 'ww_22b', ''),
  'maxi-tee-dress': ('Maxi T-shirt dress', 'فستان تيشيرت طويل', DR, 'ww_24f', 'ww_24b', ''),
@@ -81,14 +84,20 @@ def save(im, m, name, flag=None):
     q = o[..., 3] > 128; yy, xx = np.where(q); c = np.median(o[q][:, :3], 0).astype(int); return [round(float(t), 3) for t in (xx.min() / 1000, yy.min() / 1000, xx.max() / 1000, yy.max() / 1000)] + [w, '#%02x%02x%02x' % tuple(c[::-1])]
 def do(code):
     n, ar, pl, f, b, g = N[code]; v = {}
-    for view, s in (('front', f), ('back', b)):
+    for view, s in ((('back', b), ('front', f)) if f == 'neck' else (('front', f), ('back', b))):
         if not s: continue
         nm = f'new-{code}-{view}'
+        if s == 'neck':   # the same wide abaya from the front: the back turned round, with the round neck of the oversized abaya
+            o = cv2.imread(f'/tmp/sv/new-{code}-back.webp', -1)[:, ::-1].astype(np.float32); q = cv2.imread('/tmp/sv/new-oversized-abaya-front.webp', -1); k = .8; q = cv2.warpAffine(q, np.float32([[k, 0, 497 - k * 500], [0, k, 52 - k * 50]]), (1000, 1000), flags=cv2.INTER_AREA).astype(np.float32)
+            y, x = np.mgrid[:1000, :1000]; r = np.hypot((x - 497) / 45., (y - 51) / 17.5); w = np.clip((1.32 - r) / .22, 0, 1)[..., None]; w[:52][abs(x[:52] - 497) < 47] = 1; w[abs(x - 497) > 45] = 0
+            t = o[80:100, 470:524, :3].mean((0, 1)) - q[80:100, 470:524, :3].mean((0, 1)); q[..., :3] = (q[..., :3] + t).clip(0, 255); o = (o * (1 - w) + q * w).astype(np.uint8); cv2.imwrite(f'/tmp/sv/{nm}.webp', o, [cv2.IMWRITE_WEBP_QUALITY, 90]); a = v['back']; v = {'front': [round(1 - a[2], 3), a[1], round(1 - a[0], 3)] + a[3:], 'back': a}; continue
         if s == '=': o = cv2.imread(f'/tmp/sv/new-{code}-front.webp', -1)[:, ::-1]; cv2.imwrite(f'/tmp/sv/{nm}.webp', o, [cv2.IMWRITE_WEBP_QUALITY, 90]); a = v['front']; v[view] = [round(1 - a[2], 3), a[1], round(1 - a[0], 3), a[3]] + a[4:]; continue
         if s[0] == '/':
             from backs2 import prob
             im = cv2.imread(s); p = prob(im); m = (p > .5).astype(np.uint8); c, l, st, _ = cv2.connectedComponentsWithStats(m); m = (l == 1 + st[1:, 4].argmax()).astype(np.uint8)
             if code == 'abaya-shayla': m[:330][cv2.GaussianBlur(im, (0, 0), 1.5)[:330].max(2) < 105] = 0   # the empty face opening
+            if 'abaya' in code and code != 'abaya-shayla':   # deep folds inside the cloth are cloth
+                c, l, st, _ = cv2.connectedComponentsWithStats(1 - m); m[np.isin(l, [i for i in range(1, c) if st[i, 0] > 0 and st[i, 1] > 0])] = 1
             m = smooth(m, 1.2)
             lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32); t = np.median(lab[m > .97], 0); lab[..., 1:] = 128 + (lab[..., 1:] - t[1:]) * .6; im = cv2.cvtColor(lab.clip(0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)   # cream cloth to white
             v[view] = save(im, m, nm)
@@ -113,7 +122,10 @@ if __name__ == '__main__' and sys.argv[1] == 'add':   # can run again: earlier e
             for q in c['subs']: q['items'] = [i for i in q['items'] if not i['id'].startswith('new-')]
         for code, (n, ar, pl, f, b, g) in N.items():
             q = next(q for c in D['cats'] for q in c['subs'] if q['n'] == pl[1]); t = {'id': 'new-' + code, 'n': n, 'g': g, 't': pl[3], 'v': V[code], 'k': pl[2] + '|' + n}
-            if code == 'straight-open-abaya': t['ar'] = {'ff': None, 'cc': None}   # nothing to print on in the open middle
+            if code in ('straight-open-abaya', 'cape-abaya', 'embroidered-abaya'): t['ar'] = {'ff': None, 'cc': None}   # nothing to print on in the open or embroidered middle
+            if code == 'closed-butterfly': t['ar'] = {'ls': None, 'rs': None}   # the wings have no sleeve to print on
+            if code == 'abaya-shayla': t['ar'] = {'bn': None}   # covered by the scarf
+            if code == 'womens-leggings': t['ar'] = {'ll': [.6, .27, .84, .5], 'rl': [.16, .27, .4, .5], 'bp': None}   # no pocket
             assert not any(i['n'] == n for i in q['items']), n; q['items'].insert(1 + sum(i['id'].startswith('new-') for i in q['items']) * 2, t)   # spread among the first products of the shelf
         json.dump(D, open('/tmp/svd.json', 'w'))
     S = rw('sv2-data.js', studio)

@@ -101,7 +101,8 @@ for c in D['cats']:
                     im = fill(f); n = it['n']; b = body_cm(n + ' ' + s['n'], it.get('g'))
                     set_ = 'top' in it['v'] or 'bottom' in it['v']
                     if not (set_ and v == 'front'):
-                        g = shape(im[..., 3], n, s['n'], it.get('g'), v == 'back')
+                        g = shape(im[..., 3], n, s['n'], it.get('g'), v == 'back', (.383, .617, .2) if it['id'] == 'new-closed-butterfly' else None)   # wide wings: the underarms are not in the outline
+                        if g and it['id'] == 'new-abaya-shayla' and v == 'back': g['d'] = 17   # below the scarf
                         if g:
                             a['ge'] = {k: ([round(q, 3) for q in x] if k in 'LR' else x) for k, x in g.items()}
                 if it['t'] != 'top' and s['n'] != 'Caps & hats' and s['n'] != 'Wall art & prints':

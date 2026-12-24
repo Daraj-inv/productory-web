@@ -69,7 +69,7 @@ const DES=(function(){const X=window.SVD||{kinds:{},cats:{}},by={},list=[];
   return {by,list,cats:X.cats,full:k=>{const d=by[k];return d?PACK.get(url(d.f[0]),k,d.f[1],d.f[2],"d"):Promise.resolve("")},thumb:k=>{const d=by[k];return d?PACK.get(url(d.t[0],1),"t:"+k,d.t[1],d.t[2]):Promise.resolve("")}}})();
 
 /* ---------- product rules ---------- */
-const isLong=it=>{const b=it.v.front;return it.t==="top"&&(b[3]-b[1])/(b[2]-b[0])>1.55};
+const isLong=it=>{const b=it.v.front;return it.t==="top"&&((b[3]-b[1])/(b[2]-b[0])>1.55||/abaya/i.test(it.n))};
 function rules(it){const t=isLong(it)?"long":it.t;return C.T[t]||C.T.flat}
 /* clothes: the size advisor knows who can wear a product and which sizes it has (tools/studio2/size) */
 const FIT={};

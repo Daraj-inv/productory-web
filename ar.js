@@ -5359,6 +5359,8 @@ window.PT_AR={
 "Plain bath towel": "منشفة حمام سادة",
 "Plain beach towel": "منشفة شاطئ سادة",
 "Plain kitchen towel": "منشفة مطبخ سادة",
+"Cape abaya": "عباية كاب",
+"Women's sports leggings": "ليغنز رياضي نسائي",
 "Classic closed abaya": "عباية مقفلة كلاسيكية",
 "Open front abaya": "عباية مفتوحة من الأمام",
 "Butterfly abaya": "عباية فراشة",
