@@ -29,7 +29,8 @@ function thumb(id){const p=P[id];if(p.it.tee)return "img/ts/"+p.it.tee+".webp";r
 const PACK=(function(){
   const have={},files={};let part=null,probe=null;
   const blob=uri=>{const c=uri.indexOf(","),b=atob(uri.slice(c+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:uri.slice(5,uri.indexOf(";"))}))};
-  function put(f,l){const t=l.indexOf("\t");if(t<1)return;const k=l.slice(0,t);if(!have[k])try{have[k]=blob(l.slice(t+1).trim())}catch(e){return}(f.wait[k]||[]).forEach(w=>w[0](have[k]));delete f.wait[k]}
+  /* a line is key<TAB>photo, or "key":"photo", in an uploaded file (JSON) */
+  function put(f,l){if(l[0]==='"')l=l.replace('":"',"\t").slice(1).replace(/",?\s*$/,"");const t=l.indexOf("\t");if(t<1)return;const k=l.slice(0,t);if(!have[k])try{have[k]=blob(l.slice(t+1).trim())}catch(e){return}(f.wait[k]||[]).forEach(w=>w[0](have[k]));delete f.wait[k]}
   async function eat(f,r){if(!r.body||!r.body.getReader){(await r.text()).split("\n").forEach(l=>put(f,l))}
     else{const rd=r.body.getReader(),dec=new TextDecoder();let buf=[];for(;;){const x=await rd.read();if(x.done){put(f,buf.join(""));break}const p=dec.decode(x.value,{stream:true}).split("\n");buf.push(p[0]);for(let i=1;i<p.length;i++){put(f,buf.join(""));buf=[p[i]]}}}
     f.done=true;Object.keys(f.wait).forEach(k=>{f.wait[k].forEach(w=>w[1](new Error("not in file "+k)))});f.wait={}}
@@ -47,7 +48,7 @@ const PACK=(function(){
     if(part===null&&probe)return probe.then(()=>get(url,key,off,len,grp));
     let told;if(part===null)probe=new Promise(r=>told=()=>{probe=null;r()});
     return (async()=>{let r;try{r=await fetch(url,{headers:{Range:"bytes="+off+"-"+(off+len-1)}})}catch(e){part=false;told&&told();return get(url,key,off,len,grp)}
-      if(r.status===206){const t=await r.text();if(t.startsWith(key+"\t")){part=true;put(f,t.replace(/\n$/,""));told&&told();if(have[key])return have[key]}part=false;told&&told();return get(url,key,off,len,grp)}
+      if(r.status===206){const t=await r.text();if(t.startsWith(key+"\t")||t.startsWith('"'+key+'"')){part=true;put(f,t.replace(/\n$/,""));told&&told();if(have[key])return have[key]}part=false;told&&told();return get(url,key,off,len,grp)}
       part=false;told&&told();const q=new Promise((a,b)=>{(f.wait[key]=f.wait[key]||[]).push([a,b])});if(!f.run)stream(url,r.ok?r:null);return q})()}
   return {get,has:k=>have[k]||""}})();
 /* product photos */
@@ -61,6 +62,8 @@ function photoKey(k){if(!k)return "";if(k.startsWith("img:"))return k.slice(4);i
 const DES=(function(){const X=window.SVD||{kinds:{},cats:{}},by={},list=[];
   Object.keys(X.kinds).forEach(kind=>X.kinds[kind].split("\n").forEach(l=>{if(!l)return;const a=l.split("|");
     const d={key:a[0],n:a[1],cats:a[2].split(","),fl:a[3],ar:+a[4]||1,f:[+a[5],+a[6],+a[7]],t:[+a[8],+a[9],+a[10]],kind};by[d.key]=d;list.push(d)}));
+  /* uploaded files are JSON, 5 letters longer per line: move the start of each design */
+  if(window.SVB){const g={};list.forEach(d=>(g[d.f[0]]=g[d.f[0]]||[]).push(d.f));Object.values(g).forEach(a=>a.sort((x,y)=>x[1]-y[1]).forEach((f,i)=>{f[1]+=2+5*i;f[2]+=4}))}
   const url=(p,t)=>!t&&window.SVB&&SVB[p-1]?"/_blob/"+SVB[p-1]:"photos/"+(t?"dt-":"d-")+String(p).padStart(2,"0")+".txt";
   return {by,list,cats:X.cats,full:k=>{const d=by[k];return d?PACK.get(url(d.f[0]),k,d.f[1],d.f[2],"d"):Promise.resolve("")},thumb:k=>{const d=by[k];return d?PACK.get(url(d.t[0],1),"t:"+k,d.t[1],d.t[2]):Promise.resolve("")}}})();
 

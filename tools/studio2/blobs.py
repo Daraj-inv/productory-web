@@ -1,42 +1,52 @@
 """The big design files (photos/d-01..35.txt) are stored as uploads of the preview, because one version of it holds 256 MB at most.
-This list says which upload holds which file. When designs.py changes a file: upload it again and put its new id and size here.
+Uploads must be JSON, so each file is rewritten as /home/user/blobs/d-NN.json: one line "key":"data URI", per design.
+  python3 tools/studio2/blobs.py make    writes the JSON files to upload
+  python3 tools/studio2/blobs.py         writes sv-blobs.js from the ids below (after an upload put the new id and size here)
 On a normal web server delete sv-blobs.js from studio.html: the studio then reads photos/d-NN.txt."""
-import os
-IDS = """e0d1ee2d7d8dab8f528d3979ef622c92 5553561
-40a6c7bf1cf8e3c0cf0401e0530ba099 5562778
-277ff27429655e78cc0e592cd60cbf72 5594667
-4ac32c67c4b6d184297fbb3df8bf413c 5380038
-7d8325e78284413bed9fe51c334d286b 5562466
-58153e87b5cd5065a84eff081f7c232b 5513560
-1c61ac8ad4db9bcc16b55a7843eb0585 5578510
-f5415d08737ed65f66ddd4693cb10429 5561494
-9be4fa704fe725d0ce6eb658647699e2 5586612
-88f20c4925d74e706acdb72e570e26f8 5523607
-89917b64a7aafdd64a9ed8f9aaa6ce6d 5540780
-4456e67a70d5392c33f615bbd92f4b15 5541698
-57d781b514b2a29e21156a2237118bea 5547638
-d8b7b0b71a756dfc693c3b475f559c89 5558961
-cf2e373d8604b6f5d66132e72662db34 5564455
-95b0f2fd0635d9a04bc17a48d9332674 5542210
-f37ad14b94d55f0002ee1e53416e2a51 5521909
-e77392032bc93af0da4015dc180485eb 5318568
-70c77fa0f876ba47542bac2022b693f1 5480908
-f46087a880374c8827dda49e9d469f4c 5558726
-c38af63e6fa7bdb741fb6290c7477ebf 3533198
-176b919b46d5e3ba12229fed1065bd0e 5596609
-7e60956e12f3a6421a9c0d9adc5e2931 5592311
-9d6667341d451fab2d944e2c9b6700fa 5583476
-e30945ae7af6d7905258f91d6f6e59c4 5595535
-18aa9a78d1f54049292cc429fd228064 5537138
-0e0cfdf0a73aef99013937275d23790e 5446218
-567ed2f02e414a367a9ea41227964600 5500069
-5b10c162ccff218355d4de8e52aafa24 4519339
-4a5ef4487b7e4a69294191c8b230af72 5435378
-372ad31fd6108a2e033c477e198c2219 5586336
-81ac295cfcf27b397eb141de32a97141 5492927
-4414d46e1c9a5818ce7cdae1c2aa0fc0 5540899
-a802b8e9ab7a45c96aee7da196d18228 3906524
-51893cdb334ee2cde8ec8556cafab909 1879922""".split('\n')
+import json, os, sys
+IDS = """f9d4a8854d30c0af4ca93f0d61f3d08a 5553794
+b4d78222eff6cb3bcd4fb15307fccd81 5563021
+d75c4ba87d20233fa56c05bf043daab8 5594875
+a91a6c2aeddb70986c7b62b7f3219787 5380166
+c8dbf892a5ba436177e786b47eb67bf2 5562604
+b6308773f9389b6ed2087c7763a63870 5513698
+ce615b44b93cec41f094d8c373433405 5578658
+eda006879509ee1a78967f48f172550b 5561667
+db49ad51608499c86bfaf69a9045f2ea 5586845
+5e6807929e09f7d040bc8069a6010316 5523870
+5809740bbf92300457db28cd992f993d 5540988
+f716cfa4c2465d26103d09ac09c4d03e 5541911
+05ecd7b850a6ebc78692af5cf9e2091b 5548111
+2ac27a62cbab3fdd235c49d59d2ac06d 5559229
+6ffc62c4b89186b6c7965351508f402b 5564638
+354c164a29e6b5106789d21fe6c7c41b 5542433
+a1d4430bf4a42666b386e1574d14fe1c 5522072
+8f0dab900355df1407bbb3fa302ce119 5318756
+80994970aa89875b7ca0473d8c52cf40 5481061
+10ef3b59dabe0d92ce1459d36d74573c 5558904
+a11b5166d22d2ed727798c74136d262f 3533306
+fdaa05373b8db25f3d29d8769d8707a4 5597002
+804cc27a30b8055d894f84f14dc5326f 5592639
+7da06ae7086f439c2041e02e0a36d3ab 5583779
+e3ece83140b03c52a2d7b381c88f15f8 5595903
+b2ea20cbbfcaa7e928b823e1f4a595f3 5537526
+621fa2e71b76e22fbc09bfc9766a855a 5446466
+16e534c1f4a3932fdf08db297ce4a36a 5500362
+a0d96f2e4694222dce6670a382e5f443 4519607
+9c4685f4058233857fa049636a70b2fa 5435736
+0618e86241850eab5a3560948eea926a 5586654
+950507b72442277247a749c7b97e800e 5493245
+bab9bc597b0e56ec4e5db450268253ab 5541287
+aff1f79591c3c206399f8ae21ba8ae4f 3906747
+84f313466d256d6c62ff7c4e92d46f64 1880145""".split('\n')
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-for i, l in enumerate(IDS, 1): assert os.path.getsize(f'photos/d-{i:02d}.txt') == int(l.split()[1]), i
-open('sv-blobs.js', 'w').write('/* made by tools/studio2/blobs.py: design file number -> upload id */\nwindow.SVB=' + str([l.split()[0] for l in IDS]).replace("'", '"').replace(' ', '') + ';\n')
+OUT = '/home/user/blobs/'
+if sys.argv[1:] == ['make']:
+    os.makedirs(OUT, exist_ok=True)
+    for i in range(1, 36):
+        rows = [l.split('\t') for l in open(f'photos/d-{i:02d}.txt').read().splitlines()]
+        t = '{\n' + ',\n'.join(f'"{k}":"{u}"' for k, u in rows) + '\n}\n'
+        assert len(json.loads(t)) == len(rows); open(f'{OUT}d-{i:02d}.json', 'w').write(t)
+else:
+    for i, l in enumerate(IDS, 1): assert os.path.getsize(f'{OUT}d-{i:02d}.json') == int(l.split()[1]), i
+    open('sv-blobs.js', 'w').write('/* made by tools/studio2/blobs.py: design file number -> upload id */\nwindow.SVB=' + json.dumps([l.split()[0] for l in IDS], separators=(',', ':')) + ';\n')
