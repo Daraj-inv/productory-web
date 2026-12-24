@@ -285,7 +285,7 @@
   "تصفح 18 قطاعًا وأكثر من 1,400 منتج يمكننا تصنيعها بعلامتك التجارية في مصر. اختر المواصفات وأرسل طلبًا واحدًا."
  ],
  "type": "page",
- "reserve": "#c3"
+ "hide": true
 },
 "design-your-own.html": {
  "short": [
@@ -293,12 +293,12 @@
   "صمّم بنفسك"
  ],
  "title": [
-  "Custom T-Shirts With No Minimum Order | Productory",
-  "طباعة تيشيرتات بدون حد أدنى | Productory"
+  "Design Your Own Products, From One Piece | Productory",
+  "صمّم منتجك بنفسك من قطعة واحدة | Productory"
  ],
  "description": [
-  "Design your own T-shirt or polo online. Pick a style and colour, add your art or text, see it live and order from one piece.",
-  "صمّم تيشيرت أو بولو أونلاين. اختر الموديل واللون، وأضف رسمك أو نصك، وشاهده مباشرة، واطلب بدءًا من قطعة واحدة."
+  "Design clothing, bags, gifts, home items and packaging online. Pick a blank product, add your art or text and order from one piece.",
+  "صمّم الملابس والحقائب والهدايا ومنتجات المنزل والتغليف أونلاين. اختر المنتج السادة، وأضف رسمك أو نصك، واطلب بدءًا من قطعة واحدة."
  ],
  "type": "page",
  "image": "img/hp/start-design.webp"

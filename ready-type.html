@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ready Products | Productory</title>
-<meta name="description" content="Every option of this ready product, from our partner factories in Egypt. Pick yours, add your brand and send one request.">
-<script src="i18n.js" data-ar="ar.js ar-ready.js"></script>
+<meta name="description" content="Finished products from our partner factories in Egypt. Pick yours, add your brand and send one request.">
+<script src="i18n.js" data-ar="ar.js ar-items.js ar-ready.js"></script>
 <script src="photos.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,37 +216,46 @@ html[dir=rtl] .search input{padding:0 52px 0 22px}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-/* variety page */
-.thero{padding-block:clamp(24px,3vw,44px) clamp(40px,5vw,64px);background:linear-gradient(180deg,#F3F0FF 0%,var(--white) 80%)}
-.thero .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.thero figure{margin:0;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--mist);box-shadow:0 30px 60px -40px rgba(20,18,56,.6)}
-.thero figure img{width:100%;height:100%;object-fit:cover}
-.thero h1{font-size:clamp(40px,5vw,68px);font-weight:800;margin:14px 0 14px}
-.thero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-@media (max-width:760px){.thero .wrap{grid-template-columns:1fr}.thero figure{max-width:260px}}
-.tool{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+/* one product type: finished products */
+.thero{padding-block:clamp(20px,2.6vw,36px) 0}
+.thero h1{font-size:clamp(34px,4.2vw,56px);font-weight:800;margin:12px 0 10px}
+.thero .lead{max-width:46em}
+.sibs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.sibs .chip{min-height:42px}
+@media (max-width:760px){.sibs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.sibs::-webkit-scrollbar{display:none}}
+.tool{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
 .tool .subs{margin:0}
-.tool select{height:44px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;font-weight:700;background:#fff}
-.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
 @media (max-width:1100px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+@media (max-width:760px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+/* every card in a row has the same height, so prices and buttons share one line */
 .var{display:flex;flex-direction:column}
-.var figure{margin:0;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#F2F2F0;position:relative}
-.var figure img{width:100%;height:100%;object-fit:cover;transition:opacity .3s var(--ease)}
-.var figure .dt{position:absolute;inset:0;opacity:0}
-.var:hover figure .dt{opacity:1}
-.var .g{position:absolute;top:10px;inset-inline-start:10px;background:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:.35em .75em}
-.var h3{font-size:17px;font-weight:800;margin-top:14px;letter-spacing:-.02em}
-.var dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13.5px}
-.var dt{color:var(--muted);font-weight:600}.var dd{margin:0;font-weight:600}
-.var .pr{margin-top:12px;font-size:15px;font-weight:800}.var .pr span{font-weight:600;color:var(--muted);font-size:13px}
-.var .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.var .act .btn{padding:.7em 1.1em;font-size:14px;min-height:44px}
-.var .act .btn.added{background:var(--ink);color:#fff;box-shadow:none}
+.var .pic{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#EEEEEE}
+.var .pic:focus-visible{outline:3px solid var(--purple-2);outline-offset:3px}
+.var .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.var .pic:hover img{transform:scale(1.03)}
+.var h3{font-size:17px;font-weight:800;line-height:1.3;margin:14px 0 10px;letter-spacing:-.02em}
+.pr{font-size:15px;font-weight:800}.pr span{font-weight:600;color:var(--muted);font-size:13px}
+.var .pr{margin-top:auto}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.act .btn{padding:.6em .4em;font-size:14px;min-height:46px}
+.act .btn.added{background:var(--ink);color:#fff;box-shadow:none}
+@media (max-width:760px){.act{grid-template-columns:1fr}.var h3{font-size:15.5px}}
+#view{border:0;padding:0;border-radius:28px;width:min(920px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:var(--ink);background:#fff;overflow:auto}
+#view::backdrop{background:rgba(20,18,56,.5)}
+#view .vw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#view .vw>img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;background:#EEEEEE}
+#view .vt{padding:clamp(22px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center}
+#view .vs{font-size:14px;font-weight:700;color:var(--muted)}
+#view h2{font-size:clamp(24px,2.8vw,36px);font-weight:800;margin:8px 0 14px;line-height:1.15}
+#view .pr{font-size:19px}
+#view .ticks{flex-direction:column}
+#view .act{margin-top:28px}
+#view .vx{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px -8px rgba(20,18,56,.5);cursor:pointer;display:grid;place-items:center;z-index:2}
+@media (max-width:700px){#view .vw{grid-template-columns:1fr}#view .act{grid-template-columns:1fr 1fr}}
 .note{font-size:13.5px;color:var(--muted);margin-top:18px;max-width:60em}
-.empty{border:1.5px dashed var(--line);border-radius:24px;padding:clamp(28px,4vw,48px);display:grid;gap:14px;justify-items:start}
-.empty h2{font-size:clamp(26px,3vw,36px);font-weight:800}.empty p{color:var(--muted);max-width:40em}
 .band{background:linear-gradient(120deg,#EEE9FF,#E3F0FF);border-radius:28px;padding:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:48px}
+.band .ctas{display:flex;gap:10px;flex-wrap:wrap}
 .band h2{font-size:clamp(24px,2.8vw,34px);font-weight:800}.band p{color:var(--muted);margin-top:6px}
 .sgrp+.sgrp{margin-top:44px}
 .sh{font-size:20px;font-weight:800;margin-bottom:18px;display:flex;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -307,15 +316,13 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 </header>
 <main id="top">
 <section class="thero"><div class="wrap">
- <figure id="tfig"></figure>
- <div>
   <p class="crumb" id="crumb"></p>
   <h1 id="th"></h1>
   <p class="lead" id="tlead"></p>
-  <ul class="ticks"><li>Your own account manager</li><li>Fixed quote</li><li>WhatsApp reply in 24h</li><li>Sample before production</li></ul>
- </div>
+  <nav class="sibs" id="sibs" aria-label="Similar products"></nav>
 </div></section>
-<section style="padding-top:clamp(32px,4vw,56px)"><div class="wrap" id="body"></div></section>
+<section style="padding-top:26px"><div class="wrap" id="body"></div></section>
+<dialog id="view" aria-label="Product"><button type="button" class="vx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="vw"></div></dialog>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="ready-products.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="blog.html">Blog</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><a href="#start">Contact</a></nav></div></footer>
 <script>
@@ -332,7 +339,7 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{if(a.classLi
 </script>
 <script src="currency.js"></script>
 <script src="prices.js"></script>
-<script src="catalogue-data.js"></script>
+<script src="rp-items.js"></script>
 <script src="rp-data.js"></script>
 <script src="rp-tray.js"></script>
 <script src="rp-type.js"></script>
