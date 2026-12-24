@@ -21,19 +21,19 @@ def run(row, cx):
     z = np.where(~row[:x])[0]; a = z[-1] + 1 if len(z) else 0
     z = np.where(~row[x:])[0]; b = x + z[0] - 1 if len(z) else len(row) - 1
     return a, b
-def geom(mask, cm, sleeveless=False):
+def geom(mask, cm, sleeveless=False, low=.78):
     H0, W0 = mask.shape; k = 600 / W0; m = cv2.resize(mask, (600, round(H0 * k)), interpolation=cv2.INTER_AREA) > 127
     m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5))) > 0
     H, W = m.shape; ys, xs = np.where(m)
     if len(ys) < 500: return None
     y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max(); hh = y1 - y0
-    low = np.where(m[y0 + int(hh * .75)])[0]; band = m[y0 + int(hh * .1):y0 + int(hh * .5)]
+    band = m[y0 + int(hh * .1):y0 + int(hh * .5)]
     cx = int(round((x0 + x1) / 2)); R = []
     for y in range(y0, y1 + 1):
         r = run(m[y], cx); R.append(r)
     def under(side):
         best = None; J = 6
-        for i in range(int(hh * .12), int(hh * .78)):
+        for i in range(int(hh * .12), int(hh * low)):
             if i + J >= len(R) or R[i] is None or R[i + J] is None: continue
             d = (R[i][1] - R[i + J][1]) if side else (R[i + J][0] - R[i][0])
             if best is None or d > best[0]: best = (d, i)
@@ -58,7 +58,9 @@ def geom(mask, cm, sleeveless=False):
             pm = np.zeros((H, W), np.uint8); cv2.fillPoly(pm, [np.int32(poly)], 1); pm = (pm > 0) & m
             n, l, st, ce = cv2.connectedComponentsWithStats(pm.astype(np.uint8))
             if n < 2: continue
-            q = 1 + np.argmax(st[1:, 4]); yy, xx = np.where(l == q)
+            big = [i for i in range(1, n) if st[i, 4] >= max(200, st[1:, 4].max() * .08)]
+            q = min(big, key=lambda i: st[i, 1]) if big else 1 + np.argmax(st[1:, 4]); yy, xx = np.where(l == q)   # the sleeve starts highest; a wide skirt can be the bigger piece
+            if len(big) > 1: poly[-2:, 1] = np.minimum(poly[-2:, 1], yy.max() + 4); poly[-3, 1] = min(poly[-3, 1], yy.max() + 4)
             if len(yy) < 200: continue
             root = np.array([(sx + u[0]) / 2, (sy + u[1]) / 2]); P = np.stack([xx, yy], 1).astype(float)
             d = np.hypot(*(P - root).T); tip = P[d > np.percentile(d, 90)].mean(0); v = tip - root; L = np.hypot(*v); v /= L
@@ -73,4 +75,7 @@ def geom(mask, cm, sleeveless=False):
     else:   # no sleeves: shoulders are the outer corners of the top edge
         mid = R[int(hh * .5)] or (x0, x1); bw = mid[1] - mid[0]; pc = bw / cm; cx = (mid[0] + mid[1]) / 2
         t = [np.where(m[:, int(np.clip(cx + sg * bw * .36, 0, W - 1))])[0] for sg in (-1, 1)]; out['s'] = round(float(np.mean([c[0] if len(c) else y0 for c in t])) / H, 4)
+    # how far the open neck comes down in the photo (cm below the shoulder)
+    nc = np.where(m[:, int(np.clip(cx, 0, W - 1))])[0]
+    if len(nc): out['nk'] = round(float((nc[0] / H - out.get('s', y0 / H)) * H / pc), 1)
     out.update(cx=round(float(cx) / W, 4), k=round(float(pc) / W, 5), y=[round(y0 / H, 4), round(y1 / H, 4)]); return out

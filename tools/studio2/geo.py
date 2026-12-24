@@ -10,6 +10,9 @@ SLEEVELESS = r'sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|
 def deep(n, sub):
     n = n.lower()
     if 'wide strap' in n: return 13
+    if 'sports bra' in n: return 9
+    if re.search('racerback|tennis dress', n): return 8
+    if n.startswith('swim dress burkini'): return 24
     if re.search(r'scoop|v-neck', n) and not re.search(r'hood', n): return 8
     if re.search(r'hood|zip', n): return 5
     if re.search(r'polo|henley|v-neck|collar|shirt dress', n) and not re.search(r't-shirt dress', n): return 5
@@ -26,6 +29,49 @@ def fill(f):
             im[..., :3] = cv2.inpaint(im[..., :3].copy(), q, 4, cv2.INPAINT_TELEA); im[q > 0, 3] = 255; hit = True
     if hit: cv2.imwrite(f, im, [cv2.IMWRITE_WEBP_QUALITY, 92]); print('filled', f)
     return im
+def mend(f, y0, body):
+    """a pale skirt whose folds were lost in the cut-out: fill each row again between its own edges"""
+    im = cv2.imread(f, -1); al = im[..., 3].copy(); m = al > 200
+    for y in range(y0, im.shape[0]):
+        xs = np.where(m[y])[0]; xs = xs[(xs > body[0]) & (xs < body[1])]
+        if len(xs) < 20: continue
+        xs = xs[[0, *range(4, len(xs) - 4), -1]] if len(xs) > 20 else xs; q = np.arange(xs[0], xs[-1] + 1); miss = ~m[y, q]
+        for c in range(3): im[y, q[miss], c] = np.interp(q[miss], xs, im[y, xs, c])
+        im[y, q, 3] = 255
+    hole = ((im[..., 3] == 255) & ~m).astype(np.uint8); soft = cv2.GaussianBlur(im[..., :3], (0, 0), 5); im[..., :3] = np.where(cv2.dilate(hole, np.ones((5, 5)))[..., None] > 0, soft, im[..., :3])
+    cv2.imwrite(f, im, [cv2.IMWRITE_WEBP_QUALITY, 92])
+MEND = {'white-dress-cat-40-front': (300, (330, 665)), 'moroccan-modest-k2-front': (320, (180, 820)), 'moroccan-modest-k10-front': (700, (0, 1000)), 'abaya-product-c-ab-07-front': (75, (0, 1000)), 'white-dress-cat-32-front': (90, (0, 1000)), 'sportswear-prod-b19-front': (340, (0, 1000)), 'uniform-catalog-h7-front': (610, (400, 760)),
+        'uniform-catalog-ww4-front': (520, (440, 560)), 'uniform-catalog-r3-front': (100, (0, 1000)), 'sportswear-prod-t3-front': (700, (0, 1000))}
+def patch(f, poly):
+    """a flat pale side that was cut away: give it back inside this outline, in the shade around it"""
+    im = cv2.imread(f, -1); m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(poly)], 255, cv2.LINE_AA)
+    old = im[..., 3].astype(np.float32) / 255; ok = (m > 200) & (old > .98) & (im[..., :3].min(2) > 200); tone = np.median(im[..., :3][ok], 0) if ok.sum() > 400 else np.array([238, 236, 236])
+    im[..., :3] = np.where(m[..., None] > 0, im[..., :3] * old[..., None] + tone * (1 - old[..., None]), im[..., :3]); im[..., 3] = np.maximum(im[..., 3], m)
+    cv2.imwrite(f, im, [cv2.IMWRITE_WEBP_QUALITY, 92])
+PATCH = {k + '-front': [(x * 2.5, y * 2.5) for x, y in v] for k, v in {
+    'productory-wall-17': [(168, 72), (234, 66), (234, 374), (168, 374)], 'productory-mobi-mobile-25': [(130, 28), (295, 26), (295, 370), (130, 372)],
+    'productory-blan-39': [(132, 98), (214, 32), (378, 82), (358, 172)], 'productory-blan-41': [(150, 40), (374, 104), (368, 170), (266, 358), (40, 270), (25, 222)],
+    'productory-blan-43': [(100, 330), (378, 272), (376, 300), (160, 378)], 'productory-blan-40': [(50, 70), (262, 25), (272, 155), (62, 210)],
+    'productory-drin-drink-20': [(22, 70), (217, 62), (217, 336), (22, 336)], 'uniform-catalog-wt5': [(232, 203), (243, 203), (241, 375), (230, 375)]}.items()}
+def rect(al, up=1.):
+    """largest plain rectangle inside the biggest piece of the product: where a print can really sit"""
+    k = 100 / al.shape[1]; m = (cv2.resize(al, (100, round(al.shape[0] * k)), interpolation=cv2.INTER_AREA) > 215).astype(np.uint8)
+    n, l, st, _ = cv2.connectedComponentsWithStats(m)
+    if n < 2: return None
+    b = 1 + st[1:, 4].argmax(); m = (l == b).astype(np.uint8); x0, y0, w0, h0, _ = st[b]
+    if up > 0: m[int(y0 + h0 * up):] = 0
+    if up < 0: m[:int(y0 + h0 * -up)] = 0
+    m = cv2.erode(m, np.ones((3, 3))); H, W = m.shape; hi = np.zeros(W, int); best = (0, None)
+    for y in range(H):
+        hi = (hi + 1) * m[y]
+        for x in np.where(hi)[0]:
+            h = hi[x]; a = x
+            while a > 0 and hi[a - 1] >= h: a -= 1
+            c = x
+            while c < W - 1 and hi[c + 1] >= h: c += 1
+            w = c - a + 1; s = min(w, h * 1.6) * min(h, w * 1.6)
+            if s > best[0]: best = (s, (a, y - h + 1, c + 1, y + 1))
+    return [round(float(v) / (W if i % 2 == 0 else H), 3) for i, v in enumerate(best[1])] if best[1] else None
 def unhang(f):
     """two kids photos were taken on a wooden hanger: take the hanger and hook out of the cut-out"""
     im = cv2.imread(f, -1); hsv = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2HSV); top = np.zeros(im.shape[:2], bool); top[:300] = True
@@ -50,18 +96,27 @@ for c in D['cats']:
             for v in it['v']:
                 if it['id'] in ('tee-k2', 'tee-k3') and v == 'front': unhang(f"/tmp/sv/{it['id']}-{v}.webp")
                 f = f"/tmp/sv/{it['id']}-{v}.webp"
+                if f"{it['id']}-{v}" in MEND: mend(f, *MEND[f"{it['id']}-{v}"])
                 if not os.path.exists(f): continue
+                if f"{it['id']}-{v}" in PATCH: patch(f, PATCH[f"{it['id']}-{v}"])
                 a = {'p': s['b']}
                 if it['t'] == 'top' and v in ('front', 'back', 'top'):
                     im = fill(f); n = it['n']; b = body_cm(n + ' ' + s['n'], it.get('g'))
                     set_ = 'top' in it['v'] or 'bottom' in it['v']
                     if not (set_ and v == 'front'):
-                        g = geom(im[..., 3], b, bool(re.search(SLEEVELESS, n, re.I)))
+                        g = geom(im[..., 3], b, bool(re.search(SLEEVELESS, n, re.I)), .42 if re.search(r'dress|gown|abaya|kaftan|jalabiya|thobe|kandura|dishdasha|bisht', n + ' ' + s['n'], re.I) and not re.search('t-shirt', s['n'], re.I) else .78)
                         if g:
-                            g['b'] = b; dd = deep(n, s['n'])
-                            if dd and v != 'back': g['d'] = dd
+                            g['b'] = b; dd = max(deep(n, s['n']), min(20, round(g.pop('nk', 0) - (5.5 if b >= 44 else 3.5), 1)))
+                            if dd > 0 and v != 'back': g['d'] = dd
                             if re.search(r'hood', n, re.I) and v != 'back': g['p'] = 26 if b > 44 else 18
                             a['ge'] = {k: ([round(q, 3) for q in x] if k in 'LR' else x) for k, x in g.items()}
+                if it['t'] != 'top' and s['n'] != 'Caps & hats' and s['n'] != 'Wall art & prints':
+                    al = cv2.imread(f, -1); al = al[..., 3] if al.shape[2] == 4 else np.full(al.shape[:2], 255, np.uint8)
+                    q = al > 128; ys, xs = np.where(q); full = q.sum() / max(1, (np.ptp(ys) + 1) * (np.ptp(xs) + 1))
+                    st = cv2.connectedComponentsWithStats(cv2.erode(q.astype(np.uint8), np.ones((5, 5))))[2][1:, 4]
+                    if full < .82 or (st > q.sum() * .15).sum() > 1:
+                        r = rect(al, .5 if s['n'] == 'Socks' else -.45 if re.search('hijab|khimar|scarf|shawl|cap', it['n'], re.I) and s['n'].startswith('Hijab') else 1.)
+                        if r: a['ge'] = {'r': r}
                 V[f"{it['id']}-{v}"] = a; per.setdefault(s['b'], []).append((f"{it['id']}-{v}", f))
 for f in glob.glob(R + 'photos/p-*.txt'): os.remove(f)
 for b, l in per.items():
@@ -69,5 +124,8 @@ for b, l in per.items():
     with open(R + f'photos/p-{b}.txt', 'w') as o:
         for k, f in l:
             raw = open(f, 'rb').read(); line = f"{k}\tdata:image/webp;base64,{base64.b64encode(raw).decode()}\n"; o.write(line); V[k]['o'] = off; V[k]['n'] = len(line) - 1; off += len(line)
+# products of the same cut that share one back photo
+for k, src in json.load(open(R + 'tools/studio2/shared-backs.json')).items():
+    V[k] = dict(V[src]); V[k]['as'] = src
 open(R + 'sv2-geo.js', 'w').write('/* product photos: place in photos/p-NN.txt and garment shape (tools/studio2/geo.py) */\nwindow.SVG2=' + json.dumps({'f': 'photos/p-#.txt', 'v': V}, separators=(',', ':')) + ';\n')
 print(len(V), sum('ge' in v for v in V.values()), sorted((b, os.path.getsize(R + f'photos/p-{b}.txt') // 1024) for b in per), os.path.getsize(R + 'sv2-geo.js') // 1024)

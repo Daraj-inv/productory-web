@@ -244,6 +244,8 @@ const phone=()=>innerWidth<980;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- product index ---------- */
+/* the cut-out of this photo lost half of the garment: it comes back when a new photo arrives */
+const NOPHOTO=["abaya-product-c-ab-14"];D.cats.forEach(c=>c.subs.forEach(s=>s.items=s.items.filter(i=>!NOPHOTO.includes(i.id))));
 const P={}; D.cats.forEach((c,ci)=>c.subs.forEach((s,si)=>s.items.forEach(it=>{P[it.id]={it,cat:c.n,sub:s.n,b:s.b,ci,si}})));
 const CIF=D.ci||{};
 function loadScript(src){return new Promise(res=>{if(document.querySelector('script[data-src="'+src+'"]'))return res();const s=document.createElement("script");s.src=src;s.dataset.src=src;s.onload=res;s.onerror=res;document.body.appendChild(s)})}
@@ -275,7 +277,7 @@ const PACK=(function(){
       part=false;const q=new Promise((a,b)=>{(f.wait[key]=f.wait[key]||[]).push([a,b])});if(!f.run)stream(url,r.ok?r:null);return q})()}
   return {get,has:k=>have[k]||""}})();
 /* product photos */
-const photoOf=(pid,view)=>{const g=G.v&&G.v[pid+"-"+view];return g?PACK.get(G.f.replace("#",g.p),pid+"-"+view,g.o,g.n):Promise.resolve("")};
+const photoOf=(pid,view)=>{const g=G.v&&G.v[pid+"-"+view];return g?PACK.get(G.f.replace("#",g.p),g.as||pid+"-"+view,g.o,g.n):Promise.resolve("")};
 const paintSide=()=>$$("img[data-sv]").forEach(im=>{const [,pid,v]=im.dataset.sv.match(/^(.*)-(\w+)$/);photoOf(pid,v).then(s=>{if(s)im.src=s}).catch(()=>{})});
 /* material and method photos (key "ph:..."): one file, loaded after the studio opens */
 addEventListener("load",()=>PTP.load("photos/studio.txt").catch(()=>{}));
@@ -323,8 +325,12 @@ function frame(a,sp){const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-
       case"bu":return col(4,Math.min(30,b*.6),b>=44?8:5);
       case"bn":return col(-.5,b>=44?8:5,b>=44?4:2.5);
       case"bl":{const h=8,w=Math.min(20,b*.42);return box(cx,end-(5+h/2)*u,w,h)}
-      case"ls":case"rs":{const K=id==="ls"?"R":"L",k=K.toLowerCase(),c=ge[k+"c"];if(!c)break;const long=ge[k+"l"]>34,w=clamp(ge[k+"w"]*.62,3.5,8),h=long?w*2.6:clamp(ge[k+"l"]*.55,3.5,9),t=(ge[k+"a"]||0)*Math.PI/180,m=long?h/2-4:0;return box(c[0]*LW-Math.sin(t)*m*u,c[1]*H+Math.cos(t)*m*u,w,h,ge[k+"a"]||0)}}}
+      case"ls":case"rs":{const K=id==="ls"?"R":"L",k=K.toLowerCase(),c=ge[k+"c"];if(!c)break;const long=ge[k+"l"]>34,sw=ge[k+"w"],w=long?clamp(sw*.62,3.5,8):clamp(sw*.6,4,12),h=long?w*2.6:clamp(ge[k+"l"]*.5,3.5,9),ang=ge[k+"a"]||0,t=ang*Math.PI/180;
+        if(!long)return box(c[0]*LW+(K==="R"?1:-1)*sw*.11*u,c[1]*H+sw*.05*u,w,h,ang*.5); /* short sleeve: middle of the outer side, level with the hem */
+        return box(c[0]*LW-Math.sin(t)*(h/2-4)*u,c[1]*H+Math.cos(t)*(h/2-4)*u,w,h,ang)}}}
   const b=sp.box||[0,0,1,1],bw=(b[2]-b[0])*LW,bh=(b[3]-b[1])*H,w=(a.r[2]-a.r[0])*bw,h=(a.r[3]-a.r[1])*bh,u=Math.max(w/a.cm[0],h/a.cm[1]);
+  /* bags with handles, pairs, scarves: the print sits on the plain part found in the photo */
+  if(ge.r&&/^(ff|lg)$/.test(a.id)){const R=ge.r,rw=(R[2]-R[0])*LW,rh=(R[3]-R[1])*H,m=a.id==="lg"?.45:.94,k=Math.min(1,rw*m/w,rh*m/h);return {x:(R[0]+R[2])/2*LW,y:(R[1]+R[3])/2*H,w:w*k/u,h:h*k/u,ang:0,u}}
   return {x:b[0]*LW+(a.r[0]+a.r[2])/2*bw,y:b[1]*H+(a.r[1]+a.r[3])/2*bh,w:w/u,h:h/u,ang:0,u}}
 
 /* ---------- state ---------- */
@@ -412,7 +418,7 @@ function img(src){if(!src)return Promise.resolve(null);if(imgCache.has(src))retu
 /* one photo with everything the renderer needs. side = whose print goes on it */
 const specs={};
 async function spec(view){const id=S.pid+"-"+view;if(specs[id])return specs[id];const x=it(),src=await photoOf(x.id,view);const im=await img(src);if(!im)return null;
-  const g=gv(x.id,view)||{};return specs[id]={key:id,img:cleanEdge(im),w:im.naturalWidth,h:im.naturalHeight,flat:true,ge:g.ge||flatGe(x,view,im),box:x.v[view],side:view}}
+  const g=gv(x.id,view)||{};return specs[id]={key:id,img:cleanEdge(im),w:im.naturalWidth,h:im.naturalHeight,flat:true,ge:g.ge&&g.ge.k?g.ge:Object.assign(flatGe(x,view,im),g.ge||{}),box:x.v[view],side:view}}
 function flatGe(x,view,im){const b=x.v[view],a=areasOf(x).find(q=>q.v===view)||areasOf(x)[0];const u=a?((a.r[2]-a.r[0])*(b[2]-b[0]))/a.cm[0]:1/60;return {k:u,cx:(b[0]+b[2])/2,s:b[1]}}
 async function wornSpec(w){const id="w:"+w.id;if(specs[id])return specs[id];const [a,m]=await Promise.all([PACK.get(w.f,w.id,w.o,w.n),PACK.get(w.f,w.id+":m",w.mo,w.mn)]);const [im,mk]=await Promise.all([img(a),img(m)]);if(!im||!mk)return null;
   return specs[id]={key:id,img:im,mask:mk,w:im.naturalWidth,h:im.naturalHeight,flat:false,ge:w.ge,side:w.side,worn:w}}
@@ -544,10 +550,10 @@ function viewsOf(it_){const v=[];if(isSet(it_)){if(it_.v.top)v.push(["top","Top"
 const sideOf=v=>isSleeve(v)?(areaById(v)||{v:"front"}).v:v;
 const setOnly=()=>curView==="front"&&isSet(it());
 function defMeth(aid,os){const r=rules(it()).meth;const a=areaById(aid);if(!a)return r[0];const pic=(os||(live[a.v]||[]).filter(o=>o.area===aid)).some(o=>o.dk||o.kind==="image"||o.kind==="patch");
-  if(!pic&&/lc|rc|bn|lg|sd|bk/.test(a.id.slice(-2))&&r.includes("embroidery"))return "embroidery";return r.includes("dtf")?"dtf":r[0]}
+  if(!pic&&/lc|rc|bn|lg|sd|bk/.test(a.id.slice(-2))&&r.includes("embroidery"))return "embroidery";if(r.includes("dtf"))return "dtf";return pic&&r.find(m=>/digital|sublimation|uv-print|giclee|offset|dtg/.test(m))||r[0]}
 const TOOLS=[["des","Designs",'<path d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.200 6-5.300-3-5.300 3 1.200-6L3.400 9.300l6-.700z"/>'],["text","Text",'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],["up","Upload",'<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>'],["names","Names",'<path d="M4 5h16v14H4zM8 15c1-3 7-3 8 0M12 11a2 2 0 100-4 2 2 0 000 4"/>'],["col","Colour",'<path d="M12 3c4 5 6 7.500 6 11a6 6 0 01-12 0c0-3.500 2-6 6-11z"/>']];
 function rDesign(){const x=it(),vs=viewsOf(x),al=areaList();
-  if(!areaById(S.area))S.area=(al[0]||{}).id;if(!vs.find(q=>q[0]===S.view))S.view=vs[0][0];
+  if(!areaById(S.area)){const op=/jacket|coat|blazer|bomber|windbreaker|cardigan|full zip|zip hoodie|\bshirt\b|waistcoat|gilet/i.test(x.n)&&al.find(a=>/^t?lc$/.test(a.id));S.area=(op||al[0]||{}).id}if(!vs.find(q=>q[0]===S.view))S.view=vs[0][0];
   if(!S.mat){const m=matsFor(x,C.MAT[rules(x).mat]||[]);if(m[0])S.mat=(m.find(q=>q.ph&&q.ph===x.k)||m[0]).id}
   $("#sv-v1").innerHTML=`<div class="ds">
    <nav class="ds-rail" aria-label="${esc(T("Design tools"))}">${TOOLS.map(([k,l,p])=>`<button type="button" data-tool="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${esc(T(l))}</button>`).join("")}</nav>
@@ -600,7 +606,7 @@ function onResize(){clearTimeout(resizeT);resizeT=setTimeout(()=>{if(S.step===1&
 let sp0=null;
 async function openView(v){curView=v;S.view=v;save();$$(".ds-v [data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   const sd=sideOf(v),ld=$("#sv-load"),pid=S.pid;if(ld)ld.hidden=false;const s=await spec(sd);if(S.step!==1||curView!==v||S.pid!==pid)return;if(!s){toast(T("The photo did not load. Check your connection and try again."));return}
-  sp0=s;zoom=1;cen=[.5,.5];const a=areaById(S.area);
+  sp0=s;s.pid=pid;zoom=1;cen=[.5,.5];const a=areaById(S.area);
   if(isSleeve(v)){S.area=v;const F=frame(areaById(v),s),H=LW*s.h/s.w;cen=[F.x/LW,F.y/H];zoom=clamp(base0()/(Math.max(F.h,F.w)*F.u*2.6/LW),1.4,3.6)}
   else if(!a||a.v!==sd||isSleeve(a.id)){const n=areaList().find(q=>q.v===sd&&!isSleeve(q.id));if(n)S.area=n.id}
   await wake();await readyAop();if(S.step!==1||curView!==v)return;if(ld)ld.hidden=true;
@@ -624,13 +630,13 @@ function guides(){if(!fc||!sp0)return;fc.getObjects().filter(o=>o.guide).forEach
   fc.requestRenderAll()}
 function setArea(id){const a=areaById(id);if(!a)return;S.area=id;save();if(isSleeve(id)){if(curView!==id)return openView(id)}else if(sideOf(curView)!==a.v||isSleeve(curView))return openView(a.v);guides();side()}
 /* put something in the chosen area */
-async function place(o,kind,fill,x){if(setOnly()||!sp0||(areaById(S.area)||{}).v!==sideOf(curView))await openView(isSleeve(S.area)?S.area:areaById(S.area).v);
+async function place(o,kind,fill,x){if(setOnly()||!sp0||sp0.pid!==S.pid||(areaById(S.area)||{}).v!==sideOf(curView))await openView(isSleeve(S.area)?S.area:areaById(S.area).v);
   const a=areaById(S.area),F=frame(a,sp0);Object.assign(o,x||{});o.area=a.id;o.kind=kind;o.objectCaching=false;
   /* words on a long sleeve run down the arm */
   const turn=(kind==="text"||kind==="name")&&F.h>F.w*2&&o.width>o.height*1.6,ow=o.width*(o.scaleX||1),oh=o.height*(o.scaleY||1);
   const k=Math.min(F.w*F.u*(fill||.8)/(turn?oh:ow),F.h*F.u*(fill||.8)/(turn?ow:oh));o.scaleX=(o.scaleX||1)*k;o.scaleY=(o.scaleY||1)*k;
   /* big pictures sit at the top of the frame, like a real chest print */
-  const dy=F.ang?0:-Math.max(0,(F.h*F.u-o.getScaledHeight())/2)*(/ff|bf/.test(a.id)?.75:0);
+  const dy=F.ang||!sp0.ge.b?0:-Math.max(0,(F.h*F.u-o.getScaledHeight())/2)*(/ff|bf/.test(a.id)?.75:0);
   o.set({left:F.x,top:F.y+dy,originX:"center",originY:"center",angle:F.ang+(turn?(a.id.endsWith("ls")?90:-90):0)});o.setCoords();(live[a.v]=live[a.v]||[]).push(o);fc.add(o);fc.setActiveObject(o);guides();commit();side();toast(T("Added to")+" "+T(a.l))}
 const turned=(o,F)=>{const q=Math.abs(((o.angle-F.ang)%180+180)%180-90);return q<45};
 const sel=()=>{const o=fc&&fc.getActiveObject();return o&&!o.guide?o:null};
