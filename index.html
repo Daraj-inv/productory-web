@@ -313,7 +313,7 @@ section.s{padding-block:clamp(72px,9vw,120px)}
 
 /* ---------- QUOTE ---------- */
 .quote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);border-radius:34px;padding:clamp(24px,4.5vw,64px);align-items:start;background:linear-gradient(135deg,#F3EEFF,#E8F2FF);position:relative;overflow:hidden}
-.quote .side{display:flex;flex-direction:column;gap:16px}
+.quote .side{display:flex;flex-direction:column;gap:16px;padding:0;border:0;background:none}
 .quote h2{font-size:clamp(34px,4.2vw,56px);font-weight:800}
 .quote .side p{color:var(--muted);font-size:17px}
 .quote .side ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-weight:700}
@@ -814,7 +814,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
 @media (max-width:560px){#navquote{display:none}.links.open .m-cta{display:flex!important;margin-top:16px;color:#fff}}
 .links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
 .links .tl,.links .ddb{white-space:nowrap}@media (min-width:1221px){.nav{gap:12px}.links{gap:10px;font-size:13px}.logo small{display:none}.links .soonb{display:none}.nav .btn{padding:.7em 1em}}
-.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin-top:16px}}
+.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin:0 0 10px;color:var(--purple)}}
 @media (min-width:1221px){.nav{gap:10px!important}.links{gap:14px!important;font-size:13px!important}.links .ddb,.links .tl{font-size:13px!important}.logo small{display:none}.links .soonb{display:none}.nav>.btn{padding:.62em .95em!important;font-size:13px!important}}@media (min-width:1221px) and (max-width:1399px){.links{gap:9px!important}.links .ddb,.links .tl{font-size:12.5px!important}.logo b{font-size:19px}.nav>.lang{padding:.4em .6em}}
 @media (min-width:1221px) and (max-width:1399px){.links{gap:7px!important}.links .ddb{gap:3px!important}.links .chev{width:10px;height:10px}.nav{gap:8px!important}.nav>.btn{padding:.6em .8em!important}.curpick{padding-inline:.5em!important}}
 @media (min-width:1221px) and (max-width:1399px){header .wrap.nav{gap:8px!important}header .nav>.btn{padding:.58em .75em!important;font-size:12.5px!important}header .links{gap:8px!important}}
@@ -825,6 +825,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     <a class="logo" href="#top" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
     <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <nav class="links" id="mainnav" aria-label="Main">
+      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Services<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp">
           <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs starting a new brand</small></a>
@@ -835,20 +836,15 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
         </div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="home-kitchen.html">Home &amp; Kitchen</a><a href="building-materials.html">Building Materials &amp; Finishes</a><a href="health-medical.html">Health &amp; Medical</a><a href="packaging.html">Packaging &amp; Printing</a><a href="electrical-industrial.html">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
-      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="ddp">
-          <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
-          <a href="ready-products.html"><b>Browse the catalogue</b><small>More than 500 products for your brand or business</small></a>
-        </div></div>
+      <a class="tl" href="ready-products.html">Ready Catalogue</a>
       <a class="tl hubl" href="hub.html">Intelligence Hub</a>
       <a class="tl" href="dashboard.html">Client Dashboard</a>
       <a class="tl" href="egypt-map.html">Egypt Manufacturing Map</a>
-      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
-      <a class="btn btn-primary m-cta" href="#quote">Start Your Project</a>
+      <a class="btn btn-primary m-cta" href="#quote">Send Your Request</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
     <a class="btn btn-dyo" href="design-your-own.html" id="navdyo">Design Your Own</a>
-    <a class="btn btn-primary" href="#quote" id="navquote">Start Your Project</a>
+    <a class="btn btn-primary" href="#quote" id="navquote">Send Your Request</a>
   </div>
 </header>
 
@@ -892,7 +888,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
             <div><small>Sample in</small><b id="sample">5–14 days</b></div>
             <div><small>Made in</small><b id="where">Egypt</b></div>
           </div>
-          <div class="acts"><a href="launch-your-own-brand.html" id="howlink"><span class="btn btn-ghost">See how it works</span><small id="howsmall">Opens the Launch Your Own Brand page</small></a><a href="#quote" id="cta" data-quote><span class="btn btn-primary">Start Your Project</span><small>Tell us your idea in 2 minutes</small></a></div>
+          <div class="acts"><a href="launch-your-own-brand.html" id="howlink"><span class="btn btn-ghost">See how it works</span><small id="howsmall">Opens the Launch Your Own Brand page</small></a><a href="#quote" id="cta" data-quote><span class="btn btn-primary">Send Your Request</span><small>Tell us your idea in 2 minutes</small></a></div>
           <div class="note" style="margin-top:10px">Indicative. Your quote confirms the details.</div>
         </div>
       </div>
@@ -909,9 +905,9 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
       <p>Three ways in, one team. Pick the one that sounds like you. You can switch at any time.</p>
     </div>
     <div class="starts">
-      <a class="svcard" href="ready-products.html"><div class="im"><img src="img/hp/start-catalogue.webp" alt="Ready products with a simple brand mark: T-shirt, towel, mug, bottle and tote bag" loading="lazy" width="1200" height="896"></div><div class="bd"><span class="who">Fastest start</span><h3>Ready Catalogue</h3><span class="stbest">Best if you want a proven product</span><p class="sttx">Pick from more than 500 ready products. We add your logo, label and packaging, and you see a sample before you order.</p><span class="go">Browse the catalogue</span></div></a>
+      <a class="svcard" href="ready-products.html"><div class="im"><img src="img/hp/start-catalogue.webp" alt="Ready products with a simple brand mark: T-shirt, towel, mug, bottle and tote bag" loading="lazy" width="1200" height="896"></div><div class="bd"><span class="who">Fastest start</span><h3>Ready Catalogue</h3><span class="stbest">Best if you want a proven product</span><p class="sttx">Pick from more than 1,000 ready products. We add your logo, label and packaging, and you see a sample before you order.</p><span class="go">Browse the catalogue</span></div></a>
       <a class="svcard" href="design-your-own.html"><div class="im"><img src="img/hp/start-design.webp" alt="A printed T-shirt beside sketches, fabric swatches and colour cards" loading="lazy" width="1200" height="896"></div><div class="bd"><span class="who">From 1 piece</span><h3>Design Your Own</h3><span class="stbest">Best if you want to design it yourself</span><p class="sttx">Open our online Studio, pick a product, add your name, text or artwork, see it live and order from one piece.</p><span class="go">Start designing</span></div></a>
-      <a class="svcard" href="#quote"><div class="im"><img src="img/hp/start-project.webp" alt="A product brief with packaging samples, swatches and a notebook" loading="lazy" width="1200" height="896"></div><div class="bd"><span class="who">Custom made for you</span><h3>Start Your Project</h3><span class="stbest">Best if your product is not in the catalogue</span><p class="sttx">Tell us your idea. We turn it into a specification and a fixed quote, make a sample, then produce, check and ship it.</p><span class="go">Tell us your idea</span></div></a>
+      <a class="svcard" href="#quote"><div class="im"><img src="img/hp/start-project.webp" alt="A product brief with packaging samples, swatches and a notebook" loading="lazy" width="1200" height="896"></div><div class="bd"><span class="who">Custom made for you</span><h3>Send Your Request</h3><span class="stbest">Best if your product is not in the catalogue</span><p class="sttx">Tell us your idea. We turn it into a specification and a fixed quote, make a sample, then produce, check and ship it.</p><span class="go">Tell us your idea</span></div></a>
     </div>
   </div>
 </section>
@@ -935,7 +931,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
 <section class="ind" id="industries">
   <div class="wrap ind-head">
     <div><span class="kicker">Industries</span><h2>Whatever you sell, <span class="grad">we can make it.</span></h2></div>
-    <p>9 industries. Pick one to see custom manufacturing and ready products.</p>
+    <p>11 industries. Pick one to see custom manufacturing and ready products.</p>
   </div>
   <div class="wrap"><div class="ind-grid" id="indgrid"></div></div>
   <div class="wrap ind-foot">
@@ -991,9 +987,8 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     <div class="plans">
       <div class="plan"><span class="pl-n">Free</span><b>3 searches a month</b><p>Top-level results for any product. For everyone.</p></div>
       <div class="plan hi"><span class="pl-n">Productory clients</span><b>Included</b><p>Full insights for every product you manufacture with us.</p></div>
-      <div class="plan"><span class="pl-n">Hub Pro <em>Coming soon</em></span><b>Unlimited</b><p>All markets, tenders, alerts, PDF reports and exports. Free or discounted with a Fixed-Rate Supply Contract.</p></div>
+      <div class="plan"><span class="pl-n">Hub Pro</span><b>Unlimited</b><p>All markets, tenders, alerts, PDF reports and exports. Free or discounted with a Fixed-Rate Supply Contract.</p></div>
     </div>
-    <p class="fine">Enterprise plans with custom reports and API access will follow.</p>
 </div>
 </section>
 
@@ -1349,7 +1344,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
   <div class="wrap">
     <div class="quote">
       <div class="side">
-        <span class="kicker">Start Your Project</span>
+        <span class="kicker">Send Your Request</span>
         <h2>Tell us what you want to make.</h2>
         <p>Your account manager replies within one working day with clear next steps. You see a sample before you pay for production.</p>
         <ul><li>Free to ask, no commitment</li><li>Arabic or English, by email or WhatsApp</li><li>One account manager from start to delivery</li></ul>
@@ -1377,7 +1372,7 @@ html[dir=rtl] .tile .tb{direction:rtl;text-align:right}
     <div><h4>Services</h4><a href="#services">Launch Your Own Brand</a><a href="manufacture-your-product.html">Private Label Your Product</a><a href="#services">Hotels &amp; Businesses</a><a href="#services">Set Up Your Factory in Egypt</a></div>
     <div><h4>Explore</h4><a href="#industries">Industries</a><a href="ready-products.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="dashboard.html">Client dashboard</a><a href="#features">Try It Yourself</a><a href="blog.html">Blog</a><a href="#egypt">Why Egypt</a><a href="#how">How it works</a></div>
     <div><h4>Contact</h4><a href="#quote">Talk to Us</a><span style="display:block;padding:3px 0">Cairo, Egypt</span></div>
-    <div class="base"><span>© 2026 Productory</span><span>Preview build · photography from Unsplash</span></div>
+    <div class="base"><span>© 2026 Productory</span><span>Made in Egypt.</span></div>
   </div>
 </footer>
 
@@ -1661,7 +1656,7 @@ function calc(){
   const tot=parts.reduce((a,b)=>a+b[1],0);
   $("#o-brk").innerHTML=parts.map(([n,v])=>`<div class="r"><span>${n}</span><div class="t"><i style="width:${Math.max(1,v/tot*100).toFixed(1)}%"></i></div><b>${Math.round(v/tot*100)}%</b></div>`).join("");
   const tl=[["Sample",p.s],["Production",prod],["Shipping",sd]];
-  $("#o-tl").innerHTML=tl.map(([n,d])=>`<div style="flex-grow:${d}" title="${n}: ${d} days">${d>=6?d+"d":""}</div>`).join("");
+  $("#o-tl").innerHTML=tl.map(([n,d])=>`<div style="flex-grow:${d}" title="${n}: ${d} days">${d>=6?d+" days":""}</div>`).join("");
   $("#o-tll").innerHTML=tl.map(([n,d],k)=>`<span><i style="background:${["#B9A5FF","#7B4DFF","#4A1FCF"][k]}"></i>${n} · ${d} days</span>`).join("");
   $("#e-go").dataset.prod=p.n;$("#e-go").dataset.qty=q;
 }

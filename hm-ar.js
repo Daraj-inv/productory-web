@@ -473,5 +473,5 @@ Object.assign(window.PT_AR=window.PT_AR||{},{
 "Tick everything": "تحديد الكل",
 "{0} of {1} items on your list": "في قائمتك {0} من {1}",
 "Tick at least one item": "اختر صنفًا واحدًا على الأقل",
-"Start Your Project": "ابدأ مشروعك"
+"Send Your Request": "أرسل طلبك"
 });

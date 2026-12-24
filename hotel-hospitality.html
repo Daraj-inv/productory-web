@@ -279,7 +279,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
-.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin-top:16px}}
+.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin:0 0 10px;color:var(--purple)}}
 @media (min-width:1221px){.nav{gap:10px!important}.links{gap:14px!important;font-size:13px!important}.links .ddb,.links .tl{font-size:13px!important}.logo small{display:none}.links .soonb{display:none}.nav>.btn{padding:.62em .95em!important;font-size:13px!important}}@media (min-width:1221px) and (max-width:1399px){.links{gap:9px!important}.links .ddb,.links .tl{font-size:12.5px!important}.logo b{font-size:19px}.nav>.lang{padding:.4em .6em}}
 @media (min-width:1221px) and (max-width:1399px){.links{gap:7px!important}.links .ddb{gap:3px!important}.links .chev{width:10px;height:10px}.nav{gap:8px!important}.nav>.btn{padding:.6em .8em!important}.curpick{padding-inline:.5em!important}}
 @media (min-width:1221px) and (max-width:1399px){header .wrap.nav{gap:8px!important}header .nav>.btn{padding:.58em .75em!important;font-size:12.5px!important}header .links{gap:8px!important}}
@@ -653,6 +653,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
     <a class="logo" href="index.html" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
     <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <nav class="links" id="mainnav" aria-label="Main">
+      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Services<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp">
           <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs starting a new brand</small></a>
@@ -663,20 +664,15 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
         </div></div>
       <div class="dd"><button type="button" class="ddb cur" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html" class="cur">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="home-kitchen.html">Home &amp; Kitchen</a><a href="building-materials.html">Building Materials &amp; Finishes</a><a href="health-medical.html">Health &amp; Medical</a><a href="packaging.html">Packaging &amp; Printing</a><a href="electrical-industrial.html">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
-      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="ddp">
-          <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
-          <a href="ready-products.html"><b>Browse the catalogue</b><small>More than 500 products for your brand or business</small></a>
-        </div></div>
+      <a class="tl" href="ready-products.html">Ready Catalogue</a>
       <a class="tl" href="hub.html">Intelligence Hub</a>
       <a class="tl" href="dashboard.html">Client Dashboard</a>
       <a class="tl" href="egypt-map.html">Egypt Manufacturing Map</a>
-      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
-      <a class="btn btn-primary m-cta" href="index.html#quote">Start Your Project</a>
+      <a class="btn btn-primary m-cta" href="index.html#quote">Send Your Request</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
     <a class="btn btn-dyo" href="design-your-own.html" id="navdyo">Design Your Own</a>
-    <a class="btn btn-primary" href="index.html#quote" id="navquote">Start Your Project</a>
+    <a class="btn btn-primary" href="index.html#quote" id="navquote">Send Your Request</a>
   </div>
 </header>
 
@@ -689,7 +685,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
       <h1>Hotel supplies made in Egypt, in your hotel's identity.</h1>
       <p class="lead">Bed linen, towels, amenities, tableware and uniforms for hotels, resorts and restaurants. We match each product to checked Egyptian factories, fix your price after you approve the sample, and send you QC photos before anything ships.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="#start">Start Your Project</a>
+        <a class="btn btn-primary" href="#start">Send Your Request</a>
         <a class="btn btn-ghost" href="#start">Talk to Us</a>
       </div>
       <ul class="ticks">
@@ -735,7 +731,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
           <h4>Example products</h4>
           <ul class="tx-xprod" id="tx-xprod"></ul>
           <dl class="tx-xspec" id="tx-xspec"></dl>
-          <div class="tx-xcta"><a class="btn btn-primary" href="#start" id="tx-xgo">Start Your Project</a></div>
+          <div class="tx-xcta"><a class="btn btn-primary" href="#start" id="tx-xgo">Send Your Request</a></div>
         </div>
       </div>
     </div>
@@ -957,7 +953,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
     <div class="tx-close"><img src="img/hh/hero.webp" alt="Branded towels, dispenser, tray and slippers on a travertine console by the sea" width="1376" height="768" loading="lazy"></div>
     <div class="start-box">
       <div class="side">
-        <span class="kicker">Start Your Project</span>
+        <span class="kicker">Send Your Request</span>
         <h2>Ready to supply your next opening or reorder?</h2>
         <p>Send your room list, specs or photos of the products you use today. Your account manager replies within one working day with next steps and a sample plan.</p>
         <ul><li>A real sample before you order</li><li>We can sign an NDA before you share files</li><li>No commitment until you approve your offer</li></ul>
@@ -975,7 +971,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
             <button type="button" role="radio" aria-checked="false">Just exploring</button>
           </div></div>
         <div class="fld full"><label for="f-msg">Anything else? <span class="optl">(optional)</span></label><textarea id="f-msg" name="message" placeholder="Products, number of rooms, quantities or the date you need them"></textarea></div>
-        <div class="full"><button class="btn btn-primary" type="submit">Start Your Project</button></div>
+        <div class="full"><button class="btn btn-primary" type="submit">Send Your Request</button></div>
         <p class="hint full">You will sign in on the next step so you can follow your project.</p>
       </form>
     </div>
@@ -1001,7 +997,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 </dialog>
 
 <footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="ready-products.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="blog.html">Blog</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><a href="#start">Contact</a></nav></div></footer>
-<div class="mbar" id="mbar"><a class="btn btn-primary" href="#start">Start Your Project</a></div>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="#start">Send Your Request</a></div>
 <script>
 (()=>{const nav=document.getElementById("mainnav"),mb=document.getElementById("menub");if(!nav)return;
 const dds=[...nav.querySelectorAll(".dd")];

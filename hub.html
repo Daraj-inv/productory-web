@@ -277,7 +277,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .links .tl.soon{cursor:default;display:inline-flex;align-items:center;gap:6px}.soonb{font-style:normal;font-size:11px;font-weight:800;color:var(--purple);background:var(--lilac);border-radius:999px;padding:.15em .55em}
-.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin-top:16px}}
+.btn-dyo{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 1.5px var(--purple-2)}.btn-dyo:hover{background:#F4F0FF;transform:translateY(-1px)}.links .m-dyo{display:none}@media (max-width:560px){#navdyo{display:none}.links.open .m-dyo{display:flex!important;margin:0 0 10px;color:var(--purple)}}
 @media (min-width:1221px){.nav{gap:10px!important}.links{gap:14px!important;font-size:13px!important}.links .ddb,.links .tl{font-size:13px!important}.logo small{display:none}.links .soonb{display:none}.nav>.btn{padding:.62em .95em!important;font-size:13px!important}}@media (min-width:1221px) and (max-width:1399px){.links{gap:9px!important}.links .ddb,.links .tl{font-size:12.5px!important}.logo b{font-size:19px}.nav>.lang{padding:.4em .6em}}
 @media (min-width:1221px) and (max-width:1399px){.links{gap:7px!important}.links .ddb{gap:3px!important}.links .chev{width:10px;height:10px}.nav{gap:8px!important}.nav>.btn{padding:.6em .8em!important}.curpick{padding-inline:.5em!important}}
 @media (min-width:1221px) and (max-width:1399px){header .wrap.nav{gap:8px!important}header .nav>.btn{padding:.58em .75em!important;font-size:12.5px!important}header .links{gap:8px!important}}
@@ -340,7 +340,6 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 .hp-plan>p{color:var(--muted);margin:0 0 14px}
 .hp-plan ul{margin:0 0 22px;padding-inline-start:18px;line-height:1.85;flex:1}
 .hp-plan .btn{align-self:flex-start}
-.hp-soon{font-size:12px;font-weight:800;background:#FFF4D6;color:#8A5A00;border-radius:999px;padding:.2em .7em}
 .hp-end .ctas{margin-top:6px}
 /* toast */
 .toast{position:fixed;inset-inline-start:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:12px 18px;z-index:90;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px)}
@@ -364,6 +363,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
     <a class="logo" href="index.html" aria-label="Productory home"><span class="mark">P</span><span><b>Productory</b><small>Design · Source · Manufacture</small></span></a>
     <button type="button" class="menub" id="menub" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <nav class="links" id="mainnav" aria-label="Main">
+      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Services<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp">
           <a href="launch-your-own-brand.html"><b>Launch Your Own Brand</b><small>For entrepreneurs starting a new brand</small></a>
@@ -374,20 +374,15 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
         </div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="home-kitchen.html">Home &amp; Kitchen</a><a href="building-materials.html">Building Materials &amp; Finishes</a><a href="health-medical.html">Health &amp; Medical</a><a href="packaging.html">Packaging &amp; Printing</a><a href="electrical-industrial.html">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
-      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="ddp">
-          <a href="design-your-own.html"><b>Design Your Own</b><small>Design your own clothes, from 1 piece</small></a>
-          <a href="ready-products.html"><b>Browse the catalogue</b><small>More than 500 products for your brand or business</small></a>
-        </div></div>
+      <a class="tl" href="ready-products.html">Ready Catalogue</a>
       <a class="tl cur" href="hub.html" aria-current="page">Intelligence Hub</a>
       <a class="tl" href="dashboard.html">Client Dashboard</a>
       <a class="tl" href="egypt-map.html">Egypt Manufacturing Map</a>
-      <a class="btn btn-dyo m-dyo" href="design-your-own.html">Design Your Own</a>
-      <a class="btn btn-primary m-cta" href="index.html#quote">Start Your Project</a>
+      <a class="btn btn-primary m-cta" href="index.html#quote">Send Your Request</a>
     </nav>
     <button type="button" class="lang" aria-label="التبديل إلى العربية">عربي</button>
     <a class="btn btn-dyo" href="design-your-own.html" id="navdyo">Design Your Own</a>
-    <a class="btn btn-primary" href="index.html#quote" id="navquote">Start Your Project</a>
+    <a class="btn btn-primary" href="index.html#quote" id="navquote">Send Your Request</a>
   </div>
 </header>
 
@@ -419,7 +414,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 <!-- 2 WHAT YOU GET -->
 <section class="hp-sec" id="get">
   <div class="wrap">
-    <div class="shead"><div><h2>Everything you need to decide, in seven groups</h2></div><p>Each group opens from the left menu inside the Hub. Items marked Hub Pro or Enterprise open later.</p></div>
+    <div class="shead"><div><h2>Everything you need to decide, in seven groups</h2></div><p>Each group opens from the left menu inside the Hub. Items marked Hub Pro come with the Hub Pro plan.</p></div>
     <div class="hp-groups" id="hp-groups"></div>
   </div>
 </section>
@@ -498,12 +493,12 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
       <div class="hp-plan hl">
         <h3>Productory clients</h3><p>Included with every order</p>
         <ul><li>Full Hub access</li><li>My Orders and reports</li><li>Your account manager</li></ul>
-        <a class="btn btn-ghost" href="index.html#quote">Start Your Project</a>
+        <a class="btn btn-ghost" href="index.html#quote">Send Your Request</a>
       </div>
       <div class="hp-plan">
-        <h3>Hub Pro <span class="hp-soon">Coming soon</span></h3><p>For exporters who need more</p>
+        <h3>Hub Pro</h3><p>For exporters who need more</p>
         <ul><li>Unlimited searches</li><li>Competitor Watch and sector reports</li><li>Free or discounted with a Fixed-Rate Supply Contract</li></ul>
-        <button type="button" class="btn btn-ghost" data-toast="We will tell you when Hub Pro opens.">Tell me when it opens</button>
+        <a class="btn btn-ghost" href="index.html#quote">Talk to Us</a>
       </div>
     </div>
   </div>
@@ -574,11 +569,11 @@ const ic=(k,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="no
 const G=[
  {k:"today",n:"Today",items:[["brief","Morning Brief"],["orders","My Orders"],["tcount","Tender countdown"],["tip","Daily learning tip"]]},
  {k:"opp",n:"Opportunities",items:[["finder","Opportunity Finder"],["otd","Opportunity of the Day"],["launch","Product Launch Score"],["entry","Market Entry Pack"],["match","Smart Matching"]]},
- {k:"buy",n:"Buyers and Tenders",items:[["buyers","Buyer Finder"],["newbuy","New Buyers Today"],["talerts","Tender Alerts"]]},
+ {k:"buy",n:"Tenders",items:[["talerts","Tender Alerts"]]},
  {k:"moves",n:"Market Moves",items:[["malerts","Market alerts"],["trends","Price and demand trends"],["comp","Competitor Watch","pro"],["news","AI sector news"],["sreports","Sector reports","pro"]]},
  {k:"money",n:"Money and Prices",items:[["rates","Live rates"],["landed","Landed cost"],["adv","Egypt Advantage Calculator"],["raw","Raw materials and price-lock savings"],["freight","Freight pulse"],["bench","Price benchmark"]]},
  {k:"rules",n:"Rules and Duties",items:[["ralerts","Rule and duty alerts"],["risk","Supplier risk check"]]},
- {k:"watch",n:"Watchlist and Reports",items:[["wl","Watchlist"],["pdf","PDF reports"],["monthly","Monthly business report"],["fairs","Trade fair calendar"],["cap","Egypt capacity map"],["briefs","Investor and government briefs","ent"]]}
+ {k:"watch",n:"Watchlist and Reports",items:[["wl","Watchlist"],["pdf","PDF reports"],["monthly","Monthly business report"],["fairs","Trade fair calendar"],["cap","Egypt capacity map"]]}
 ];
 const EXTRA=[["settings","Settings","set"],["plans","Plans","plans"]];
 const DESC={
@@ -591,8 +586,6 @@ const DESC={
  launch:"Demand, duty, competition and our cost in one \"should I make this?\" rating.",
  entry:"For one product and country: demand, duty, certificates, tenders and a go/no-go.",
  match:"Your product matched to the best markets, open tenders and buyers in one feed.",
- buyers:"Companies abroad that import your product.",
- newbuy:"Importers newly seen buying your product category.",
  talerts:"Daily matched tenders (EU, World Bank, Gulf, Africa) by email or WhatsApp.",
  malerts:"For example: \"Imports of your product into Saudi Arabia rose 18%\".",
  trends:"Charts and alerts when a market's imports jump or drop.",
@@ -612,9 +605,8 @@ const DESC={
  monthly:"Spend, savings, markets and growth.",
  fairs:"The right exhibitions for your sector and markets, with deadlines.",
  cap:"Manufacturing capacity across Egypt, shown as numbers only.",
- briefs:"Custom data studies for funds, embassies and SCZone.",
  settings:"Language, currency, alerts and the products you follow.",
- plans:"Free, included for Productory clients, and Hub Pro coming soon."
+ plans:"Free, included for Productory clients, and Hub Pro on request."
 };
 
 const QA=[
@@ -624,7 +616,7 @@ const QA=[
  {q:"Which market is best for hotel amenity kits?",k:/amenit|hotel|ضيافة|فندق/i,a:"The UAE (score 84) and Saudi Arabia (82). Kenya (79) is the fastest growing.",w:"Why: hotel openings are rising and all three charge 0% duty from Egypt."}
 ];
 function groups(){
- $("#hp-groups").innerHTML=G.map(g=>`<article class="hp-g"><h3><span class="hp-ic">${ic(g.k,20)}</span>${esc(T(g.n))}</h3><ul>${g.items.map(([id,n,l])=>`<li><b>${esc(T(n))}${l?` <span class="hp-lk">${esc(T(l==="pro"?"Hub Pro":"Enterprise"))}</span>`:""}</b><span>${esc(T(DESC[id]))}</span></li>`).join("")}</ul></article>`).join("");
+ $("#hp-groups").innerHTML=G.map(g=>`<article class="hp-g"><h3><span class="hp-ic">${ic(g.k,20)}</span>${esc(T(g.n))}</h3><ul>${g.items.map(([id,n,l])=>`<li><b>${esc(T(n))}${l?` <span class="hp-lk">${esc(T("Hub Pro"))}</span>`:""}</b><span>${esc(T(DESC[id]))}</span></li>`).join("")}</ul></article>`).join("");
 }
 let qa=0;
 function ai(){

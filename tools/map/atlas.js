@@ -238,7 +238,7 @@ function renderCard(){const c=$("#card"),t=total();let h="";
     ${G.zones.length?`<div class="c-h">${esc(T("Industrial zones here"))}</div><div class="bars">${G.zones.map(z=>bar(z,zoneCount(z),Math.max(1,zoneCount(z)),`data-zone="${esc(z)}"`,"linear-gradient(90deg,#9BD5CC,#0F8577)")).join("")}</div>`:""}
     <div class="c-h">${esc(T("Sector mix (all sectors)"))}</div><div class="bars">${mix.slice(0,6).map(([s,v])=>bar(T(s),v,mix[0][1],`data-s="${esc(s)}"`)).join("")}</div>
     <div class="c-h">${esc(T("Routes to market from"))} ${esc(G.port)}</div><div class="rlist">${routesFrom(G.port).map(routeRow).join("")||`<p class="c-s">${esc(T("Exports from here usually go through Alexandria or Ain Sokhna."))}</p>`}</div>
-    <div class="c-cta"><a class="btn btn-primary" href="index.html#quote">${esc(T("Start Your Project"))}</a></div>`}
+    <div class="c-cta"><a class="btn btn-primary" href="index.html#quote">${esc(T("Send Your Request"))}</a></div>`}
   else if(S.sel.t==="zone"){const z=S.sel.id,Z=D.zones[z],n=zoneCount(z);const mix=Object.keys(D.zdata).map(s=>[s,D.zdata[s][z]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
     h=`${XB()}<div class="c-eye"><i style="background:${COL.zone};border-radius:2px"></i>${esc(T("Industrial zone"))}</div><h2 class="c-t">${esc(z)}</h2>
     <div class="big"><b>${fmt(n)}</b><span>${esc(T("factories"))} · ${esc(secLab())}</span></div>
