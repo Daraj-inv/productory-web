@@ -207,9 +207,9 @@ NAMEFIX = {'abaya pockets': 'abaya with pockets and cuffs', 'women s leather': "
   'plastic caps': 'plastic caps and closures', 'champagne aluminium': 'champagne aluminium composite panel', 'matte bronze aluminium': 'matte bronze aluminium cassette',
   'two panel aluminium sliding': 'two panel aluminium sliding door', 'glass oak office': 'glass and oak office partition', 'aluminium display': 'aluminium display frame',
   'storage boxes': 'storage boxes with clip lids', 'kitchen organiser': 'kitchen organiser', 'hpl fibre cement boards': 'HPL fibre cement boards'}
-AB = {1: 'Classic closed abaya', 2: 'Open front abaya', 3: 'Butterfly abaya', 4: 'Kimono abaya', 5: 'Belted abaya', 6: 'Wrap abaya',
+AB = {1: 'Wide sleeve open abaya', 2: 'Open front abaya', 3: 'Blazer style abaya', 4: 'Belted trench abaya', 5: 'Open butterfly abaya', 6: 'Wrap abaya',
       7: 'Oversized minimal abaya', 8: 'Pleated abaya', 9: 'Abaya with pockets and cuffs', 10: 'Linen summer abaya', 11: 'Two-layer chiffon abaya',
-      12: 'Kaftan abaya', 13: 'Embroidered abaya', 14: 'Bisht-style abaya'}
+      12: 'Sleeveless inner dress', 13: 'Embroidered abaya', 14: 'Bisht-style abaya'}
 out = []
 skipped = collections.Counter()
 for key, pr in prods.items():
