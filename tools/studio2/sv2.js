@@ -200,7 +200,7 @@ function flatGe(x,view,im,b){b=b||x.v[view];const as=areasOf(x),a=as.find(q=>q.v
 /* a photo on a person or in use. A set has a second mask for its lower piece (low) */
 async function wornSpec(w){const x=it(),id="w:"+w.id+x.id;if(specs[id])return specs[id];const at=(k,o,n)=>PACK.get(w.f,w.id+k,o,n).then(img);const [im,mk,mb]=await Promise.all([at("",w.o,w.n),at(":m",w.mo,w.mn),w.bn?at(":b",w.bo,w.bn):null]);if(!im||!mk)return null;
   const g=w.ge.k?Object.assign({},w.ge):Object.assign(flatGe(x,w.side,im,w.box),w.ge),pg=(gv(x.id,w.side)||{}).ge||{};if(w.ge.k&&pg.b)["b","p","lw","ll","rw","rl"].forEach(k=>{if(pg[k]&&(g[k]||k==="p"))g[k]=pg[k]}); /* print areas keep the size, in cm, that they have on the product */
-  const q={key:id,img:im,mask:mk,w:im.naturalWidth,h:im.naturalHeight,flat:false,ge:g,box:w.box,side:w.side,worn:w};
+  const q={key:id,img:im,mask:mk,w:im.naturalWidth,h:im.naturalHeight,flat:false,ge:g,box:w.box,side:w.side,worn:w};if(w.r){q.at=w.r;await spec(w.side);const a=areaById("ff");if(a)q.ge.k=usedAt(a,q,specs[x.id+"-"+w.side]||q)[0].u/LW}
   if(mb)q.low=Object.assign({},q,{key:id+":b",mask:mb,ge:{k:g.k,cx:g.cx,s:w.bx[1]},box:w.bx,side:w.side==="top"?"bottom":"-",low:null});return specs[id]=q}
 /* trim the soft halo of a cut-out by one pixel, so colour never shows outside the product */
 function cleanEdge(im){const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(im,0,0);const d=g.getImageData(0,0,w,h),p=d.data,n=w*h,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=p[i*4+3];
@@ -211,23 +211,30 @@ async function readyAop(){if(!S.aop){aopImg=null;aopFor="";return}if(aopFor===S.
   const full=DES.full(k).then(img).then(f=>{if(f&&S.aop&&S.aop.key===k){aopImg=f;aopFor=k;redraw()}});if(!aopImg)await full}
 function look(){const x=it(),o={col:canRecolour(x)?S.col:"#FFFFFF"};if(S.aop&&aopImg)o.aop={key:aopFor,img:aopImg,cm:S.aop.cm,ar:(DES.by[S.aop.key]||{ar:1}).ar,sleeves:S.aop.sleeves!==false};
   const f=fabTile(curMat());if(f&&rules(x).mat!=="none")o.fab=f;return o}
+/* a photo narrower than the picture: its left and right edge colours carry on to the sides */
+function sides(g,im,v,W,H){const w=im.naturalWidth,h=im.naturalHeight,y=clamp(v[1],0,1)*h,n=clamp(v[3],0,1)*h,L=Math.ceil(-v[0]/v[2]*W)+1,R=Math.floor((1-v[0])/v[2]*W)-1;
+  [[0,0,L],[w*.98,R,W-R]].forEach(([sx,dx,dw])=>{if(dw<=1)return;const c=document.createElement("canvas");c.width=1;c.height=200;c.getContext("2d").drawImage(im,sx,y,w*.02,n,0,0,1,200);g.imageSmoothingEnabled=true;g.drawImage(c,0,.5,1,199,dx,0,dw,H)})}
 /* view = [x,y,w,h] of the photo (fractions) to show on a W x H picture */
-function paintOn(cv,sp,W,H,view,opt){const o=Object.assign(look(),opt||{},{w:W,h:H,view});o.layer=hasPrint(sp.side)?layer(sp,view,W,H):null;const r=SVK.draw(sp,o);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext("2d");g.clearRect(0,0,W,H);if(opt&&opt.bg){g.fillStyle=opt.bg;g.fillRect(0,0,W,H)}g.drawImage(r,0,0);
+function paintOn(cv,sp,W,H,view,opt){const o=Object.assign(look(),opt||{},{w:W,h:H,view});if(sp.worn&&sp.worn.tint&&!canRecolour(it()))o.col=sp.worn.tint;o.layer=hasPrint(sp.side)?layer(sp,view,W,H):null;const r=SVK.draw(sp,o);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext("2d");g.clearRect(0,0,W,H);if(opt&&opt.bg){g.fillStyle=opt.bg;g.fillRect(0,0,W,H)}if(sp.worn&&(view[0]<-.001||view[0]+view[2]>1.001))sides(g,sp.img,view,W,H);g.drawImage(r,0,0);
   if(sp.low&&SVK.ok()){const l=sp.low;o.layer=hasPrint(l.side)?layer(l,view,W,H):null;o.only=1;g.drawImage(SVK.draw(l,o),0,0)}}
 /* whole photo (or one part) centred in a W x H frame */
 function fitView(sp,W,H,part,pad){const p=part||[0,0,1,1],A=sp.w/sp.h,pw=p[2]-p[0],ph=(p[3]-p[1])/A,k=(pad||1)*Math.max(pw/W,ph/H),w=k*W,h=k*H*A;return [(p[0]+p[2])/2-w/2,(p[1]+p[3])/2-h/2,w,h]}
 const hasPrint=side=>(live[side]||[]).length>0;
 let lay=null,ltmp=null;
+/* a photo of the product in use: the main print fills the place marked in the photo (tilted with it), the corner logo keeps its distance to it */
+function usedAt(a,sp,home){const id=a.id;if(!/^(ff|lg)$/.test(id))return [];const Q=frame(a,home),M=id==="ff"?Q:frame(areaById("ff"),home),H=LW*sp.h/sp.w;
+  return sp.at.map(r=>{const p=r.map((v,i)=>v*(i%2?H:LW)),w=Math.hypot(p[2]-p[0],p[3]-p[1]),h=Math.hypot(p[4]-p[0],p[5]-p[1]),u=Math.min(w/M.w,h/M.h);
+    return {x:w/2+(Q.x-M.x)/M.u*u,y:h/2+(Q.y-M.y)/M.u*u,w:Q.w,h:Q.h,ang:0,u,m:[(p[2]-p[0])/w,(p[3]-p[1])/w,(p[4]-p[0])/h,(p[5]-p[1])/h,p[0],p[1]]}})}
 function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp||document.createElement("canvas");if(lay.width!==W||lay.height!==H){lay.width=W;lay.height=H}if(ltmp.width!==W||ltmp.height!==H){ltmp.width=W;ltmp.height=H}
   const g=lay.getContext("2d"),t=ltmp.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
   const LH=LW*sp.h/sp.w,sx=W/(view[2]*LW),sy=H/(view[3]*LH),tx=-view[0]*LW*sx,ty=-view[1]*LH*sy,x=it();
   const home=specs[S.pid+"-"+sp.side]||sp,by={};(live[sp.side]||[]).forEach(o=>{(by[o.area]=by[o.area]||[]).push(o)});
-  areaList().forEach(a=>{const os=by[a.id];if(!os)return;const F=frame(a,sp),Q=frame(a,home),rad=F.ang*Math.PI/180;
-    t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const base=()=>{t.setTransform(sx,0,0,sy,tx,ty);t.translate(F.x,F.y);t.rotate(rad)};
+  areaList().forEach(a=>{const os=by[a.id];if(!os)return;const Q=frame(a,home);(sp.at?usedAt(a,sp,home):[frame(a,sp)]).forEach(F=>{const rad=F.ang*Math.PI/180;
+    t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const base=()=>{t.setTransform(sx,0,0,sy,tx,ty);if(F.m)t.transform(...F.m);t.translate(F.x,F.y);t.rotate(rad)};
     t.save();base();t.scale(F.u,F.u);t.beginPath();t.rect(-F.w/2,-F.h/2,F.w,F.h);t.clip();
     base();t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);
     os.forEach(o=>{const c=o.clipPath;o.clipPath=null;o.render(t);o.clipPath=c});t.restore();
-    methodFx(t,a,os,F,base,sx*F.u,Q);g.drawImage(ltmp,0,0)});
+    methodFx(t,a,os,F,base,sx*F.u,Q);g.drawImage(ltmp,0,0)})});
   return lay}
 
 /* ---------- each print method shows its own surface ---------- */
@@ -325,7 +332,7 @@ const MATCAT={mat:"Sport & fitness",print:"Wall art & decor","case":"Phone & tec
 let fc=null,curView="front",resizeT,live={},liveFor="",zoom=1,cen=null,swapping=false;
 const areaList=()=>areasOf(it()), areaById=id=>areaList().find(a=>a.id===id);
 const sleeves=()=>areaList().filter(a=>isSleeve(a.id));
-function viewsOf(it_){const v=[];if(isSet(it_)){if(it_.v.top)v.push(["top","Top"]);if(it_.v.bottom)v.push(["bottom","Bottom"]);v.push(["front","Full set"])}else v.push(["front","Front"]);if(it_.v.back)v.push(["back","Back"]);
+function viewsOf(it_){const v=[];if(isSet(it_)){if(it_.v.top)v.push(["top","Top"]);if(it_.v.bottom)v.push(["bottom","Bottom"]);v.push(["front","Full set"])}else v.push(["front","Front"]);if(it_.v.back)v.push(["back","Back side"]);
   sleeves().forEach(a=>v.push([a.id,a.id.endsWith("ls")?"Left sleeve":"Right sleeve"]));return v}
 /* a sleeve button is the same photo, close up */
 const sideOf=v=>isSleeve(v)?(areaById(v)||{v:"front"}).v:v;
@@ -568,9 +575,11 @@ async function rPreview(){const x=it(),v=$("#sv-v2"),sh=shotsOf(x);if(!sh.find(s
   wirePv()}
 const shotSpec=s=>s.w?wornSpec(s.w):spec(s.view);
 function shotRect(s,q,W,H,small){if(s.zoom){const F=frame(areaById(s.zoom),q),LH=LW*q.h/q.w,m=s.close?.8:2.3,w=Math.max(F.w,F.h*W/H*.9)*F.u*m;const cw=w/LW,ch=w*H/W/LH;return [F.x/LW-cw/2,(F.y-(s.close?F.h*F.u*.12:0))/LH-ch/2,cw,ch]}
+  if(s.w&&s.w.r){/* in use: product (and the whole head of the person) always inside; beside a tall picture the backdrop goes on */
+    const R=W*q.h/(H*q.w),lo=Math.min(q.box[1],s.w.hd==null?1:s.w.hd),hi=q.box[3],h=Math.min(1,Math.max(1/R,hi-lo+.08)),w=h*R,cx=(q.box[0]+q.box[2])/2;return [w>=1?.5-w/2:clamp(cx-w/2,0,1-w),clamp((lo+hi-h)/2,0,1-h),w,h]}
   if(s.w){const A=q.w/q.h,k=Math.min(1,A/(W/H));/* cover */const w=W/H>A?1:H?(W/H)/A:1,h=W/H>A?A/(W/H):1;const top=s.w.top||0;return [clamp((q.ge.cx||.5)-w/2,0,1-w),clamp(small?top:(1-h)*.12,0,1-h),w,h]}
   return fitView(q,W,H,q.box,1.12)}
-async function openShot(id){const s=shotsOf(it()).find(q=>q.id===id);if(!s)return;S.shot=id;save();$$("[data-shot]").forEach(b=>b.classList.toggle("on",b.dataset.shot===id));$("#pv-load").hidden=false;const q=await shotSpec(s);if(S.step!==2||S.shot!==id||!q)return;$("#pv-load").hidden=true;shot=s;shotSp=q;pz=1;pc_=null;rShot();const F=!s.w&&!s.zoom&&areaById(usedAreas().find(i=>(areaById(i)||{}).v===s.view)||"")?null:null;lens(.5,.42)}
+async function openShot(id){const s=shotsOf(it()).find(q=>q.id===id);if(!s)return;S.shot=id;save();$$("[data-shot]").forEach(b=>b.classList.toggle("on",b.dataset.shot===id));$("#pv-load").hidden=false;const q=await shotSpec(s);if(S.step!==2||S.shot!==id||!q)return;$("#pv-load").hidden=true;shot=s;shotSp=q;pz=1;pc_=null;rShot();const F=!s.w&&!s.zoom&&areaById(usedAreas().find(i=>(areaById(i)||{}).v===s.view)||"")?null:null;{const b=s.w&&s.w.r?q.box:0;b&&shotView?lens(((b[0]+b[2])/2-shotView[0])/shotView[2],((b[1]+b[3])/2-shotView[1])/shotView[3]):lens(.5,.42)}}
 function curRect(W,H){const b=shotRect(shot,shotSp,W,H);if(pz<=1.001){pc_=[b[0]+b[2]/2,b[1]+b[3]/2];return b}const w=b[2]/pz,h=b[3]/pz;pc_=[clamp(pc_[0],b[0]+w/2,b[0]+b[2]-w/2),clamp(pc_[1],b[1]+h/2,b[1]+b[3]-h/2)];return [pc_[0]-w/2,pc_[1]-h/2,w,h]}
 function rShot(){const c=$("#pv-c");if(!c||!shotSp)return;const el=$("#pv-b"),d=Math.min(2,devicePixelRatio||1),W=Math.round(el.clientWidth*d),H=Math.round(el.clientHeight*d);if(W<10)return;shotView=curRect(W,H);paintOn(c,shotSp,W,H,shotView,{bg:"#EDF1F3"})}
 let lensT=0;
