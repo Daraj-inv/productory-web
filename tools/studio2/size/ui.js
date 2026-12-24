@@ -14,20 +14,22 @@ const GRP={adult:["Adult","18 and older"],teen:["Teenager","13 to 17 years"],chi
 /* the product decides the cut: men's and unisex pieces use men's sizes for everybody, women's pieces use women's sizes */
 const kidLike=()=>S.grp==="child"||S.grp==="teen"&&P.kid&&(!P.adult||!teenAdult(S.th,S.tw));
 const mode=()=>S.grp==="baby"?"baby":kidLike()?"kid":"adult";
-const g=()=>Object.assign({},G[P.gar],{top:P.top});
+const g=()=>Object.assign({},G[P.gar],{top:P.top,stiff:P.stiff});
 const who=()=>P.sex||S.sex,cut=()=>P.cut,asks=()=>!P.sex&&S.grp!=="baby";
 const bot=()=>!!G[P.gar].key,tee=()=>/^tee_/.test(P.gar)&&P.tee;
 const HW=()=>S.grp==="teen"?[S.th,S.tw]:S.grp==="child"?[S.kh,S.kw]:S.grp==="baby"?[S.bl,S.bw]:[S.h,S.w];
 const body=()=>{const [h,w]=HW(),ad=S.grp==="adult";return estimate({sex:who(),h,w,shape:ad?S.shape:{},tape:ad?S.tape:{}})};
-const adv=()=>advise(g(),body(),S.wear);
+const adv=()=>advise(g(),body(),bot()?0:S.wear);
 const kid=()=>S.grp==="teen"?kidSize(S.th,S.tw,S.wear===1):kidSize(S.kh,S.kw,S.grow);
 const baby=()=>babySize(S.bl,S.bw,S.grow);
 const sizes=()=>SIZES.slice(0,g().top+1);
 const ft=c=>{const i=Math.round(c/2.54);return Math.floor(i/12)+"′ "+i%12+"″"},lb=k=>Math.round(k*2.2046);
 const hTxt=c=>S.hu==="cm"?Math.round(c)+" cm":S.grp==="baby"?(Math.round(c/2.54*2)/2)+" in":ft(c),wTxt=k=>S.wu==="kg"?(S.grp==="baby"?(+k).toFixed(1):Math.round(k))+" kg":S.grp==="baby"?(k*2.2046).toFixed(1)+" lb":lb(k)+" lb";
-const WEAR=[["Close","Follows the body"],["As designed","The way it is meant to look"],["Relaxed","Extra room, softer shape"]];
+const WEAR=[["Tight","Sits close to the body"],["Normal","A little room. Most people choose this"],["Loose","Hangs away from the body"]];
+/* the size each fit gives, shown on its card */
+const wearSize=v=>{const o=S.wear;S.wear=v;try{return best()}finally{S.wear=o}};
 const SH={chest:["Chest",["Slimmer","Average","Broader"]],waist:["Stomach",["Flatter","Average","Rounder"]],hip:["Hips",["Narrower","Average","Fuller"]]};
-const KEY=()=>(P.grp.length>1||asks()?["who"]:[]).concat(S.grp==="adult"?["find","shape","wear","result"]:S.grp==="teen"?["find","wear","result"]:["find","result"]);
+const KEY=()=>(P.grp.length>1||asks()?["who"]:[]).concat(S.grp==="adult"?["find","shape"]:["find"],(S.grp==="adult"||S.grp==="teen")&&!bot()?["wear"]:[],["result"]);
 const BP=()=>bot()?["waist","hip"]:["chest","waist","hip"];
 const isFlow=()=>KEY().includes(S.view);
 const go=v=>{S.view=v;draw();D.scrollTop=0;const p=$("#pan");if(p)p.scrollTop=0};
@@ -41,42 +43,44 @@ const src=k=>got[k]||BLANK;
 const photo=k=>asked[k]=asked[k]||window.SV_PACK.get("photos/fit.txt",k).then(u=>{got[k]=u}).catch(e=>{delete asked[k];throw e});
 function fill(root){$$("img[data-fk]",root).forEach(im=>{const k=im.dataset.fk,set=()=>{if(im.dataset.fk===k){im.src=got[k];im.removeAttribute("data-fk")}};if(got[k])set();else photo(k).then(set).catch(()=>{})})}
 const nearest=(list,x)=>list.reduce((b,v)=>Math.abs(v-x)<Math.abs(b-x)?v:b);
-const BMI={m:[19.1,22.1,25.1,28.4,32.2,37,42.4],w:[17.6,20.3,23.3,26.7,30.8,35.5,40.9],a:[18,22.1,27,32.5,39.4]};
 const stand=(grp,sex=who())=>grp==="baby"?first("baby"):grp==="teen"?first((sex==="w"?"tg":"tb")+"_age_14"):grp==="child"?first((sex==="w"?"g":"b")+"_age_09",sex==="w"?"g":"b"):P.ph==="a"?first("a_build_2","a"):first((sex==="w"?"w":"m")+"_build_3",sex==="w"?"w":"m");
 function personPhoto(){
  if(S.grp==="baby")return stand("baby");
  if(S.grp==="teen"){const p=who()==="w"?"tg":"tb";return first(p+"_age_"+(S.th<(who()==="w"?162.5:170)?14:17),p+"_age_14")}
  if(S.grp==="child"){const p=who()==="w"?"g":"b";return first(p+"_age_"+String(nearest([3,6,9,12],(S.kh-80)/6)).padStart(2,"0"),p)}
- const c=P.ph==="a"?"a":who(),s=S.shape,b=S.w/Math.pow(S.h/100,2)+(s.chest+s.waist+s.hip)*1.1,L=BMI[c],i=L.indexOf(nearest(L,b))+1;return first(c+"_build_"+i,c)}
+ /* one normal model for every height and weight: the picture never judges the client's body */
+ return stand(S.grp)}
 const pic=(k,alt,cls="")=>k?`<img class="${cls}" src="${src(k+"_c")}" data-fk="${k}_c" alt="${alt||""}">`:`<span class="miss ${cls}">${T("Photo coming")}</span>`;
 
 /* ---------- the stage: one full photo, the next one fades in over it ---------- */
 const LINE={m:[32,43,54],w:[33,44,54],a:[34,45,55]};
-function stage(){const el=$("#fig"),k=S.view==="wear"&&wearPh()&&nearMid()?wearPic(S.wear):personPhoto(),cur=el.dataset.k;
+/* the result photo follows the size the client is looking at: tight, normal or loose */
+const fitNow=()=>{const w=word(sits(g(),S.pick==null?adv().best:S.pick,body())[g().key||"chest"]);return /oose/.test(w)?1:/ight/.test(w)?-1:0};
+function stage(){const el=$("#fig"),fit=P.tops&&S.grp==="adult"?S.view==="wear"?S.wear:S.view==="result"?fitNow():null:null,k=fit===null||(S.view==="result"&&!fit)?personPhoto():wearPic(fit),cur=el.dataset.k;
  /* the photo on screen stays until the next one has arrived */
  if(cur!==String(k)){el.dataset.k=k;const put=()=>{if(el.dataset.k!==String(k))return;$$("img,.miss",el).slice(0,-1).forEach(x=>x.remove());const o=$("img,.miss",el);
   if(k){const im=new Image();im.alt="";im.src=src(k);im.className=o?"in":"";el.append(im);if(o)setTimeout(()=>o.remove(),260)}
   else{if(o)o.remove();el.insertAdjacentHTML("beforeend",`<span class="miss">${T("Photo coming")}</span>`)}};
   if(!k||got[k])put();else photo(k).then(put).catch(()=>{})}
- const [h,w]=HW();$("#chip").innerHTML=S.view==="team"||S.view==="who"?"":S.view==="chart"?"":`<b>${nb(hTxt(h))}</b><b>${nb(wTxt(w))}</b>${S.view==="result"?`<b class="r">${T("Size")} ${nb(chosen())}</b>`:S.view==="find"||S.view==="shape"||S.view==="wear"?`<b class="r so">${T("Size")} ${nb(best())}</b>`:""}`;
+ $("#chip").innerHTML=S.view==="result"?`<b class="r">${T("Size")} ${nb(chosen())}</b>`:S.view==="find"||S.view==="shape"||S.view==="wear"?`<b class="r so">${T("Size")} ${nb(best())}</b>`:"";
  $("#lines").className=P.ph==="a"?"":"zoomed";const ln=$("#lines"),L=S.view==="chart"&&mode()==="adult"&&(P.ph==="a"?LINE.a:LINE[who()]);
  ln.innerHTML=L?BP().map((q,i)=>`<i style="top:${L[{chest:0,waist:1,hip:2}[q]]}%" class="${P.ph==="a"?"n":""}"><span>${i+1}. ${T(SH[q][0])}</span></i>`).join(""):"";
  $("#cap").innerHTML=cap()}
-const wearPh=()=>P.tops&&S.grp==="adult";
-const nearMid=()=>{const c=who(),b=S.w/Math.pow(S.h/100,2);return BMI[c].indexOf(nearest(BMI[c],b))===2||!HAVE.has(c+"_build_3")};
-const wearPic=v=>first(who()+"_wear_"+(v+2),v>0?who()+"_relaxed":v<0?null:who());
+/* the cards carry photos only when tight, normal and loose really look different (STUDIO 10) */
+const wearPh=()=>P.tops&&S.grp==="adult"&&HAVE.has(who()+"_fit_1");
+const wearPic=v=>first(who()+"_fit_"+(v+2),who()+"_wear_"+(v>0?3:2),who());
 function cap(){return S.view==="chart"&&mode()==="adult"?T(bot()?"Measure around these two lines.":"Measure around these three lines."):""}
 
 /* a number with its word, right in both languages */
 const yrN=n=>isAr()?n===2?"سنتان":n+(n<11?" سنوات":" سنة"):n+" years";
 const monN=n=>isAr()?["حديث الولادة","شهر واحد","شهران"][n]||n+(n<11?" أشهر":" شهرًا"):n===0?"Newborn":n===1?"1 month":n+" months";
 /* ---------- screens ---------- */
-const field=(id,l,unit,opts,min,max,val,out,step=1)=>`<div class="fld${S.grp==="child"||S.grp==="baby"?" cmp":""}"><div class="fh"><label for="${id}">${T(l)}</label>${opts?seg(unit,opts,S[unit]):""}</div><output id="${id}-o" for="${id}">${nb(out)}</output><div class="rng"><button type="button" data-n="${id}" data-d="-1" aria-label="${T("Less")}: ${T(l)}">−</button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-valuetext="${out}"><button type="button" data-n="${id}" data-d="1" aria-label="${T("More")}: ${T(l)}">+</button></div></div>`;
+const field=(id,l,unit,opts,min,max,val,out,step=1)=>`<div class="fld cmp"><div class="fh"><label for="${id}">${T(l)}</label>${opts?seg(unit,opts,S[unit]):""}</div><output id="${id}-o" for="${id}">${nb(out)}</output><div class="rng"><button type="button" data-n="${id}" data-d="-1" aria-label="${T("Less")}: ${T(l)}">−</button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-valuetext="${out}"><button type="button" data-n="${id}" data-d="1" aria-label="${T("More")}: ${T(l)}">+</button></div></div>`;
 const best=()=>{const m=mode();return m==="baby"?BABY[baby().i][0]:m==="kid"?KIDS[kid().i][0]:SIZES[adv().best]};
 const unitN=()=>{const m=mode();return m==="baby"?isAr()&&baby().i<5?"أشهر":T("months"):m==="kid"?T("years"):S.grp==="teen"?T("adult size"):""};
 const est=()=>{const K=KEY(),last=K.length-2===K.indexOf(S.view);return `<div class="est"><span><b>${T(S.grp==="adult"?"Your size so far":"Size so far")}</b><small>${T(last?"It changes with your answers":"The next steps make it more exact")}</small></span><strong id="est">${nb(best())} <small>${unitN()}</small></strong></div>`};
 /* where the person stands on the size row, as a position between sizes */
-function youAt(a,b){if(a.why==="up")return a.best;const k=g(),q=k.key||"chest",t=b[q]+k.t[q]+S.wear*4;const m=k.top;let i=0;while(i<m-1&&girth(k,i+1)<t)i++;return Math.max(-.3,Math.min(m+.3,i+(t-girth(k,i))/(girth(k,i+1)-girth(k,i))))}
+function youAt(a,b){if(a.why==="up")return a.best;const k=g(),q=k.key||"chest",t=b[q]+k.t[q]+S.wear*8;const m=k.top;let i=0;while(i<m-1&&girth(k,i+1)<t)i++;return Math.max(-.3,Math.min(m+.3,i+(t-girth(k,i))/(girth(k,i+1)-girth(k,i))))}
 function vWho(){const gs=P.grp,L=S.grp==="child"||S.grp==="teen"?["Boy","Girl"]:["Man","Woman"];
  return `<h1>${T("Who is it for?")}</h1><p class="lead">${T("Each group has its own sizes, so we ask this first.")}</p>
  <div class="opts who n${gs.length}"${gs.length<2?" hidden":""}>${gs.map(k=>`<button type="button" data-set="grp" data-v="${k}" aria-pressed="${S.grp===k}">${pic(stand(k,P.sex||(k==="teen"?"w":"m")))}<b>${T(GRP[k][0])}</b><small>${T(GRP[k][1])}</small></button>`).join("")}</div>
@@ -99,13 +103,13 @@ const shapePic=(k,v)=>{const s=who(),n={chest:"chest",waist:"stomach",hip:"hips"
 function vShape(){return `<h1>${T("Which shape is closest to yours?")}</h1><p class="lead">${T("Look at the pictures, not the numbers. Not sure? Leave it on average.")}</p>
  ${BP().map(k=>`<div class="shp" role="group" aria-label="${T(SH[k][0])}"><h2>${T(SH[k][0])}</h2><div class="opts three">${[-1,0,1].map(v=>`<button type="button" data-shape="${k}" data-v="${v}" aria-pressed="${S.shape[k]===v}">${pic(shapePic(k,v))}<b>${T(SH[k][1][v+1])}</b></button>`).join("")}</div></div>`).join("")}
  <button type="button" class="link" data-act="avg">${T("Not sure, use average for all")}</button>`}
-function vWear(){const ab=P.ab,tn=S.grp==="teen",ph=wearPh();
- return `<h1>${T(tn?"How should it fit?":"How do you like to wear it?")}</h1><p class="lead">${T("The same body can wear two sizes. This is about your taste.")}</p><div class="opts three ${ph?"wear":"txt"}">${[-1,0,1].map(v=>`<button type="button" data-set="wear" data-v="${v}" aria-pressed="${S.wear===v}">${ph?pic(wearPic(v)):""}<b>${T(WEAR[v+1][0])}</b><small>${T(WEAR[v+1][1])}</small></button>`).join("")}</div>
- ${ab?`<h2>${T("Where should it end?")}</h2><div class="opts three txt">${[["At the floor","Covers the shoes"],["Just above the floor","Easy to walk in"],["At the ankle","Shows the shoes"]].map((x,i)=>`<button type="button" data-set="hem" data-v="${i}" aria-pressed="${S.hem===i}"><b>${T(x[0])}</b><small>${T(x[1])}</small></button>`).join("")}</div><label class="chk"><input type="checkbox" id="heel" ${S.heel?"checked":""}> ${T("I wear it with heels")}</label>`:""}${est()}`}
-const word=p=>p<-1?"Tight":p<-.4?"Close":p<=.4?"As designed":p<=1?"Relaxed":"Loose";
+function vWear(){const ab=P.ab,ph=wearPh(),nm=wearSize(0),L=mode()==="kid"?[0,1]:[-1,0,1];
+ return `<h1>${T("Tight, normal or loose?")}</h1><p class="lead">${T("We change the size to match. Not sure? Choose Normal.")}</p><div class="opts ${L.length>2?"three":"two"} ${ph?"wear":"txt"} fit">${L.map(v=>{const z=wearSize(v);return `<button type="button" data-set="wear" data-v="${v}" aria-pressed="${S.wear===v}">${ph?pic(wearPic(v)):""}<b>${T(WEAR[v+1][0])}</b><small>${T(WEAR[v+1][1])}</small><strong>${T("Size")} ${nb(z)}</strong>${v&&z===nm?`<small>${T(v<0?"Same as Normal, because a smaller size would be too tight":"Same as Normal, because it is the largest size")}</small>`:""}</button>`}).join("")}</div>
+ ${ab?`<h2>${T("Where should it end?")}</h2><div class="opts three txt">${[["At the floor","Covers the shoes"],["Just above the floor","Easy to walk in"],["At the ankle","Shows the shoes"]].map((x,i)=>`<button type="button" data-set="hem" data-v="${i}" aria-pressed="${S.hem===i}"><b>${T(x[0])}</b><small>${T(x[1])}</small></button>`).join("")}</div><label class="chk"><input type="checkbox" id="heel" ${S.heel?"checked":""}> ${T("I wear it with heels")}</label>`:""}`}
+const word=p=>p<-1.6?"Very tight":p<-.55?"Tight":p<=.55?"Normal":p<=1.6?"Loose":"Very loose";
 function sitRows(i,b){const p=sits(g(),i,b),r=BP().map(k=>[SH[k][0],p[k]]);
  if(tee())r.push(["Length",(g().len[i]/HW()[0]-(cut()==="w"?.39:.413))/.024]);
- return `<div class="sits"><div class="ax"><span>${T("Tight")}</span><span>${T("As designed")}</span><span>${T("Loose")}</span></div>${r.map(([l,v])=>{const w=l==="Length"?(v<-.6?"Shorter":v>.6?"Longer":"As designed"):word(v);return `<div class="sr"><span>${T(l)}</span><i><u style="inset-inline-start:${Math.max(3,Math.min(97,50+v*24)).toFixed(1)}%"></u></i><b>${T(w)}</b></div>`}).join("")}</div>`}
+ return `<div class="sits"><div class="ax"><span>${T("Tight")}</span><span>${T("Normal")}</span><span>${T("Loose")}</span></div>${r.map(([l,v])=>{const w=l==="Length"?(v<-.6?"Shorter":v>.6?"Longer":"Normal"):word(v);return `<div class="sr"><span>${T(l)}</span><i><u style="inset-inline-start:${Math.max(3,Math.min(97,50+v*24)).toFixed(1)}%"></u></i><b>${T(w)}</b></div>`}).join("")}</div>`}
 const partN=p=>T({waist:"your stomach",hip:"your hips"}[p]||"");
 function vResult(){
  if(mode()!=="adult"){const bb=mode()==="baby",k=bb?baby():kid(),LS=bb?BABY:KIDS,i=S.pick==null?k.i:S.pick,R=j=>bb?[j?BABY[j-1][1]:46,BABY[j][1]]:KIDS[j].slice(1),n=j=>nb(LS[j][0]),r=c=>nb(hTxt(c)),m=bb?BABY[k.byH][2]:kidMax(k.byH);
@@ -119,11 +123,13 @@ function vResult(){
  const b=body(),a=adv(),i=S.pick==null?a.best:S.pick,B=nb(SIZES[a.best]),C=a.second!=null?nb(SIZES[a.second]):"",ab=P.ab,L=ab?abayaLen(S.h,S.hem,S.heel):null,li=ab?(S.len==null?L.i:S.len):0;
  const lo=a.second!=null&&a.second<a.best;
  const why=a.why==="big"?F("{0} is our largest standard size and may feel tight. Ask our team about a larger size.",B):a.why==="small"?F(P.kid?"{0} is our smallest adult size and may feel loose. Look at the kids sizes too.":"{0} is our smallest size and may feel loose.",B):a.why==="up"?F({hip:"{0} fits your hips. We went up to {1} to leave room for {2}.",waist:"{0} fits your stomach. We went up to {1} to leave room for {2}."}[G[P.gar].key]||"{0} fits your chest. We went up to {1} to leave room for {2}.",C,B,partN(a.part)):a.why==="between"?F(lo?"You are between {0} and {1}. {0} sits closer, {1} hangs looser.":"You are between {1} and {0}. {1} sits closer, {0} hangs looser.",C,B):F("{0} is a clear match for you.",B);
- const lab=RG.map(([k,l])=>inReg(k,()=>{const x=advise(g(),b,S.wear);return `<button type="button" data-set="reg" data-v="${k}" aria-pressed="${S.reg===k}"><small>${T(l)}</small><b>${nb(SIZES[x.best])}</b><span>${nb(numOf(P,k,x.best))}</span></button>`})).join("");
- return `<div class="res"><div><p class="over">${T(a.why==="between"?"Best size, between two":"Best size")}</p><p class="big">${ab?`${nb(L.n)} <span>${T("length")}</span> `:""}${B}${ab?` <span>${T("width")}</span>`:""}</p></div><div class="lab" role="group" aria-label="${T("The same body, other labels")}"><p>${T("The same body, other labels")}</p><div>${lab}</div></div></div><p class="why">${why}</p>${cut()==="m"&&who()==="w"?`<p class="note">${T("This product is cut to men’s sizes, so the letter can be smaller than your usual size.")}</p>`:""}
+ const other=RG.filter(x=>x[0]!==S.reg).map(([k,l])=>inReg(k,()=>F({eu:"in Europe {0}",us:"in America {0}",uk:"in the UK {0}"}[k],nb(SIZES[advise(g(),b,bot()?0:S.wear).best])))).join(isAr()?"، ":", ");
+ const p=sits(g(),i,b),pw=word(p[g().key||"chest"]);
+ return `<p class="over">${T(a.why==="between"?"Best size, between two":"Best size")}</p><p class="big">${ab?`${nb(L.n)} <span>${T("length")}</span> `:""}${B}${ab?` <span>${T("width")}</span>`:""}</p><p class="why">${why}</p>${cut()==="m"&&who()==="w"?`<p class="note">${T("This product is cut to men’s sizes, so the letter can be smaller than your usual size.")}</p>`:""}
  <h2>${T("Compare another size")}</h2>${ab?`<p class="sl">${T("Length")}</p><div class="pills">${ALEN.map((x,j)=>`<button type="button" data-len="${j}" aria-pressed="${li===j}">${nb(x)}${j===L.i?`<small>${T("Best")}</small>`:""}</button>`).join("")}</div><p class="sl">${T("Width")}</p>`:""}
  <div class="you" aria-hidden="true"><i style="inset-inline-start:${((youAt(a,b)+.5)/sizes().length*100).toFixed(1)}%">${T("You")}</i></div><div class="pills w10" style="--n:${sizes().length}">${sizes().map((x,j)=>`<button type="button" data-pick="${j}" aria-pressed="${i===j}">${nb(x)}${j===a.best?`<small>${T("Best")}</small>`:""}</button>`).join("")}</div>
- <h2>${F("How {0} sits on you",nb(SIZES[i]))}</h2>${sitRows(i,b)}
+ <p class="fitw">${F("{0} on you:",nb(SIZES[i]))} <b>${T(pw)}</b></p><p class="note">${F("The same body on other labels: {0}.",other)}</p>
+ <button type="button" class="link" data-act="more" aria-expanded="${!!S.more}">${T(S.more?"Hide the details":"See the details")}</button>${S.more?sitRows(i,b):""}
  ${S.grp==="teen"?"":`<button type="button" class="link" data-act="tape" aria-expanded="${S.tapeOpen}">${T("Have a measuring tape? Add your real numbers")}</button>`}
  ${S.tapeOpen&&S.grp==="adult"?`<div class="tape">${BP().map(k=>`<label for="t-${k}">${T(SH[k][0])} (cm)<input id="t-${k}" type="number" inputmode="numeric" min="50" max="190" value="${S.tape[k]||""}" placeholder="${Math.round(b[k])}"></label>`).join("")}</div>`:""}`}
 function vChart(){const cm=S.cu==="cm",c=v=>cm?Math.round(v):(Math.round(v/2.54*2)/2),r=a=>nb(c(a[0])+"–"+c(a[1]));
@@ -152,7 +158,7 @@ function vTeam(){const q=teamN(),mx=Math.max(...q,1),sc=school(),L=teamL();retur
  <div class="bars">${L.map((s,i)=>`<div class="br"><b>${nb(s)}</b><i><u style="width:${(q[i]/mx*100).toFixed(1)}%"></u></i><button type="button" data-tq="${i}" data-d="-1" aria-label="${T("Fewer")} ${s}">−</button><input id="tq-${i}" type="number" inputmode="numeric" min="0" value="${q[i]}" aria-label="${T("Pieces in size")} ${s}"><button type="button" data-tq="${i}" data-d="1" aria-label="${T("More")} ${s}">+</button></div>`).join("")}</div>
  <p class="sum">${T("Total")}: <b>${nb(total(q))}</b> ${S.teamQ?`<button type="button" class="link" data-act="resplit">${T("Go back to our suggestion")}</button>`:""}</p>
  <p class="note">${T(sc?"We count the same number of children in every age, at the usual height for that age. If you have a class list with heights, use that instead.":P.top===9?"Our suggestion follows how groups usually order. Add the sizes 4XL to 6XL yourself, so every employee is covered. If you have a staff list with sizes, use that instead.":"Our suggestion follows how groups usually order. If you have a staff list with sizes, use that instead.")}</p>`}
-function teamStage(){const L=school()?["b_age_09","g_age_09"]:P.sex==="w"?["w_build_2","w_wear_2","w_build_4","a_build_2"]:P.sex==="m"?["m_polo","m_wear_2","m_build_2","m_build_4"]:["m_polo","w_wear_2","m_wear_2","a_build_2"];const el=$("#fig");el.dataset.k="team";el.innerHTML=`<div class="row n${L.length}">${L.map(k=>`<img src="${src(k)}" data-fk="${k}" alt="">`).join("")}</div>`;$("#chip").innerHTML=$("#lines").innerHTML="";$("#cap").innerHTML=F("{0} pieces, split by size",nb(total(teamN())))}
+function teamStage(){const L=school()?["b_age_09","g_age_09"]:P.sex==="w"?["w_wear_2","a_build_2","w_build_2","w_wear_3"]:P.sex==="m"?["m_polo","m_wear_2","m_build_2","m_wear_3"]:["m_polo","w_wear_2","m_wear_2","a_build_2"];const el=$("#fig");el.dataset.k="team";el.innerHTML=`<div class="row n${L.length}">${L.map(k=>`<img src="${src(k)}" data-fk="${k}" alt="">`).join("")}</div>`;$("#chip").innerHTML=$("#lines").innerHTML="";$("#cap").innerHTML=F("{0} pieces, split by size",nb(total(teamN())))}
 /* ---------- frame ---------- */
 const REGN={eu:"EU number",us:"US number",uk:"UK number"};
 const teamName=()=>!P.adult?"School order":P.kid?"Team or school":"Team order";
@@ -183,6 +189,7 @@ const onBtn=(e=>{const b=e.target.closest("button");if(!b)return;const d=b.datas
  if(d.pick){S.pick=+d.pick;keepFocus(draw);return}if(d.len){S.len=+d.len;keepFocus(draw);return}
  if(d.team){S.team=+d.team;S.teamQ=null;keepFocus(draw);return}
  if(d.tq){const q=teamN().slice();q[+d.tq]=Math.max(0,q[+d.tq]+(+d.d));S.teamQ=q;keepFocus(draw);return}
+ if(d.act==="more"){S.more=!S.more;keepFocus(draw)}
  if(d.act==="avg"){S.shape={chest:0,waist:0,hip:0};draw()}
  if(d.act==="tape"){S.tapeOpen=!S.tapeOpen;keepFocus(draw)}
  if(d.act==="resplit"){S.teamQ=null;draw()}
@@ -205,7 +212,8 @@ const onChange=(e=>{const t=e.target;if(t.id==="heel"){S.heel=t.checked;S.len=nu
 const MEM="pt_fit",KEEP=["h","w","th","tw","age","kh","kw","bm","bl","bw","hu","wu","shape","sex","grp"];
 try{const m=JSON.parse(localStorage.getItem(MEM)||"null");if(m)KEEP.forEach(k=>{if(m[k]!=null)S[k]=m[k]})}catch(e){}
 const remember=()=>{const m={};KEEP.forEach(k=>m[k]=S[k]);try{localStorage.setItem(MEM,JSON.stringify(m))}catch(e){}};
-function build(){D=document.createElement("dialog");D.id="sv-fit";D.setAttribute("data-noi18n","");D.style.cssText="border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#fff;overflow:auto;overscroll-behavior:contain";
+function build(){D=document.createElement("dialog");D.id="sv-fit";D.setAttribute("data-noi18n","");{const c=document.createElement("style");c.textContent="#sv-fit{border:0;padding:0;margin:auto;width:min(980px,94vw);max-width:none;height:min(660px,92dvh);max-height:none;background:#fff;border-radius:16px;overflow:hidden;overscroll-behavior:contain}#sv-fit>div{height:100%}#sv-fit::backdrop{background:rgba(28,27,26,.55)}@media(max-width:979px){#sv-fit{margin:0;width:100vw;height:100dvh;border-radius:0;overflow:auto}#sv-fit>div{height:auto}}";document.head.appendChild(c)}
+ D.addEventListener("click",e=>{if(e.target===D)close()});
  document.body.appendChild(D);const h=document.createElement("div");D.appendChild(h);R=h.attachShadow({mode:"open"});
  R.innerHTML=`<style>${CSS_TEXT}</style><div class="sa"><header><b class="logo">Productory</b><b id="ttl"></b><button type="button" id="x">×</button></header>
  <main id="sheet"><section id="stage"><div class="fr"><div id="fig"></div><div id="lines"></div><p id="chip" aria-live="polite"></p></div><p id="cap" aria-live="polite"></p></section>
@@ -214,7 +222,7 @@ function build(){D=document.createElement("dialog");D.id="sv-fit";D.setAttribute
  D.addEventListener("close",()=>{remember();document.documentElement.style.overflow="";if(O.closed)O.closed()});
  window.addEventListener("pt:lang",()=>{if(D.open)draw()})}
 /* p = the product's profile, o = {name, view, reg, use(result), closed()} */
-function open(p,o){P=p;O=o;if(!D)build();if(!P.grp.includes(S.grp))S.grp=P.grp[0];S.reg=o.reg||S.reg;S.pick=S.len=S.teamQ=null;S.wear=0;S.guide=S.tapeOpen=false;
+function open(p,o){P=p;O=o;if(!D)build();if(!P.grp.includes(S.grp))S.grp=P.grp[0];S.reg=o.reg||S.reg;S.pick=S.len=S.teamQ=null;S.wear=0;S.guide=S.tapeOpen=S.more=false;
  if(P.sex==="w"&&S.h===180&&S.w===84){S.h=165;S.w=64}
  if(S.last&&S.last!==P.id)S.tape={};S.last=P.id;S.tk="staff";$("#fig").innerHTML="";delete $("#fig").dataset.k;
  document.documentElement.style.overflow="hidden";if(!D.open)D.showModal();go(o.view==="team"||o.view==="chart"?o.view:KEY()[0]);
