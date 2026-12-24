@@ -443,7 +443,7 @@ function frame(a,sp){const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-
       case"bu":return col(Math.max(tip+1,b*(hood?.33:.15)+deep),Math.min(40,b*wd),Math.min(14,b*.27)); /* same size as the centre chest */
       case"bn":return col(deep?deep+3.5:-.5,b>=44?8:5,b>=44?4:2.5);
       case"bl":{const h=8,w=Math.min(20,b*.42);return box(cx,end-(5+h/2)*u,w,h)}
-      case"ls":case"rs":{const K=id==="ls"?"R":"L",k=K.toLowerCase(),c=ge[k+"c"];if(!c)break;const long=ge[k+"l"]>34,sw=ge[k+"w"],w=long?clamp(sw*.62,3.5,8):clamp(sw*.6,4,12),h=long?w*2.6:clamp(ge[k+"l"]*.5,3.5,9),ang=ge[k+"a"]||0,t=ang*Math.PI/180;
+      case"ls":case"rs":{const K=id==="ls"?"R":"L",k=K.toLowerCase(),c=ge[k+"c"];if(!c)break;const long=ge[k+"l"]>34,sw=ge[k+"w"],w=long?clamp(sw*.76,4,12):clamp(sw*.78,5,15),h=long?w*2.1:clamp(ge[k+"l"]*.56,4,10),ang=ge[k+"a"]||0,t=ang*Math.PI/180;
         if(!long)return box(c[0]*LW+(K==="R"?1:-1)*sw*.11*u,c[1]*H+sw*.05*u,w,h,ang*.5); /* short sleeve: middle of the outer side, level with the hem */
         return box(c[0]*LW-Math.sin(t)*(h/2-4)*u,c[1]*H+Math.cos(t)*(h/2-4)*u,w,h,ang)}}}
   const b=sp.box||[0,0,1,1],bw=(b[2]-b[0])*LW,bh=(b[3]-b[1])*H,w=(a.r[2]-a.r[0])*bw,h=(a.r[3]-a.r[1])*bh,u=Math.max(w/a.cm[0],h/a.cm[1]);
@@ -555,9 +555,12 @@ function cleanEdge(im){const w=im.naturalWidth,h=im.naturalHeight,c=document.cre
   g.putImageData(d,0,0);return c}
 /* all-over print: S.aop={key,cm,sleeves,body,cuts:{cut:pattern key, or "" for plain}}; pictures of the patterns in use: AI[key]={img,key} */
 const AI={};let aopImg=null;
-const CUTS=[["fr","Front right"],["fl","Front left"],["bk","Back side"],["rs","Right sleeve"],["ls","Left sleeve"],["h","Hood"],["p","Front pocket"],["r","Cuffs and bottom band"]];
-const cutsOf=x=>{const g=x&&canAop(x)&&!isSet(x)&&gv(x.id,"front"),e=g&&g.ge;if(!e||!e.k||!e.b)return [];const Q=e.Q||{};return CUTS.filter(([k])=>k==="bk"?x.v.back:k==="rs"?e.L:k==="ls"?e.R:/^[hpr]$/.test(k)?Q[k]:true)};
-const cutKey=k=>{const a=S.aop;if(!a)return "";if(a.cuts&&k in a.cuts)return a.cuts[k];return (k==="ls"||k==="rs"?a.sleeves!==false:a.body!==false)?a.key:""};
+/* the front is one piece of cloth, unless the garment opens all the way down (zip, buttons, open abaya): then it is sewn from two halves */
+const opens=x=>{const n=x.n;if(/quarter|half zip|sweatshirt|sweater|t-shirt|polo|pullover|tunic|dress|smock/i.test(n)&&!/shirt.*dress|smock coat|button front/i.test(n))return false;if(/t-shirt|sweatshirt/i.test(n))return false;if(/shirts-/.test(x.id))return !/wrap|peplum|peasant|off shoulder|blouse|tunic/i.test(n);
+  return /zip|jacket|coat|blazer|waistcoat|vest|gilet|windbreaker|open|robe|kimono|burnous|coverall|boiler|button|formal shirt|work shirt|safety shirt|service shirt|uniform shirt|staff shirt|pilot shirt|security shirt|shirt.*dress|corporate|hi vis long|basic zip/i.test(n)};
+const CUTS=[["f","Front"],["fr","Front right"],["fl","Front left"],["bk","Back side"],["rs","Right sleeve"],["ls","Left sleeve"],["h","Hood"],["p","Front pocket"],["r","Cuffs and bottom band"]];
+const cutsOf=x=>{const g=x&&canAop(x)&&!isSet(x)&&gv(x.id,"front"),e=g&&g.ge;if(!e||!e.k||!e.b)return [];const Q=e.Q||{};const two=opens(x);return CUTS.filter(([k])=>k==="f"?!two:k==="fr"||k==="fl"?two:k==="bk"?x.v.back:k==="rs"?e.L:k==="ls"?e.R:/^[hpr]$/.test(k)?Q[k]:true)};
+const cutKey=k=>{const a=S.aop;if(!a)return "";if(a.cuts){const c=a.cuts;if(k in c)return c[k];if(k==="f")return c.fl||c.fr||"";if((k==="fr"||k==="fl")&&"f" in c)return c.f}return (k==="ls"||k==="rs"?a.sleeves!==false:a.body!==false)?a.key:""};
 const aopKeys=()=>{if(!S.aop)return [];const l=cutsOf(it());return [...new Set((l.length?l.map(c=>cutKey(c[0])):[]).concat(S.aop.key).filter(Boolean))]};
 async function readyAop(){if(!S.aop){aopImg=null;return}await Promise.all(aopKeys().map(async k=>{if(AI[k])return;const t=await img(await DES.thumb(k).catch(()=>""));if(t&&!AI[k])AI[k]={img:t,key:"t:"+k};const full=DES.full(k).then(img).then(f=>{if(f){AI[k]={img:f,key:k};redraw()}}).catch(()=>{});if(!AI[k])await full}));if(S.aop)aopImg=(AI[S.aop.key]||{}).img||null}
 /* the panels of one photo: on a front photo the right sleeve is on the left of the picture, on a back photo it is the other way round */
@@ -871,7 +874,7 @@ const aopAt=()=>!S.aop?"":S.aop.cuts?"cuts":S.aop.sleeves===false?"body":S.aop.b
 const cutsOn=()=>aopWhere==="cuts"&&cutsOf(it()).length>0;
 const AOPL={all:"All-over print",body:"Pattern on the body only",sleeves:"Pattern on the sleeves only",cuts:"A different pattern on each part"};
 /* choose where the pattern goes, above the pattern library */
-function cutBox(){const L=cutsOf(it()),at=S.aop?aopAt():aopWhere,sl=L.some(c=>c[0]==="ls"||c[0]==="rs")||sleeves().length;if(!L.length&&!sl)return "";
+function cutBox(){const L=cutsOf(it());if(L.length&&!L.some(c=>c[0]===cutOn))cutOn=L[0][0];const at=S.aop?aopAt():aopWhere,sl=L.some(c=>c[0]==="ls"||c[0]==="rs")||sleeves().length;if(!L.length&&!sl)return "";
   const m=[["all","Everywhere"]].concat(sl?[["body","Body only"],["sleeves","Sleeves only"]]:[],L.length?[["cuts","Each part"]]:[]);
   return `<div class="ct"><h3>${esc(T("Where the pattern goes"))}</h3><div class="seg ct-m">${m.map(([w,l])=>`<button type="button" data-aopgo="${w}" class="${at===w?"on":""}" aria-pressed="${at===w}">${esc(T(l))}</button>`).join("")}</div>${at==="cuts"&&L.length?`<div class="ct-l">${L.map(([k,l])=>{const q=cutKey(k),d=DES.by[q];return `<button type="button" data-cut="${k}" class="${cutOn===k?"on":""}" aria-pressed="${cutOn===k}">${d?`<img alt="" data-dt="${q}" width="40" height="40">`:`<i style="--c:${esc(S.parts&&/^[hpr]$/.test(k)?partCol(k)[0]:S.parts&&/s$/.test(k)?partCol("s")[0]:S.col)}"></i>`}<span><b>${esc(T(l))}</b><small>${esc(T(d?"Pattern":"Plain"))}</small></span></button>`}).join("")}</div><p class="sv-note">${esc(T("Choose a part, then press a pattern below. The parts are printed one by one and sewn together."))}</p>${cutKey(cutOn)?`<button type="button" class="sv-btn ghost wide" data-act="cutoff">${esc(T("Make this part plain"))}</button>`:""}`:""}</div>`}
 const allCuts=()=>Object.fromEntries(cutsOf(it()).map(([k])=>[k,cutKey(k)]));
@@ -1249,6 +1252,6 @@ window.addEventListener("pt:lang",()=>{if(S.step===1)keepView();render()});
 window.addEventListener("pt:cur",()=>{price();if(S.step===3){foot();pcardPrice()}});
 let bxR;window.addEventListener("resize",()=>{clearTimeout(bxR);bxR=setTimeout(bxDraw,150)});
 window.addEventListener("pt:cimg",paintThumbs);
-window.SV2_TEST={LW,S:()=>S,go,bxLook,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,wornSpec,shotsOf:()=>shotsOf(it())};
+window.SV2_TEST={LW,cutsOf,S:()=>S,go,bxLook,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,wornSpec,shotsOf:()=>shotsOf(it())};
 render();
 })();
