@@ -8,6 +8,9 @@ BP, BC, DD, BG, HC = 'blank-product-c-', 'blank-packaging-', 'productory-drin-',
 MAN, WOM, USE_, HAND = 'On a man', 'On a woman', 'In use', 'In the hand'
 # photo: products, label, loose outline(s) round the product, print rectangles as top left, top right, bottom left
 T = {
+ 'hm_07': (['new-plain-bath-towel'], 'In a bathroom', [[(106, 74), (344, 74), (344, 488), (106, 488)]], [(130, 110, 320, 110, 130, 385)]), 'hm_08': (['new-plain-beach-towel'], 'On the sand', [[(76, 36), (332, 36), (332, 506), (76, 506)]], [(100, 70, 304, 70, 100, 470)]),
+ 'hm_09': (['new-plain-kitchen-towel'], 'In a kitchen', [[(84, 66), (318, 66), (318, 426), (84, 426)]], [(110, 100, 290, 100, 108, 390)]), 'ob_03': (['new-slim-steel-bottle'], USE_, [[(140, 80), (262, 80), (262, 480), (140, 480)]], [(156, 250, 242, 250, 156, 415)]),
+ 'ob_04': (['new-clear-lid-tumbler'], USE_, [[(112, 128), (124, 146), (160, 154), (210, 156), (260, 152), (288, 144), (296, 130), (296, 480), (108, 480)]], [(136, 190, 262, 190, 146, 430)]), 'ob_07': (['new-slim-matte-case'], HAND, [[(112, 90), (286, 90), (286, 426), (112, 426)]], [(140, 205, 258, 205, 140, 390)]),
  'bg_01': (['productory-blan-38'], WOM, [[(105, 288), (138, 288), (133, 176), (160, 176), (186, 285), (222, 284), (232, 472), (108, 480)]], [(142, 315, 210, 306, 129, 455)]),
  'bg_02': ([BG + 'bags-17'], MAN, [[(64, 350), (104, 350), (108, 290), (150, 270), (182, 300), (182, 352), (212, 360), (206, 500), (190, 514), (62, 500)]], [(82, 380, 196, 384, 80, 485)]),
  'bg_03': ([BG + 'bags-25'], MAN, [[(132, 180), (152, 180), (180, 224), (222, 224), (250, 182), (268, 182), (252, 240), (280, 330), (280, 408), (126, 406), (126, 320), (146, 260)]], [(152, 268, 250, 268, 152, 385)]),
@@ -58,7 +61,7 @@ def one(n):
     f = cv2.GaussianBlur(im, (0, 0), 1.2).astype(np.int16); v = f.max(2); s = v - f.min(2)
     if n in LINE:   # the outline drawn by hand, exact to a few pixels
         e = np.zeros((h, w), np.uint8); cv2.fillPoly(e, [np.int32(np.array(LINE[n]) * k)], 1); z = np.ones((9, 9), np.uint8); zone = cv2.dilate(e, z); core = cv2.erode(e, z)
-    elif n[:4] != 'ob_0' or n == 'ob_01':   # the whole person or thing against the backdrop, then only its white parts
+    elif n[:4] != 'ob_0' or n in ('ob_01', 'ob_03', 'ob_04', 'ob_07'):   # the whole person or thing against the backdrop, then only its white parts
         q = f'/tmp/stp/{n}.png'
         if not os.path.exists(q):
             from backs2 import prob
@@ -68,6 +71,7 @@ def one(n):
     lo = {'ob_08': 170, 'ob_09': 200}.get(n, 0); sure = (v > 212) & (s < 26) & (zone > 0); no = ((v < 95) | (s > 70)) & (zone > 0)
     g = np.where(zone > 0, cv2.GC_PR_BGD, cv2.GC_BGD).astype(np.uint8); g[(v > 185) & (s < 34) & (zone > 0)] = cv2.GC_PR_FGD; g[sure] = cv2.GC_FGD; g[no] = cv2.GC_BGD; g[core > 0] = cv2.GC_FGD
     b = np.zeros((1, 65)); c = b.copy(); cv2.grabCut(im, g, None, b, c, 3, cv2.GC_INIT_WITH_MASK); m = ((g == 1) | (g == 3)).astype(np.uint8)
+    if n in ('hm_08', 'ob_03', 'ob_04'): m = ((cv2.imread(f'/tmp/stp/{n}.png', 0) > 127) & (zone > 0)).astype(np.uint8)   # white on pale ground: the network's outline is the better one
     if lo: m &= (v > lo).astype(np.uint8)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3))); q, l, st, _ = cv2.connectedComponentsWithStats(m); keep = [i for i in range(1, q) if st[i, 4] > max(300, .02 * st[1:, 4].max())]; m = np.isin(l, keep).astype(np.uint8)
     q, l, st, _ = cv2.connectedComponentsWithStats(1 - m); m[np.isin(l, [i for i in range(1, q) if st[i, 4] < 900])] = 1   # small holes
