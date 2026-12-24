@@ -555,7 +555,14 @@ function texTile(kind){if(texCache[kind])return texCache[kind];const N=120,c=doc
 function fabTile(id){const k=texKind(id);if(!k)return null;const big=/jute|canvas|terry|waffle|meshbig/.test(k);return {key:k,img:texTile(k),a:.13,sc:big?9:4.5}}
 function curMat(){const x=it();return ((C.MAT[rules(x).mat]||[]).find(m=>m.id===S.mat)||{}).id||""}
 
-function matsFor(x,mats){if(rules(x).mat!=="tee")return mats;const n=(x.n+" "+P[S.pid].sub).toLowerCase();const pick=ids=>ids.map(i=>mats.find(m=>m.id===i)).filter(Boolean);
+function matsFor(x,mats){const kind=rules(x).mat;if(kind!=="tee"&&kind!=="bottom")return mats;const n=(x.n+" "+P[S.pid].sub).toLowerCase();const pick=ids=>ids.map(i=>mats.find(m=>m.id===i)).filter(Boolean);
+  if(kind==="bottom"){const b=x.n.toLowerCase();
+    if(/legging|tights|yoga|cycling|compression|swim|tennis/.test(b))return pick(["polyester"]);
+    if(/jean|denim/.test(b))return pick(["denim","twill"]);
+    if(/jogger|sweat|fleece|track/.test(b))return pick(["fleece","polyester"]);
+    if(/chino|cargo|trouser|work|scrub|chef|skirt|uniform/.test(b))return pick(["twill","polyester"]);
+    if(/sport|running|training|basketball|football|tennis|gym/.test(n))return pick(["polyester","fleece"]);
+    return mats}
   if(x.pq||/polo/i.test(x.n))return pick(["pique","polyester","combed-cotton"]);
   if(/hoodie|sweatshirt|pullover|fleece|tracksuit|jogger/.test(n))return pick(["fleece","french-terry","cvc-heather","polyester"]);
   if(/jacket|coat|blazer|vest|gilet|waistcoat|overall|coverall|suit|uniform|chef|scrub|tunic|smock|security|workwear/.test(n))return pick(["twill","polyester","poplin","combed-cotton"]);
@@ -618,6 +625,8 @@ function initCanvas(){closeCanvas();
   fc=new fabric.Canvas("sv-cv",{preserveObjectStacking:true,selection:false,skipOffscreen:false,renderOnAddRemove:false,targetFindTolerance:6});
   /* the design itself is drawn by the mockup renderer; Fabric draws only handles and the print frame */
   fc._renderObjects=(ctx,os)=>os.forEach(o=>{if(o&&o.guide)o.render(ctx)});
+  /* a small text or logo: move the handles away from it, so it stays visible and easy to drag */
+  fc.on("before:render",()=>{const o=fc.getActiveObject();if(!o)return;const m=Math.min(o.getScaledWidth(),o.getScaledHeight())*fc.getZoom(),pd=m<44?14:0;if(o.padding!==pd){o.set({padding:pd,cornerSize:pd?11:phone()?16:12,touchCornerSize:pd?24:34});o.setCoords()}});
   fc.on("after:render",draw);fc.on("object:modified",()=>{commit();side()});
   ["selection:created","selection:updated","selection:cleared"].forEach(n=>fc.on(n,e=>{if(swapping)return;const o=fc.getActiveObject();if(o&&o.area&&o.area!==S.area){S.area=o.area;guides()}side()}));
   fc.on("text:changed",()=>{const t=$("#sv-etx"),o=fc.getActiveObject();if(t&&o)t.value=o.text});fc.on("text:editing:exited",commit);
@@ -684,7 +693,10 @@ const TPL=[{n:"Brand basic",d:"Logo text on the chest, big brand on the back",f:
  {n:"Staff",d:"Small logo and a role on the back",f:[["lc","LOGO",{fontFamily:"Instrument Sans",fontWeight:"bold",fontSize:50}],["bu","STAFF",{fontFamily:"Bebas Neue",fontSize:90}]]},
  {n:"Arabic quote",d:"A short Arabic phrase",f:[["ff","يلا بينا",{fontFamily:"Lalezar",fontSize:150}]]},
  {n:"Minimal",d:"One small word in the middle",f:[["cc","simple.",{fontFamily:"Playfair Display",fontSize:70}]]}];
-function autoCol(){const x=it();if(!x)return "#1C1B1A";const c=(canRecolour(x)?S.col:x.v.front[5])||"#FFFFFF";const v=c.match(/\w\w/g).map(h=>parseInt(h,16));return (v[0]*.3+v[1]*.59+v[2]*.11)<120?"#FFFFFF":"#1C1B1A"}
+/* average brightness of the all-over pattern, so new text is readable on it */
+let aopLum={k:"",v:0};
+function aopBright(){if(aopLum.k===aopFor)return aopLum.v;const c=document.createElement("canvas");c.width=c.height=24;const g=c.getContext("2d");try{g.fillStyle="#fff";g.fillRect(0,0,24,24);g.drawImage(aopImg,0,0,24,24);const d=g.getImageData(0,0,24,24).data;let t=0;for(let i=0;i<d.length;i+=4)t+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;aopLum={k:aopFor,v:t/576};return aopLum.v}catch(e){return 255}}
+function autoCol(){const x=it();if(!x)return "#1C1B1A";if(S.aop&&aopImg)return aopBright()<120?"#FFFFFF":"#1C1B1A";const c=(canRecolour(x)?S.col:x.v.front[5])||"#FFFFFF";const v=c.match(/\w\w/g).map(h=>parseInt(h,16));return (v[0]*.3+v[1]*.59+v[2]*.11)<120?"#FFFFFF":"#1C1B1A"}
 const TABS=[["g","Graphics"],["p","All-over"],["c","Countries"],["a","Art"]];
 const RELIG=/^(d7_6[5-9]|d2_1[67])_/;
 /* designs of the open tab. Religious words are offered for wall art and print, never for clothes */
@@ -730,7 +742,7 @@ async function pick(key){const d=DES.by[key];if(!d)return;if(d.kind==="p"){if(ca
   busy(key,true);let s="";try{s=await DES.full(key)}catch(e){}busy(key,false);if(!s){toast(T("This design did not load. Please try again."));return}
   fabric.Image.fromURL(s,o=>{if(o&&o.width)place(o,"gfx",/ff|bf/.test(S.area)?.92:.95,{dk:key,srcW:4096})})}
 function busy(k,on){const b=$(`[data-des="${k}"],[data-frame="${k}"]`);if(b)b.classList.toggle("wait",on)}
-async function setAop(key){busy(key,true);S.aop={key,cm:(S.aop&&S.aop.cm)||34,sleeves:S.aop?S.aop.sleeves:true};if(rules(it()).mat==="tee")S.mat="polyester";if(fc)fc.discardActiveObject();try{await readyAop()}catch(e){}busy(key,false);commit();$$(".ds-g button").forEach(b=>b.classList.toggle("on",b.dataset.des===key));guides();side();redraw()}
+async function setAop(key){busy(key,true);S.aop={key,cm:(S.aop&&S.aop.cm)||34,sleeves:S.aop?S.aop.sleeves:true};if(["tee","bottom"].includes(rules(it()).mat))S.mat="polyester";if(fc)fc.discardActiveObject();try{await readyAop()}catch(e){}busy(key,false);commit();$$(".ds-g button").forEach(b=>b.classList.toggle("on",b.dataset.des===key));guides();side();redraw()}
 function patchObj(im,w,h,pcm){const p=new fabric.Pattern({source:im,repeat:"repeat"});const k=pcm/im.naturalWidth;p.patternTransform=[k,0,0,k,0,0];return new fabric.Rect({width:w,height:h,fill:p,objectCaching:false})}
 async function patch(key){busy(key,true);const s=await DES.full(key).catch(()=>"");busy(key,false);const im=await img(s);if(!im)return;const a=areaById(S.area);if(!sp0)return;const F=frame(a,sp0);place(patchObj(im,F.w*F.u,F.h*F.u,F.w*F.u*.6),"patch",1,{dk:key,pcm:F.w*F.u*.6})}
 function addText(txt,opt){const o=new fabric.IText(txt,Object.assign({fontFamily:tfont,fontSize:80,fill:tcol||autoCol(),textAlign:"center"},TSTY[tsty][1],opt||{}));if(opt&&opt.fill==="#1C1B1A"&&autoCol()==="#FFFFFF")o.set("fill","#FFFFFF");if(TSTY[tsty][0]==="Outline"&&autoCol()==="#FFFFFF")o.set("stroke","#FFFFFF");return place(o,"text",.85)}
