@@ -4,7 +4,7 @@ python3 newprods.py cut [code ...]   python3 newprods.py add        then: geo.py
 import sys, os, re, glob, json, base64, cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 R = '/home/user/productory-web/'; G = '/tmp/ax/stitch_modest_fashion_catalog_guidelines/%s/screen.jpeg'
-AB, KA, GU = ('Modest & Gulf wear', 'Abayas', 'Abayas', 'top'), ('Modest & Gulf wear', 'Kaftans & modest wear', 'Modest wear', 'top'), ('Modest & Gulf wear', 'Gulf & traditional wear', 'Modest wear', 'top')
+AB, KA, GU = ('Modest & Gulf wear', 'Abayas', 'Abayas', 'top'), ('Modest & Gulf wear', 'Kaftans & modest wear', 'Modest wear', 'top'), ('Modest & Gulf wear', 'Gulf & traditional wear', 'Gulf & traditional wear', 'top')
 DR, HE, WO, SPO, CO = ('Clothing', 'Dresses', 'Dresses', 'top'), ('Uniforms & workwear', 'Healthcare', 'Healthcare uniforms', 'top'), ('Uniforms & workwear', 'Workwear & safety', 'Workwear & safety wear', 'top'), ('Sport & fitness', 'Sportswear', 'Sportswear & activewear', 'top'), None
 TO, DK, PH = ('Home textiles', 'Towels & bathrobes', 'Home textiles', 'towel'), ('Corporate gifts & giveaways', 'Drinkware', 'Drinkware', 'bottle'), ('Phone & tech accessories', 'Phone cases & tech accessories', 'Phone & tech accessories', 'case')
 # code: name, Arabic, place, front, back, gender.   a photo of a ghost garment, <photo>f / <photo>b = the garment cut from the photo on a person, * = an object
@@ -14,9 +14,8 @@ N = {
  'oversized-abaya': ('Oversized abaya', 'عباية واسعة', AB, G % 'w7_oversized_minimal_abaya_hero', None, ''),
  'closed-butterfly': ('Closed butterfly abaya', 'عباية فراشة مغلقة', AB, G % 'w3_butterfly_abaya_hero', None, ''),
  'straight-open-abaya': ('Straight open abaya', 'عباية مفتوحة بقصة مستقيمة', AB, 'wg_02f', 'wg_02b', ''),
- 'abaya-shayla': ('Abaya with shayla', 'عباية مع شيلة', AB, G % 'g11_gulf_abaya_with_shayla_hero', None, ''),
+ 'abaya-shayla': ('Gulf abaya with shayla', 'عباية خليجية مع شيلة', GU, G % 'g11_gulf_abaya_with_shayla_hero', None, ''),
  'prayer-hood': ('One-piece prayer dress with hood', 'إسدال صلاة قطعة واحدة بغطاء رأس', KA, 'wg_14f', 'wg_14b', ''),
- 'bisht': ('Bisht with gold trim', 'بشت بحواف ذهبية', GU, G % 'g6_bisht_hero', None, 'Men'),
  'skater-tee-dress': ('Skater T-shirt dress', 'فستان تيشيرت بتنورة واسعة', DR, 'ww_22f', 'ww_22b', ''),
  'maxi-tee-dress': ('Maxi T-shirt dress', 'فستان تيشيرت طويل', DR, 'ww_24f', 'ww_24b', ''),
  'long-scrub-top': ('Long modest scrub top', 'سكراب علوي طويل محتشم', HE, 'wg_16f', 'wg_16b', 'Women'),
@@ -91,9 +90,9 @@ def do(code):
             im = cv2.imread(s); p = prob(im); m = (p > .5).astype(np.uint8); c, l, st, _ = cv2.connectedComponentsWithStats(m); m = (l == 1 + st[1:, 4].argmax()).astype(np.uint8)
             if code == 'abaya-shayla': m[:330][cv2.GaussianBlur(im, (0, 0), 1.5)[:330].max(2) < 105] = 0   # the empty face opening
             m = smooth(m, 1.2)
-            if code != 'bisht': lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32); t = np.median(lab[m > .97], 0); lab[..., 1:] = 128 + (lab[..., 1:] - t[1:]) * .6; im = cv2.cvtColor(lab.clip(0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)   # cream cloth to white
-            v[view] = save(im, m, nm, 0 if code == 'bisht' else None)
-            if code != 'bisht' and v[view][4] == 0: print('NOT WHITE', code)
+            lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32); t = np.median(lab[m > .97], 0); lab[..., 1:] = 128 + (lab[..., 1:] - t[1:]) * .6; im = cv2.cvtColor(lab.clip(0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)   # cream cloth to white
+            v[view] = save(im, m, nm)
+            if v[view][4] == 0: print('NOT WHITE', code)
         elif s[0] == '*': v[view] = save(*thing(s[1:]), nm)
         else: v[view] = save(*person(s), nm)
     return v
@@ -113,7 +112,6 @@ if __name__ == '__main__' and sys.argv[1] == 'add':   # can run again: earlier e
         for c in D['cats']:
             for q in c['subs']: q['items'] = [i for i in q['items'] if not i['id'].startswith('new-')]
         for code, (n, ar, pl, f, b, g) in N.items():
-            if code == 'bisht': continue   # sheer cloth with gold trim: shown in the catalogue, not for printing
             q = next(q for c in D['cats'] for q in c['subs'] if q['n'] == pl[1]); t = {'id': 'new-' + code, 'n': n, 'g': g, 't': pl[3], 'v': V[code], 'k': pl[2] + '|' + n}
             if code == 'straight-open-abaya': t['ar'] = {'ff': None, 'cc': None}   # nothing to print on in the open middle
             assert not any(i['n'] == n for i in q['items']), n; q['items'].insert(1 + sum(i['id'].startswith('new-') for i in q['items']) * 2, t)   # spread among the first products of the shelf
@@ -124,8 +122,8 @@ if __name__ == '__main__' and sys.argv[1] == 'add':   # can run again: earlier e
             for q in c['subs']:
                 for k in [k for k, v in q['ph'].items() if v[0].startswith('new-')]: del q['ph'][k]
         for code, (n, ar, pl, f, b, g) in N.items():
-            c, q = next((c, q) for c in D['cats'] for q in c['subs'] if q['n'] == pl[1]); assert n not in q['ph'], n
-            q['ph'][n] = ['new-' + code, g, int(code != 'bisht'), int(bool(b)), pl[2]]; TH.setdefault(D['ci'][c['n']], {})[pl[2] + '|' + n] = thumb(f'/tmp/sv/new-{code}-front.webp')
+            c, q = next((c, q) for c in D['cats'] for q in c['subs'] if q['n'] == pl[1]); assert q['ph'].get(n, ['modest-fashion-g11'])[0] == 'modest-fashion-g11', n   # that one was catalogue only
+            q['ph'][n] = ['new-' + code, g, 1, int(bool(b)), pl[2]]; TH.setdefault(D['ci'][c['n']], {})[pl[2] + '|' + n] = thumb(f'/tmp/sv/new-{code}-front.webp')
     rw('cat3-data.js', cat)
     for f, d in TH.items():
         s = open(R + f).read()
