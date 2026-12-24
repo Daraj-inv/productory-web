@@ -104,7 +104,9 @@ function frame(a,sp){const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-
     switch(id){
       case"ff":{const t=(b>=44?8:b>=34?6:4.5)+deep,w=Math.min(mx[0],b*.62),h=Math.min(mx[1],avail(t),ge.p||99);return col(t,w,h)}
       case"cc":return col(6+deep,Math.min(25,b*.5),b>=44?10:6);
-      case"lc":case"rc":{const w=b>=44?10:b*.2;return col(6+deep*.6,w,w,(id==="lc"?1:-1)*b*.2)}
+      case"lc":case"rc":{const w=b>=44?10:b*.2;
+        if(b>=44&&/open.*abaya|cape abaya/i.test((it()||{}).n||""))return col(8+deep*.6,8.5,8.5,(id==="lc"?1:-1)*14); /* open front: the logo stays on the cloth beside the opening */
+        return col(6+deep*.6,w,w,(id==="lc"?1:-1)*b*.2)}
       case"bf":{const t=7+deep;return col(t,Math.min(mx[0],b*.62),Math.min(mx[1],avail(t)))}
       case"bu":return col(4+deep,Math.min(30,b*.6),b>=44?8:5);
       case"bn":return col(deep?deep+3.5:-.5,b>=44?8:5,b>=44?4:2.5);
