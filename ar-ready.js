@@ -1,6 +1,7 @@
 /* Arabic for ready-products.html and ready-type.html only.
    Loaded after ar.js by i18n.js, only when Arabic is on. Adds to window.PT_AR and reads RP_DATA (rp-data.js).
-   Product cards: DOORS[code] = [name, description, extra Arabic search words]. */
+   Product cards: DOORS[code] = [name, description, extra Arabic search words]. New and renamed doors, and the names
+   of the finished products, come from ar-items.js (tools/ready/finished.py). */
 (function(){
 var A=window.PT_AR=window.PT_AR||{},D=window.RP_DATA;
 
@@ -133,6 +134,7 @@ var DOORS={
 126:["إكسسوارات الخياطة","سحّابات وأزرار وليبلات وأربطة","سوستة سوست زر زرار خرج"]
 };
 
+var NEWD=window.RP_AR_DOORS||{};D.doors.forEach(function(d){if(NEWD[d.s])DOORS[d.c]=NEWD[d.s]});
 var CATS={
 fashion:["الأزياء والملابس","ملابس وإكسسوارات جاهزة لتحمل علامتك."],
 hometex:["المفروشات المنزلية","مناشف ومفارش أسرّة ومفروشات للمنازل والفنادق."],
@@ -158,6 +160,7 @@ var SUBS={"Tops & Outerwear":"الملابس العلوية والجاكيتات
 "Office & Stationery":"المكتب والقرطاسية","Drinkware":"أدوات الشرب","Gift sets":"أطقم الهدايا","Lighting":"الإضاءة","Electrical":"الكهرباء","Plastics":"البلاستيك","Rubber":"المطاط","Aluminium":"الألومنيوم","Metal parts":"القطع المعدنية",
 "Tiles & Stone":"البلاط والأحجار","Bathroom":"الحمام","Finishes":"التشطيبات","Woven":"الأقمشة المنسوجة","Knit":"أقمشة التريكو","Trims":"مستلزمات الخياطة"};
 
+var MORE=window.RP_AR_SUBS||{};Object.keys(MORE).forEach(function(k){SUBS[k]=SUBS[k]||MORE[k]});
 var BIZ={cafe:"المقاهي والمطاعم",hotel:"الفنادق والمنتجعات",label:"علامات الأزياء",clinic:"العيادات والمعامل",corporate:"الشركات والفعاليات",online:"المتاجر الإلكترونية"};
 var KITS=[["طقم افتتاح مقهى","كل ما يطلبه المقهى الجديد في شهره الأول."],["طقم غرفة فندقية","غرفة نزلاء كاملة بعلامتك، من الحمام إلى السرير."],["طقم إطلاق علامة ملابس","مجموعتك الأولى مع الليبلات والتغليف."]];
 
@@ -170,10 +173,10 @@ var T={
 "Try towels, abaya, coffee cups or sofa":"جرّب: مناشف، عباية، أكواب قهوة، كنب",
 "Your own account manager":"مدير حساب خاص بك","Fixed quote":"عرض سعر ثابت","WhatsApp reply in 24h":"رد على واتساب خلال 24 ساعة","Sample before production":"عينة قبل الإنتاج",
 "Categories":"الأقسام","Jump to a category":"انتقل إلى قسم","Browse by category":"تصفّح حسب القسم","Everything, at a glance":"كل المنتجات في نظرة واحدة",
-"14 categories. Open one to see every product type, then pick the exact version you want.":"14 قسمًا. افتح أي قسم لترى كل أنواع منتجاته، ثم اختر النسخة التي تريدها بالضبط.",
+"14 categories and more than 1,000 finished products. Open one and pick what you like.":"14 قسمًا وأكثر من 1,000 منتج جاهز. افتح أي قسم واختر ما يعجبك.",
 "Shop by business":"تسوّق حسب نشاطك","Built for your kind of business":"منتجات تناسب نشاطك",
 "Choose your business and we show only the products it orders again and again.":"اختر نشاطك لنعرض لك المنتجات التي يتكرر طلبها فيه فقط.",
-"Show all products":"عرض كل المنتجات","See all options":"كل الخيارات","Photo coming":"الصورة قريبًا","Photos in next batch":"الصور قريبًا","All":"الكل",
+"Show all products":"عرض كل المنتجات","All":"الكل",
 "Starter kits":"أطقم البداية","Start with a full kit":"ابدأ بطقم كامل",
 "Ready combinations for common businesses. Add a whole kit to your request in one click, then change anything.":"مجموعات جاهزة لأكثر الأنشطة شيوعًا. أضف الطقم كاملًا إلى طلبك بضغطة واحدة، ثم عدّل فيه كما تشاء.",
 "Add the whole kit":"أضف الطقم كاملًا",
@@ -188,12 +191,12 @@ var T={
 "Your request":"طلبك",
 "One request, one reply. Your account manager answers on WhatsApp within 24 hours with your options and prices.":"أرسل كل اختياراتك في طلب واحد، ويرد عليك مدير حسابك على واتساب خلال 24 ساعة بالخيارات والأسعار.",
 "Send request":"أرسل الطلب","Clear":"مسح الكل","Remove":"حذف","Added to your request":"أُضيف إلى طلبك",
-"Who it is for":"الفئة","Sort":"الترتيب","Recommended":"المقترح","Lowest price first":"الأقل سعرًا أولًا","Name":"الاسم",
+"Who it is for":"الفئة",
 "Add to request":"أضف إلى الطلب","Added":"أُضيف","Customise":"خصّصه","From":"يبدأ من\u00a0","Weight":"الوزن","Best for":"يناسب","per piece":"للقطعة",
-"Prices are sample \"From\" prices per piece for large orders. Your final price depends on fabric, quantity and branding method, and we compare up to 5 factory quotes for every product. Minimum order is confirmed with your offer.":"الأسعار المعروضة أمثلة لأقل سعر للقطعة في الطلبات الكبيرة. ويتحدد سعرك النهائي حسب القماش والكمية وطريقة إضافة علامتك، ونقارن لك حتى 5 عروض من المصانع لكل منتج. ونؤكد لك الحد الأدنى للطلب مع عرض السعر.",
-"Add a ready design or your logo":"أضف شعارك أو تصميمًا جاهزًا",
-"Open any option in the Design Studio to place your logo, text or one of our ready designs.":"افتح أي خيار في استوديو التصميم، وضع عليه شعارك أو نصًا أو أحد تصاميمنا الجاهزة.",
-"Our team is adding every version our partner factories make. Tell us what you need now, with quantity and any photo, and your account manager replies on WhatsApp within 24 hours.":"يضيف فريقنا الآن كل النسخ التي تنتجها مصانعنا الشريكة. أخبرنا بما تحتاجه مع الكمية وأي صورة لديك، ويرد عليك مدير حسابك على واتساب خلال 24 ساعة.",
+"Prices are sample \"From\" prices for large orders. Your final price depends on material, quantity and branding method, and we compare up to 5 factory quotes for every product. Minimum order is confirmed with your offer.":"الأسعار المعروضة أمثلة لأقل سعر في الطلبات الكبيرة. ويتحدد سعرك النهائي حسب الخامة والكمية وطريقة إضافة علامتك، ونقارن لك حتى 5 عروض من المصانع لكل منتج. ونؤكد لك الحد الأدنى للطلب مع عرض السعر.",
+"Men":"رجالي","Women":"نسائي","Kids":"أطفال","Baby":"مواليد","Unisex":"للجنسين","Talk to Us":"تحدث معنا","Start Your Project":"ابدأ مشروعك","Design Your Own":"صمّم بنفسك",
+"per pair":"للزوج","per box":"للعلبة","per pack":"للعبوة","per metre":"للمتر","per litre":"للتر","per m²":"للمتر المربع",
+"See it larger":"عرض الصورة أكبر","Close":"إغلاق","Product":"المنتج","Similar products":"منتجات مشابهة","Your logo, colours and packaging":"شعارك وألوانك وتغليفك",
 /* short names in the sticky category bar */
 "Fashion":"الأزياء","Beauty":"التجميل","Medical":"الطبي","Metal":"المعادن","Building":"مواد البناء","Fabrics":"الأقمشة","Tableware":"أدوات المائدة",
 /* page titles */
@@ -205,7 +208,7 @@ Object.keys(SUBS).forEach(function(k){A[k]=SUBS[k]});
 /* Arabic counting: 1, 2, 3-10 and 11+ each take a different form */
 function count(n,one,two,few,many,hundred){var r=n%100;return n===0?"0 "+hundred:n===1?one:n===2?two:r>=3&&r<=10?n+" "+few:r>=11?n+" "+many:n+" "+hundred}
 var products=function(n){return count(n,"منتج واحد","منتجان","منتجات","منتجًا","منتج")};
-var options=function(n){return count(n,"خيار واحد","خياران","خيارات","خيارًا","خيار")};
+var ready=function(n){return count(n,"منتج جاهز","منتجان جاهزان","منتجات جاهزة","منتجًا جاهزًا","منتج جاهز")};
 for(var i=0;i<=D.doors.length;i++)A[i+" products"]=products(i);
 
 var catOf={};
@@ -215,26 +218,12 @@ D.kits.forEach(function(k,i){A[k.n]=KITS[i][0];A[k.d]=KITS[i][1]});
 /* a door and a sub group can share an English name: same Arabic is fine for both */
 D.doors.forEach(function(d){var a=DOORS[d.c];if(!A[d.n]||!SUBS[d.n])A[d.n]=a[0];A[d.i]=a[1]});
 D.doors.forEach(function(d){var a=DOORS[d.c],c=catOf[d.cat],lo=d.n.toLowerCase(),sub=SUBS[d.sub];
-  A[d.n+": all options | Productory Ready Products"]=a[0]+": كل الخيارات | Productory";
+  A[d.n+": finished products | Productory"]=a[0]+": منتجات جاهزة | Productory";
   A['<a href="ready-products.html">Ready Catalogue</a> / <a href="ready-products.html#c-'+c.id+'">'+c.n+'</a> / '+d.n]='<a href="ready-products.html">كتالوج المنتجات الجاهزة</a> / <a href="ready-products.html#c-'+c.id+'">'+CATS[c.id][0]+'</a> / '+a[0];
-  A[d.i+". We are adding the options for this product now."]=a[1]+". نضيف خيارات هذا المنتج الآن.";
-  for(var n=1;n<=60;n++)A["<b>"+n+" options</b> from our partner factories. "+d.i+". Pick the ones you want, add your brand, and send one request."]="<b>"+options(n)+"</b> من مصانعنا الشريكة: "+a[1]+". اختر ما يناسبك، وأضف علامتك، وأرسل كل شيء في طلب واحد.";
-  A["Options for "+lo+" are coming soon"]=a[0]+": الخيارات قريبًا";
-  A["Add "+lo+" to my request"]="أضف "+a[0]+" إلى طلبي";
-  A["More in "+d.sub]="منتجات أخرى في قسم "+sub;
+  A["<b>"+d.q+" finished products</b>. "+d.i+". Add the ones you like to your request, and we put your brand on them."]="<b>"+ready(d.q)+"</b>: "+a[1]+". أضف ما يعجبك إلى طلبك، ونحن نضع عليه علامتك.";
+  A["See "+d.q+" products"]="عرض "+products(d.q);
   var size=D.doors.filter(function(x){return x.cat===d.cat&&x.sub===d.sub}).length;
   A[d.sub+" <span>"+size+"</span>"]=sub+" <span>"+size+"</span>"});
-
-/* versions of a product: photo text and the names kept in the request list.
-   Listed here because the request list also shows on ready-products.html, which has no catalogue-data.js. */
-var G={Men:"رجالي",Women:"نسائي",Kids:"أطفال",Unisex:"للجنسين"};
-var VARS={
-Men:["Crew neck T-shirt","V-neck T-shirt","Long sleeve crew neck","Oversized T-shirt","Henley T-shirt","Pocket T-shirt","Tank top","Classic pique polo","Long sleeve pique polo","Long sleeve Henley T-shirt","Muscle fit T-shirt","Longline T-shirt"],
-Women:["Fitted crew neck T-shirt","Fitted V-neck T-shirt","Scoop neck T-shirt","Fitted long sleeve T-shirt","Oversized T-shirt","Cropped T-shirt","Wide strap tank top","Fitted pique polo","Modest long T-shirt","Boat neck T-shirt","3/4 sleeve T-shirt","Cap sleeve T-shirt"],
-Kids:["Crew neck T-shirt","Long sleeve T-shirt","Pique polo","Baby envelope T-shirt"],
-Unisex:["Basic crew neck T-shirt","Heavyweight T-shirt 240 gsm","Staff pique polo","Mock neck long sleeve T-shirt","Raglan baseball T-shirt","Ringer T-shirt","Boxy T-shirt"]};
-var tpl=function(s){var n=[],k=s.replace(/\d[\d,.]*\d|\d/g,function(m){n.push(m);return "{"+(n.length-1)+"}"});return A[s]||(A[k]||"").replace(/\{(\d+)\}/g,function(_,i){return n[+i]})};
-Object.keys(VARS).forEach(function(g){VARS[g].forEach(function(n){var t=tpl(n);if(!t)return;A[n+", "+g]=t+"، "+G[g];A[n+" ("+g+")"]=t+" ("+G[g]+")"})});
 
 /* search in Arabic: ignore hamza and vowel marks, "ال" and common endings */
 function fold(s){return String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")}

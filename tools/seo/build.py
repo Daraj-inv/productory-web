@@ -244,8 +244,7 @@ def ready_top(s, page):
     data = json.loads(re.search(r"window\.RP_DATA=(\{.*?\});?\s*$", read("rp-data.js"), re.S)[1])
     d = next(x for x in data["doors"] if x["s"] == PAGES[page]["ready"])
     for a, b in (('<h1 id="th"></h1>', f'<h1 id="th">{esc(d["n"])}</h1>'),
-                 ('<p class="lead" id="tlead"></p>', f'<p class="lead" id="tlead">{esc(d["i"])}</p>'),
-                 ('<figure id="tfig"></figure>', f'<figure id="tfig"><img src="img/rp/{d["c"]}.webp" alt="{esc(d["n"])}"></figure>')):
+                 ('<p class="lead" id="tlead"></p>', f'<p class="lead" id="tlead">{esc(d["i"])}</p>')):
         assert a in s, "ready-type.html changed, update ready_top in tools/seo/build.py"
         s = s.replace(a, b)
     return s
