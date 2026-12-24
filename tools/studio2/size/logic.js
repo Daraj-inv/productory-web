@@ -36,9 +36,11 @@ function estimate(a){const s=a.sex==="w"?"w":"m",A=AVG[s],r=a.w/(a.h/100)/A.r,o=
 /* how a size sits: 0 = as designed, -1 = one size closer, +1 = one size looser */
 function sits(g,i,b){if(g.key){const t=tab(g.sex),w=(mid(t.waist[i])-b.waist)/8,h=((t.hip?mid(t.hip[i]):mid(t.waist[i])+14)-b.hip)/8;return {chest:g.key==="hip"?h:w,waist:w,hip:h}}
  const c=girth(g,i);return {chest:(c-b.chest-g.t.chest)/8,waist:(c+g.hem/2-b.waist-g.t.waist-(REG==="us"&&g.sex==="w"?4:0))/8,hip:(c+g.hem-b.hip-g.t.hip-(REG==="us"&&g.sex==="w"?2:0))/8}}
-const LIMIT={waist:-1,hip:-1};
-function advise(g,b,wear){const want=[-.5,0,.5][wear+1],M=g.top,all=SIZES.slice(0,M+1).map((s,i)=>({i,p:sits(g,i,b)}));
+/* tight = one size smaller, loose = one size bigger. A piece that does not stretch (stiff) never goes below its real room at the chest. */
+const LIM={waist:-1,hip:-1};
+function advise(g,b,wear){const want=wear,LIMIT={waist:LIM.waist+Math.min(want,0),hip:LIM.hip+Math.min(want,0)},M=g.top,all=SIZES.slice(0,M+1).map((s,i)=>({i,p:sits(g,i,b)}));
  const off=all.map(x=>Math.abs(x.p.chest-want)),ord=all.map(x=>x.i).sort((x,y)=>off[x]-off[y]);
+ if(want<0&&g.stiff&&all[ord[0]].p.chest<-1.05)return advise(g,b,0);
  let best=ord[0],second=ord[1],why="clear",part="";
  const top=all[M];if(top.p.chest<-.75+Math.min(want,0)||top.p.waist<LIMIT.waist||top.p.hip<LIMIT.hip)return {best:M,why:"big",all};
  const low=all[0];if(low.p.chest>1.2+Math.max(want,0))return {best:0,why:"small",all};
