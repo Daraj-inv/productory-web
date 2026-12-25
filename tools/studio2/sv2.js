@@ -927,7 +927,7 @@ async function patch(key){busy(key,true);const s=await DES.full(key).catch(()=>"
 function addText(txt,opt){const o=new fabric.IText(txt,Object.assign({fontFamily:tfont,fontSize:80,fill:tcol||autoCol(),textAlign:"center"},isEmb(S.meth[S.area])?{fontWeight:"700"}:{},TSTY[tsty][1],opt||{}));if(opt&&opt.fill==="#1C1B1A"&&autoCol()==="#FFFFFF")o.set("fill","#FFFFFF");if(TSTY[tsty][0]==="Outline"&&autoCol()==="#FFFFFF")o.set("stroke","#FFFFFF");if(!tcol&&!(TSTY[tsty][1].fill)&&!(opt&&opt.fill))o.au=1;return place(o,"text",.85)}
 /* the words appear on the product while the person types. txNow = the text that the box is writing */
 let txNow=null,typing=false,txWait=null;
-const txLive=()=>txNow&&Object.values(live).some(l=>(l||[]).includes(txNow))?txNow:txNow=null;
+const txLive=()=>txNow&&Object.values(live).some(l=>Array.isArray(l)&&l.includes(txNow))?txNow:txNow=null;
 const txBtn=()=>{const b=$('[data-act="addtext"]');if(b)b.textContent=T(txLive()?"Add another text":"Add text")};
 async function typeText(){const e=$("#sv-tx");if(!e||S.step!==1)return;if(typing){txWait=1;return}typing=true;
   try{do{txWait=null;const v=e.value.trimEnd(),o=txLive();
@@ -970,7 +970,7 @@ const upRight=()=>{if(upOk)return true;toast(T("Please tick the box to confirm y
 let upN=0;const keepUp=async q=>{const id="u"+Date.now()+"_"+(++upN);await UP.put(id,q.src);return id};
 const upObj=q=>new Promise(a=>fabric.Image.fromURL(q.src,a));
 /* the big print area of a side */
-const bigArea=v=>{const l=areaList().filter(a=>a.v===v);return l.find(a=>/^t?(ff|bf)$|^wl$/.test(a.id))||l.slice().sort((a,b)=>(b.r[2]-b.r[0])*(b.r[3]-b.r[1])-(a.r[2]-a.r[0])*(a.r[3]-a.r[1]))[0]};
+const bigArea=v=>{const l=areaList().filter(a=>a.v===v&&!/^b?wl$/.test(a.id));return l.find(a=>/^t?(ff|bf)$/.test(a.id))||l.find(a=>/^b?lf$/.test(a.id))||l.slice().sort((a,b)=>(b.r[2]-b.r[0])*(b.r[3]-b.r[1])-(a.r[2]-a.r[0])*(a.r[3]-a.r[1]))[0]};
 async function upload(file,k){if(!file||upBusy||!upRight())return;k=k||"logo";const pid=S.pid;upBusy=k;panel();let l=null;
   try{l=await UPL.read(file,k==="ref"?"":k==="logo"?"all":"edge")}catch(e){}
   upBusy="";if(S.pid!==pid||S.step!==1)return;if(!l||!l.length){panel();toast(T(/\.(psd|eps|cdr|tiff?|heic)$/i.test(file.name)?"We cannot open this kind of file here. Save it as PNG or PDF, then try again.":"We cannot open this file. Use PDF, PNG, JPG, WebP or SVG."));return}
