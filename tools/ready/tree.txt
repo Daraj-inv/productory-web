@@ -554,7 +554,7 @@ Denim skirts, shorts and dungarees | تنانير وشورتات وسالوبي�
 Casual shorts | شورتات كاجوال | Y:twill shorts;S:Jeans & denim:shorts
 Swim and sport shorts | شورتات سباحة ورياضة | Y:wave shorts;swim shorts;training shorts;S:Gym & yoga wear/Gym shorts;S:Swimwear/Men's swimwear
 ## Skirts | تنانير | satin, cotton
-Skirts | تنانير | @rp:12;@F25;S:Jeans & denim:skirt;S:Team sportswear:skirt
+Skirts | تنانير | @rp:12;S:Jeans & denim:skirt;S:Team sportswear:skirt
 ## Dresses | فساتين | satin, jersey, linen
 Mini dresses | فساتين قصيرة | Y:mini!dress;puff-sleeve!dress;wrap mini!dress;@D40;S:Dresses/Mini dresses:-girls
 Midi dresses | فساتين ميدي | Y:midi;@rp:11;@D14;@D9;S:Dresses/Midi dresses
@@ -576,10 +576,18 @@ Loungewear sets | أطقم منزلية | Y:lounge set!pyjama_set;S:Pyjamas & ni
 Nightgowns | قمصان نوم | S:Pyjamas & nightwear:nightgown
 Robes | أرواب | Y:waffle robe;terry robe;S:Pyjamas & nightwear:robe
 Kids pyjamas | بيجامات أطفال | Y:kids printed pyjamas;kids space pyjamas;S:Pyjamas & nightwear/Kids pyjamas
-## Underwear | ملابس داخلية | cotton
-Underwear | ملابس داخلية | Y:boxer
+## Lingerie and Underwear | اللانجري والملابس الداخلية | lace, satin, cotton, modal
+Bras | حمالات صدر | N
+Women's briefs | ملابس داخلية نسائية | N
+Lingerie sets | أطقم لانجري | N
+Bodysuits, slips and camisoles | بودي سوت وقمصان داخلية | N
+Bridal lingerie | لانجري العروس | N
+Shapewear | مشدّات | N
+Maternity and nursing underwear | ملابس داخلية للحمل والرضاعة | N
+Tights and stockings | كولونات وجوارب طويلة | N
+Men's underwear | ملابس داخلية رجالية | Y:boxer
 Undershirts and thermals | فانلات وملابس حرارية | N
-Women's basics | ملابس داخلية نسائية | N
+Women's basics | ملابس أساسية نسائية | N
 # Kids and Baby | الأطفال والمواليد
 ## Baby clothes | ملابس مواليد | cotton, muslin
 Bodysuits | بودي | Y:bodysuit;S:Baby wear:bodysuit;S:T-shirts:envelope
@@ -685,7 +693,7 @@ Boxing and martial arts | ملاكمة وفنون قتالية | N
 # Uniforms and Workwear | الزي الموحد وملابس العمل
 ## Hotel uniforms | زي الفنادق | polyester-cotton
 Front desk and concierge | استقبال وكونسيرج | Y:front desk uniform;bellboy;reception blazer;supervisor blazer
-Housekeeping | تدبير غرف | Y:housekeeping;laundry attendant;S:Hotel uniforms/Housekeeping
+Housekeeping | تدبير غرف | Y:housekeeping!hotel_uniform;laundry attendant;S:Hotel uniforms/Housekeeping
 Spa | سبا | Y:spa wrap tunic
 ## Restaurants and kitchens | مطاعم ومطابخ | polyester-cotton, denim
 Chef wear | ملابس الشيف | Y:chef jacket;S:Restaurant & kitchen uniforms/Chef wear
@@ -740,11 +748,14 @@ Running shoes and trainers | أحذية جري وتدريب | Y:running shoe;ret
 ## Men's classic shoes | أحذية رجالي كلاسيك | leather, suede
 Oxfords and derby shoes | أكسفورد وديربي | Y:oxford shoe;service shoes
 Loafers | لوفر | Y:loafer
+Monk straps and dress slippers | مونك وأحذية سهرة | N
 ## Women's shoes | أحذية حريمي | leather, suede
 Flats and mules | باليرينا وميول | Y:ballet;mule
 Heels | كعب | Y:block heel
 ## Boots | أحذية برقبة | leather, suede
 Chelsea and chukka boots | تشيلسي وتشوكا | Y:chukka;chelsea
+Lace-up and combat boots | بوت برباط | N
+Ankle, knee-high and winter boots | بوت قصير وطويل وشتوي | N
 Safety boots | أحذية سلامة | Y:safety work boots
 ## Sandals and slides | صنادل وشباشب | leather, rubber
 Leather sandals | صنادل جلد | Y:leather sandal;leather strap sandal;two-strap sandal
@@ -768,15 +779,15 @@ Bucket and sun hats | قبعات باكيت وشمس | Y:sage bucket hat;reversi
 Beanies | آيس كاب | D:beanie
 Berets, fedoras and flat caps | بيريه وفيدورا وكاسكيت | S:Hats & beanies/Berets, fedoras and flat caps
 Winter hats and neck gaiters | قبعات شتوية وأغطية رقبة | S:Hats & beanies/Beanies and winter hats
-## Socks | شرابات | cotton
-Sport and grip socks | شرابات رياضة ومانعة للانزلاق | Y:sport socks;S:Socks & slippers/Sport and grip socks
-Patterned and dress socks | شرابات منقوشة ورسمية | Y:crew socks;dot socks;dress socks;S:Socks & slippers/Everyday socks
-Women's socks | شرابات نسائية | S:Socks & slippers/Women's socks
-Kids socks | شرابات أطفال | Y:animal socks;S:Socks & slippers/Kids socks
-## Scarves, ties and gloves | سكارف وربطات عنق وجوانتيات | silk, wool
+## Socks | جوارب | cotton
+Sport and grip socks | جوارب رياضة ومانعة للانزلاق | Y:sport socks;S:Socks & slippers/Sport and grip socks
+Patterned and dress socks | جوارب منقوشة ورسمية | Y:crew socks;dot socks;dress socks;S:Socks & slippers/Everyday socks
+Women's socks | جوارب نسائية | S:Socks & slippers/Women's socks
+Kids socks | جوارب أطفال | Y:animal socks;S:Socks & slippers/Kids socks
+## Scarves, ties and gloves | سكارف وربطات عنق وقفازات | silk, wool
 Scarves and shawls | سكارف وشيلان | Y:silk scarf;knitted scarf;chiffon scarf;fringed shawl;S:Corporate wear:scarf
 Ties and bow ties | ربطات عنق وبابيون | Y:tie!scarves_ties_gloves;bow tie!scarves_ties_gloves
-Gloves | جوانتيات | Y:cable-knit gloves;leather gloves
+Gloves | قفازات | Y:cable-knit gloves;leather gloves
 ## Phone cases | جرابات موبايل | silicone, leather
 iPhone cases | جرابات آيفون | S:Phone cases/iPhone cases
 Samsung and other cases | جرابات سامسونج وغيرها | S:Phone cases/Samsung, Google, Oppo and Huawei cases
@@ -1051,6 +1062,7 @@ Tape, film and protection | كراتين ولاصق وحماية | D:shipping_pa
 Gift sets | أطقم هدايا | D:corporate_gift_set
 Awards and trophies | دروع وجوائز | Y:award box
 Event giveaways | توزيعات | N
+Board games | ألعاب طاولة | N
 Keychains | ميداليات مفاتيح | N
 Lanyards, badges and pins | حبال تعريف وبادجات ودبابيس | N
 ## Stationery | أدوات مكتبية | paper, leather, metal

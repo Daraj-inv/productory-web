@@ -12,7 +12,7 @@
 
   /* products of the subcategory, each once, with the types it belongs to */
   function price(k){if(!k)return null;var a=k.split("."),v=(P[a[0]]||{})[a[1]];return a[0]==="from"?{e:v[0],u:v[1]}:{e:v[v.length-1],u:"piece"}}
-  var by={},list=[];S.t.forEach(function(t){t.i.forEach(function(i){var o=X[i],r=by[o[0]];if(!r){r=by[o[0]]={id:list.length,src:"img/"+o[0]+".webp",n:o[1],g:o[2],st:o[3],p:price(o[4]),m:o[5],spec:o[6],t:[]};list.push(r)}r.t.push(t.s)})});
+  var by={},list=[];S.t.forEach(function(t){t.i.forEach(function(i){var o=X[i],r=by[o[0]];if(!r){r=by[o[0]]={id:list.length,k:o[0].replace(/^r[fpd]\//,"").toUpperCase(),src:"img/"+o[0]+".webp",n:o[1],g:o[2],st:o[3],p:price(o[4]),m:o[5],spec:o[6],t:[]};list.push(r)}r.t.push(t.s)})});
   var mat=S.m&&S.m.indexOf(U.get("m"))>=0?U.get("m"):"",who="";
   var WHO=["Men","Women","Kids","Baby","Unisex"].filter(function(g){return list.some(function(r){return r.g===g})});
 
@@ -21,8 +21,8 @@
   $("#tlead").textContent="Add the ones you like to your request, and we put your brand on them.";
   $("#sibs").innerHTML=C.subs.length>1&&(!now||one)?C.subs.map(function(s){return '<a class="chip'+(s===S?' on" aria-current="page':'')+'" href="ready-type.html?s='+s.id+'">'+esc(s.n)+'</a>'}).join(""):"";
 
-  var acts=function(r){var on=RPT.has(r.n);
-    return '<div class="act"><button type="button" class="btn btn-primary'+(on?' added':'')+'" data-n="'+esc(r.n)+'" aria-pressed="'+on+'">'+(on?'Added':'Add to request')+'</button>'+
+  var acts=function(r){var on=RPT.has(r.k);
+    return '<div class="act"><button type="button" class="btn btn-primary'+(on?' added':'')+'" data-n="'+esc(r.k)+'" data-i="'+r.id+'" aria-pressed="'+on+'">'+(on?'Added':'Add to request')+'</button>'+
       (r.st?'<a class="btn btn-ghost" href="studio.html?p='+encodeURIComponent(r.st)+'">Add your logo</a>':'<a class="btn btn-ghost" href="index.html#quote">Talk to Us</a>')+'</div>'};
   var cost=function(r){return r.p?'<p class="pr">From <b data-egp="'+r.p.e+'"></b> <span>per '+esc(r.p.u)+'</span></p>':'<p class="pr">Price on request</p>'};
   var ok=function(r,t,m,w){return (!t||r.t.indexOf(t.s)>=0)&&(!m||r.m===m)&&(!w||r.g===w)};
@@ -45,7 +45,7 @@
   function url(){history.replaceState(null,"","ready-type.html?"+(now?"t="+now.s:"s="+S.id)+(mat?"&m="+encodeURIComponent(mat):""))}
 
   var dlg=$("#view");
-  function view(r){dlg.querySelector(".vw").innerHTML='<img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700"><div class="vt"><p class="vs">'+esc(types[r.t[0]].n)+'</p><h2>'+esc(r.n)+'</h2>'+cost(r)+(r.m?'<p class="vm"><span>Material</span> <b>'+esc(r.m)+'</b></p>':'')+
+  function view(r){dlg.querySelector(".vw").innerHTML='<img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700"><div class="vt"><p class="vs">'+esc(types[r.t[0]].n)+'</p><h2>'+esc(r.n)+'</h2>'+cost(r)+'<p class="vm"><span>Product number</span> <b data-noi18n dir="ltr">'+esc(r.k)+'</b></p>'+(r.m?'<p class="vm"><span>Material</span> <b>'+esc(r.m)+'</b></p>':'')+
       /* specifications come with the supplier's upload: [[name, value], ...]; nothing shows until then */
       (r.spec&&r.spec.length?'<h3>Specifications</h3><dl>'+r.spec.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join("")+'</dl>':'')+
       '<ul class="ticks"><li>Your logo, colours and packaging</li><li>Sample before production</li><li>Fixed quote</li><li>WhatsApp reply in 24h</li></ul>'+acts(r)+'</div>';
@@ -54,7 +54,7 @@
     if(c){var v=c.dataset.v;if(c.dataset.f==="t")now=types[v]||null;else if(c.dataset.f==="m")mat=v;else who=v;url();draw();return}
     var p=e.target.closest("[data-v]");if(p){view(list[+p.dataset.v]);return}
     if(e.target===dlg||e.target.closest("#view .vx")){dlg.close();return}
-    var b=e.target.closest("[data-n]");if(b)RPT.toggle(b.dataset.n)});
+    var b=e.target.closest("[data-n]");if(b)RPT.toggle({k:b.dataset.n,n:list[+b.dataset.i].n})});
   window.addEventListener("rp:tray",function(){document.querySelectorAll("[data-n]").forEach(function(b){var on=RPT.has(b.dataset.n);b.textContent=on?"Added":"Add to request";b.classList.toggle("added",on);b.setAttribute("aria-pressed",on)})});
   draw();
   /* on phones the chosen chip may sit outside its row */
