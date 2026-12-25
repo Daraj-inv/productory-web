@@ -81,7 +81,10 @@ function cleanSizes(){if(!S.pid)return;const ok=sizeSet(it());Object.keys(S.size
 const canRecolour=it=>!!it.v.front[4];
 /* colour by part: hoodies whose photos carry the part lines (tools/studio2/hoodparts.py) */
 const PARTS=[["b","Hoodie body"],["s","Both sleeves"],["h","Hood"],["p","Front pocket"],["r","Cuffs and bottom band"],["d","Drawstrings"]];
-const partsOf=x=>{if(x&&x.pcs)return manyPcs(x)&&canRecolour(x)?pcsOf(x).map(([v,l])=>[v==="front"?"b":v,l]):[];const lp=(((gv(x.id,"front")||{}).ge)||{}).lp;return parts0(x).map(p=>p[0]==="p"&&lp?["p","Leggings"].concat(p.slice(2)):p)};
+const partsOf=x=>{if(x&&x.pcs)return manyPcs(x)&&canRecolour(x)?pcsOf(x).map(([v,l])=>[v==="front"?"b":v,l]):[];const lp=(((gv(x.id,"front")||{}).ge)||{}).lp;return parts0(x).map(p=>p[0]==="p"&&lp?["p","Leggings"].concat(p.slice(2)):C.PARTN[x.id]?[p[0],partName(x,p[0],p[1])]:p)};
+/* the h part is usually a hood or a collar at the top; on some clothes it is a panel lower down */
+const patchH=()=>{const h=(C.PARTN[S.pid]||{}).h;return !!h&&h!=="Collar"};
+const partName=(x,k,l)=>(C.PARTN[x.id]||{})[k]||(k==="b"?"Body":l);
 const parts0=x=>{const g=x&&canRecolour(x)&&gv(x.id,"front"),e=g&&g.ge,Q=e&&e.Q;return Q?PARTS.filter(([k])=>k==="b"||(k==="s"?e.L||e.R:Q[k==="d"?"s":k])):[]};
 const partCol=k=>k==="b"?[S.col,S.colN]:(S.parts&&S.parts[k])||[S.col,S.colN];
 const partHex=P=>P?Object.fromEntries(Object.entries(P).map(([k,v])=>[k,v[0]])):null;
@@ -89,6 +92,8 @@ let partOn="b";
 /* ready combinations, by colour name: b body, then the other parts; a part that is left out keeps the body colour */
 const COMBOS=[["Black, cream sleeves",{b:"Black",s:"Off white",d:"Off white"}],["Cream, black sleeves and hood",{b:"Off white",s:"Black",h:"Black",r:"Black",d:"Black"}],["Navy, grey sleeves",{b:"Navy",s:"Heather grey",d:"White"}],["Green, sand hood and pocket",{b:"Bottle green",h:"Sand",p:"Sand",d:"Bottle green"}],["White, burgundy sleeves",{b:"White",s:"Burgundy",h:"Burgundy",r:"Burgundy",d:"White"}],["Sage, off white details",{b:"Sage",p:"Off white",r:"Off white",d:"Off white"}],["Sky blue and navy",{b:"Sky blue",h:"Navy",r:"Navy",d:"White"}],["Grey, black pocket",{b:"Heather grey",p:"Black",r:"Black",d:"Black"}],["Colour blocks",{b:"Royal blue",s:"Mustard",h:"Coral",p:"Mustard",r:"Coral",d:"White"}]];
 const colOf=n=>C.COL.find(c=>c[0]===n);
+/* for clothes sewn from panels: names without a hood or a pocket */
+const COMBOP=[["Black and cream",{b:"Black",p:"Off white",h:"Off white"}],["Cream and black",{b:"Off white",s:"Off white",p:"Black",h:"Black",r:"Black"}],["Navy and grey",{b:"Navy",s:"Navy",p:"Heather grey",h:"Heather grey",r:"Navy"}],["Green and sand",{b:"Bottle green",s:"Bottle green",p:"Sand",h:"Sand",r:"Bottle green"}],["White and burgundy",{b:"White",s:"White",p:"Burgundy",h:"Burgundy",r:"Burgundy"}],["Sage and off white",{b:"Sage",s:"Sage",p:"Off white",h:"Off white",r:"Off white"}],["Sky blue and navy",{b:"Sky blue",s:"Sky blue",p:"Navy",h:"Navy",r:"Navy"}],["Three colours",{b:"Off white",s:"Navy",p:"Mustard",h:"Navy",r:"Navy"}],["Colour blocks",{b:"Royal blue",s:"Mustard",h:"Coral",p:"Mustard",r:"Coral",d:"White"}]],combos=()=>C.PARTN[S.pid]?COMBOP:COMBOS;
 const comboOf=c=>{const P={};Object.keys(c).forEach(k=>{if(k!=="b"&&partsOf(it()).some(p=>p[0]===k)){const q=colOf(c[k]);P[k]=[q[1],q[0]]}});const q=colOf(c.b);return {col:q[1],colN:q[0],parts:P}};
 const isSet=it=>!!(it.v.top||it.v.bottom);
 const canAop=it=>!!(rules(it).aop&&canRecolour(it));
@@ -197,14 +202,14 @@ function rawFrame(a,sp){
     const avail=t=>Math.max(8,Math.min((end-s)/u,ge.ln||999)-t-(ge.ln?9:6));
     const col=(t,w,h,dx)=>box(cx+(dx||0)*u,s+(t+h/2)*u,w,h);
     /* international print placement for a chest of b cm: the middle of a chest logo is level with the lower armhole, a full front starts below the collar */
-    const nar=!ge.L&&/dress|tank|cami|slip|sleeveless/i.test((it()||{}).n||""),wd=nar?.66:.76, /* no sleeves: the armholes leave less room */lv=(nar?3:0)+Math.min(b*.48+deep*.6,Math.max(b*.56,deep+b*.2)),hood=/hood/i.test((it()||{}).n||""),tip=a.v==="back"&&ge.Q&&ge.Q.h?(Math.max(...ge.Q.h[0].filter((_,i)=>i%2))*H-s)/u+1.5:0; /* tip: where the hanging hood ends */
+    const nar=!ge.L&&/dress|tank|cami|slip|sleeveless/i.test((it()||{}).n||""),wd=nar?.66:.76, /* no sleeves: the armholes leave less room */lv=(nar?3:0)+Math.min(b*.48+deep*.6,Math.max(b*.56,deep+b*.2)),hood=/hood/i.test((it()||{}).n||""),tip=a.v==="back"&&ge.Q&&ge.Q.h&&!patchH()?(Math.max(...ge.Q.h[0].filter((_,i)=>i%2))*H-s)/u+1.5:0; /* tip: where the hanging hood ends */
     switch(id){
       case"lk":case"rk":{const F=cuffOf(sp,id==="lk"?"R":"L");if(F)return F;break}
       case"hm":case"bh":{const up=sp.worn||id==="bh"?0:(C.HEMUP[S.pid]||0)*H,Z=clothOf(sp),q=Z.w/LW,y0=Math.min(Z.h-1,Math.round((end-up-7*u)*q));let l=-1,r=-1;for(let x=0;x<Z.w;x++)if(Z.d[(y0*Z.w+x)*4+Z.ch]>127){if(l<0)l=x;r=x}if(l<0)break;return box((l+r)/2/q,end-up-7.5*u,clamp((r-l)/q/u*.9,20,110),10)}
       case"ol":case"or":{const gp=gapOf(sp),t=deep+(gp?3:7),h=Math.max(40,(end-s)/u-t-4);return box(cx+(id==="ol"?1:-1)*(gp+4.5)*u,s+(t+h/2)*u,7,h)}
       case"lp":case"rp":{const q=C.OPENT[S.pid],h=specs[S.pid+"-front"]||sp,g=h.ge,m=g.cx||.5,yy=[.28,.42,.56].map(c=>g.s+(g.y[1]-g.s)*c),gp=q?Math.max(...yy.map(y=>Math.max(m-ipol(q[0],y),ipol(q[1],y)-m)))/g.k:3,i=Math.max(6.5,gp+2),o=Math.max(i+9,Math.min(b*.47,24)),w=o-i;return col(b*.3+deep*.3,w,Math.min(w*2.1,avail(b*.3+deep*.3)*.6),(id==="lp"?1:-1)*(i+o)/2)}
       case"nk":return col(deep+1,22,24);
-      case"ff":{const pk=ge.Q&&ge.Q.p?(Math.min(...ge.Q.p[0].filter((_,i)=>i%2))*H-s)/u-2.5:99, /* the print stops above the front pocket */hb=ge.Q&&ge.Q.h&&ge.Q.h[0]?(Math.max(...ge.Q.h[0].filter((_,i)=>i%2))*H-s)/u+1:0,t=Math.max(plk(),hb,hood?b*.13+deep:(nar?4:0)+Math.min(b*.2+deep,Math.max(b*.36,deep+b*.06))),w=Math.min(40,b*wd),h=Math.min(w*1.32,avail(t),pk-t);return col(t,w,h)}
+      case"ff":{const pk=ge.Q&&ge.Q.p&&!(C.PARTN[S.pid]||{}).p?(Math.min(...ge.Q.p[0].filter((_,i)=>i%2))*H-s)/u-2.5:99, /* the print stops above the front pocket */hb=ge.Q&&ge.Q.h&&ge.Q.h[0]&&!patchH()?(Math.max(...ge.Q.h[0].filter((_,i)=>i%2))*H-s)/u+1:0,t=Math.max(plk(),hb,hood?b*.13+deep:(nar?4:0)+Math.min(b*.2+deep,Math.max(b*.36,deep+b*.06))),w=Math.min(40,b*wd),h=Math.min(w*1.32,avail(t),pk-t);return col(t,w,h)}
       case"cc":{const h=Math.min(14,b*.27);return col(Math.max(plk(),Math.max(lv,Math.min(b*.33+deep,Math.max(b*.5,deep+b*.18)))-h/2),Math.min(40,b*wd),h)}
       case"lc":case"rc":{const fy=a.v==="front"&&C.FLAP[sp.worn?sp.worn.id.slice(0,5):(it()||{}).id];if(fy){const w=b<45?6.5:8.5;return box(cx+(id==="lc"?1:-1)*b*.265*u,fy*H-(w/2+1.2)*u,w,w)}
         const w=hood?Math.min(14,b*.25):Math.min(13,b*.24);
@@ -355,7 +360,7 @@ const CUTS=[["f","Front"],["fr","Front right"],["fl","Front left"],["bk","Back s
 const cutsOf=x=>{if(!x||!canAop(x))return [];if(x.pcs)return manyPcs(x)?pcsOf(x).map(([v,l])=>[v,l]):[];const set=isSet(x),pants=x.t==="bottom",g=gv(x.id,set&&x.v.top?"top":"front"),e=(g&&g.ge)||{},legs=legsIn(x);
   if(pants)return CUTS.filter(([k])=>legs?k==="rg"||k==="lg":x.v.back&&(k==="f"||k==="bk"));
   if(!e.k||!e.b)return set?CUTS.filter(([k])=>k==="f"||(legs?k==="rg"||k==="lg":k==="bt"&&x.v.bottom)):x.v.back?CUTS.filter(([k])=>k==="f"||k==="bk"):[];
-  const Q=e.Q||{},two=opens(x),arm=K=>e[K]&&e[K].length>5;return CUTS.filter(([k])=>k==="f"?!two:k==="fr"||k==="fl"?two:k==="bk"?x.v.back:k==="rs"?arm("L"):k==="ls"?arm("R"):/^[hpr]$/.test(k)?Q[k]&&!(k==="p"&&e.lp):k==="bt"?set&&x.v.bottom&&!legs||e.lp:set&&legs).map(c=>c[0]==="bt"&&e.lp?["bt","Leggings"]:c)};
+  const Q=e.Q||{},two=opens(x),arm=K=>e[K]&&e[K].length>5;return CUTS.filter(([k])=>k==="f"?!two:k==="fr"||k==="fl"?two:k==="bk"?x.v.back:k==="rs"?arm("L"):k==="ls"?arm("R"):/^[hpr]$/.test(k)?Q[k]&&!(k==="p"&&e.lp):k==="bt"?set&&x.v.bottom&&!legs||e.lp:set&&legs).map(c=>c[0]==="bt"&&e.lp?["bt","Leggings"]:/^[hpr]$/.test(c[0])&&C.PARTN[x.id]?[c[0],partName(x,c[0],c[1])]:c)};
 /* the photo on which a cut is seen best */
 const cutView=(x,k)=>x.pcs?k:k==="bk"?"back":isSet(x)?/^(rg|lg|bt)$/.test(k)&&x.v.bottom?"bottom":x.v.top?"top":"front":"front";
 const cutKey=k=>{const a=S.aop;if(!a)return "";if(a.cuts){const c=a.cuts;if(k in c)return c[k];if(k==="f")return c.fl||c.fr||"";if((k==="fr"||k==="fl")&&"f" in c)return c.f}return (k==="ls"||k==="rs"?a.sleeves!==false:a.body!==false)?a.key:""};
@@ -897,8 +902,8 @@ const partNote=()=>`<div class="ok low">${esc(T("A hoodie with coloured parts is
 function colourBox(x){const L=partsOf(x);if(!L.length)return colours();const on=!!S.parts;if(!L.some(p=>p[0]===partOn))partOn="b";
   return `<div class="seg pt-seg"><button type="button" data-pm="0" class="${on?"":"on"}" aria-pressed="${!on}">${esc(T("One colour"))}</button><button type="button" data-pm="1" class="${on?"on":""}" aria-pressed="${on}">${esc(T("Colour by part"))}</button></div>`+(!on?colours():
    `<h3>${esc(T("1. Choose a part"))}</h3><div class="pt-l">${L.map(([k,l])=>`<button type="button" data-pt="${k}" class="${partOn===k?"on":""}" aria-pressed="${partOn===k}"><i style="--c:${partCol(k)[0]}"></i><span><b>${esc(T(l))}</b><small>${esc(T(partCol(k)[1]))}</small></span></button>`).join("")}</div>
-    <h3>${esc(T("2. Choose its colour"))}</h3>${colours(partCol(partOn)[0])}${x.pcs?"":`<h3>${esc(T("Ready combinations"))}</h3><div class="pt-c">${COMBOS.map(([n],i)=>`<button type="button" data-combo="${i}"><canvas width="220" height="220"></canvas><small>${esc(T(n))}</small></button>`).join("")}</div>${partNote()}`}`)}
-async function comboPics(){const l=$$("[data-combo]");if(!l.length)return;const pid=S.pid,s=await spec("front");if(!s||S.pid!==pid)return;for(const b of l){if(!b.isConnected)return;const c=comboOf(COMBOS[+b.dataset.combo][1]),o={w:220,h:220,view:fitView(s,220,220,s.box,1.06),col:c.col,parts:partHex(c.parts)},g=$("canvas",b).getContext("2d");g.clearRect(0,0,220,220);g.drawImage(SVK.draw(s,o),0,0);await new Promise(r=>setTimeout(r))}}
+    <h3>${esc(T("2. Choose its colour"))}</h3>${colours(partCol(partOn)[0])}${x.pcs?"":`<h3>${esc(T("Ready combinations"))}</h3><div class="pt-c">${combos().map(([n],i)=>`<button type="button" data-combo="${i}"><canvas width="220" height="220"></canvas><small>${esc(T(n))}</small></button>`).join("")}</div>${partNote()}`}`)}
+async function comboPics(){const l=$$("[data-combo]");if(!l.length)return;const pid=S.pid,s=await spec("front");if(!s||S.pid!==pid)return;for(const b of l){if(!b.isConnected)return;const c=comboOf(combos()[+b.dataset.combo][1]),o={w:220,h:220,view:fitView(s,220,220,s.box,1.06),col:c.col,parts:partHex(c.parts)},g=$("canvas",b).getContext("2d");g.clearRect(0,0,220,220);g.drawImage(SVK.draw(s,o),0,0);await new Promise(r=>setTimeout(r))}}
 function setCol(h,n){if(S.parts&&S.tool==="col"&&partOn!=="b")S.parts=Object.assign({},S.parts,{[partOn]:[h,n]});else{if(S.parts)partsOf(it()).forEach(([k])=>{if(k!=="b"&&!S.parts[k])S.parts=Object.assign({},S.parts,{[k]:[S.col,S.colN]})});S.col=h;S.colN=n}}
 function partMode(on){if(on===!!S.parts)return;if(on){S.parts={};partsOf(it()).forEach(([k])=>{if(k!=="b")S.parts[k]=[S.col,S.colN]});partOn="s";if(it().pcs)partOn="b";else if(!partsOf(it()).some(p=>p[0]==="s"))partOn="h"}else S.parts=null;commit();panel();side();redraw()}
 function panel(){const p=$("#sv-panel");if(!p)return;const x=it();if(S.tool==="des"&&S.tab==="p")S.tool="pat";if(S.tool==="pat")S.tab="p";if(!toolsOf(x).some(t=>t[0]===S.tool)){S.tool="des";if(S.tab==="p")S.tab="g"}const k=S.tool;$$(".ds-rail [data-tool]").forEach(b=>{const on=b.dataset.tool===k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
@@ -1094,7 +1099,7 @@ function helpPick(){const h=$("#sv-help"),q=h.dataset.q,d=h.dataset.d;if(!q||!d)
 function kindOf(x){const n=(x.n+" "+P[x.id].sub).toLowerCase();return x.wk||""}
 /* photos on people: w.p = products of exactly this cut, w.q = products of a very similar cut */
 /* the front, the back and the side are chosen one by one: a product can have its own front and the back of a very similar cut */
-function wornOf(id){const kind=w=>w.sd?2:/back/i.test(w.l)?1:0,out=[];[0,1,2].forEach(n=>{const all=WORN.filter(w=>kind(w)===n),has=(k,i)=>all.filter(w=>w[k]&&w[k].includes(i));let l=has("p",id),lk=false;if(!l.length){l=has("q",id);if(!l.length&&n<2&&C.LIKE[id])l=has("p",C.LIKE[id]);lk=!!l.length}l.forEach(w=>out.push({w,lk}))});return out}
+function wornOf(id){const kind=w=>w.sd?2:/back/i.test(w.l)?1:0,out=[];if(C.PARTN[id]&&id===S.pid&&(S.parts||S.aop&&S.aop.cuts))return out; /* the people wear a plain one, without the panels */[0,1,2].forEach(n=>{const all=WORN.filter(w=>kind(w)===n),has=(k,i)=>all.filter(w=>w[k]&&w[k].includes(i));let l=has("p",id),lk=false;if(!l.length){l=has("q",id);if(!l.length&&n<2&&C.LIKE[id])l=has("p",C.LIKE[id]);lk=!!l.length}l.forEach(w=>out.push({w,lk}))});return out}
 /* a photo of a side is shown when that side has something on it: a sleeve, a leg or a cap side print, or an all-over pattern */
 function sideShots(x){if(beltOn())return [];const us=usedAreas(1).map(handOf),out=[];wornOf(x.id).filter(q=>q.w.sd).forEach(({w,lk})=>{const cap=w.sa.sd;if(us.includes("L")||S.aop)out.push({id:"w-"+w.id,l:w.l,w,lk,sd:"L"});if(!cap&&(us.includes("R")||S.aop)){const m=mirrored(w);out.push({id:"w-"+m.id,l:m.l,w:m,lk,sd:"R"})}});return out}
 function shotsOf(x){const out=[];wornOf(x.id).filter(q=>!q.w.sd).forEach(({w,lk})=>out.push({id:"w-"+w.id,l:w.l,w,lk}));out.push(...sideShots(x));
@@ -1330,7 +1335,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(d.col){setCol(d.col,d.coln);commit();if(S.parts){panel();side()}else $$("[data-col]").forEach(b=>b.classList.toggle("on",b.dataset.col===d.col));guides();redraw();return}
   if(d.pm){if(d.pm==="1"&&S.tool!=="col"){S.tool="col";document.body.dataset.toolFirst=1;if(!S.parts)partMode(true);else panel();$("#sv-panel").scrollTop=0;if(phone())scrollTo(0,0)}else partMode(d.pm==="1");return}
   if(d.pt){partOn=d.pt;if(S.tool!=="col"){S.tool="col";document.body.dataset.toolFirst=1;$("#sv-panel").scrollTop=0;if(phone())scrollTo(0,0)}panel();return}
-  if(d.combo){Object.assign(S,comboOf(COMBOS[+d.combo][1]));commit();panel();side();guides();redraw();return}
+  if(d.combo){Object.assign(S,comboOf(combos()[+d.combo][1]));commit();panel();side();guides();redraw();return}
   if(d.bt){if(d.bt==="add")beltSet({});else if(d.bt==="off"){S.belt=null;beltPick=0;commit();panel();side();redraw()}else beltLib(d.bt==="pick");return}
   if(d.bst){beltSet({st:d.bst});return}if(d.bmo){beltSet({mode:d.bmo}).then(()=>{if(d.bmo==="pat"&&!S.belt.key)beltLib(1);else if(beltPick&&d.bmo!=="pat"){beltPick=0;panel()}});return}
   if(d.bbd){beltSet({bd:d.bbd});return}if(d.bth!=null){beltSet({th:d.bth});return}if(d.bcol){beltSet({col:d.bcol});return}if(d.bmet){beltSet({met:d.bmet});return}
