@@ -152,72 +152,80 @@ const MAT={
 /* sizes */
 const SZ={adult:["XS","S","M","L","XL","2XL","3XL"],kids:["2-4","4-6","6-8","8-10","10-12","12-14"],baby:["0-3m","3-6m","6-12m","12-18m","18-24m"],cap:["S/M","L/XL"],socks:["35-38","39-42","43-46"],
  towel:["Hand","Bath","Beach"],bed:["Single","Double","Queen","King"],pillow:["40 x 40 cm","50 x 50 cm","50 x 75 cm"],mug:["11 oz","15 oz"],print:["A4","A3","A2","A1"],cup:["8 oz","12 oz","16 oz"],one:["One size"]};
-/* packaging. PKD = every pack we can show: name, what it is, photo (a product id or a picture). PACKS = which packs fit which product, by shape, size and how easily it breaks.
+/* packaging. PKD = every pack we can show: name, what it is (the pictures are in box.js). PACKS = which packs fit which product, by shape, size and how easily it breaks.
    The first line that matches wins; the first pack in it is the one we suggest */
 const PKD={
- "polybag":["Clear polybag","A clear recyclable bag that keeps dust and moisture out.","img:img/studio/pack-polybag.webp"],
- "zip-bag":["Clear zip bag","A strong clear bag with a zip, made to the size of the product.","packaging-produ-pk-22"],
- "poly-mailer":["Printed mailer bag","Your logo on a strong postal bag.","blank-packaging-pk-16"],
- "bubble-mailer":["Bubble mailer","A padded envelope for small and flat things sent by post.","blank-packaging-pk-17"],
- "tissue":["Tissue wrap and sticker","Wrapped in tissue with your sticker seal.","img:img/studio/pack-tissue.webp"],
- "belly-band":["Paper belly band","A printed paper band around the product.","blank-packaging-pk-28"],
- "header-card":["Header card","A printed card on top, ready to hang in a shop.","blank-packaging-pk-24"],
- "drawstring":["Fabric drawstring bag","A cloth bag the customer can use again.","bags-catalogue-bags-29"],
- "garment-bag":["Garment bag","Hung and covered, ready for the shop.","bags-catalogue-bags-24"],
- "mailer-box":["Printed mailer box","For online shops: your colours and logo, inside and out.","blank-packaging-pk-02"],
- "white-box":["White printed box","A light board box made to the size of the product.","blank-packaging-pk-03"],
- "window-box":["Window box","Shows the product inside.","blank-packaging-pk-04"],
- "pillow-box":["Pillow box","A small curved box for light things.","blank-packaging-pk-05"],
- "bottle-box":["Tall slim box","For bottles, pens and other long things.","blank-packaging-pk-09"],
- "tube":["Round tube box","For round and rolled things: bottles, posters, wallpaper.","luxury-packagin-pl-34"],
- "gift-box":["Rigid gift box","A strong lidded box for gifts and launches.","luxury-packagin-pl-31"],
- "magnetic-box":["Magnetic gift box","A flat luxury box with a magnetic lid.","luxury-packagin-pl-30"],
- "gift-bag":["Luxury paper bag","A strong paper bag with rope handles, for the shop.","luxury-packagin-pl-42"],
- "art-box":["Flat art box","A slim, strong box made to the size of the piece, with foam corners inside.","luxury-packagin-pl-30"],
- "crate":["Wooden crate","A slim wooden case. The safest choice for glass, mirrors and large frames.","luxury-packagin-pl-39"],
- "carton":["Shipping carton","A strong brown carton. Every piece is protected inside.","blank-packaging-pk-01"]};
+ "polybag":["Clear polybag","A clear recyclable bag that keeps dust and moisture out."],
+ "clear-bag":["Clear plastic bag","A clear bag made to the size of the product. It keeps dust and water out."],
+ "poly-mailer":["Printed mailer bag","Your logo on a strong postal bag."],
+ "bubble-mailer":["Bubble mailer","A padded envelope for small and flat things sent by post."],
+ "tissue":["Tissue wrap and sticker","Wrapped in tissue with your sticker seal."],
+ "belly-band":["Paper sleeve","A printed paper band that slides over the box or the book."],
+ "hang-tag":["Hang tag","A printed card tied to the product, ready for the shop."],
+ "drawstring":["Fabric drawstring bag","A cloth bag the customer can use again."],
+ "garment-bag":["Garment bag","Hung and covered, ready for the shop."],
+ "mailer-box":["Printed mailer box","For online shops: your colours and logo, inside and out."],
+ "flat-box":["Flat printed box","A light, slim board box made to the size of the product."],
+ "cube-box":["Square printed box","A strong small box for mugs, jars and other round things."],
+ "shoe-box":["Shoe box","A strong box with a lid. Each pair is wrapped in paper inside."],
+ "perfume-box":["Perfume box","A thick, smooth box that stands on the shelf."],
+ "display-box":["Counter display box","Holds many pieces and opens on the shop counter."],
+ "window-box":["Window box","Shows the product inside."],
+ "pillow-box":["Pillow box","A small curved box for light things."],
+ "bottle-box":["Tall slim box","A thin board box, made to the exact size of the product."],
+ "tube":["Round tube box","For round and rolled things: bottles, posters, wallpaper."],
+ "gift-box":["Rigid gift box","A strong lidded box for gifts and launches."],
+ "magnetic-box":["Magnetic gift box","A flat luxury box with a magnetic lid."],
+ "gift-bag":["Luxury paper bag","A strong paper bag with rope handles, for the shop."],
+ "art-box":["Flat art box","A slim, strong box made to the size of the piece, with foam corners inside."],
+ "crate":["Wooden crate","A slim wooden case. The safest choice for glass, mirrors and large frames."],
+ "white-carton":["White carton","Each product goes in a clear bag first, then in a strong white carton."],
+ "carton":["Shipping carton","A strong carton for many pieces. Every piece is protected inside."]};
 const PACKS=[
  /* wall art: only soft sheets can be rolled. Everything stiff travels flat */
  [/roll up banner/,"carton"],
- [/poster(?! frame)/,"tube art-box",/framed/],[/wallpaper|wall sticker|growth chart/,"tube carton"],[/tapestry|wall flag/,"tube polybag poly-mailer"],
- [/acrylic print|mirror|framed poster|calligraphy canvas/,"art-box crate carton"],[/canvas a4|round canvas|panoramic|gallery set|aluminium print|wood print|name sign/,"art-box carton"],[/photo frame/,"white-box art-box gift-box"],
+ [/poster(?! frame)/,"tube art-box",/framed/],[/wallpaper|wall sticker|growth chart/,"tube"],[/tapestry|wall flag/,"clear-bag tube"],
+ [/acrylic print|mirror|framed poster|calligraphy canvas/,"art-box crate"],[/canvas a4|round canvas|panoramic|gallery set|aluminium print|wood print|name sign|framed canvas/,"art-box white-carton"],[/photo frame/,"flat-box art-box"],
  /* fitness */
- [/yoga mat|pilates mat/,"belly-band drawstring carton"],[/foam roller/,"polybag carton"],[/dumbbell/,"white-box carton"],[/resistance band|skipping rope/,"drawstring white-box header-card"],[/yoga block/,"belly-band polybag"],[/gym gloves|headband|wristband|under cap|neck gaiter|swim turban/,"header-card polybag"],
- /* bedding and towels: big and soft */
- [/mattress|topper|filled duvet|duvet comforter|filled pillow|foam pillow|fibre.*pillow|down pillow|neck pillow|body pillow|kids pillow|weighted|electric/,"zip-bag carton"],
- [/duvet cover|sheet|bedding set|sateen|pillowcase|bed skirt|pillow protector|curtain/,"zip-bag belly-band drawstring",/mask/],
- [/hoodie blanket|wearable/,"zip-bag drawstring mailer-box"],[/baby|swaddle|receiving/,"belly-band gift-box window-box",/sun hat|kids baseball|kimono|romper|sleepsuit|onesie|dress/],[/blanket|throw|bedspread|coverlet/,"belly-band zip-bag drawstring"],
- [/bathrobe|robe\b/,"gift-box drawstring zip-bag"],[/bath mat/,"belly-band polybag"],[/towel/,"belly-band drawstring polybag"],[/napkin/,"belly-band window-box polybag"],[/cushion/,"zip-bag belly-band polybag"],
+ [/yoga mat|pilates mat|foam roller/,"clear-bag white-carton"],[/dumbbell/,"white-carton"],[/resistance band|skipping rope/,"drawstring flat-box"],[/yoga block/,"clear-bag"],[/gym gloves|headband|wristband set|under cap|neck gaiter|swim turban|bonnet/,"clear-bag hang-tag"],
+ /* bedding: big and soft, always in clear plastic; filled things then go in a white carton */
+ [/mattress|topper|filled duvet|duvet comforter|filled pillow|foam pillow|fibre.*pillow|down pillow|neck pillow|body pillow|kids pillow|weighted|electric/,"clear-bag white-carton"],
+ [/duvet cover|sheet|bedding set|sateen|pillowcase/,"clear-bag drawstring",/mask/],[/bed skirt|pillow protector|curtain/,"clear-bag white-carton"],
+ [/baby hat|bib|swaddle/,"window-box clear-bag",/bib apron|overalls|training/],[/baby (knit )?blanket|receiving|hooded baby/,"clear-bag magnetic-box"],
+ [/travel blanket|picnic/,"clear-bag drawstring"],[/blanket|throw\b|bedspread|coverlet/,"clear-bag white-carton"],
+ [/bathrobe|robe\b/,"clear-bag drawstring magnetic-box"],[/bath mat/,"clear-bag white-carton"],[/towel/,"clear-bag white-carton magnetic-box"],[/napkin/,"clear-bag flat-box"],[/cushion/,"clear-bag white-carton"],
  /* phones and small electronics */
- [/laptop skin|phone strap|tablet case/,"bubble-mailer white-box polybag"],[/power bank|charger|charging|speaker|usb|earbuds|cable organiser/,"white-box magnetic-box bubble-mailer"],[/phone case|case for|silicone case|magsafe|case with|layer case|flip case|phone grip/,"white-box window-box bubble-mailer header-card"],
- /* drinks: tall ones in tall boxes, mugs and cups in padded cube boxes */
- [/bottle bag/,"polybag belly-band"],
- [/water bottle|sports bottle|glass bottle|steel bottle|shaker|tumbler|tall drinking glass/,"bottle-box tube gift-box carton",/aftershave|packag|drinks/],[/mug|glass cup|can cup|coaster|^ceramic/,"white-box window-box gift-box carton"],
+ [/laptop skin|phone strap/,"clear-bag bubble-mailer"],[/tablet case/,"flat-box bubble-mailer"],[/speaker/,"cube-box magnetic-box"],[/power bank|charger|charging|usb|earbuds|cable organiser/,"flat-box magnetic-box"],[/phone case|case for|silicone case|magsafe|case with|layer case|flip case|phone grip/,"flat-box clear-bag bubble-mailer"],
+ /* drinks: tall ones in tall boxes, mugs and cups in square boxes */
+ [/bottle bag/,"clear-bag carton"],
+ [/water bottle|sports bottle|glass bottle|steel bottle|shaker|tumbler|tall drinking glass/,"bottle-box tube white-carton",/aftershave|packag|drinks/],[/\bmug|glass cup|can cup|^ceramic$/,"cube-box gift-box window-box white-carton"],[/coaster/,"flat-box gift-box"],
  /* desk and gifts */
- [/pen gift set|executive gift/,"magnetic-box gift-box gift-bag"],[/\bpen\b/,"bottle-box pillow-box",/eyeliner|notepad/],[/welcome kit|gift box|food box|hamper/,"gift-bag carton",/packag|boxes/],
- [/calendar|desk planner/,"polybag art-box carton"],[/notebook|diary|hard cover/,"belly-band magnetic-box polybag"],[/wallet|card holder|passport|luggage tag/,"pillow-box magnetic-box drawstring"],[/desk organiser/,"white-box carton"],[/sticky notes/,"polybag white-box"],[/mouse pad/,"belly-band polybag bubble-mailer"],
- [/umbrella/,"bottle-box polybag drawstring"],[/keychain|magnet|badge/,"header-card pillow-box polybag",/case/],[/lanyard/,"polybag header-card carton"],[/sticker/,"polybag header-card bubble-mailer"],[/jigsaw|puzzle/,"polybag gift-bag carton"],
+ [/pen gift set|executive gift/,"gift-bag white-carton"],[/\bpen\b/,"bottle-box clear-bag",/eyeliner|notepad/],[/welcome kit|gift box|food box|hamper/,"gift-bag white-carton",/packag|boxes/],
+ [/calendar|desk planner/,"clear-bag flat-box"],[/notebook|diary|hard cover/,"clear-bag belly-band magnetic-box"],[/wallet|card holder|passport/,"flat-box magnetic-box drawstring"],[/luggage tag/,"flat-box clear-bag"],[/desk organiser/,"white-carton"],[/sticky notes/,"clear-bag"],[/mouse pad/,"clear-bag flat-box"],
+ [/umbrella/,"bottle-box drawstring"],[/keychain/,"clear-bag flat-box"],[/badge|magnet|wristband/,"clear-bag flat-box",/case/],[/lanyard/,"clear-bag carton"],[/sticker/,"clear-bag bubble-mailer"],[/jigsaw|puzzle/,"clear-bag gift-bag"],
  /* things people wear */
- [/\btie\b|bow tie/,"pillow-box bottle-box magnetic-box",/blouse/],[/apron/,"polybag belly-band carton"],[/surgical|chef|security cap|head scarf/,"polybag carton"],[/fedora|panama|wide brim|beret/,"mailer-box carton"],[/messenger|briefcase|laptop bag|duffel|weekender|conference|lunch/,"drawstring polybag carton"],[/hijab|scarf|shawl|shayla$|pashmina|niqab|khimar|wrap$/,"tissue magnetic-box pillow-box polybag",/abaya|dress|burkini/],
- [/tote|jute bag|shopping bag|laundry|gym sack|drawstring|shoe bag|garment bag|gift bag|non woven/,"polybag belly-band carton",/leather|women/],[/pouch|pencil case|laptop sleeve|document/,"polybag belly-band drawstring",/food|packag|coffee|nuts|fruit/],
- /* beauty */
- [/perfume|oud|body mist|aftershave|beard oil|setting spray|foundation/,"bottle-box magnetic-box gift-bag",/packag|box/],[/bakhoor/,"gift-bag drawstring carton"],[/sachet|sheet mask/,"white-box carton"],[/soap/,"white-box belly-band carton"],[/lip|mascara|eyeliner|concealer|deodorant|brush/,"bottle-box window-box pillow-box",/slipper/],[/palette|compact|nail polish|hair wax/,"white-box window-box magnetic-box"]];
+ [/^sheer shayla/,"clear-bag pillow-box magnetic-box"],[/\btie\b|bow tie/,"flat-box magnetic-box clear-bag",/blouse/],[/apron|surgical|chef|security cap|head scarf/,"clear-bag carton"],[/fedora|panama|wide brim/,"gift-box white-carton"],[/hijab|scarf|shawl|shayla$|pashmina|niqab|khimar|amira|wrap$/,"clear-bag pillow-box magnetic-box",/abaya|dress|burkini/],
+ [/eye mask/,"flat-box drawstring"],
+ [/messenger|briefcase|laptop bag|duffel|weekender|conference|lunch/,"clear-bag drawstring white-carton"],
+ [/tote|jute bag|shopping bag|laundry|gym sack|drawstring|shoe bag|garment bag|gift bag|non woven/,"clear-bag carton",/leather|women/],[/pouch|pencil case|laptop sleeve|document/,"clear-bag drawstring",/food|packag|coffee|nuts|fruit/],
+ /* beauty: a box made to the exact size of the product */
+ [/perfume bottle|aftershave/,"perfume-box magnetic-box gift-bag",/packag|box/],[/oud oil|body mist|beard oil|setting spray|foundation/,"bottle-box display-box"],[/bakhoor/,"gift-bag white-carton"],[/sachet|sheet mask/,"display-box flat-box"],[/soap/,"flat-box belly-band"],
+ [/brush set/,"drawstring flat-box"],[/nail polish/,"display-box cube-box"],[/\blip|mascara|eyeliner|concealer|deodorant/,"bottle-box display-box",/slipper/],[/palette|compact/,"flat-box display-box"],[/hair wax/,"cube-box display-box"]];
 /* when no line matches, by the family of the product */
-const PACKT={premium:"garment-bag tissue gift-box magnetic-box polybag",uniform:"polybag carton",suit:"garment-bag polybag carton",swim:"zip-bag drawstring mailer-box",jacket:"garment-bag polybag poly-mailer mailer-box",baby:"tissue gift-box polybag",shoes:"mailer-box drawstring carton",
- apparel:"polybag poly-mailer tissue mailer-box",cap:"polybag mailer-box carton",bag:"drawstring gift-box polybag",socks:"header-card belly-band window-box",textile:"belly-band drawstring polybag",small:"white-box pillow-box",mug:"white-box gift-box carton",print:"art-box carton",carton:"carton"};
+const PACKT={premium:"garment-bag magnetic-box clear-bag",dress:"garment-bag clear-bag mailer-box",uniform:"clear-bag carton",suit:"garment-bag carton",swim:"clear-bag drawstring mailer-box",jacket:"garment-bag clear-bag mailer-box",baby:"clear-bag gift-box",shoes:"shoe-box drawstring",
+ /* the photos of the folded polybag and the tissue wrap show a T-shirt, so only T-shirts use them */
+ tee:"polybag poly-mailer tissue mailer-box",apparel:"clear-bag poly-mailer mailer-box",cap:"mailer-box clear-bag white-carton",bag:"drawstring clear-bag white-carton",socks:"clear-bag hang-tag",textile:"clear-bag white-carton",small:"flat-box clear-bag",mug:"cube-box white-carton",print:"art-box carton",carton:"carton"};
 const FRAGILE=/acrylic print|mirror|framed|photo frame|calligraphy|glass|ceramic|(?<!enamel |enamel camping )\bmug|coaster|perfume|foundation|dropper|nail polish|jar\b|roll.?on|oil roller|syrup|aftershave|compact|palette/;
-/* the polybag photo shows a folded T-shirt, so only clothes use it; everything else gets the empty clear bag */
-const bagOf=l=>[...new Set(l.replace("polybag","zip-bag").split(" "))];
-function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),t=T[x.t]?x.t:"flat";
-  if(/^Packaging/.test(cat))return /label|sticker|tissue|tag|card|sachet|mailer(?! box)|pouch/.test(n)?["zip-bag","carton"]:["carton"];
-  if(/^Food/.test(cat)||/Welcome/.test(sub))return /box|tray|pack|tin/.test(n)&&!/sachet|bottle|capsule|bar/.test(n)?["gift-bag","carton"]:/jar/.test(n)?["carton","window-box","gift-box"]:["carton"];
-  if(/^Hotel/.test(cat))return /laundry/.test(n)?["zip-bag","carton"]:["carton"];
+function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),t=T[x.t]?x.t:"flat",L=k=>k.split(" "),K=k=>L(PACKT[k]);
+  if(/^Packaging/.test(cat))return /label|sticker|tag|card|sachet|zip lock|vacuum|flyer|booklet|brochure|voucher|letterhead|menu|napkin/.test(n)?["clear-bag","carton"]:/a2 poster/.test(n)?["tube","carton"]:["carton"];
+  if(/^Food/.test(cat)||/Welcome/.test(sub))return /sachet|chocolate bar|pouch|snack pack/.test(n)?["display-box","carton"]:/\btin\b/.test(n)?["cube-box","carton"]:/jar/.test(n)?["cube-box","carton"]:/capsule|bag|coffee pack/.test(n)?["carton"]:/box|tray/.test(n)?["gift-bag","carton"]:/syrup/.test(n)?["bottle-box","carton"]:["carton"];
+  if(/^Hotel/.test(cat))return /laundry|door hanger|key card|notepad/.test(n)?["clear-bag","carton"]:["carton"];
   const wear=/^(top|bottom)$/.test(t);
-  if(/^Uniforms/.test(cat)&&wear)return PACKT[/blazer|suit|waistcoat|jacket|coat(?!s)|pilot|abaya/.test(n)&&!/lab coat|scrub|chef|padded|hi vis/.test(n)?"suit":"uniform"].split(" ");
-  if(!wear||/robe|under cap|gaiter|turban|headband|swim hijab|blanket/.test(n)&&!/burkini|kimono abaya/.test(n))for(const [q,l,no] of PACKS)if(q.test(n)&&!(no&&no.test(m)))return bagOf(l);
-  if(wear)return PACKT[/shoe|slipper|sandal|slide|clog|boot/.test(n)?"shoes":/\bbaby\b|newborn|romper|sleepsuit|bodysuit/.test(n)?"baby":/burkini|swim|bikini|tankini|rash guard/.test(m)&&!/tennis/.test(n)?"swim":/abaya|kaftan|caftan|jalabiya|jellaba|galabeya|bisht|thobe|kandura|dishdasha|evening|dress|takchita|gown|gandoura|burnous|jabador|daraa/.test(n)&&!/tennis/.test(n)?"premium":/jacket|coat|blazer|parka|puffer/.test(n)?"jacket":"apparel"].split(" ");
-  if(/shoe|slipper|sandal|slide|clog|boot/.test(n))return PACKT.shoes.split(" ");
-  return bagOf(PACKT[(T[t]||T.flat).pack]||PACKT.carton)}
+  if(/^Uniforms/.test(cat)&&wear)return K(/blazer|suit|waistcoat|abaya/.test(n)&&!/boiler/.test(n)||/doorman|chauffeur/.test(n)?"suit":"uniform");
+  if(!wear||/robe|under cap|gaiter|turban|headband|swim hijab|blanket|eye mask|baby hat|bib$|shayla$/.test(n)&&!/burkini|kimono abaya|with shayla|training bib/.test(n))for(const [q,l,no] of PACKS)if(q.test(n)&&!(no&&no.test(m)))return L(l);
+  if(/shoe|slipper|sandal|slide|clog|boot/.test(n)&&!/bootcut/.test(n))return K("shoes");
+  if(wear)return K(/\bbaby\b|newborn|romper|sleepsuit|bodysuit/.test(n)?"baby":/burkini|swim|bikini|tankini|rash guard/.test(m)&&!/tennis/.test(n)?"swim":/tennis|nightgown|t-shirt dress|sweatshirt dress|hoodie dress|polo dress|tank dress/.test(n)?"apparel":/abaya|kaftan|caftan|jalabiya|jellaba|galabeya|bisht|thobe|kandura|dishdasha|evening|cocktail|occasion|bridesmaid|party|takchita|gandoura|burnous|jabador|daraa/.test(n)?"premium":/dress|gown/.test(n)||/^dresses/i.test(sub)?"dress":/jacket|coat|blazer|parka|puffer/.test(n)?"jacket":/^T-shirts/.test(sub)&&!/polo|tank|sleeveless|henley/.test(n)||/\bt-shirt$/.test(n)?"tee":"apparel");
+  return K((T[t]||T.flat).pack in PACKT?(T[t]||T.flat).pack:"carton")}
 /* colours for white templates */
 const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Charcoal","#4A4B50"],["Heather grey","#B6B8BD"],["Navy","#26345E"],["Royal blue","#2F57B8"],["Sky blue","#A9C8E8"],["Bottle green","#2F5240"],["Olive","#6B7550"],["Sage","#B9C4A8"],["Sand","#D9CBB0"],["Camel","#B58A5A"],["Burgundy","#7A2433"],["Red","#C8322F"],["Coral","#E8674F"],["Blush","#E9C3C0"],["Mustard","#D7A532"]];
 const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];
@@ -277,7 +285,9 @@ SPOT={"pan-eye-mask":["Front of the mask","In the middle, above the nose",[.27,.
 "sportswear-prod-b7":"sportswear-prod-b1 sportswear-prod-b2-2 modest-swimwear-bk-02 sportswear-prod-b6 sportswear-prod-b15 sportswear-prod-b20"}).forEach(([from,l])=>l.split(" ").forEach(id=>{LIKE[id]=from}));
 /* products sewn from panels: what each coloured part is called (keys as in PARTS of sv2.js) */
 const PARTN={"pan-overshirt":{p:"Left half"},"pan-side-shirt":{p:"Side panel"},"pan-yoke-jacket":{p:"Shoulder panel"},"pan-patchwork-jacket":{p:"First patches",h:"Second patches"},"pan-jean-jacket":{h:"Collar",p:"Shoulder panel"},"pan-curved-tee":{p:"Upper panel",h:"Lower panel",r:"Neckband"},"pan-rugby-sweatshirt":{h:"Collar"},"pan-knit-polo":{h:"Collar",p:"Middle panel",r:"Hem and sleeve ends"},"pan-collar-polo":{h:"Collar",p:"Button strip",r:"Sleeve ends"},"pan-knit-jumper":{p:"First patches",h:"Second patches",r:"Neckband, cuffs and hem"},"pan-side-trousers":{b:"Trousers",p:"Side panels",r:"Waistband"},"pan-side-joggers":{b:"Trousers",p:"Side panels",r:"Waistband and cuffs"},"pan-linen-robe":{p:"Front border",r:"Hem and sleeve ends"}};
-return {PARTN,OPENT,LAPEL,TOPZ,BTN,WIDEC,ZIPX,HEMUP,PANEL,LIKE,SPOT,OWNCOL,LOWB,FILL,TRIM,T,M,LIM,FLAP,MPHOTO,WALL,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
+/* sleeves added in tools/studio2/arms.py */
+const ARMS=new Set("modest-swimwear-bk-16 moroccan-modest-mr4 sportswear-prod-b3 blank-dress-pro-dr-19 blank-dress-pro-dr-12".split(" "));
+return {ARMS,PARTN,OPENT,LAPEL,TOPZ,BTN,WIDEC,ZIPX,HEMUP,PANEL,LIKE,SPOT,OWNCOL,LOWB,FILL,TRIM,T,M,LIM,FLAP,MPHOTO,WALL,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
 })();
 
 /* Productory mockup renderer: puts a colour, an all-over pattern and the client's artwork on a photo of a garment.
@@ -318,7 +328,7 @@ void main(){
    t=(t*.95+.03)*sh*f*(1.-sd*.22);col=uPs>1.5?t:mix(col,t,on);}
   c=col;}
  if(uFa>0.){vec2 q=texture2D(uF,uv*vec2(1.,uAs)*uFs).rg;c*=1.-q.r*uFa;c+=q.g*uFa*.6*(1.-c);}
- if(uHas>.5){vec2 q=s+dsp*.8/uV.zw;vec4 d=texture2D(uD,q);c=c*(1.-d.a)+d.rgb*mix(1.,clamp(sh,.4,1.02),.6)*f;}
+ if(uHas>.5){vec2 q=s+dsp*.8/uV.zw;vec4 d=texture2D(uD,q);float br=smoothstep(.45,.75,uW);c=c*(1.-d.a)+d.rgb*mix(1.,clamp(sh,.4,1.02),mix(.35,.6,br))*mix(1.,f,mix(.55,1.,br));}
  c=clamp(c,0.,1.);
  if(uFlat>.5||uOnly>.5)gl_FragColor=vec4(c*m,m);else gl_FragColor=vec4(mix(ph.rgb,c,m),1.);
  if(uPs>1.5)gl_FragColor*=on;
@@ -409,7 +419,7 @@ const K={
  "poly-mailer":{pid:B+"pk-16",faces:[{q:[190,55,808,55,808,943,190,943],w:30,h:43,logo:[.14,.26,.86,.76]}]},
  "garment-bag":{pid:"bags-catalogue-bags-24",faces:[{q:[343,50,655,50,655,940,343,940],w:60,h:150,logo:[.56,.2,.93,.32]}]},
  "drawstring":{pid:"bags-catalogue-bags-29",only:[290,112,350,70,470,82,600,64,690,68,704,130,742,250,758,420,772,600,792,800,810,945,150,945,168,760,184,480,200,300,240,200],faces:[{q:[170,60,795,60,805,940,155,940],w:25,h:35,logo:[.2,.42,.8,.86]}]},
- "header-card":{pid:B+"pk-24",view:[245,535,415,415],wipe:[[200,500,172,130],[200,700,60,260],[600,660,100,300]],only:[347,692,395,645,488,645,535,692,535,930,524,943,360,943,347,930],cut:[[428,618,452,618,456,672,446,686,434,686,424,672]],faces:[{q:[347,645,535,645,535,943,347,943],w:6,h:9.5,logo:[.1,.3,.9,.9]}]},
+ "hang-tag":{pid:B+"pk-24",view:[245,535,415,415],wipe:[[200,500,172,130],[200,700,60,260],[600,660,100,300]],only:[347,692,395,645,488,645,535,692,535,930,524,943,360,943,347,930],cut:[[428,618,452,618,456,672,446,686,434,686,424,672]],faces:[{q:[347,645,535,645,535,943,347,943],w:6,h:9.5,logo:[.1,.3,.9,.9]}]},
  "polybag":{src:"img/studio/pack-polybag.webp",view:[190,110,650,780],col:0,faces:[{q:[440,430,726,430,726,770,440,770],w:18,h:21,logo:[.04,.04,.96,.96]}]},
  "bottle-box":{pid:B+"pk-09",faces:[{q:[324,68,548,91,548,941,321,918],w:9,h:34,logo:[.12,.3,.88,.78]},{q:[548,91,675,65,672,896,548,941],w:6,h:34}]},
  "bubble-mailer":{pid:B+"pk-17",faces:[{q:[57,165,943,165,943,827,57,827],w:32,h:24,logo:[.16,.32,.84,.88]}]},
@@ -417,6 +427,14 @@ const K={
  "zip-bag":{pid:"packaging-produ-pk-22",col:0,faces:[{q:[289,58,740,84,750,908,243,921],w:45,h:70,logo:[.2,.34,.8,.76]}]},
  "art-box":{pid:L+"pl-30",faces:[{q:[275,108,809,75,800,880,275,943],w:50,h:70,logo:[.14,.28,.86,.72]},{q:[190,92,275,110,275,943,196,893],w:8,h:70}]},
  "crate":{pid:L+"pl-39",col:0,faces:[{q:[195,81,704,62,704,941,201,909],w:50,h:78,logo:[.16,.28,.84,.72]}]},
+ "white-carton":{img:"img/studio/pack-white-carton.webp",col:0,white:1,faces:[{q:[72,298,942,298,935,825,75,825],w:45,h:28,logo:[.2,.16,.8,.84]}]},
+ "shoe-box":{pid:L+"pl-43",faces:[{q:[68,472,806,520,802,730,76,674],w:33,h:10,logo:[.12,.1,.88,.9]},{q:[266,268,944,308,810,416,56,366],w:33,h:20},{q:[56,366,810,416,808,520,62,470],w:33,h:4},{q:[810,416,944,308,940,410,808,520],w:20,h:4},{q:[806,520,934,416,934,614,802,730],w:20,h:10}]},
+ "perfume-box":{pid:L+"pl-37",faces:[{q:[406,114,754,94,744,910,408,944],w:8,h:18,logo:[.1,.2,.9,.8]},{q:[246,76,406,114,408,944,250,868],w:8,h:18}]},
+ "display-box":{pid:B+"pk-10",faces:[{q:[372,56,876,76,866,514,368,468],w:24,h:20,logo:[.1,.14,.9,.86]},{q:[126,712,674,776,670,944,128,880],w:24,h:7,logo:[.12,.36,.88,.92]}]},
+ "flat-box":{pid:L+"pl-44",faces:[{q:[56,152,884,180,874,858,66,782],w:20,h:17,logo:[.14,.2,.86,.8]},{q:[884,180,938,180,934,816,874,858],w:3,h:17},{q:[100,142,938,180,884,180,56,152],w:20,h:3}]},
+ "cube-box":{pid:"packaging-produ-pk-24",faces:[{q:[60,184,666,240,666,934,70,840],w:11,h:11,logo:[.14,.52,.86,.92]},{q:[666,240,942,112,932,772,666,934],w:11,h:11},{q:[370,62,942,112,666,240,60,184],w:11,h:11}]},
+ /* a clear bag around the product itself: the shine and the creases come from a photo of a real bag */
+ "clear-bag":{img:"img/studio/pack-film.webp",col:0,bag:1,faces:[]},
  "tissue":{src:"img/studio/pack-tissue.webp",view:[190,150,620,700],disc:[500,500,79],faces:[{q:[256,207,743,207,743,795,257,795],w:27,h:33}]}};
 const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 /* square to four corners (projective) */
@@ -439,9 +457,23 @@ function art(g,d,x,y,w,h){const im=d.art,t=(d.text||"").trim(),l=(d.line||"").tr
   let IW=0,IH=0;if(im){const k=Math.min(w/im.width,ih/im.height);IW=im.width*k;IH=im.height*k}
   const g1=im&&(t||ls)?h*.05:0,g2=ls&&t?ts*.28:0,tot=IH+g1+ts+g2+ls;let Y=y+(h-tot)/2;
   if(im){g.drawImage(im,cx-IW/2,Y,IW,IH);Y+=IH+g1}if(t){g.font=F(ts);g.fillText(t,cx,Y+ts/2);Y+=ts+g2}if(ls){g.font=F(ls);g.fillText(l,cx,Y+ls/2)}g.restore()}
+/* the clear bag, made to the size of what is in it (d.inside: a picture without background). Empty when we have no flat picture of the product */
+function bag(g,d,W,H,bg){const n=d.inside,a=n?n.width/n.height:.74,M=Math.min(W,H)*.07;
+  /* a rim all around, and a closed strip above the product */
+  const rim=.07,strip=.13;let h=H-2*M,w=0;const inW=()=>h*(1-strip-rim)*a;w=inW()/(1-2*rim);if(w>W-2*M){w=W-2*M;h=w*(1-2*rim)/a/(1-strip-rim)}
+  const x=(W-w)/2,y=(H-h)/2,R=Math.min(w,h)*.018,box=()=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,R):g.rect(x,y,w,h)};
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.globalAlpha=1;g.clearRect(0,0,W,H);if(bg){g.fillStyle=bg;g.fillRect(0,0,W,H)}
+  g.save();g.shadowColor="rgba(28,40,48,.28)";g.shadowBlur=W*.03;g.shadowOffsetY=W*.012;g.fillStyle="#E3EAEE";box();g.fill();g.restore();
+  g.save();box();g.clip();
+  if(n){const iw=w*(1-2*rim),ih=iw/a,ix=x+w*rim,iy=y+h*strip+(h*(1-strip-rim)-ih)/2;g.save();g.shadowColor="rgba(28,40,48,.3)";g.shadowBlur=W*.02;g.shadowOffsetY=W*.006;g.drawImage(n,ix,iy,iw,ih);g.restore()}
+  g.fillStyle="rgba(226,234,240,.16)";g.fillRect(x,y,w,h);g.globalAlpha=n?.8:1;g.drawImage(d.photo,x,y,w,h);g.globalAlpha=1;
+  /* the closed strip and the welded edges */
+  const t=y+h*.075;g.fillStyle="rgba(255,255,255,.3)";g.fillRect(x,y,w,h*.075);[[0,"rgba(110,130,145,.45)"],[h*.006,"rgba(255,255,255,.9)"],[h*.016,"rgba(110,130,145,.35)"]].forEach(([k,c])=>{g.fillStyle=c;g.fillRect(x,t+k,w,Math.max(1,h*.003))});
+  g.strokeStyle="rgba(95,115,130,.55)";g.lineWidth=Math.max(1,W*.003);box();g.stroke();g.restore();
+  if(n)art(g,d,x+w*.33,y+h*.83,w*.34,h*.11);else art(g,d,x+w*.18,y+h*.36,w*.64,h*.34)}
 /* d: {photo,pack,col,pat:{img,ar}|null,size (share of the front),art,text,line,fg,font}. The whole pack centred in the canvas */
 let ly=null;
-function draw(cv,d,bg){const k=K[d.pack];if(!k||!d.photo)return;const im=d.photo,v=k.view||[20,20,960,960],W=cv.width,H=cv.height,z=Math.min(W/v[2],H/v[3])*(k.src?1:.94),X=(W-v[2]*z)/2-v[0]*z,Y=(H-v[3]*z)/2-v[1]*z,g=cv.getContext("2d");
+function draw(cv,d,bg){const k=K[d.pack];if(!k||!d.photo)return;if(k.bag)return bag(cv.getContext("2d"),d,cv.width,cv.height,bg);const im=d.photo,v=k.view||[20,20,960,960],W=cv.width,H=cv.height,z=Math.min(W/v[2],H/v[3])*(k.src?1:.94),X=(W-v[2]*z)/2-v[0]*z,Y=(H-v[3]*z)/2-v[1]*z,g=cv.getContext("2d");
   const N=Math.round(1000*z);ly=ly||mk(1,1);if(ly.width!==N){ly.width=ly.height=N}const t=ly.getContext("2d");t.globalCompositeOperation="source-over";t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,N,N);const s=z;
   const px=Math.min(60,1100*z/Math.max(k.faces[0].w,k.faces[0].h)/1),tileW=k.faces[0].w*(d.size||.5);
   const tiles=(c,w,h)=>{const q=c.getContext("2d"),p=mk(tileW*px,tileW*px*(d.pat.ar||1));p.getContext("2d").drawImage(d.pat.img,0,0,p.width,p.height);q.fillStyle=q.createPattern(p,"repeat");q.fillRect(0,0,w,h)};
@@ -860,7 +892,7 @@ function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
   /* wall art: the print has the size in its name */
   if(it.t==="print"){const n=it.n,q=/ (\d+) x (\d+) cm/.exec(n),m=q?[+q[1],+q[2]]:/A4/.test(n)?[21,29.7]:/A2/.test(n)?[42,59.4]:/50\s?cm/.test(n)?[50,50]:/panoramic/i.test(n)?[90,30]:/roll up/i.test(n)?[85,200]:/growth/i.test(n)?[20,120]:/name sign/i.test(n)?[40,15]:null;out.forEach(a=>{if(C.WALL[it.id])a.r=C.WALL[it.id]});if(m)out.forEach(a=>{a.cm=[m[0]*(a.r[2]-a.r[0]),m[1]*(a.r[3]-a.r[1])];a.max=m})}
   const sp=C.SPOT[it.id];if(sp)return [{id:"ff",l:sp[0],h:sp[1],v:"front",r:sp[2],cm:sp[3],ang:sp[4]||0,fx:1}].concat(r.areas.filter(a=>a.v==="back"&&it.v.back&&!(it.ar&&it.ar[a.id]===null)));
-  if(it.ar&&it.id!=="tee-w7")out=out.filter(a=>it.ar[a.id]!==null||C.OPENT[it.id]&&a.id==="ff"||C.LAPEL.test(it.id)&&/^[lr]c$/.test(a.id)).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a);
+  if(it.ar&&it.id!=="tee-w7")out=out.filter(a=>it.ar[a.id]!==null||C.ARMS.has(it.id)&&/^[lr]s$/.test(a.id)||C.OPENT[it.id]&&a.id==="ff"||C.LAPEL.test(it.id)&&/^[lr]c$/.test(a.id)).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a);
   if(/coverall|boiler|jumpsuit|overall/i.test(it.n||"")||/^gym-burkini/.test(it.id))out=out.filter(a=>!/^(hm|bh)$/.test(a.id));
   /* a sleeve print needs a sleeve in the photo */
   const once={};out=out.filter(a=>once[a.id]?false:once[a.id]=true);
@@ -879,15 +911,19 @@ function legsOf(sp){if("legs" in sp)return sp.legs;const C=clothOf(sp),w=C.w,h=C
   return sp.legs={y0,y1,cx,crotch,row,w,h,wide:Math.max(...R.map(q=>q[1]-q[0]))}}
 /* real length of trousers from the waist to the hem, in cm */
 function legLen(x,L){const n=x.n+" "+(x.g||""),k=/baby/i.test(n)?.42:/kids|girls|boys/i.test(n)?.7:1,r=(L.y1-L.y0)/L.wide;return k*(/biker/i.test(n)?45:r>1.75?/capri|cropped/i.test(n)?78:100:r>1.2?70:/bikini|swimsuit|tankini/i.test(n)?22:42)}
+/* a legging lying flat is narrower than on the leg: the cloth stretches, and the print with it */
+const NARROW=11.2,STRETCH=1.35;
 function legFrame(id,sp){const L=legsOf(sp);if(!L)return null;const x=it(),home=specs[S.pid+"-"+(x.v.bottom?"bottom":"front")]||sp,HL=home===sp?L:legsOf(home)||L,len=legLen(x,HL),own=!sp.worn||!sp.worn.ge.k,u=own?(L.y1-L.y0)*LW/L.w/len:sp.ge.k*LW,s=LW/L.w,q=u/s,right=id[0]==="l"; /* the left leg is on the right of the picture */
   if(id==="wl"){const y0=len*.1,y1=len*.03,h=len-y0-y1,yc=L.y0+(y0+h/2)*q;let l=1e9,r=0;for(let y=L.y0;y<=L.y1;y+=4){const a=L.row(y);l=Math.min(l,a.l);r=Math.max(r,a.r)}return {x:(l+r)/2*s,y:yc*s,w:(r-l)/q*.98,h,ang:0,u}}
   if(id[1]==="f"){const top=len*.14,bot=len*.05,h=len-top-bot,m=r=>right?(r.ir+r.r)/2:(r.l+r.il)/2,a=L.row(L.y1-(bot+h*.92)*q),b=L.row(L.y1-(bot+h*.08)*q),ax=m(a),bx=m(b);let w=0;for(let i=0;i<=12;i++){const r=L.row(L.y1-(bot+h*i/12)*q);w=Math.max(w,(right?r.r-r.ir:r.il-r.l)/q)}
     return {x:(ax+bx)/2*s,y:(L.y1-(bot+h/2)*q)*s,w:Math.min(w,34),h,ang:-Math.atan2(bx-ax,h*.84*q)*180/Math.PI,u}}
   if(id[1]==="l"){const long=len>60,h=len>60?len*.34:len*.42,yc=L.y1-(long?len*.6:len*.3)*q,a=L.row(yc-h*.4*q),b=L.row(yc+h*.4*q),m=r=>right?(r.ir+r.r)/2:(r.l+r.il)/2,wd=r=>(right?r.r-r.ir:r.il-r.l)/q,ax=m(a),bx=m(b);
     return {x:(ax+bx)/2*s,y:yc*s,w:clamp(Math.min(wd(a),wd(L.row(yc)))*.96,4,26),h,ang:-Math.atan2(bx-ax,h*.8*q)*180/Math.PI,u}}
-  const top=len*(len>60?.2:.16),bot=len*.07,w=clamp(len*.06,2.5,6),ys=[],xe=[];for(let i=0;i<=16;i++){const y=L.y1-(bot+(len-top-bot)*i/16)*q,r=L.row(y);ys.push(y);xe.push(right?r.r:r.l)}
+  const top=len*(len>60?.2:.16),bot=len*.07,ys=[],xe=[],ws=[];for(let i=0;i<=16;i++){const y=L.y1-(bot+(len-top-bot)*i/16)*q,r=L.row(y);ys.push(y);xe.push(right?r.r:r.l);ws.push((right?r.r-r.ir:r.il-r.l)/q)}
+  /* wide enough to read from the side: three quarters of a wide leg, nearly all of a narrow one. No longer than the side photo can show */
+  const lw=ws.sort((a,b)=>a-b)[5],w=clamp(lw*.92,Math.min(10.4,lw*1.15),13),sd=(window.SVW||[]).find(e=>e.sa&&e.sa.lo&&e.p.concat(e.q||[]).includes(x.id)),h=Math.min(len-top-bot,sd?sd.sa.lo[3]/(w<NARROW?STRETCH:1):1e3);
   const n=ys.length,my=ys.reduce((a,b)=>a+b)/n,mx=xe.reduce((a,b)=>a+b)/n;let sxy=0,syy=0;ys.forEach((y,i)=>{sxy+=(y-my)*(xe[i]-mx);syy+=(y-my)**2});const k=sxy/syy,sg=right?1:-1,off=ys.map((y,i)=>(xe[i]-(mx+k*(y-my)))*sg).sort((a,b)=>a-b)[4];
-  return {x:(mx+sg*off-sg*(w/2+.6)*q)*s,y:my*s,w,h:len-top-bot,ang:-Math.atan(k)*180/Math.PI,u}}
+  return {x:(mx+sg*off-sg*(w/2+Math.min(.6,(lw-w)/2))*q)*s,y:my*s,w,h,ang:-Math.atan(k)*180/Math.PI,u}}
 /* the opening of a front photo: l(y) and r(y) are the edges of the two halves, y1 the row where it ends (fractions of the photo).
    Garments worn open have measured edges (sv2-config.js); a zip or a row of buttons keeps a strip of 2 cm free */
 const ipol=(q,y)=>{if(y<=q[0][0])return q[0][1];for(let i=1;i<q.length;i++)if(y<=q[i][0]){const a=q[i-1],b=q[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return q[q.length-1][1]};
@@ -924,7 +960,7 @@ function lowUnit(sp){const x=it(),b=sp.box||[0,0,1,1],H=LW*sp.h/sp.w,L=legsOf(sp
 /* photos of the left or right side of a person: the sleeve, the outer leg and the side of a cap have a fixed place there (sp.sa), and keep the size in cm they have on the product */
 const handOf=id=>/^t?ls$|^b?lo$|^sd$/.test(id)?"L":/^t?rs$|^b?ro$/.test(id)?"R":"",sideKey=id=>/s$/.test(id)?"ls":/d$/.test(id)?"sd":"lo";
 const onSide=(a,sp)=>handOf(a.id)===(sp.rt?"R":"L")&&!!sp.sa[sideKey(a.id)]&&(!sp.lower||sideKey(a.id)==="lo");
-function sideFrame(a,sp){const q=sp.sa[sideKey(a.id)],home=specs[S.pid+"-"+a.v]||sp0,H=stdFrame(a,home),u=sp.ge.k*LW,f=q[3]?Math.min(1,q[3]/H.h,(q[4]||H.w)/H.w):1;return {x:q[0]*LW,y:q[1]*LW*sp.h/sp.w,w:H.w,h:H.h,ang:q[2],u:u*f}}
+function sideFrame(a,sp){const q=sp.sa[sideKey(a.id)],home=specs[S.pid+"-"+a.v]||sp0,H=stdFrame(a,home),u=sp.ge.k*LW,f=q[3]?Math.min(/^b?[lr]o$/.test(a.id)&&H.w<NARROW?STRETCH:1,q[3]/H.h,q[4]?q[4]/H.w:9):1;return {x:q[0]*LW,y:q[1]*LW*sp.h/sp.w,w:H.w,h:H.h,ang:q[2],u:u*f}}
 function stdFrame(a,sp){if(sp.sa&&onSide(a,sp))return sideFrame(a,sp);const F=rawFrame(a,sp),d=/^t?bn$/.test(a.id)?1:/^t?bl$/.test(a.id)?-1:0;if(!sp.img)return F;if(/^t?(cc|lc|rc|bu|bf|lg|bd)$/.test(a.id))return onCloth(F,sp,S.pid+a.id);if(!d)return F;const m=sp.seat=sp.seat||{},k=S.pid+a.id;if(!(k in m)){const C=clothOf(sp),q=C.w/LW,on=dy=>{let n=0;for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=Math.round((F.x+i/8*F.w*F.u)*q),y=Math.round((F.y+dy+j/8*F.h*F.u)*q);if(x>=0&&y>=0&&x<C.w&&y<C.h&&C.d[(y*C.w+x)*4+C.ch]>127)n++}return n/81};
     let best=0,v=on(0);for(let c=.5;v<.97&&c<=44;c+=.5){const t=on(d*c*F.u);if(t>v+.001){v=t;best=c}}m[k]=best?d*(best+.8)*F.u:0}
   F.y+=m[k];return F}
@@ -1884,8 +1920,7 @@ function rOrderAll(){const v=$("#sv-v3"),l=subs();S.sub=clamp(S.sub,0,l.length-1
   v.innerHTML=`<div class="or"><nav class="or-t" aria-label="${esc(T("Order steps"))}">${l.map((k,i)=>`<button type="button" data-sub="${i}" class="${S.sub===i?"on":i<S.sub?"done":""}" ${S.sub===i?'aria-current="step"':""}><i data-noi18n>${i<S.sub?"✓":i+1}</i>${esc(T(SUBN[k]))}</button>`).join("")}</nav><div class="or-k"${l[S.sub]==="order"?" hidden":""}><button type="button" class="sv-btn ghost" data-act="back1">${ico("des")}${esc(T("Back to my design"))}</button><button type="button" class="sv-btn ghost del" data-act="ask">${esc(T("Delete this design"))}</button></div><div id="or-b"></div></div>`;
   ({lab:rLabels,pack:rPack,size:rSizes,order:rOrder})[l[S.sub]]();foot();const on=$(".or-t .on",v);if(on&&phone())on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-16}
 /* only the packaging that fits the product: its shape, its size and how easily it breaks (PACKS in sv2-config.js) */
-const packsFor=x=>C.packIds(x,P[x.id].cat,P[x.id].sub).map(id=>{const d=C.PKD[id];return {id,n:d[0],a:d[1],ph:d[2]}});
-const packPic=ph=>photoKey(P[ph]?P[ph].it.k:ph);
+const packsFor=x=>C.packIds(x,P[x.id].cat,P[x.id].sub).map(id=>{const d=C.PKD[id];return {id,n:d[0],a:d[1]}});
 function rLabels(){const x=it(),r=rules(x),v=$("#or-b"),L=S.lab;
   const fab=(C.MAT[r.mat]||[]).find(m=>m.id===S.mat);
   v.innerHTML=`<div class="sv-lp">${r.lab?`<section><h2>${esc(T("Your brand label"))}</h2><div class="sv-cards">${C.LABELS.map(([k,n,a])=>`<button type="button" class="sv-card${L.type===k?" on":""}" data-lab="${k}" aria-pressed="${L.type===k}"><b>${esc(T(n))}</b><small>${esc(T(a))}</small></button>`).join("")}</div>
@@ -1907,8 +1942,8 @@ const bxUsed=()=>{const b=S.box;return !!(b.text||b.line||b.up||b.art||b.pat||St
 function rPack(){const v=$("#or-b"),packs=fixPack(),b=S.box,k=SVX.K[S.pack]||{},p=packs.find(q=>q.id===S.pack)||{},free=k.col!==0;
   const own=S.aop&&DES.by[S.aop.key];
   v.innerHTML=`<div class="bx"><div class="bx-l"><h2>${esc(T("Choose the packaging"))}</h2><p class="sv-note">${esc(T("Only packaging that suits this product is shown."))}</p>${C.FRAGILE.test(it().n.toLowerCase())&&!/^Packaging/.test(P[S.pid].cat)?`<p class="sv-note fragile">${esc(T("This product can break, so every piece is wrapped and cushioned inside its box."))}</p>`:""}
-     <div class="sv-packs">${packs.map(q=>`<button type="button" class="sv-pack${S.pack===q.id?" on":""}" data-pack="${q.id}" aria-pressed="${S.pack===q.id}"><img alt="" data-pk="${esc(q.ph)}" width="160" height="160"><span><b>${esc(T(q.n))}</b><small>${esc(T(q.a))}</small></span></button>`).join("")}</div></div>
-   <div class="bx-p"><div class="bx-s"><canvas id="bx-c" role="img" aria-label="${esc(T("Your packaging with your design"))}"></canvas><span class="ds-load" id="bx-load"></span></div><p class="sv-note">${esc(T(k.disc?"Your sticker closes the tissue paper. A pattern is printed on the paper.":free?"This is how your packaging will look. Every change shows at once.":/^(polybag|zip-bag)$/.test(S.pack)?"Your logo and text are printed on the clear bag.":S.pack==="crate"?"Your logo and text are burned or printed on the wood.":"Your logo and text are printed on natural brown board."))}</p></div>
+     <div class="sv-packs">${packs.map(q=>`<button type="button" class="sv-pack${S.pack===q.id?" on":""}" data-pack="${q.id}" aria-pressed="${S.pack===q.id}"><canvas data-pk="${q.id}" width="220" height="220" aria-hidden="true"></canvas><span><b>${esc(T(q.n))}</b><small>${esc(T(q.a))}</small></span></button>`).join("")}</div></div>
+   <div class="bx-p"><div class="bx-s"><canvas id="bx-c" role="img" aria-label="${esc(T("Your packaging with your design"))}"></canvas><span class="ds-load" id="bx-load"></span></div><p class="sv-note">${esc(T(k.disc?"Your sticker closes the tissue paper. A pattern is printed on the paper.":free?"This is how your packaging will look. Every change shows at once.":/^(polybag|clear-bag)$/.test(S.pack)?"Your logo and text are printed on the clear bag.":S.pack==="crate"?"Your logo and text are burned or printed on the wood.":S.pack==="white-carton"?"Your logo and text are printed on the white carton.":"Your logo and text are printed on natural brown board."))}</p></div>
    <div class="bx-r"><h2>${esc(T("Design it"))}</h2><p class="sv-lead2">${esc(T(p.n||""))}</p>${bxUsed()?`<button type="button" class="sv-btn ghost wide del" data-bx="reset">${esc(T("Clear this packaging design"))}</button>`:""}
      <label class="sv-lab" for="bx-t">${esc(T("Brand name"))}</label><input id="bx-t" type="text" maxlength="24" value="${esc(bxText())}" placeholder="${esc(T("Your brand"))}">
      <label class="sv-lab" for="bx-n">${esc(T("Second line (optional)"))}</label><input id="bx-n" type="text" maxlength="40" value="${esc(b.line)}" placeholder="${esc(T("e.g. Thank you for choosing us"))}">
@@ -1924,21 +1959,37 @@ function rPack(){const v=$("#or-b"),packs=fixPack(),b=S.box,k=SVX.K[S.pack]||{},
      </div></div>`;
   if(!free&&bxTab==="p"){bxTab="g";return rPack()}
   bxGrid();bxDraw();if(b.up)UP.get(b.up).then(s=>{const e=$("#bx-ui");if(e&&s)e.src=s});
-  Promise.all(["Packaging & printing","Clothing","Bags, caps & accessories"].map(loadThumbs)).then(()=>$$("img[data-pk]").forEach(im=>{const s=packPic(im.dataset.pk);if(s)im.src=s}))}
+packCards()}
+/* the small pictures: the same photos as the large one, without a design */
+async function packCards(){for(const c of $$("canvas[data-pk]")){const d=await bxLook(false,c.dataset.pk).catch(()=>null);if(!c.isConnected)return;if(d)SVX.draw(c,d,"#EDF1F3")}}
 function bxGrid(){const e=$("#bx-g");if(!e)return;const b=S.box,cur=bxTab==="p"?b.pat:b.art,l=bxList();
   e.innerHTML=l.length?`<div class="ds-g bx-g"><button type="button" class="bx-no${cur?"":" on"}" data-bxd="">${esc(T("None"))}</button>${l.slice(0,bxShown).map(d=>`<button type="button" data-bxd="${d.key}" class="${d.kind}${cur===d.key?" on":""}" aria-label="${esc(nameOf(d))}" title="${esc(nameOf(d))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("")}</div>${l.length>bxShown?`<button type="button" class="sv-btn ghost wide" data-bx="more">${esc(T("Show more designs"))}</button>`:""}`:`<p class="sv-note">${esc(T("Nothing found. Try another word, or press All."))}</p>`;
   $$("img[data-dt]",e).forEach(im=>DES.thumb(im.dataset.dt).then(s=>{im.src=s}).catch(()=>{}))}
 /* everything the packaging picture needs; thumbnails first, the sharp design as soon as it is here */
-async function bxLook(sharp){const b=S.box,k=SVX.K[S.pack];if(!k)return null;const pv=G.v[k.pid+"-look"]?"look":"front",g=k.src?null:G.v[k.pid+"-"+pv];
+/* what is seen inside a clear bag: the product as it is sold, only when our photo shows it lying flat, folded or rolled */
+const INBAG=/pillow|cushion|yoga mat|pilates mat|foam roller|napkin|notebook|diary|hard cover|mouse pad|sticky notes|swaddle|puzzle|sticker|magnet|badge|coaster|laptop sleeve|cosmetic pouch|pencil case|document folder|tote|laundry bag|shoe bag|gym sack|jute bag/,NOTBAG=/curtain|robe|bed skirt|picnic|travel blanket|wearable|hooded|women's|leather/;
+let inBag={k:""};
+async function packInside(){const x=it(),n=x.n.toLowerCase();if(NOTBAG.test(n)||!(INBAG.test(n)||P[x.id].cat==="Home textiles"))return null;
+  const lk=!!G.v[x.id+"-look"],key=[x.id,S.col,S.aop&&S.aop.key,JSON.stringify(S.design)].join("|");if(inBag.k===key)return inBag.c;
+  const c=document.createElement("canvas");let g;
+  if(lk){const im=await img(await photoOf(x.id,"look"));if(!im)return null;c.width=c.height=800;g=c.getContext("2d");g.drawImage(im,0,0,800,800);
+    /* the folded photo takes the colour or the pattern of the design */
+    if(canRecolour(x)&&(S.aop||String(S.col).toUpperCase()!=="#FFFFFF")){const t=document.createElement("canvas");t.width=t.height=800;const q=t.getContext("2d");q.fillStyle=S.col;const p=S.aop&&await img(await DES.thumb(S.aop.key).catch(()=>""));if(p){const m=document.createElement("canvas");m.width=200;m.height=Math.round(200*p.height/p.width);m.getContext("2d").drawImage(p,0,0,m.width,m.height);q.fillStyle=q.createPattern(m,"repeat")}q.fillRect(0,0,800,800);q.globalCompositeOperation="destination-in";q.drawImage(im,0,0,800,800);g.globalCompositeOperation="multiply";g.drawImage(t,0,0)}}
+  else{const v=x.v.front?"front":Object.keys(x.v)[0],sp=await spec(v);if(!sp)return null;await readyAop();c.width=800;c.height=Math.round(800*sp.h/sp.w);paintOn(c,sp,c.width,c.height,[0,0,1,1],{});g=c.getContext("2d")}
+  /* cut to the product */
+  const m=g.getImageData(0,0,c.width,c.height).data;let a=c.width,b=c.height,e=0,f=0;for(let y=0;y<c.height;y+=2)for(let z=0;z<c.width;z+=2)if(m[(y*c.width+z)*4+3]>60){a=Math.min(a,z);e=Math.max(e,z);b=Math.min(b,y);f=Math.max(f,y)}
+  if(e-a<20||f-b<20)return null;const o=document.createElement("canvas");o.width=e-a+2;o.height=f-b+2;o.getContext("2d").drawImage(c,-a,-b);inBag={k:key,c:o};return o}
+async function bxLook(sharp,card){const b=card?bxNone():S.box,pk=card||S.pack,k=SVX.K[pk];if(!k)return null;const inside=k.bag?await packInside().catch(()=>null):null,src=k.src||k.img;const pv=G.v[k.pid+"-look"]?"look":"front",g=src?null:G.v[k.pid+"-"+pv];
   const get=async key=>key?img(await (sharp?DES.full(key):DES.thumb(key)).catch(()=>"")):null;
-  const [photo,pat,art]=await Promise.all([k.src?img(k.src):g?photoOf(k.pid,pv).then(img):null,k.col===0?null:get(b.pat),b.up?UP.get(b.up).then(img):get(b.art),fontReady(b.font),fontReady("Cairo")]);
-  return photo&&{pack:S.pack,photo,col:b.col,pat:pat?{img:pat,ar:(DES.by[b.pat]||{ar:1}).ar}:null,size:b.size/100,art,text:bxText(),line:b.line,fg:b.fg,font:/[\u0600-\u06ff]/.test(bxText()+b.line)&&!/Cairo|Amiri|Reem/.test(b.font)?"Cairo":b.font}}
+  const [photo,pat,art]=await Promise.all([src?img(src):g?photoOf(k.pid,pv).then(img):null,k.col===0?null:get(b.pat),b.up?UP.get(b.up).then(img):get(b.art),fontReady(b.font),fontReady("Cairo")]);
+  return photo&&{pack:pk,photo,inside,col:b.col,pat:pat?{img:pat,ar:(DES.by[b.pat]||{ar:1}).ar}:null,size:b.size/100,art,text:card?"":bxText(),line:b.line,fg:b.fg,font:/[\u0600-\u06ff]/.test(bxText()+b.line)&&!/Cairo|Amiri|Reem/.test(b.font)?"Cairo":b.font}}
 let bxN=0;
 async function bxPaint(cv,w,h){const n=++bxN;for(const sharp of S.box.pat||S.box.art?[false,true]:[true]){const d=await bxLook(sharp);if(n!==bxN||!cv.isConnected)return;if(!d)continue;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}SVX.draw(cv,d,"#EDF1F3")}}
 async function bxDraw(){const c=$("#bx-c");if(!c)return;const el=c.parentNode,d=Math.min(2,devicePixelRatio||1);await bxPaint(c,Math.round(el.clientWidth*d),Math.round(el.clientHeight*d));const l=$("#bx-load");if(l)l.hidden=true}
 const isDark=h=>{const v=h.match(/\w\w/g).map(q=>parseInt(q,16));return v[0]*.3+v[1]*.59+v[2]*.11<120};
 /* the words stay readable when the pack changes from light to dark */
 function bxInk(){const b=S.box,k=SVX.K[S.pack]||{},bg=k.col===0?"#FFFFFF":b.col;if(isDark(bg)===isDark(b.fg))b.fg=isDark(bg)?"#FFFFFF":"#1C1B1A"}
+const bxNone=()=>blank().box;
 const bxNew=()=>{const d=blank().box;S.box=d};
 const packTxt=()=>{const p=packsFor(it()).find(q=>q.id===S.pack);return p?T(p.n):"-"};
 
