@@ -894,17 +894,21 @@ function foot(){const f=$("#sv-foot"),x=it();f.hidden=!(S.step===0&&x)&&S.step!=
   f.innerHTML=`<div class="sv-fsum"${last?" hidden":""}><b data-noi18n>${esc(T(x.n))}</b><small>${S.step===3?`${esc(T("From"))} <span data-noi18n>${esc(money(unit(totalQty()||1)))}</span> ${esc(T("per piece"))}`:esc(T(P[S.pid].sub))}</small></div><button type="button" class="sv-btn" data-act="${S.step===0?"next":last?"send":"nextsub"}">${to?nextTo(to):esc(T(S.step===0?"Design this product":"Send my order"))}</button>`;
   if(S.step===3)f.insertAdjacentHTML("afterbegin",`<button type="button" class="sv-btn ghost" data-act="back">${esc(T("Back"))}</button>`)}
 function depth(){return S.step>0?2+S.step+(S.step===3?S.sub:0):(S.nav.q?1:0)+(S.nav.c>=0?1:0)+(S.nav.s>=0?1:0)}
-/* opened on one product from another page: one Back returns to that page */
-const hb=url.get("p")&&S.pid?depth():0,hd=()=>Math.max(0,depth()-hb);
-let popping=false;
+/* where the Studio opened (one product from another page, or a saved design): one Back from there returns to that page */
+const direct=!!(url.get("p")&&S.pid),hb=depth(),hd=()=>Math.max(0,depth()-hb);
+let popping=false,at=(history.state&&history.state.i)||0;/* at: place in the browser's history, to tell Back from Forward */
 function syncHist(){if(popping)return;const cur=(history.state&&history.state.sv)||0,t=hd();
-  if(t>cur){for(let i=cur+1;i<=t;i++)history.pushState({sv:i},"")}else if(t<cur)history.replaceState({sv:t},"")}
+  if(t>cur){for(let i=cur+1;i<=t;i++)history.pushState({sv:i,i:++at},"")}else if(t<cur)history.replaceState({sv:t,i:at},"")}
 const top0=()=>window.scrollTo({top:0,behavior:"instant"});
 function backOne(){if(S.step===3&&S.sub>0){S.sub--;save();render();top0();return true}if(S.step>0){go(S.step-1);return true}
   const n=S.nav;if(n.q)n.q="";else if(n.s>=0){n.s=-1;n.g=""}else if(n.c>=0){n.c=-1}else return false;
   save();rProduct();steps();top0();return true}
-function uiBack(){if(history.state&&history.state.sv>0||hb&&depth()===hb&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else backOne()}
-window.addEventListener("popstate",()=>{popping=true;const moved=backOne();popping=false;if(!moved){history.back();return}history.replaceState({sv:hd()},"")});
+const leave=()=>window.PT_leave?window.PT_leave():history.back();
+function uiBack(){if(history.state&&history.state.sv>0)history.back();else if(!depth()||direct&&depth()===hb)leave();else backOne()}
+window.PT_BACK=uiBack;
+window.addEventListener("popstate",()=>{const st=history.state||{},to=st.sv||0,fwd=(st.i||0)>at;at=st.i||0;
+  if(!fwd){if(!hd()){history.back();return}popping=true;if(to<hd()){while(hd()>to&&backOne());}else backOne();popping=false}
+  history.replaceState({sv:hd(),i:at},"")});
 function go(n){if(n>0&&!S.pid)return;if(S.step===1)keepView();S.step=clamp(n,0,3);if(S.step===3)S.sub=0;save();render();top0()}
 
 /* ---------- step 1: product (category > subcategory > product) ---------- */
