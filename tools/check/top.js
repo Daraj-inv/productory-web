@@ -12,11 +12,12 @@ const J=[['ready-products.html','.ctile a:nth-of-type(1)','.stile a','<','.stile
  ['ready-products.html?c=furniture&s=furniture-chairs','.mats a','[data-f=m]:not(.on):enabled','[data-f=t]:not(.on):enabled','.crumb bdi:nth-of-type(2) a','.stile:nth-child(4) a','.kinds a:nth-child(2)','<','.subs a:nth-child(3)','.cbar a:not(.on)'],
  ['ready-type.html?s=clothing-t-shirts','[data-f=t]:not(.on):enabled','[data-f=w]:not(.on):enabled','.crumb a','.ctile a'],
  ['design-your-own.html','#pick .ptile','#pick .ptile:nth-child(2)','#pick .pchips a:not(.on)','<','<','<','#pick .pgroup:nth-of-type(2) .ptile'],
- ['blog.html','main a[href^=blog-]','<','main a[href^=blog-]:last-of-type'],['index.html','a.tl[href^=ready]','.ctile a','<','.ctile a']];
+ ['index.html','.ddp a[href^=ready-designs]','.ptop a','.rsub a:nth-child(3)','.dh .pchips a:nth-child(3)','<','<','<','#navdyo','#pick .ptile:nth-child(3)','<'],
+ ['blog.html','main a[href^=blog-]','<','main a[href^=blog-]:last-of-type'],['index.html','.ddp a[href^=ready-products]','.ctile a','<','.ctile a']];
 const PAGES=fs.readdirSync(DIR).filter(f=>/\.html$/.test(f)&&!/^(studio|catalogue|404|studio-)/.test(f));
 (async()=>{await new Promise(r=>srv.listen(0,r));const B=`http://localhost:${srv.address().port}/`,b=await chromium.launch();let n=0;const bad=[],miss=[];
  const RUNS=[['en desktop',1280,'en',0],['ar desktop, frame',1280,'ar',1],['en phone, frame',390,'en',1],['ar phone',390,'ar',0],['en desktop, frame that says back',1280,'en',2]];
- const jobs=RUNS.flatMap(r=>[...J,...PAGES.map(p=>[p,'*'])].map(j=>[r,j]));
+ const jobs=RUNS.flatMap(r=>[...J,...PAGES.map(p=>[p,'*'])].filter(j=>!process.env.ONLY||j[0].indexOf(process.env.ONLY)===0).map(j=>[r,j]));/* ONLY=ready-designs repeats one page */
  await Promise.all([...Array(8)].map(async()=>{
   for(let job;job=jobs.shift();){const [[name,w,lang,frame],[start,...steps]]=job;const c=await b.newContext({viewport:{width:w,height:800},hasTouch:w<500});
    await c.route(u=>!u.href.startsWith(B)&&/^http/.test(u.href),r=>r.abort());
@@ -29,7 +30,7 @@ const PAGES=fs.readdirSync(DIR).filter(f=>/\.html$/.test(f)&&!/^(studio|catalogu
    try{await p.goto(B+(frame?'_frame.html?p='+encodeURIComponent(start):start));await F().waitForLoadState('load');await look('open',0,start);
     let list=steps;
     if(steps[0]==='*'){/* any page: up to four different inner links, from half way down */
-     list=await F().evaluate(()=>{const s=new Set(),o=[];document.querySelectorAll('main a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^[\w-]+\.html(\?.*)?$/.test(h)&&!/^(studio|catalogue)/.test(h)&&!s.has(h)&&a.getBoundingClientRect().width){s.add(h);o.push(`main a[href="${h}"]`)}});return o.filter((x,i)=>i%Math.ceil(o.length/4)===0).slice(0,4)});
+     list=await F().evaluate(()=>{const s=new Set(),o=[];document.querySelectorAll('main a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^[\w-]+\.html(\?.*)?$/.test(h)&&!/^(studio|catalogue)/.test(h)&&h!==location.pathname.split('/').pop()+location.search&&!s.has(h)&&a.getBoundingClientRect().width){s.add(h);o.push(`main a[href="${h}"]`)}});return o.filter((x,i)=>i%Math.ceil(o.length/4)===0).slice(0,4)});
      list=list.flatMap(x=>[x,'<'])}
     for(const s of list){const f=F(),from=f.url().replace(B,'');
      if(s==='<'){await f.evaluate(()=>{dispatchEvent(new Event('wheel'));scrollTo(0,document.documentElement.scrollHeight/2)});const y=trail.pop();await f.locator('.pt-back').first().evaluate(e=>e.click()).catch(()=>f.evaluate(()=>history.back()));await p.waitForTimeout(500);await look('Back',y,from);continue}
