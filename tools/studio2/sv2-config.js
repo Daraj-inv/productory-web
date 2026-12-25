@@ -222,7 +222,11 @@ function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),
 const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Charcoal","#4A4B50"],["Heather grey","#B6B8BD"],["Navy","#26345E"],["Royal blue","#2F57B8"],["Sky blue","#A9C8E8"],["Bottle green","#2F5240"],["Olive","#6B7550"],["Sage","#B9C4A8"],["Sand","#D9CBB0"],["Camel","#B58A5A"],["Burgundy","#7A2433"],["Red","#C8322F"],["Coral","#E8674F"],["Blush","#E9C3C0"],["Mustard","#D7A532"]];
 const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];
 /* no model photo of its own yet: the model photo of a product with nearly the same cut, and we say so. Remove a line when the real photo comes (photo prompts STUDIO 13 to 17) */
-const LIKE={};Object.entries({"tee-m1":"tee-m6 tee-m11 tee-m12",
+const LIKE={},/* under caps and ring shapes: the only front place that is cloth and not an opening */
+/* model photos that already show the real colour of the product */OWNCOL=/^(wf_19|ww_16|wm_17|wm_10|wk_24|wg_25|wu_07|wu_09)/,
+/* sets whose top ends well above the point where the legs part: cm to go up */LOWB={"uniform-catalog-hk2":7,"uniform-catalog-hk4":9,"uniform-catalog-hk11":31,"uniform-catalog-ww10":36},
+/* see-through plates: the empty middle of the cut-out is filled, so a print has something to sit on */FILL={"productory-drin-drink-18":[[.315,.372],[.7,.372],[.7,.915],[.335,.94]]},
+SPOT={"productory-drin-drink-18":["Main face","The front of the keychain",[.15,.4,.93,.92],[4.2,5.6]],"uniform-catalog-hc6":["Front of the cap","Centred on the forehead",[.22,.1,.78,.42],[14,8]],"hijab-e-commerc-19":["Forehead","Across the forehead",[.28,.05,.72,.21],[12,4]],"hijab-e-commerc-20":["Forehead","Across the forehead",[.28,.07,.72,.26],[12,4]],"hijab-e-commerc-21":["Neck cover","The front of the neck cover",[.3,.76,.7,.94],[14,6]],"hijab-e-commerc-22":["Forehead","Across the forehead",[.28,.05,.72,.2],[12,4]],"hijab-e-commerc-23":["Front print","Below the opening",[.28,.65,.72,.92],[20,12]]};Object.entries({"tee-m1":"tee-m6 tee-m11 tee-m12",
 "tee-m3":"tee-m10 tee-u4 sportswear-prod-m3",
 "tee-m4":"tee-u7",
 "tee-w1":"tee-w12",
@@ -260,5 +264,5 @@ const LIKE={};Object.entries({"tee-m1":"tee-m6 tee-m11 tee-m12",
 "e-commerce-appa-shirts-u3":"uniform-catalog-av2",
 "new-women-34-shirt":"e-commerce-appa-shirts-w3",
 "sportswear-prod-b7":"sportswear-prod-b1 sportswear-prod-b2-2 modest-swimwear-bk-02 sportswear-prod-b6 sportswear-prod-b15 sportswear-prod-b20"}).forEach(([from,l])=>l.split(" ").forEach(id=>{LIKE[id]=from}));
-return {LIKE,TRIM,T,M,LIM,FLAP,MPHOTO,WALL,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
+return {LIKE,SPOT,OWNCOL,LOWB,FILL,TRIM,T,M,LIM,FLAP,MPHOTO,WALL,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
 })();

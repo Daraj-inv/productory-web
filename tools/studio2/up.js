@@ -25,8 +25,11 @@ const UPL=(function(){
   function lift(c){const g=c.getContext("2d"),d=g.getImageData(0,0,c.width,c.height),p=d.data,w=c.width,h=c.height,o=p.slice(),seen=new Uint8Array(w*h),st=[];let R=0,G=0,B=0,n=0;
     const rim=q=>{const i=q*4;R+=o[i];G+=o[i+1];B+=o[i+2];n++;st.push(q);seen[q]=1};for(let x=0;x<w;x++){rim(x);rim((h-1)*w+x)}for(let y=1;y<h-1;y++){rim(y*w);rim(y*w+w-1)}R/=n;G/=n;B/=n;
     const far=q=>{const i=q*4;return Math.abs(o[i]-R)+Math.abs(o[i+1]-G)+Math.abs(o[i+2]-B)},gap=(a,b)=>{a*=4;b*=4;return Math.abs(o[a]-o[b])+Math.abs(o[a+1]-o[b+1])+Math.abs(o[a+2]-o[b+2])};
-    let gone=0;while(st.length){const q=st.pop();if(far(q)>110)continue;p[q*4+3]=0;gone++;const x=q%w;for(const z of [x?q-1:-1,x<w-1?q+1:-1,q>=w?q-w:-1,q<w*(h-1)?q+w:-1])if(z>=0&&!seen[z]&&gap(q,z)<16){seen[z]=1;st.push(z)}}
+    let gone=0;while(st.length){const q=st.pop();if(far(q)>110)continue;p[q*4+3]=0;gone++;const x=q%w;for(const z of [x?q-1:-1,x<w-1?q+1:-1,q>=w?q-w:-1,q<w*(h-1)?q+w:-1])if(z>=0&&!seen[z]&&gap(q,z)<(far(z)<48?40:16)){seen[z]=1;st.push(z)}}
     if(gone>w*h*.97)return c;
+    /* crumbs of cloth, and bits of table or arm that enter from the side, are not part of the design */
+    const id=new Int32Array(w*h),sz=[0],rimOf=[0];for(let q0=0;q0<w*h;q0++){if(id[q0]||!p[q0*4+3])continue;const k=sz.length;let m=0,e=0;st.push(q0);id[q0]=k;while(st.length){const q=st.pop(),x=q%w;m++;if(!x||x===w-1||q<w||q>=w*(h-1))e++;for(const z of [x?q-1:-1,x<w-1?q+1:-1,q>=w?q-w:-1,q<w*(h-1)?q+w:-1])if(z>=0&&!id[z]&&p[z*4+3]){id[z]=k;st.push(z)}}sz.push(m);rimOf.push(e)}
+    const top=Math.max(...sz);for(let q=0;q<w*h;q++){const k=id[q];if(k&&sz[k]<top&&(sz[k]<w*h*.0004||rimOf[k]>3&&sz[k]<top*.35))p[q*4+3]=0}
     /* a soft edge where the cloth ends */
     for(let q=0;q<w*h;q++)if(p[q*4+3]){const x=q%w;let m=0;if(x&&!p[q*4-1])m++;if(x<w-1&&!p[q*4+7])m++;if(q>=w&&!p[(q-w)*4+3])m++;if(q<w*(h-1)&&!p[(q+w)*4+3])m++;if(m)o[q*4+3]=255-m*55}
     for(let q=0;q<w*h;q++)if(p[q*4+3])p[q*4+3]=Math.min(p[q*4+3],o[q*4+3]);
@@ -41,21 +44,34 @@ const UPL=(function(){
     else{const src=await text(file),i=await load(src),w=i.naturalWidth||1200,h=i.naturalHeight||1200,svg=/svg/.test(file.type)||/\.svg$/i.test(file.name),q=(svg?MAX:Math.min(MAX,Math.max(w,h)))/Math.max(w,h),c=canvas(w*q,h*q);c.getContext("2d").drawImage(i,0,0,c.width,c.height);cs=[c]}
     if(how)cs=cs.map(c=>trim(clean(c,how))).filter(Boolean);
     return cs.map(c=>({src:c.toDataURL("image/webp",how?.95:.88),w:c.width}))}
-  /* a frame on the picture: the client puts it round the design. Gives the cut picture, or null */
+  /* four corners on a tilted design -> a straight rectangle (the usual perspective transform) */
+  function flat(im,Q){const W=im.naturalWidth,H=im.naturalHeight,q=Q.map(p=>[p[0]*W,p[1]*H]),D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let w=Math.max(D(q[0],q[1]),D(q[3],q[2])),h=Math.max(D(q[0],q[3]),D(q[1],q[2]));const up=Math.min(2,1400/Math.max(w,h));w=Math.max(8,Math.round(w*up));h=Math.max(8,Math.round(h*up));
+    const [a,b,c,d]=q,dx1=b[0]-c[0],dx2=d[0]-c[0],dx3=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],dy3=a[1]-b[1]+c[1]-d[1],de=dx1*dy2-dx2*dy1||1e-9,g=(dx3*dy2-dx2*dy3)/de,k=(dx1*dy3-dx3*dy1)/de,m=[b[0]-a[0]+g*b[0],d[0]-a[0]+k*d[0],a[0],b[1]-a[1]+g*b[1],d[1]-a[1]+k*d[1],a[1]];
+    const sc=Math.min(1,2400/Math.max(W,H)),s=canvas(W*sc,H*sc),sg=s.getContext("2d",{willReadFrequently:true});sg.drawImage(im,0,0,s.width,s.height);const S=sg.getImageData(0,0,s.width,s.height).data,o=canvas(w,h),og=o.getContext("2d"),O=og.createImageData(w,h),P=O.data,sw=s.width,sh=s.height;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const U=(x+.5)/w,V=(y+.5)/h,z=g*U+k*V+1,X=Math.max(0,Math.min(sw-1.001,(m[0]*U+m[1]*V+m[2])/z*sc-.5)),Y=Math.max(0,Math.min(sh-1.001,(m[3]*U+m[4]*V+m[5])/z*sc-.5)),x0=X|0,y0=Y|0,fx=X-x0,fy=Y-y0,i=(y0*sw+x0)*4,r=i+4,t=i+sw*4,n=(y*w+x)*4;
+      for(let e=0;e<3;e++)P[n+e]=(S[i+e]*(1-fx)+S[r+e]*fx)*(1-fy)+(S[t+e]*(1-fx)+S[t+4+e]*fx)*fy;P[n+3]=255}
+    og.putImageData(O,0,0);return o}
+  /* light and shade of the folds: divide by the soft brightness of the cloth round the design */
+  function calm(c){const w=c.width,h=c.height,g=c.getContext("2d"),d=g.getImageData(0,0,w,h),p=d.data,lum=(x,y)=>{const i=(Math.min(h-1,Math.max(0,Math.round(y)))*w+Math.min(w-1,Math.max(0,Math.round(x))))*4;return (p[i]+p[i+1]+p[i+2])/3},med=l=>l.sort((a,b)=>a-b)[l.length>>1],N=9;
+    const edge=(f)=>Array.from({length:N},(_,i)=>{const l=[];for(let a=-4;a<=4;a++)for(let b=0;b<5;b++)l.push(f((i+.5)/N+a/200,b/200));return med(l)}),T=edge((t,b)=>lum(t*w,b*h)),B=edge((t,b)=>lum(t*w,h-1-b*h)),L=edge((t,b)=>lum(b*w,t*h)),R=edge((t,b)=>lum(w-1-b*w,t*h)),all=T.concat(B,L,R),mx=Math.max(...all),mn=Math.min(...all);
+    if(mn<40||mx/mn>2.6||mx/mn<1.04)return c;const at=(A,t)=>{const q=Math.max(0,Math.min(N-1.001,t*N-.5)),i=q|0;return A[i]+(A[i+1]-A[i])*(q-i)},ref=med(all.slice());
+    for(let y=0;y<h;y++){const v=(y+.5)/h,l=at(L,v),r=at(R,v);for(let x=0;x<w;x++){const u=(x+.5)/w,a=[u,1-u,v,1-v].map(z=>1/(z+.03)),e=(l*a[0]+r*a[1]+at(T,u)*a[2]+at(B,u)*a[3])/(a[0]+a[1]+a[2]+a[3]),k=ref/e,i=(y*w+x)*4;p[i]*=k;p[i+1]*=k;p[i+2]*=k}}
+    g.putImageData(d,0,0);return c}
+  const cutOut=(im,Q)=>{const c=calm(flat(im,Q)),keep=canvas(c.width,c.height);keep.getContext("2d").drawImage(c,0,0);return trim(lift(c))||keep};
+  /* four points on the picture: the client puts them on the corners of the design. Gives the straight, clean picture, or null */
   function crop(src,T){return new Promise(async done=>{const im=await load(src).catch(()=>null);if(!im)return done(null);
-    const d=document.createElement("dialog"),box={x:.25,y:.25,w:.5,h:.5};d.className="sv-lib up-c";
-    d.innerHTML=`<div class="sv-libin"><h2></h2><p class="sv-note"></p><div class="up-i" dir="ltr"><img alt=""><div class="up-f" tabindex="0">${["nw","ne","sw","se"].map(k=>`<i data-k="${k}"></i>`).join("")}</div></div><div class="sv-row"><button type="button" class="sv-btn ghost"></button><button type="button" class="sv-btn"></button></div></div>`;
-    const q=s=>d.querySelector(s),f=q(".up-f"),[no,yes]=d.querySelectorAll(".sv-btn");q("h2").textContent=T("Cut the design out of the picture");q(".sv-note").textContent=T("Move the frame so it sits around the design only.");f.setAttribute("aria-label",T("Frame around the design"));no.textContent=T("Cancel");yes.textContent=T("Put it on my product");q("img").src=src;
-    const put=()=>{f.style.cssText=`left:${box.x*100}%;top:${box.y*100}%;width:${box.w*100}%;height:${box.h*100}%`};put();
-    const lim=(v,a,b)=>Math.max(a,Math.min(b,v));let g=null;
-    f.addEventListener("pointerdown",e=>{e.preventDefault();f.focus();f.setPointerCapture(e.pointerId);g={k:e.target.dataset.k||"",x:e.clientX,y:e.clientY,b:Object.assign({},box)}});
-    f.addEventListener("pointermove",e=>{if(!g)return;const r=q(".up-i").getBoundingClientRect(),dx=(e.clientX-g.x)/r.width,dy=(e.clientY-g.y)/r.height,b=g.b,m=.04;
-      if(!g.k){box.x=lim(b.x+dx,0,1-b.w);box.y=lim(b.y+dy,0,1-b.h)}
-      else{let l=b.x,t=b.y,R=b.x+b.w,B=b.y+b.h;if(g.k[1]==="w")l=lim(l+dx,0,R-m);else R=lim(R+dx,l+m,1);if(g.k[0]==="n")t=lim(t+dy,0,B-m);else B=lim(B+dy,t+m,1);Object.assign(box,{x:l,y:t,w:R-l,h:B-t})}put()});
-    ["pointerup","pointercancel"].forEach(n=>f.addEventListener(n,()=>{g=null}));
-    f.addEventListener("keydown",e=>{const s={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!s)return;e.preventDefault();if(e.shiftKey){box.w=lim(box.w+s[0]*.02,.04,1-box.x);box.h=lim(box.h+s[1]*.02,.04,1-box.y)}else{box.x=lim(box.x+s[0]*.02,0,1-box.w);box.y=lim(box.y+s[1]*.02,0,1-box.h)}put()});
-    const end=v=>{d.close();d.remove();done(v)};no.onclick=()=>end(null);d.addEventListener("cancel",e=>{e.preventDefault();end(null)});
-    yes.onclick=()=>{const w=im.naturalWidth,h=im.naturalHeight,c=canvas(box.w*w,box.h*h);c.getContext("2d").drawImage(im,-box.x*w,-box.y*h);const o=trim(lift(c));end(o?{src:o.toDataURL("image/webp",.95),w:o.width}:null)};
-    document.body.append(d);d.showModal();f.focus()})}
-  return {read,crop,ACCEPT}
+    const d=document.createElement("dialog"),Q=[[.3,.3],[.7,.3],[.7,.7],[.3,.7]],N=["Top left corner","Top right corner","Bottom right corner","Bottom left corner"];d.className="sv-lib up-c";
+    d.innerHTML=`<div class="sv-libin"><h2></h2><p class="sv-note"></p><div class="up-w"><div class="up-i" dir="ltr"><img alt=""><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd"/><polygon/></svg>${N.map((n,i)=>`<button type="button" data-k="${i}"></button>`).join("")}</div><figure class="up-v"><canvas width="220" height="220"></canvas><figcaption></figcaption></figure></div><div class="sv-row"><button type="button" class="sv-btn ghost" data-no></button><button type="button" class="sv-btn" data-yes></button></div></div>`;
+    const q=s=>d.querySelector(s),box=q(".up-i"),dots=[...d.querySelectorAll("[data-k]")],no=q("[data-no]"),yes=q("[data-yes]"),pv=q(".up-v canvas");q("h2").textContent=T("Cut the design out of the picture");q(".sv-note").textContent=T("Put the four points on the corners of the design. If the picture is tilted, we make it straight.");q("figcaption").textContent=T("Your design");dots.forEach((b,i)=>b.setAttribute("aria-label",T(N[i])));no.textContent=T("Cancel");yes.textContent=T("Put it on my product");q("img").src=src;
+    const lim=v=>Math.max(0,Math.min(1,v));let g=null,t=0;
+    const show=()=>{const c=cutOut(im,Q),x=pv.getContext("2d");x.clearRect(0,0,220,220);const k=Math.min(212/c.width,212/c.height);x.drawImage(c,(220-c.width*k)/2,(220-c.height*k)/2,c.width*k,c.height*k)};
+    const put=()=>{dots.forEach((b,i)=>{b.style.left=Q[i][0]*100+"%";b.style.top=Q[i][1]*100+"%"});const s=Q.map(p=>p[0]*100+" "+p[1]*100);q("path").setAttribute("d","M0 0H100V100H0Z M"+s.join("L")+"Z");q("polygon").setAttribute("points",s.join(" "));clearTimeout(t);t=setTimeout(show,g?250:60)};put();
+    box.addEventListener("pointerdown",e=>{e.preventDefault();const k=e.target.dataset.k;box.setPointerCapture(e.pointerId);if(k!=null)e.target.focus();g={k:k==null?-1:+k,x:e.clientX,y:e.clientY,q:Q.map(p=>p.slice())}});
+    box.addEventListener("pointermove",e=>{if(!g)return;const r=box.getBoundingClientRect(),dx=(e.clientX-g.x)/r.width,dy=(e.clientY-g.y)/r.height;(g.k<0?[0,1,2,3]:[g.k]).forEach(i=>{Q[i]=[lim(g.q[i][0]+dx),lim(g.q[i][1]+dy)]});put()});
+    ["pointerup","pointercancel"].forEach(n=>box.addEventListener(n,()=>{g=null}));
+    box.addEventListener("keydown",e=>{const s={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],k=e.target.dataset.k;if(!s||k==null)return;e.preventDefault();Q[k]=[lim(Q[k][0]+s[0]*.01),lim(Q[k][1]+s[1]*.01)];put()});
+    const end=v=>{clearTimeout(t);d.close();d.remove();done(v)};no.onclick=()=>end(null);d.addEventListener("cancel",e=>{e.preventDefault();end(null)});
+    yes.onclick=()=>{const o=cutOut(im,Q);end(o?{src:o.toDataURL("image/webp",.95),w:o.width}:null)};
+    document.body.append(d);d.showModal();dots[0].focus()})}
+  return {read,crop,cutOut,ACCEPT}
 })();
