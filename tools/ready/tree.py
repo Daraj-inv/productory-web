@@ -15,8 +15,9 @@ GROUPS=[
  ("kitchen","Kitchen and Dining","Cookware, tools, tableware and storage.","أواني طهي وأدوات وأطقم سفرة وحفظ طعام.","rp:68"),
  ("appliances","Home Appliances","Small and large appliances for your label.","أجهزة صغيرة وكبيرة تحمل علامتك.","I34"),
  ("home-textiles","Home Textiles","Bedding, towels, blankets and curtains.","مفارش أسرّة ومناشف وبطاطين وستائر.","rp:49"),
- ("rugs","Carpets and Rugs","Woven and textured rugs.","سجاد منسوج ومحبوك.","rp:53"),
+ ("rugs","Carpets and Rugs","Handmade and machine-made, for homes, hotels and mosques.","يدوي وميكانيكي للبيوت والفنادق والمساجد.","rp:53"),
  ("decor","Home Decor and Scents","Vases, wall art, candles and diffusers.","مزهريات ولوحات وشموع ومعطرات.","rp:69"),
+ ("luxury","Handcrafted and Luxury Decor","New pieces in classic and modern style, made by skilled craftsmen.","قطع جديدة بطراز كلاسيكي وحديث من صنع حرفيين مهرة.","rp:69"),
  ("cleaning","Cleaning and Household","Detergents, cleaners and wipes.","منظفات ومساحيق ومناديل مبللة.","rp:71")]),
 ("fashion","Fashion & uniforms","الأزياء والزي الموحد",[
  ("clothing","Clothing","From T-shirts to coats and evening dresses.","من التيشيرتات إلى المعاطف وفساتين السهرة.","rp:4"),
@@ -25,7 +26,7 @@ GROUPS=[
  ("sport","Sportswear and Swimwear","Gym, yoga, team kits and burkinis.","جيم ويوغا وأطقم فرق وبوركيني.","rp:19"),
  ("uniforms","Uniforms and Workwear","Hotels, clinics, kitchens, sites and offices.","للفنادق والعيادات والمطاعم والمواقع والمكاتب.","rp:22"),
  ("bags","Bags","Totes, handbags, travel and laptop bags.","توت وحقائب يد وسفر ولابتوب.","rp:40"),
- ("shoes","Shoes","Sneakers, formal shoes, boots, sandals and slippers.","رياضية ورسمية وبرقبة وصنادل وشباشب.","rp:43"),
+ ("shoes","Shoes","Men, women and kids: classic, heels, sneakers, boots and sandals.","رجالي وحريمي وأطفال: كلاسيك وكعب ورياضية وبرقبة وصنادل.","rp:43"),
  ("accessories","Accessories","Caps, socks, scarves, ties and phone cases.","كابات وجوارب وأوشحة وربطات عنق وجرابات موبايل.","rp:37"),
  ("fabrics","Fabrics and Trims","Woven, knitted and technical fabrics by the metre.","أقمشة منسوجة وتريكو وفنية بالمتر.","rp:122")]),
 ("care","Food, beauty & health","الغذاء والجمال والصحة",[
