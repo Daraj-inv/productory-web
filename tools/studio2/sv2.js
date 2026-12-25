@@ -83,6 +83,7 @@ const canRecolour=it=>!!it.v.front[4];
 const PARTS=[["b","Hoodie body"],["s","Both sleeves"],["h","Hood"],["p","Front pocket"],["r","Cuffs and bottom band"],["d","Drawstrings"]];
 const partsOf=x=>{if(x&&x.pcs)return manyPcs(x)&&canRecolour(x)?pcsOf(x).map(([v,l])=>[v==="front"?"b":v,l]):[];const lp=(((gv(x.id,"front")||{}).ge)||{}).lp;return parts0(x).map(p=>p[0]==="p"&&lp?["p","Leggings"].concat(p.slice(2)):C.PARTN[x.id]?[p[0],partName(x,p[0],p[1])]:p)};
 /* the h part is usually a hood or a collar at the top; on some clothes it is a panel lower down */
+const patchP=()=>!!(C.PARTN[S.pid]||{}).p;
 const patchH=()=>{const h=(C.PARTN[S.pid]||{}).h;return !!h&&h!=="Collar"};
 const partName=(x,k,l)=>(C.PARTN[x.id]||{})[k]||(k==="b"?"Body":l);
 const parts0=x=>{const g=x&&canRecolour(x)&&gv(x.id,"front"),e=g&&g.ge,Q=e&&e.Q;return Q?PARTS.filter(([k])=>k==="b"||(k==="s"?e.L||e.R:Q[k==="d"?"s":k])):[]};
@@ -784,7 +785,7 @@ function under(a,F,sp){const C=clothOf(sp),H=LW*sp.h/sp.w,ge=sp.ge||{},Q=ge.Q||{
   const hit=(l,x,y)=>Array.isArray(l)&&l.some(p=>Array.isArray(p)&&inPoly(p,x,y));
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){const lx=(i/(N-1)-.5)*F.w*F.u,ly=(j/(N-1)-.5)*F.h*F.u,x=(F.x+lx*Math.cos(t)-ly*Math.sin(t))/LW,y=(F.y+lx*Math.sin(t)+ly*Math.cos(t))/H,q=(clamp(Math.floor(y*C.h),0,C.h-1)*C.w+clamp(Math.floor(x*C.w),0,C.w-1))*4+C.ch;
     if(x<0||y<0||x>1||y>1||C.d[q]<128)continue;if(own&&own.length>5&&!inPoly(own,x,y))continue;o.on++;
-    if(!own){if([ge.L,ge.R].some(p=>p&&p.length>5&&inPoly(p,x,y)))o.sleeve++;const PN=C.PARTN[S.pid]||{};if(!PN.p&&hit(Q.p,x,y))o[ge.lp?"band":"pocket"]++;if(!patchH()&&hit(Q.h,x,y))o.hood++;if(hit(Q.r,x,y))o.band++}}
+    if(!own){if([ge.L,ge.R].some(p=>p&&p.length>5&&inPoly(p,x,y)))o.sleeve++;if(!patchP()&&hit(Q.p,x,y))o[ge.lp?"band":"pocket"]++;if(!patchH()&&hit(Q.h,x,y))o.hood++;if(hit(Q.r,x,y))o.band++}}
   Object.keys(o).forEach(k=>o[k]/=N*N);
   /* the middle of the top and of the bottom edge must lie on the cloth */
   o.mid=own||[-.5,.5].every(e=>{const ly=e*F.h*F.u,x=(F.x-ly*Math.sin(t))/LW,y=(F.y+ly*Math.cos(t))/H;return x>=0&&y>=0&&x<1&&y<1&&C.d[(Math.floor(y*C.h)*C.w+Math.floor(x*C.w))*4+C.ch]>=128});return o}

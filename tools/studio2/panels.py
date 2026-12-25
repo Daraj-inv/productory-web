@@ -1,5 +1,5 @@
 """25 Dec 2026, photo set STUDIO 20: 26 white products, most of them sewn from panels that can each have their own colour.
-python3 panels.py cut [code ...]   python3 panels.py add   python3 panels.py geo [sheet] (writes photos/p-20.txt)   then: legs.py, build.py
+python3 panels.py cut [code ...]   python3 panels.py add   python3 panels.py geo [sheet] (writes photos/p-20.txt)   then: legs.py, lighter.py, build.py
 Photos: /mnt/project-files/photos/studio-sets/18-20/STUDIO20.zip, unpacked to /tmp/new5/20 as s20_NNf_*.jpg and s20_NNb_*.jpg"""
 import sys, os, re, glob, json, base64, cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -131,6 +131,7 @@ if __name__ == '__main__' and sys.argv[1] == 'geo':   # their own photo file, so
                         s = {k: ([round(q, 3) for q in x] if k in 'LR' else x) for k, x in s.items()}
                         r = refine(cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2GRAY), m, s, n)
                         if r: r.pop('q'); s.update(r); s['U'] = 1
+                        if code == 'shoulder-blouse' and s.get('lc'): s['lc'] = [s['lc'][0] + .022, s['lc'][1] - .05]; s['rc'] = [s['rc'][0] - .022, s['rc'][1] - .05]   # puff sleeves: the fullest part
                         if f'{code}-{v}' in SLEEVE: sleeve(f'{code}-{v}', m, s)
                         e['ge'] = s
                 q = parts(code, v, im, e.get('ge') or {})
