@@ -41,7 +41,7 @@ A = {'blank-dress-pro-dr-19': ('33,14 36,27 36.3,42 34.7,58 33.3,75', '33,14 36,
  'uniform-catalog-ww3': ('37.7,12.5 40,25 39.9,30 38.3,38 36.5,50', '39,12.5 39.7,24 39.7,30 38.5,38 37.3,49'),
  'new-coverall-buttoned': ('37.5,10 39.8,24 39.5,31 38,38 37.3,48.5', '38.5,10.5 39.7,24 39.5,33 38.3,40 37.4,48.5'),
  'uniform-catalog-cl2': ('38,11.5 39.3,20 38.9,30', '38.5,11 39.7,22 39.4,30'),
- 'abaya-product-c-ab-07': ('38,9 39.5,20 39.2,33 38.1,49.5', '38.8,9.5 40.5,23 39.7,37 38.4,50.5'),
+ 'abaya-product-c-ab-07': ('37.5,8 38.3,20 38.6,30 38.2,40 38,49', '37.7,9 38.8,22 38.9,33 38.2,42 37.6,50'),
  'sportswear-prod-b3': ('40.5,22.5 42.5,31 42,37 40.3,46 38.6,55',)}
 SHORT = 'new-skater-tee-dress new-maxi-tee-dress t-shirt-dress-c-dr-42 new-long-scrub-top uniform-catalog-ww1 uniform-catalog-cl2'.split()
 def sleeve(m, pts, sg, cx, k, short):

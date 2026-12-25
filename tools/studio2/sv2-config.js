@@ -157,6 +157,16 @@ const SZ={adult:["XS","S","M","L","XL","2XL","3XL"],kids:["2-4","4-6","6-8","8-1
 const PKD={
  "polybag":["Clear polybag","A clear recyclable bag that keeps dust and moisture out."],
  "clear-bag":["Clear plastic bag","A clear bag made to the size of the product. It keeps dust and water out."],
+ "scarf-box":["Scarf gift box","A flat box with a lid. The scarf lies in white tissue paper."],
+ "sock-band":["Paper band","A printed paper band around the folded pair."],
+ "sock-card":["Hanging card","A printed card that holds the pair and hangs in the shop."],
+ "towel-band":["Paper band","A printed paper band around the folded towel."],
+ "towel-ribbon":["Ribbon and tag","A towel set tied with a ribbon and your printed tag."],
+ "blanket-band":["Paper band","A wide printed paper band around the folded blanket."],
+ "umbrella-sleeve":["Fabric sleeve","A cloth sleeve in your colour that the customer keeps."],
+ "cap-box":["Cap box","A strong box that keeps the shape of the cap."],
+ "lipstick-card":["Blister card","A printed card with a clear cover, ready to hang in the shop."],
+ "mascara-card":["Blister card","A printed card with a clear cover, ready to hang in the shop."],
  "poly-mailer":["Printed mailer bag","Your logo on a strong postal bag."],
  "bubble-mailer":["Bubble mailer","A padded envelope for small and flat things sent by post."],
  "tissue":["Tissue wrap and sticker","Wrapped in tissue with your sticker seal."],
@@ -192,8 +202,8 @@ const PACKS=[
  [/mattress|topper|filled duvet|duvet comforter|filled pillow|foam pillow|fibre.*pillow|down pillow|neck pillow|body pillow|kids pillow|weighted|electric/,"clear-bag white-carton"],
  [/duvet cover|sheet|bedding set|sateen|pillowcase/,"clear-bag drawstring",/mask/],[/bed skirt|pillow protector|curtain/,"clear-bag white-carton"],
  [/baby hat|bib|swaddle/,"window-box clear-bag",/bib apron|overalls|training/],[/baby (knit )?blanket|receiving|hooded baby/,"clear-bag magnetic-box"],
- [/travel blanket|picnic/,"clear-bag drawstring"],[/blanket|throw\b|bedspread|coverlet/,"clear-bag white-carton"],
- [/bathrobe|robe\b/,"clear-bag drawstring magnetic-box"],[/bath mat/,"clear-bag white-carton"],[/towel/,"clear-bag white-carton magnetic-box"],[/napkin/,"clear-bag flat-box"],[/cushion/,"clear-bag white-carton"],
+ [/travel blanket|picnic/,"clear-bag drawstring"],[/bedspread|coverlet/,"clear-bag white-carton"],[/blanket|throw\b/,"blanket-band clear-bag white-carton",/wearable/],[/wearable/,"clear-bag white-carton"],
+ [/bathrobe|robe\b/,"clear-bag drawstring magnetic-box"],[/bath mat/,"clear-bag white-carton"],[/hooded/,"clear-bag magnetic-box"],[/^(sage )?bath towels|hand and face towels/,"towel-ribbon towel-band clear-bag white-carton"],[/towel/,"towel-band clear-bag white-carton"],[/napkin/,"clear-bag flat-box"],[/cushion/,"clear-bag white-carton"],
  /* phones and small electronics */
  [/laptop skin|phone strap/,"clear-bag bubble-mailer"],[/tablet case/,"flat-box bubble-mailer"],[/speaker/,"cube-box magnetic-box"],[/power bank|charger|charging|usb|earbuds|cable organiser/,"flat-box magnetic-box"],[/phone case|case for|silicone case|magsafe|case with|layer case|flip case|phone grip/,"flat-box clear-bag bubble-mailer"],
  /* drinks: tall ones in tall boxes, mugs and cups in square boxes */
@@ -202,19 +212,19 @@ const PACKS=[
  /* desk and gifts */
  [/pen gift set|executive gift/,"gift-bag white-carton"],[/\bpen\b/,"bottle-box clear-bag",/eyeliner|notepad/],[/welcome kit|gift box|food box|hamper/,"gift-bag white-carton",/packag|boxes/],
  [/calendar|desk planner/,"clear-bag flat-box"],[/notebook|diary|hard cover/,"clear-bag belly-band magnetic-box"],[/wallet|card holder|passport/,"flat-box magnetic-box drawstring"],[/luggage tag/,"flat-box clear-bag"],[/desk organiser/,"white-carton"],[/sticky notes/,"clear-bag"],[/mouse pad/,"clear-bag flat-box"],
- [/umbrella/,"bottle-box drawstring"],[/keychain/,"clear-bag flat-box"],[/badge|magnet|wristband/,"clear-bag flat-box",/case/],[/lanyard/,"clear-bag carton"],[/sticker/,"clear-bag bubble-mailer"],[/jigsaw|puzzle/,"clear-bag gift-bag"],
+ [/umbrella/,"umbrella-sleeve bottle-box"],[/keychain/,"clear-bag flat-box"],[/badge|magnet|wristband/,"clear-bag flat-box",/case/],[/lanyard/,"clear-bag carton"],[/sticker/,"clear-bag bubble-mailer"],[/jigsaw|puzzle/,"clear-bag gift-bag"],
  /* things people wear */
- [/^sheer shayla/,"clear-bag pillow-box magnetic-box"],[/\btie\b|bow tie/,"flat-box magnetic-box clear-bag",/blouse/],[/apron|surgical|chef|security cap|head scarf/,"clear-bag carton"],[/fedora|panama|wide brim/,"gift-box white-carton"],[/hijab|scarf|shawl|shayla$|pashmina|niqab|khimar|amira|wrap$/,"clear-bag pillow-box magnetic-box",/abaya|dress|burkini/],
+ [/^sheer shayla/,"clear-bag pillow-box magnetic-box"],[/\btie\b|bow tie/,"flat-box magnetic-box clear-bag",/blouse/],[/apron|surgical|chef|security cap|head scarf/,"clear-bag carton"],[/fedora|panama|wide brim/,"gift-box white-carton"],[/amira|khimar|niqab|turban hijab|sports hijab/,"clear-bag pillow-box magnetic-box"],[/hijab|scarf|shawl|shayla$|pashmina|wrap$/,"clear-bag scarf-box pillow-box",/abaya|dress|burkini/],
  [/eye mask/,"flat-box drawstring"],
  [/messenger|briefcase|laptop bag|duffel|weekender|conference|lunch/,"clear-bag drawstring white-carton"],
  [/tote|jute bag|shopping bag|laundry|gym sack|drawstring|shoe bag|garment bag|gift bag|non woven/,"clear-bag carton",/leather|women/],[/pouch|pencil case|laptop sleeve|document/,"clear-bag drawstring",/food|packag|coffee|nuts|fruit/],
  /* beauty: a box made to the exact size of the product */
  [/perfume bottle|aftershave/,"perfume-box magnetic-box gift-bag",/packag|box/],[/oud oil|body mist|beard oil|setting spray|foundation/,"bottle-box display-box"],[/bakhoor/,"gift-bag white-carton"],[/sachet|sheet mask/,"display-box flat-box"],[/soap/,"flat-box belly-band"],
- [/brush set/,"drawstring flat-box"],[/nail polish/,"display-box cube-box"],[/\blip|mascara|eyeliner|concealer|deodorant/,"bottle-box display-box",/slipper/],[/palette|compact/,"flat-box display-box"],[/hair wax/,"cube-box display-box"]];
+ [/brush set/,"drawstring flat-box"],[/nail polish/,"display-box cube-box"],[/^lipstick/,"bottle-box lipstick-card display-box"],[/^mascara/,"bottle-box mascara-card display-box"],[/\blip|mascara|eyeliner|concealer|deodorant/,"bottle-box display-box",/slipper/],[/palette|compact/,"flat-box display-box"],[/hair wax/,"cube-box display-box"]];
 /* when no line matches, by the family of the product */
 const PACKT={premium:"garment-bag magnetic-box clear-bag",dress:"garment-bag clear-bag mailer-box",uniform:"clear-bag carton",suit:"garment-bag carton",swim:"clear-bag drawstring mailer-box",jacket:"garment-bag clear-bag mailer-box",baby:"clear-bag gift-box",shoes:"shoe-box drawstring",
  /* the photos of the folded polybag and the tissue wrap show a T-shirt, so only T-shirts use them */
- tee:"polybag poly-mailer tissue mailer-box",apparel:"clear-bag poly-mailer mailer-box",cap:"mailer-box clear-bag white-carton",bag:"drawstring clear-bag white-carton",socks:"clear-bag hang-tag",textile:"clear-bag white-carton",small:"flat-box clear-bag",mug:"cube-box white-carton",print:"art-box carton",carton:"carton"};
+ tee:"polybag poly-mailer tissue mailer-box",apparel:"clear-bag poly-mailer mailer-box",cap:"clear-bag mailer-box white-carton",peak:"cap-box clear-bag white-carton",bag:"drawstring clear-bag white-carton",socks:"sock-band sock-card clear-bag",ankle:"sock-card sock-band clear-bag",textile:"clear-bag white-carton",small:"flat-box clear-bag",mug:"cube-box white-carton",print:"art-box carton",carton:"carton"};
 const FRAGILE=/acrylic print|mirror|framed|photo frame|calligraphy|glass|ceramic|(?<!enamel |enamel camping )\bmug|coaster|perfume|foundation|dropper|nail polish|jar\b|roll.?on|oil roller|syrup|aftershave|compact|palette/;
 function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),t=T[x.t]?x.t:"flat",L=k=>k.split(" "),K=k=>L(PACKT[k]);
   if(/^Packaging/.test(cat))return /label|sticker|tag|card|sachet|zip lock|vacuum|flyer|booklet|brochure|voucher|letterhead|menu|napkin/.test(n)?["clear-bag","carton"]:/a2 poster/.test(n)?["tube","carton"]:["carton"];
@@ -224,6 +234,8 @@ function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),
   if(/^Uniforms/.test(cat)&&wear)return K(/blazer|suit|waistcoat|abaya/.test(n)&&!/boiler/.test(n)||/doorman|chauffeur/.test(n)?"suit":"uniform");
   if(!wear||/robe|under cap|gaiter|turban|headband|swim hijab|blanket|eye mask|baby hat|bib$|shayla$/.test(n)&&!/burkini|kimono abaya|with shayla|training bib/.test(n))for(const [q,l,no] of PACKS)if(q.test(n)&&!(no&&no.test(m)))return L(l);
   if(/shoe|slipper|sandal|slide|clog|boot/.test(n)&&!/bootcut/.test(n))return K("shoes");
+  if(t==="socks")return K(/ankle|no show|quarter|toe|grip/.test(n)?"ankle":"socks");
+  if(t==="cap"&&/\bcap\b/.test(n)&&!/cadet|newsboy|under|desert/.test(n))return K("peak");
   if(wear)return K(/\bbaby\b|newborn|romper|sleepsuit|bodysuit/.test(n)?"baby":/burkini|swim|bikini|tankini|rash guard/.test(m)&&!/tennis/.test(n)?"swim":/tennis|nightgown|t-shirt dress|sweatshirt dress|hoodie dress|polo dress|tank dress/.test(n)?"apparel":/abaya|kaftan|caftan|jalabiya|jellaba|galabeya|bisht|thobe|kandura|dishdasha|evening|cocktail|occasion|bridesmaid|party|takchita|gandoura|burnous|jabador|daraa/.test(n)?"premium":/dress|gown/.test(n)||/^dresses/i.test(sub)?"dress":/jacket|coat|blazer|parka|puffer/.test(n)?"jacket":/^T-shirts/.test(sub)&&!/polo|tank|sleeveless|henley/.test(n)||/\bt-shirt$/.test(n)?"tee":"apparel");
   return K((T[t]||T.flat).pack in PACKT?(T[t]||T.flat).pack:"carton")}
 /* colours for white templates */
@@ -287,5 +299,20 @@ SPOT={"pan-eye-mask":["Front of the mask","In the middle, above the nose",[.27,.
 const PARTN={"pan-overshirt":{p:"Left half"},"pan-side-shirt":{p:"Side panel"},"pan-yoke-jacket":{p:"Shoulder panel"},"pan-patchwork-jacket":{p:"First patches",h:"Second patches"},"pan-jean-jacket":{h:"Collar",p:"Shoulder panel"},"pan-curved-tee":{p:"Upper panel",h:"Lower panel",r:"Neckband"},"pan-rugby-sweatshirt":{h:"Collar"},"pan-knit-polo":{h:"Collar",p:"Middle panel",r:"Hem and sleeve ends"},"pan-collar-polo":{h:"Collar",p:"Button strip",r:"Sleeve ends"},"pan-knit-jumper":{p:"First patches",h:"Second patches",r:"Neckband, cuffs and hem"},"pan-side-trousers":{b:"Trousers",p:"Side panels",r:"Waistband"},"pan-side-joggers":{b:"Trousers",p:"Side panels",r:"Waistband and cuffs"},"pan-linen-robe":{p:"Front border",r:"Hem and sleeve ends"}};
 /* sleeves added in tools/studio2/arms.py */
 const ARMS=new Set("modest-swimwear-bk-16 moroccan-modest-mr4 sportswear-prod-b3 blank-dress-pro-dr-19 blank-dress-pro-dr-12".split(" "));
-return {ARMS,PARTN,OPENT,LAPEL,TOPZ,BTN,WIDEC,ZIPX,HEMUP,PANEL,LIKE,SPOT,OWNCOL,LOWB,FILL,TRIM,T,M,LIM,FLAP,MPHOTO,WALL,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
+/* the photo of the folded product inside the clear bag. No photo that is honestly the same kind: the plain clear bag is shown */
+function bagShot(x,cat,sub){const n=x.n.toLowerCase(),t=x.t;
+  if(t==="scarf")return /hijab|shawl|scarf|shayla|pashmina/.test(n)&&!/turban|amira|sports|knit|khimar|head scarf|swim|tube/.test(n)?"bag-hijab":"";
+  if(t==="bottom")return /short|skirt|baby|pyjama|pajama|set\b/.test(n)?"":/jean|denim/.test(n)?/black|white/.test(n)?"bag-trousers":"bag-jeans":/legging|tights/.test(n)?"bag-leggings":/trouser|pants|jogger|chino/.test(n)?"bag-trousers":"";
+  if(t!=="top")return "";
+  if(/burkini/.test(n))return /zip|kaftan|wrap|marble|block|botanical|gradient|mosaic/.test(n)?"":"bag-burkini";
+  if(/scrub set/.test(n))return "bag-scrubs";
+  if(/bodysuit/.test(n))return /short/.test(n)?"bag-baby":"";
+  if(/dress|sleeveless|tank|crop|apron|vest|overall/.test(n)&&!/t-shirt dress/.test(n))return "";
+  if(/polo/.test(n))return /zip|dress/.test(n)?"":"bag-polo";
+  if(/hoodie/.test(n))return /zip|blanket|panel|long|patch/.test(n)?"":"bag-hoodie";
+  if(/windbreaker/.test(n))return "bag-jacket";
+  if(/crewneck sweatshirt|t-shirt dress|raglan crewneck/.test(n))return "bag-round";
+  if(/mandarin|grandad|collarless|tie neck|wrap|peplum|ruffle|peasant|off shoulder|cuban|puff|tunic|football|basketball|safety|hi vis|t-shirt|henley|sweatshirt|overshirt|safari|flannel|sleeveless|chef|set\b|half and half|panel/.test(n))return "";
+  return /shirt|oxford|formal|spread collar|classic fitted/.test(n)?"bag-shirt":""}
+return {bagShot,ARMS,PARTN,OPENT,LAPEL,TOPZ,BTN,WIDEC,ZIPX,HEMUP,PANEL,LIKE,SPOT,OWNCOL,LOWB,FILL,TRIM,T,M,LIM,FLAP,MPHOTO,WALL,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
 })();
