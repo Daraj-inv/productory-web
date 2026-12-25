@@ -1,8 +1,9 @@
 /* Ready designs on Design Your Own: our own designs, ordered as they are or with changes.
-   ON:false hides the whole section. ALL shows the full collection (team preview, ?all=1); the public page keeps a small selection. */
+   ON:false hides the whole section. PREVIEW:true shows the full collection while the site is private. Before the public launch set it to false (the page then keeps a small
+   selection, and ?all=1 still opens everything for the team) and leave photos/in-3.txt out: the full collection is for the client portal. */
 (function(){
-var ON=true,D=window.DYO_READY||[];if(!ON||!D.length)return;
-var ALL=/[?&]all=1/.test(location.search),L=D.filter(function(d){return ALL||d[3]!=="team"}),MIX="03 43 56a 20 45 57b 41 66 30 47 65a 09 44 67b 53".split(" "),box=$("#rdy"),dlg=$("#rdy-d"),grp="",cur=null,wide=false;
+var ON=true,PREVIEW=true,D=window.DYO_READY||[];if(!ON||!D.length)return;
+var ALL=PREVIEW||/[?&]all=1/.test(location.search),L=D.filter(function(d){return ALL||d[3]!=="team"}),MIX="03 43 56a 20 45 57b 41 66 30 47 65a 09 44 67b 53".split(" "),box=$("#rdy"),dlg=$("#rdy-d"),grp="",cur=null,wide=false;
 var GR=["Men","Women","Abayas","Furniture","Wall art and decor"].filter(function(g){return L.some(function(d){return d[1]===g})});
 /* MIX: the first rows of "All", clothes and home pieces side by side */
 /* what a client chooses per kind of piece */
