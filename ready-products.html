@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ready Products: finished products ready for your brand | Productory</title>
+<title>Ready Catalogue: finished products ready for your brand | Productory</title>
 <meta name="description" content="Finished, designed products ready to brand and order in volume: clothing, home textiles, furniture, beauty, food, packaging and more, made in Egypt.">
 <script src="i18n.js" data-ar="ar.js ar-items.js ar-ready.js"></script>
 <script src="photos.js"></script>
@@ -264,7 +264,46 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 .cbar select{display:none}
 @media (max-width:760px){.cbar .wrap{display:block;padding-block:10px}.cbar .chip{display:none}
  .cbar select{display:block;width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-weight:800;font-size:15px;background:#fff}}
-
+/* catalogue tree (2025-12-25): groups, category view, results, filters */
+.cbar .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cbar .chip{flex:none;padding:.45em 1em}
+.cgroup{scroll-margin-top:130px;padding-block:0!important;border:0!important}.cgroup+.cgroup{margin-top:clamp(40px,5vw,64px)}
+.sh{font-size:clamp(22px,2.2vw,28px)}
+.cindex{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
+.ctile>a{text-decoration:none;color:inherit;display:block}.ctile h3{font-size:18px;margin:14px 0 4px}.ctile>a:hover h3,.door:hover h3{color:var(--purple)}
+.n{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
+body .csec .kinds{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}.csec .kinds .door h3{font-size:18px}
+@media (max-width:860px){body .csec .kinds{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.csec .kinds .door h3{font-size:16px}}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}
+.stile>a{text-decoration:none;color:inherit;display:block}.stile figure{margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--mist)}
+.stile img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}.stile>a:hover img{transform:scale(1.03)}
+.stile h2{font-size:21px;font-weight:800;margin:14px 0 2px;letter-spacing:-.02em}.stile>a:hover h2{color:var(--purple)}
+.stile ul{list-style:none;padding:0;margin:8px 0 0;font-size:14px;font-weight:600}.stile li a{display:inline-block;padding:3px 0;color:var(--muted);text-decoration:none}.stile li a:hover{color:var(--purple)}
+@media (max-width:1100px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.stile h2{font-size:17px}.stile ul{display:none}}
+.csec{padding-block:clamp(36px,4vw,56px);scroll-margin-top:130px}.csec:first-of-type{border-top:0}
+.chead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+.chead h2{font-size:clamp(24px,2.6vw,34px)}.chead h2 a{text-decoration:none;color:inherit}.chead h2 a:hover{color:var(--purple)}
+.chead .btn{flex:none;padding:.7em 1.2em;font-size:14px;min-height:44px}
+.mats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.mats .chip{min-height:40px;padding:.4em .9em;font-size:13.5px}
+.chero{padding-block:clamp(24px,3vw,44px) clamp(24px,3vw,36px);background:linear-gradient(180deg,#F3F0FF 0%,var(--white) 90%)}
+.chero h1{font-size:clamp(38px,5vw,64px);font-weight:800;margin:12px 0 10px}.chero .cnt{margin-top:8px;font-size:15px}.chero .subs{margin:20px 0 0}
+.chero .subs .chip{text-decoration:none}
+.incat #top,.incat #browse,.incat #business,.incat #kits,.incat #how,.finding #browse,.finding #business,.finding #kits,.finding #how{display:none}
+#results .grid,.csec .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px}
+#results .door h3,.csec .door h3{font-size:16px;margin-top:12px}#results .door .tag+h3{margin-top:2px}
+.bcard{text-decoration:none;color:inherit}
+.filters{display:grid;gap:12px;margin-bottom:22px}.frow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start}
+.fl{font-size:13.5px;font-weight:800;padding-top:11px}.frow .subs{margin:0}.chip:disabled{opacity:.38;cursor:default}
+#cnt{font-size:15px;font-weight:800;margin-bottom:18px}
+.vt .vm{margin-top:10px;font-size:14.5px}.vm span{color:var(--muted)}
+.vt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}.vt dd{margin:0;font-weight:600}
+@media (max-width:1200px){.cindex{grid-template-columns:repeat(4,minmax(0,1fr))}#results .grid,.csec .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:860px){.cindex,#results .grid,.csec .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.cbar .wrap{display:block}.frow{grid-template-columns:1fr;gap:6px}.fl{padding:0}
+ .frow .subs,.chero .subs,.mats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.frow .subs::-webkit-scrollbar,.chero .subs::-webkit-scrollbar,.mats::-webkit-scrollbar{display:none}.frow .chip{min-height:44px}.mats span{flex:none}}
+@media (max-width:600px){.cindex,#results .grid,.csec .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.ctile h3{font-size:16px}}
 </style>
 </head>
 <body>
@@ -300,7 +339,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
  <div class="wrap hero-grid">
   <div>
    <p class="crumb"><a href="index.html">Home</a> / Ready Catalogue</p>
-   <h1>Ready <span class="grad">Products</span></h1>
+   <h1>Ready <span class="grad">Catalogue</span></h1>
    <p class="lead">Finished, beautifully made products from our partner factories in Egypt. <b>Pick what you like, add your brand, and order in volume.</b></p>
    <div class="search"><label for="q">What are you looking for?</label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="Try towels, abaya, coffee cups or sofa"></div>
    <ul class="ticks"><li>Your own account manager</li><li>Fixed quote</li><li>WhatsApp reply in 24h</li><li>Sample before production</li></ul>
@@ -309,16 +348,16 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
  </div>
 </section>
 <nav class="cbar" aria-label="Categories"><div class="wrap" id="cbar"></div></nav>
+<div id="catview"></div>
+<section id="results" hidden></section>
 <section id="browse"><div class="wrap">
- <div class="shead"><div><span class="kicker">Browse by category</span><h2>Everything, at a glance</h2></div><p>14 categories and more than 1,000 finished products. Open one and pick what you like.</p></div>
- <div class="cindex" id="cindex"></div>
+ <div class="shead"><div><span class="kicker">Browse by category</span><h2>Everything, at a glance</h2></div><p>30 categories and more than 1,700 finished products. Open one and pick what you like.</p></div>
+ <div id="cindex"></div>
 </div></section>
 <section id="business" style="background:var(--mist)"><div class="wrap">
  <div class="shead"><div><span class="kicker">Shop by business</span><h2>Built for your kind of business</h2></div><p>Choose your business and we show only the products it orders again and again.</p></div>
  <div class="bgrid" id="bgrid"></div>
 </div></section>
-<div class="wrap" style="padding-top:40px"><div class="fbar" id="fbar" role="status"><span id="ftext"></span><button type="button" id="fclear">Show all products</button></div></div>
-<div id="cats"></div>
 <section id="kits" style="background:var(--mist)"><div class="wrap">
  <div class="shead"><div><span class="kicker">Starter kits</span><h2>Start with a full kit</h2></div><p>Ready combinations for common businesses. Add a whole kit to your request in one click, then change anything.</p></div>
  <div class="kgrid" id="kgrid"></div>

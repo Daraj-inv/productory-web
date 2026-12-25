@@ -150,7 +150,10 @@ PRICE={'tshirt':'base.tee','polo':'base.polo','shirt':'sv2.top','hoodie':'sv2.to
  'metal_kitchenware':'from.KITCH','hardware':'from.METAL_PART','shelving_racking':'from.FURN','tiles_ceramics':'from.TILE','marble_granite':'from.STONE','sanitaryware':'from.SANIT','paints':'from.PAINT','doors_windows':'from.ALU','flooring_panels':'from.TILE',
  'cotton_fabric':'from.FABRIC','linen':'from.FABRIC','knits':'from.FABRIC','trims':'from.ACCESS'}
 # products whose price is far from the rest of their door
-PRICE_ITEM={'containers_crates/M46':'from.SANIT','containers_crates/M44':'from.DECOR','containers_crates/M45':'from.DECOR','lab_consumables/H39':'from.KITCH','lab_consumables/H42':'from.UNIFORM','lab_consumables/H41':'from.ELEC',
+PRICE_ITEM={'dental_lab/H33':'from.COSM','dental_lab/H34':'from.COSM','dental_lab/H40':'from.KITCH','dental_lab/H53':'from.COSM','orthopaedic/H25':'from.SANIT','aluminium_profiles/N66':'from.FABRIC','paints/N86':'from.BUILD_BASIC','paints/bm86':'from.BUILD_BASIC',
+ 'flooring_panels/N65':'from.FABRIC','flooring_panels/N67':'from.SANIT','containers_crates/mp56':'from.SANIT','rubber_products/mp52':'from.CABLE','cables_sockets/I27':'from.APPLIANCE','cables_sockets/el27':'from.APPLIANCE','cables_sockets/in16':'from.APPLIANCE','cables_sockets/I30':'from.APPLIANCE',
+ 'blankets/E30':'from.APPLIANCE','ceramics_vases/S103':'from.DECOR','ceramics_vases/fr103':'from.DECOR','household_plastics/mp29':'from.KITCH','household_plastics/mp31':'from.KITCH','metal_kitchenware/mp1':'from.APPLIANCE',
+ 'containers_crates/M46':'from.SANIT','containers_crates/M44':'from.DECOR','containers_crates/M45':'from.DECOR','lab_consumables/H39':'from.KITCH','lab_consumables/H42':'from.UNIFORM','lab_consumables/H41':'from.ELEC',
  'hotel_amenities/A20':'from.KITCH','hotel_amenities/A5':'from.KITCH','hotel_amenities/A15':'from.BAGS','hotel_amenities/A18':'from.KITCH','aluminium_profiles/M20':'from.APPLIANCE','planters_garden/M34':'from.APPLIANCE',
  'household_plastics/L17':'from.KITCH','household_plastics/M26':'from.KITCH','cables_sockets/I26':'from.APPLIANCE','cables_sockets/I28':'from.CABLE','printed_materials/G45':'from.SIGN','sanitaryware/N29':'from.DECOR',
  'medical_furniture/H22':'from.SANIT','medical_furniture/H24':'from.SANIT','notebooks/rp:105':'from.PROMO','cookware/M1':'from.APPLIANCE','cookware/rp:68':'from.APPLIANCE','metal_kitchenware/rp:116':'from.APPLIANCE','metal_kitchenware/M1':'from.APPLIANCE',
@@ -1354,9 +1357,11 @@ Q48|Drawcords|حبال شد|
 Q49|Webbing|أشرطة منسوجة|
 Q41|Care labels|ليبلات عناية|
 '''
+import more
 def items():
     out={};d=None
-    for l in ITEMS.strip().splitlines():
-        if l.startswith('# '): d=l[2:].strip();out[d]=[];continue
+    for l in (ITEMS+more.ITEMS).strip().splitlines():
+        if not l: continue
+        if l.startswith('# '): d=l[2:].strip();out.setdefault(d,[]);continue
         p,n,a,g=(l.split('|')+[''])[:4];out[d].append((p,n,a,g))
     return out

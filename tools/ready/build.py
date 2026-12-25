@@ -1,57 +1,111 @@
-"""Ready Products data. Run after a change in data.py or finished.py (new photos first: photos.py):
-     python3 tools/ready/build.py && python3 tools/photos/build.py 'ready-*' 'rf-*'
-Writes rp-data.js (doors), rp-items.js (finished products of every door), ar-items.js (their Arabic) and the
-photo lists of both pages in tools/photos/packs.json."""
-import sys,os,json
+"""Ready Catalogue data. Run after a change in tree.txt, tree.py, finished.py or more.py (new photos first: photos.py):
+     python3 tools/ready/build.py && python3 tools/photos/build.py 'ready-*' 'rc-*' 'rf-*'
+Writes rp-data.js (groups, categories, subcategories, types), rp-items.js (products), ar-items.js (their Arabic), the covers
+img/rc/*.webp and the photo lists of both pages in tools/photos/packs.json. A type without a product stays hidden."""
+import sys,os,json,re
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
-from data import CATS,D,BIZ,KITS
 from finished import *
 from photos import path
-import match
+from PIL import Image
+import match,more,tree,materials,drawn
 os.chdir(os.path.dirname(os.path.dirname(HERE)))
 dump=lambda v:json.dumps(v,ensure_ascii=False,separators=(',',':'))
-IT=items();slug={d[1] for d in D}|{n[1] for n in NEW}
-assert set(IT)==slug-set(FOLD) and all(v in IT for v in FOLD.values())
-code={d[1]:d[0] for d in D};to={code[a]:code.get(b) or next(n[0] for n in NEW if n[1]==b) for a,b in FOLD.items()}
-order={};doors=[]
-for c in [x[0] for x in CATS]:
-    subs=[]
-    for d in [x for x in D if x[4]==c]+[x for x in NEW if x[4]==c]:
-        if d[5] not in subs: subs.append(d[5])
-    for u in subs:
-        for d in D+NEW:
-            if d[4]!=c or d[5]!=u or d[1] in FOLD: continue
-            n,i=RENAME.get(d[1],(d[2],d[3]));x=dict(c=d[0],s=d[1],n=n,i=i,cat=c,sub=u,q=len(IT[d[1]]))
-            if len(d)>6: x['p']=path(d[6])
-            doors.append(x)
-codes=lambda cs:list(dict.fromkeys(to.get(c,c) for c in cs))
-# photos of the products: one file for a group of neighbouring doors, at most 60 photos unless one door has more
-packs=[];cat=None
-for d in doors:
-    ph=[path(p) for p,*_ in IT[d['s']]]
-    if not packs or d['cat']!=cat and len(packs[-1])>30 or len(set(packs[-1])|set(ph))>60: packs.append([])
-    cat=d['cat'];packs[-1]+=[p for p in ph if p not in packs[-1]];d['k']=len(packs)
-json_doors=doors
-data={'cats':[dict(id=a,n=b,d=c,bg=e) for a,b,c,e in CATS],'doors':json_doors,'fold':FOLD,
- 'biz':[dict(id=a,n=b,codes=codes(c)) for a,b,c in BIZ],'kits':[dict(n=a,d=b,codes=codes(c)) for a,b,c in KITS]}
-open('rp-data.js','w').write('window.RP_DATA='+dump(data)+';')
-S=match.build();catof={d['s']:d['cat'] for d in doors};out={};ar={};clash=[]
-G={'M':'Men','W':'Women','K':'Kids','B':'Baby','U':'Unisex','':''}
-for s,v in IT.items():
-    pk=PRICE.get(s) or CATPRICE[catof[s]];L=[]
-    for p,n,a,g in v:
-        r=[path(p)[4:-5],n,G[g],S.get(s+'/'+p) or 0];q=PRICE_ITEM.get(s+'/'+p)
-        if q: r.append(q)
-        L.append(r)
-        if ar.get(n,a)!=a: clash.append((n,ar[n],a))
-        ar.setdefault(n,a)
-    out[s]={'p':pk,'i':L}
-print('same English name, two Arabic names (first one is used):',clash)
-open('rp-items.js','w').write('/* made by tools/ready/build.py: door -> price group and products [photo, name, who, Studio product, own price group] */\nwindow.RP_ITEMS='+dump(out)+';')
-open('ar-items.js','w').write('/* made by tools/ready/build.py: Arabic of the finished products and of new doors */\nwindow.PT_AR='+dump(ar)+';\nwindow.RP_AR_DOORS='+dump(AR)+';\nwindow.RP_AR_SUBS='+dump(AR_SUB)+';')
-P=json.load(open('tools/photos/packs.json'));img=lambda d:d.get('p') or f"img/rp/{d['c']}.webp"
-for k in [k for k in P if k.startswith('rf-')]: del P[k]
-for c in CATS: P['ready-'+c[0]]=[img(d) for d in doors if d['cat']==c[0]]
-for i,l in enumerate(packs): P[f'rf-{i+1}']=l
-json.dump(P,open('tools/photos/packs.json','w'),indent=1,ensure_ascii=False)
-print(len(doors),'doors,',sum(len(v) for v in IT.values()),'products,',len(packs),'photo files')
+IT=items();DR=drawn.load();CATS,err,left=tree.read(IT,DR)
+assert not err and not left,(err,left)
+S=match.build();G={'M':'Men','W':'Women','K':'Kids','B':'Baby','U':'Unisex','':''}
+key=lambda p:path(p)[4:-5]                      # rf/N4, rp/12: photo key in the data
+def price(door,p):
+    if p[:2]=='d:': return PRICE[drawn.PRICED[door]]
+    if door+'/'+p in PRICE_ITEM: return PRICE_ITEM[door+'/'+p]
+    for t in (PRICE,more.PRICE):
+        if door in t: return t[door]
+    return CATPRICE['food'] if door in FOODS else CATPRICE['furniture']
+FOODS={'dates','dried_fruits_nuts','coffee','tea_herbs','honey','spices','chocolate_sweets','drinks'}
+old=json.load(open(os.path.join(HERE,'ar_words.json')));meta={x[1]:x+(g[0],) for g in tree.GROUPS for x in g[3]}
+ar={};clash=[]
+def say(en,a):
+    if ar.setdefault(en,a)!=a: clash.append((en,ar[en],a))
+# types: slugs, products, covers
+P=[];at={};words={};cats=[];place={};slugs=set();bykind={}
+for c in sorted(CATS,key=lambda c:[x[1] for g in tree.GROUPS for x in g[3]].index(c['n'])):
+    cid,_,d,da,cover,gid=meta[c['n']];say(c['n'].replace(' and ',' & '),c['ar']);say(d,da);C=dict(id=cid,n=c['n'].replace(' and ',' & '),d=d,g=gid,subs=[]);cats.append(C);taken=set()
+    for s in c['subs']:
+        T=[]
+        for t in s['types']:
+            if not t['p']: continue
+            u=tree.slug(t['n'])
+            if u in slugs: u=cid+'-'+u
+            slugs.add(u);ids=[]
+            for door,p,n,a,who in t['p']:
+                if (door,p) not in at:
+                    at[door,p]=len(P);P.append([key(p),n,G[who],(p[2:] if p[:2]=='d:' else S.get(door+'/'+p) or 0),price(door,p) or '',materials.of(p,n,t['n'])]);say(n,a)
+                ids.append(at[door,p]);place.setdefault(door,[]).append(('t',u,cid+'-'+tree.slug(s['n'])))
+            cv=next((p[1] for p in t['p'] if p[1] not in taken),t['p'][0][1]);taken.add(cv)
+            T.append(dict(s=u,n=t['n'],p=cv,i=ids));say(t['n'],t['ar']);bykind.setdefault(t['n'],u)
+            w={old['types'].get(t['n'],'')}|{old['doors'].get(x[0],'') for x in t['p'] if sum(y[0]==x[0] for y in t['p'])*2>=len(t['p'])}
+            words[u]=' '.join(sorted(w-{''}))
+        if not T: continue
+        say(s['n'],s['ar']);ids=list(dict.fromkeys(i for t in T for i in t['i']))
+        X=dict(id=cid+'-'+tree.slug(s['n']),n=s['n'],q=len(ids),t=T);m=materials.shown(cid,s['n'],[P[i][5] for i in ids])
+        if m: X['m']=m
+        C['subs'].append(X)
+    C['q']=len({i for s in C['subs'] for t in s['t'] for i in t['i']});C['p']=cover
+for m in {p[5] for p in P if p[5]}: say(m,materials.AR[m])
+# a product shows its material only where the filter shows it
+use={m for c in cats for s in c['subs'] if 'm' in s for t in s['t'] for m in t['i']}
+for i,p in enumerate(P):
+    if i not in use: p[5]=''
+# photos: one file per group of neighbouring subcategories (about 60 photos); a photo lives in one file
+packs=[];home={}
+for c in cats:
+    for s in c['subs']:
+        ph=[p for p in dict.fromkeys('img/'+P[i][0]+'.webp' for t in s['t'] for i in t['i']) if p not in home]
+        if not packs or len(packs[-1])+len(ph)>62 and len(packs[-1])>20: packs.append([])
+        packs[-1]+=ph
+        for p in ph: home[p]=len(packs)
+        s['k']=sorted({home['img/'+P[i][0]+'.webp'] for t in s['t'] for i in t['i']})
+# covers: small photos of the type cards, one file per few categories
+os.makedirs('img/rc',exist_ok=True)
+def cover(p):
+    o='img/rc/'+key(p).replace('/','-')+'.webp'
+    if not os.path.exists(o):
+        im=Image.open(path(p)).convert('RGB');w,h=im.size;cw=min(w,int(h*.8));ch=min(h,int(w*1.25));x=(w-cw)//2;y=int((h-ch)*.32)
+        im.crop((x,y,x+cw,y+ch)).resize((400,500),Image.LANCZOS).save(o,quality=72,method=6)
+    return o
+top=[];rc=[]
+for c in cats:
+    c['p']=cover(c['p'])[7:-5];top.append('img/rc/'+c['p']+'.webp')
+    l=[]
+    for s in c['subs']:
+        for t in s['t']: o=cover(t['p']);t['p']=o[7:-5];l.append(o)
+    l=list(dict.fromkeys(l))
+    if not rc or len(rc[-1])+len(l)>70: rc.append([])
+    rc[-1]+=[p for p in l if p not in rc[-1]];c['k']=len(rc)
+kind=lambda L:[bykind[n] for n in L]
+tcover={t['s']:'img/rc/'+t['p']+'.webp' for c in cats for s in c['subs'] for t in s['t']};tcat={t['s']:c['k'] for c in cats for s in c['subs'] for t in s['t']}
+biz=[dict(id=a,n=b,t=kind(l)) for a,b,_,l in tree.BIZ];kits=[dict(n=a,d=c,t=kind(l)) for a,_,c,_,l in tree.KITS]
+for _,b,a,_ in tree.BIZ: say(b,a)
+for a,b,c,d,_ in tree.KITS: say(a,b);say(c,d)
+for g in tree.GROUPS: say(g[1],g[2])
+top+=[tcover[t] for b in biz for t in b['t'][:2]]+[tcover[t] for k in kits for t in k['t'][:3]]
+# links to the doors of before 2025-12-25: the type that holds most of the door, or its subcategory when it was split
+fold={}
+for d,v in place.items():
+    if d in DR: continue
+    n=len(IT[d]);t=[x[1] for x in v];b=max(set(t),key=t.count);s=[x[2] for x in v if x[1]==b][0]
+    fold[d]=b if t.count(b)>=.6*n else 's:'+max({x[2] for x in v},key=[x[2] for x in v].count)
+for a,b in FOLD.items(): fold[a]=fold[b]
+fold.update(rug='woven-rugs',olive_oil='olive-oil',first_aid_kit='first-aid-kits',skirt='skirts',kids_pyjama='kids-pyjamas',wardrobe_nightstand='wardrobes')
+fold={a:b for a,b in fold.items() if a not in slugs and a not in more.PRICE}
+groups=[dict(id=g[0],n=g[1]) for g in tree.GROUPS]
+open('rp-data.js','w').write('/* made by tools/ready/build.py */\nwindow.RP_DATA='+dump(dict(q=len({p[0] for p in P}),groups=groups,cats=cats,oldcat=tree.OLDCAT,fold=fold,biz=biz,kits=kits))+';')
+open('rp-items.js','w').write('/* made by tools/ready/build.py: [photo, name, who, Studio product, price group ("" = on request), material]; types in rp-data.js list them by number */\nwindow.RP_ITEMS='+dump(P)+';')
+open('ar-items.js','w').write('/* made by tools/ready/build.py: Arabic of the Ready Catalogue names, and extra Arabic search words of the types */\nwindow.PT_AR='+dump(ar)+';\nwindow.RP_AR_WORDS='+dump(words)+';')
+J=json.load(open('tools/photos/packs.json'))
+for k in [k for k in J if re.match(r'(rf|rc)-|ready-(?!top)',k)]: del J[k]
+J['ready-top']=list(dict.fromkeys(['img/rp/%s.webp'%n for n in (11,55,4,46,39)]+top))
+for i,l in enumerate(rc): J[f'rc-{i+1}']=l
+for i,l in enumerate(packs): J[f'rf-{i+1}']=l
+json.dump(J,open('tools/photos/packs.json','w'),indent=1,ensure_ascii=False)
+print('two Arabic names for one English name (first one is used):',clash)
+print(len(cats),'categories,',sum(len(c['subs']) for c in cats),'subcategories,',len(slugs),'types,',len({p[0] for p in P}),'products,',len(rc),'cover files,',len(packs),'photo files')

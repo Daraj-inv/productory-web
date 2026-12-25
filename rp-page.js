@@ -1,96 +1,79 @@
-/* Ready Products page: category doors, business filter, search, kits */
+/* Ready Catalogue: groups and categories; one category (?c=) and one subcategory of it (&s=); products of one business (?b=); search (?q=); kits.
+   Data: rp-data.js, made by tools/ready/build.py. Types without products are not in the data, so they never show. */
 (function(){
-  /* every product has a photo; it arrives after the page opens (photos.js) */
-  var D=window.RP_DATA,IMG={};D.doors.forEach(function(d){IMG[d.c]=PTP.src(d.p||"img/rp/"+d.c+".webp")});var $=function(s){return document.querySelector(s)};
+  var D=window.RP_DATA,$=function(s){return document.querySelector(s)},Q=new URLSearchParams(location.search);
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-  // how many real products stand behind these doors
-  var total=function(ds){return ds.reduce(function(n,d){return n+d.q},0)};
-  var byCode={};D.doors.forEach(function(d){byCode[d.c]=d});
-  var HERO={fashion:13,hometex:49,furniture:56,tableware:66,beauty:72,medical:81,food:83,packaging:90,promo:106,lighting:107,plastics:111,metal:117,building:118,fabrics:122};
-  var subsOf=function(cid){var s=[];D.doors.forEach(function(d){if(d.cat===cid&&s.indexOf(d.sub)<0)s.push(d.sub)});return s};
-  var slug=function(s){return s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
-  var pic=function(c,cls){return '<img src="'+IMG[c]+'" alt="" loading="lazy" decoding="async"'+(cls?' class="'+cls+'"':'')+'>'};
-  document.querySelectorAll("img[data-rp]").forEach(function(i){i.src=IMG[i.dataset.rp]||""});
-  PTP.load("photos/ready-top.txt").catch(function(){});
+  var cats={},types={},all=[];
+  D.cats.forEach(function(c){cats[c.id]=c;c.subs.forEach(function(s){s.t.forEach(function(t){t.sub=s;t.cat=c;types[t.s]=t;all.push(t)})})});
+  /* links made before the categories were split (#c-fashion) open the new category */
+  function oldLink(){var m=/^#c-([a-z-]+)$/.exec(location.hash);if(!m)return false;var id=D.oldcat[m[1]]||m[1];if(!cats[id])return false;location.replace("ready-products.html?c="+id);return true}
+  if(oldLink())return;window.addEventListener("hashchange",oldLink);
 
-  // category bar + index
-  var SHORT={fashion:"Fashion",hometex:"Home Textiles",furniture:"Furniture",tableware:"Tableware",beauty:"Beauty",medical:"Medical",food:"Food & Drinks",packaging:"Packaging",promo:"Print & Promo",lighting:"Lighting",plastics:"Plastics",metal:"Metal",building:"Building",fabrics:"Fabrics"};
-  $("#cbar").innerHTML=D.cats.map(function(c){return '<a class="chip" href="#c-'+c.id+'" data-c="'+c.id+'" title="'+esc(c.n)+'">'+esc(SHORT[c.id]||c.n)+'</a>'}).join("")+
-    '<select aria-label="Jump to a category"><option value="">Jump to a category</option>'+D.cats.map(function(c){return '<option value="'+c.id+'">'+esc(c.n)+'</option>'}).join("")+'</select>';
-  $("#cbar select").addEventListener("change",function(e){var el=document.getElementById("c-"+e.target.value);if(el)el.scrollIntoView({block:"start"})});
-  $("#cindex").innerHTML=D.cats.map(function(c){var h=HERO[c.id];
-    return '<div class="ctile rv"><a href="#c-'+c.id+'" style="text-decoration:none;color:inherit" aria-label="'+esc(c.n)+'"><figure style="background:'+c.bg+'">'+pic(h)+'</figure><h3>'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p></a><ul>'+
-      subsOf(c.id).map(function(s){return '<li><a href="#c-'+c.id+'" data-sub="'+esc(s)+'" data-cat="'+c.id+'">'+esc(s)+'</a></li>'}).join("")+'</ul></div>'}).join("");
+  var img=function(p){return '<img src="'+PTP.src("img/rc/"+p+".webp")+'" alt="" width="400" height="500" loading="lazy" decoding="async">'};
+  var many=function(n){return n+(n===1?" product":" products")};
+  var card=function(t,tag){return '<a class="door" href="ready-type.html?t='+t.s+'"><figure>'+img(t.p)+'</figure>'+(tag?'<span class="tag">'+esc(t.cat.n)+'</span>':'')+'<h3>'+esc(t.n)+'</h3><span class="n">'+many(t.i.length)+'</span></a>'};
+  var tile=function(c){return '<article class="ctile"><a href="ready-products.html?c='+c.id+'"><figure>'+img(c.p)+'</figure><h3>'+esc(c.n)+'</h3></a><p>'+esc(c.d)+'</p><span class="n">'+many(c.q)+'</span></article>'};
+  var covers=function(list){var k={};list.forEach(function(t){k[t.cat.k]=1});Object.keys(k).forEach(function(n){PTP.load("photos/rc-"+n+".txt").catch(function(){})})};
+  var top=function(){PTP.load("photos/ready-top.txt").catch(function(){})};
 
-  // business cards
-  $("#bgrid").innerHTML=D.biz.map(function(b){var withImg=b.codes.filter(function(c){return IMG[c]}).slice(0,2);while(withImg.length<2)withImg.push(0);
-    return '<button type="button" class="bcard rv" data-b="'+b.id+'">'+withImg.map(function(c){return c?'<img src="'+IMG[c]+'" alt="" loading="lazy">':'<span class="bph"></span>'}).join("")+'<span class="bt"><b>'+esc(b.n)+'</b><small>'+total(b.codes.map(function(c){return byCode[c]}))+' products</small></span></button>'}).join("");
+  /* bar: groups on the main page, categories of the same group inside a category; one list on phones */
+  var cat=cats[Q.get("c")],biz=D.biz.filter(function(b){return b.id===Q.get("b")})[0];
+  $("#cbar").innerHTML=(cat?D.cats.filter(function(c){return c.g===cat.g}).map(function(c){return '<a class="chip'+(c===cat?' on" aria-current="page':'')+'" href="ready-products.html?c='+c.id+'">'+esc(c.n)+'</a>'})
+      :D.groups.map(function(g){return '<a class="chip" href="'+(biz?"ready-products.html":"")+'#g-'+g.id+'">'+esc(g.n)+'</a>'})).join("")+
+    '<select aria-label="Jump to a category"><option value="">Jump to a category</option>'+D.groups.map(function(g){return '<optgroup label="'+esc(g.n)+'">'+D.cats.filter(function(c){return c.g===g.id}).map(function(c){return '<option value="'+c.id+'"'+(c===cat?" selected":"")+'>'+esc(c.n)+'</option>'}).join("")+'</optgroup>'}).join("")+'</select>';
+  $("#cbar select").addEventListener("change",function(e){if(e.target.value)location.href="ready-products.html?c="+e.target.value});
 
-  // category sections
-  $("#cats").innerHTML=D.cats.map(function(c,i){var ds=D.doors.filter(function(d){return d.cat===c.id}),ss=subsOf(c.id);
-    return '<section class="csec" id="c-'+c.id+'" data-cat="'+c.id+'"><div class="wrap">'+
-      '<div class="chead"><span class="num" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><div><h2>'+esc(c.n)+'</h2><p>'+esc(c.d)+'</p></div><span class="cnt" data-cnt>'+total(ds)+' products</span></div>'+
-      (ss.length>1?'<div class="subs" role="group" aria-label="'+esc(c.n)+' types"><button type="button" class="chip on" data-s="">All</button>'+ss.map(function(s){return '<button type="button" class="chip" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("")+'</div>':'')+
-      (ds.length>=8?ss:[""]).map(function(sb){var grp=ds.length>=8,g=grp?ds.filter(function(d){return d.sub===sb}):ds;return '<div class="sgrp" data-sub="'+esc(sb)+'">'+(grp&&ss.length>1?'<h3 class="sh">'+esc(sb)+' <span>'+g.length+'</span></h3>':'')+'<div class="grid">'+g.map(function(d){return '<a class="door rv" href="ready-type.html?t='+d.s+'" data-code="'+d.c+'"><figure style="background:'+c.bg+'">'+pic(d.c)+'</figure>'+(grp?'':'<span class="tag">'+esc(d.sub)+'</span>')+'<h3>'+esc(d.n)+'</h3><p>'+esc(d.i)+'</p><span class="go">See '+d.q+' products</span></a>'}).join("")+'</div></div>'}).join("")+'</div></section>'}).join("");
+  /* category: one tile per subcategory; subcategory (&s=): one card per kind; a kind opens all its products on ready-type.html */
+  if(cat){
+    document.body.classList.add("incat");
+    var sub=cat.subs.filter(function(s){return s.id===(Q.get("s")||location.hash.slice(1))})[0];
+    if(sub&&sub.t.length<2){location.replace("ready-type.html?t="+sub.t[0].s);return}
+    var used={},go=function(s){return s.t.length<2?"ready-type.html?t="+s.t[0].s:"ready-products.html?c="+cat.id+"&amp;s="+s.id};
+    var stile=function(s){var t=s.t.filter(function(t){return !used[t.p]})[0]||s.t[0];used[t.p]=1;
+      return '<article class="stile"><a href="'+go(s)+'"><figure>'+img(t.p)+'</figure><h2>'+esc(s.n)+'</h2></a><span class="n">'+many(s.q)+'</span>'+(s.t.length>1?'<ul>'+s.t.slice(0,5).map(function(t){return '<li><a href="ready-type.html?t='+t.s+'">'+esc(t.n)+'</a></li>'}).join("")+(s.t.length>5?'<li><a href="'+go(s)+'">See all kinds</a></li>':'')+'</ul>':'')+'</article>'};
+    var N=sub||cat,all_="ready-type.html?s="+(sub?sub.id:"");
+    document.title=N.n+": finished products | Productory";
+    $("#catview").innerHTML='<section class="chero"><div class="wrap"><p class="crumb"><a href="ready-products.html">Ready Catalogue</a> / '+(sub?'<a href="ready-products.html?c='+cat.id+'">'+esc(cat.n)+'</a> / ':'')+'<span>'+esc(N.n)+'</span></p><h1>'+esc(N.n)+'</h1>'+(sub?'':'<p class="lead">'+esc(cat.d)+'</p>')+'<p class="cnt"><b>'+many(N.q)+'</b></p>'+
+        (sub?'<nav class="subs" aria-label="Subcategories">'+cat.subs.map(function(s){return '<a class="chip'+(s===sub?' on" aria-current="page':'')+'" href="'+go(s)+'">'+esc(s.n)+'</a>'}).join("")+'</nav>':'')+'</div></section>'+
+      '<section class="csec"><div class="wrap">'+(sub?
+        '<div class="chead"><div><h2>Choose a kind</h2></div><a class="btn btn-ghost" href="'+all_+'">See all products</a></div>'+
+        (sub.m?'<div class="mats"><span>By material</span>'+sub.m.map(function(m){return '<a class="chip" href="'+all_+'&amp;m='+encodeURIComponent(m)+'">'+esc(m)+'</a>'}).join("")+'</div>':'')+
+        '<div class="grid kinds">'+sub.t.map(function(t){return card(t)}).join("")+'</div>'
+        :'<div class="sgrid">'+cat.subs.map(stile).join("")+'</div>')+'</div></section>';
+    PTP.load("photos/rc-"+cat.k+".txt").catch(function(){});
+    return;
+  }
 
-  // sub chips inside a section
-  document.querySelectorAll(".csec .subs").forEach(function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
-    g.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});apply()})});
-  // index sub links preselect chip
-  document.querySelectorAll("#cindex li a").forEach(function(a){a.addEventListener("click",function(){var sec=document.getElementById("c-"+a.dataset.cat);
-    sec.querySelectorAll(".subs button").forEach(function(x){x.classList.toggle("on",x.dataset.s===a.dataset.sub)});apply()})});
+  document.querySelectorAll("img[data-rp]").forEach(function(i){i.src=PTP.src("img/rp/"+i.dataset.rp+".webp")});top();
+  $("#cindex").innerHTML=D.groups.map(function(g){return '<section class="cgroup" id="g-'+g.id+'"><h3 class="sh">'+esc(g.n)+'</h3><div class="cindex">'+D.cats.filter(function(c){return c.g===g.id}).map(tile).join("")+'</div></section>'}).join("");
+  $("#bgrid").innerHTML=D.biz.map(function(b){return '<a class="bcard" href="ready-products.html?b='+b.id+'"'+(b===biz?' aria-current="page"':'')+'>'+img(types[b.t[0]].p)+img(types[b.t[1]].p)+'<span class="bt"><b>'+esc(b.n)+'</b><small>'+b.t.length+' types</small></span></a>'}).join("");
+  $("#kgrid").innerHTML=D.kits.map(function(k,i){var it=k.t.map(function(s){return types[s]});
+    return '<div class="kit"><div class="ks">'+it.slice(0,3).map(function(t){return img(t.p)}).join("")+'</div><h3>'+esc(k.n)+'</h3><p>'+esc(k.d)+'</p><ul>'+it.map(function(t){return '<li>'+esc(t.n)+'</li>'}).join("")+'</ul><button type="button" class="btn btn-primary" data-k="'+i+'">Add the whole kit</button></div>'}).join("");
+  $("#kgrid").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;
+    window.RPT&&RPT.add(D.kits[+b.dataset.k].t.map(function(s){return types[s].n}));b.textContent="Added to your request"});
 
-  // filters: business + search + sub
-  var biz=null,q="",catName={};D.cats.forEach(function(c){catName[c.id]=c.n});
-  $("#ftext").setAttribute("data-noi18n","");window.addEventListener("pt:lang",function(){apply()});
-  var ar=function(){return !!(window.PT_lang&&PT_lang()==="ar")};
-  // search always reads the English data, plus the Arabic words once Arabic is loaded. EXTRA = other words people type
-  var EXTRA={95:"coffee tea"};
-  function match(d,cn){var h=(d.n+" "+d.i+" "+d.sub+" "+cn+" "+(EXTRA[d.c]||"")).toLowerCase();
-    return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})||!!(window.RP_AR&&RP_AR.match(d,q))}
-  function message(set,n){if(!set&&!q)return "";
-    if(!ar())return set?"Showing "+n+" products for "+bizName():n?n+" products match “"+q+"”":"Nothing matches “"+q+"” yet. Tell us what you need and we will find it.";
-    var c=RP_AR.products(n);
-    return set?PT(bizName())+": "+c:n?"نتائج البحث عن «"+q+"»: "+c:"لا توجد نتائج عن «"+q+"» حتى الآن. أخبرنا بما تحتاجه وسنجده لك."}
-  function bizName(){return D.biz.filter(function(b){return b.id===biz})[0].n}
-  function apply(){var set=biz?D.biz.filter(function(b){return b.id===biz})[0].codes:null,shown=0;
-    document.querySelectorAll(".csec").forEach(function(sec){var on=sec.querySelector(".subs .on"),sub=on?on.dataset.s:"",n=0;
-      sec.querySelectorAll(".door").forEach(function(el){var d=byCode[el.dataset.code],ok=true;
-        if(set&&set.indexOf(d.c)<0)ok=false;
-        if(q&&!match(d,catName[d.cat]))ok=false;
-        if(sub&&!set&&!q&&d.sub!==sub)ok=false;
-        el.classList.toggle("hide",!ok);if(ok){n+=d.q;el.classList.add("in")}});
-      sec.querySelectorAll(".sgrp").forEach(function(g){g.classList.toggle("hide",!g.querySelector(".door:not(.hide)"))});
-      sec.classList.toggle("hide",n===0);var s=sec.querySelector(".subs");if(s)s.classList.toggle("hide",!!(set||q));
-      sec.querySelector("[data-cnt]").textContent=n+" products";shown+=n});
-    var fb=$("#fbar");fb.classList.toggle("on",!!(set||q));
-    $("#ftext").textContent=message(set,shown);
-    document.querySelectorAll(".bcard").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.b===biz)})}
-  document.getElementById("bgrid").addEventListener("click",function(e){var b=e.target.closest(".bcard");if(!b)return;biz=b.dataset.b;q="";$("#q").value="";apply();
-    $("#fbar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
-  $("#fclear").addEventListener("click",function(){biz=null;q="";$("#q").value="";apply()});
-  var t;$("#q").addEventListener("input",function(e){clearTimeout(t);t=setTimeout(function(){q=e.target.value.trim().toLowerCase();biz=null;apply()},150)});
-  $("#q").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#fbar").scrollIntoView({block:"start"})}});
-
-  // kits
-  $("#kgrid").innerHTML=D.kits.map(function(k,i){var it=k.codes.map(function(c){return byCode[c]});
-    return '<div class="kit rv"><div class="ks">'+k.codes.slice().sort(function(a,b){return (IMG[b]?1:0)-(IMG[a]?1:0)}).slice(0,3).map(function(c){return IMG[c]?'<img src="'+IMG[c]+'" alt="" loading="lazy">':'<div></div>'}).join("")+'</div><h3>'+esc(k.n)+'</h3><p>'+esc(k.d)+'</p><ul>'+it.map(function(d){return '<li>'+esc(d.n)+'</li>'}).join("")+'</ul><button type="button" class="btn btn-primary" data-k="'+i+'">Add the whole kit</button></div>'}).join("");
-  $("#kgrid").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;var k=D.kits[+b.dataset.k];
-    window.RPT&&RPT.add(k.codes.map(function(c){return byCode[c].n}));b.textContent="Added to your request"});
-
-  // each category fetches its own photos shortly before it is reached
-  var near=function(s){PTP.load("photos/ready-"+s.dataset.cat+".txt").catch(function(){})};
-  if("IntersectionObserver" in window){var ph=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near(e.target);ph.unobserve(e.target)}})},{rootMargin:"1500px 0px"});
-    document.querySelectorAll(".csec").forEach(function(s){ph.observe(s)})}
-  else document.querySelectorAll(".csec").forEach(near);
-
-  // active chip while scrolling
-  var chips={};document.querySelectorAll("#cbar .chip").forEach(function(c){chips[c.dataset.c]=c});
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(chips).forEach(function(k){chips[k].classList.toggle("on",k===e.target.dataset.cat)});
-      var sl=document.querySelector("#cbar select");if(sl)sl.value=e.target.dataset.cat}})},{rootMargin:"-45% 0px -50% 0px"});
-    document.querySelectorAll(".csec").forEach(function(s){io.observe(s)});
-    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
-    document.querySelectorAll(".rv").forEach(function(el){rv.observe(el)});
-  } else document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+  /* results: a business, or a search in types, categories, materials and product names (product names load on first use) */
+  var box=$("#results"),input=$("#q"),items=null,ar=function(){return !!(window.PT_lang&&PT_lang()==="ar")};
+  function show(title,list,note){box.hidden=!title;document.body.classList.toggle("finding",!!title);if(!title)return;
+    box.innerHTML='<div class="wrap"><div class="chead"><div><h2'+(note?' data-noi18n':'')+'>'+esc(title)+'</h2><span class="n">'+list.length+' types</span></div><a class="btn btn-ghost" href="ready-products.html">Show all categories</a></div>'+
+      (list.length?'<div class="grid">'+list.map(function(t){return card(t,1)}).join("")+'</div>':'<div class="empty"><p>Nothing here yet. Tell us what you need and we will find it.</p><a class="btn btn-primary" href="index.html#quote">Send Your Request</a></div>')+'</div>';
+    covers(list)}
+  var norm=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[-’']/g," ")};
+  function hit(t,q){
+    if(!t.h)t.h=" "+norm([t.n,t.sub.n,t.cat.n].join(" "));
+    if(items&&!t.hp)t.hp=" "+norm(t.i.map(function(i){return items[i][1]+" "+items[i][5]}).join(" "));
+    var h=t.h+(t.hp||"");
+    return q.split(/\s+/).every(function(w){w=w.length>3?w.replace(/s$/,""):w;return h.indexOf(" "+w)>=0})||!!(window.RP_AR&&RP_AR.match(t,q))}
+  function score(t,q){var n=" "+norm(t.n)+(window.RP_AR?RP_AR.name(t):"");return n.indexOf(q.replace(/s$/,""))>=0?0:1}
+  function find(){var q=norm(input.value.trim());history.replaceState(null,"",q?"?q="+encodeURIComponent(input.value.trim()):"ready-products.html");
+    if(!q){show("");return}
+    var l=all.filter(function(t){return hit(t,q)});l=l.map(function(t,i){return [score(t,q),i,t]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]});
+    show((ar()?"نتائج البحث عن «"+input.value.trim()+"»":"Results for “"+input.value.trim()+"”"),l,1)}
+  function names(){if(names.on)return;names.on=1;var s=document.createElement("script");s.src="rp-items.js";s.onload=function(){items=window.RP_ITEMS;if(input.value.trim())find()};document.head.appendChild(s)}
+  var t;input.addEventListener("focus",names);
+  input.addEventListener("input",function(){names();clearTimeout(t);t=setTimeout(find,160)});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(t);find();if(!box.hidden)box.scrollIntoView({block:"start"})}});
+  window.addEventListener("pt:lang",function(){if(input.value.trim())find()});
+  if(biz){show(biz.n,biz.t.map(function(s){return types[s]}));box.scrollIntoView()}
+  else if(Q.get("q")){input.value=Q.get("q");names();find()}
 })();
