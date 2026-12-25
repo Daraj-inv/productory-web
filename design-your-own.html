@@ -285,8 +285,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 48px;margin-top:clamp
 .links .tl,.links .ddb{white-space:nowrap}@media (min-width:1221px){.nav{gap:12px}.links{gap:10px;font-size:13px}.logo small{display:none}.links .soonb{display:none}.nav .btn{padding:.7em 1em}}
 /* Design Your Own */
 .dh{padding-block:clamp(22px,2.8vw,40px) clamp(20px,2.4vw,32px);background:linear-gradient(180deg,#F3F0FF 0%,var(--white) 90%)}
-.dh .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:end}
-.dh .crumb{grid-column:1/-1;font-size:13.5px;color:var(--muted);font-weight:600}
+.dh .crumb{font-size:13.5px;color:var(--muted);font-weight:600}
 .dh .crumb a{color:var(--muted);text-decoration:none}
 .dh h1{font-size:clamp(34px,4.4vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1.04}
 html[lang=ar] .dh h1{letter-spacing:0;line-height:1.3}
@@ -296,7 +295,7 @@ html[lang=ar] .dh h1{letter-spacing:0;line-height:1.3}
 .dsearch input{width:100%;height:56px;border:1.5px solid var(--line);border-radius:999px;padding-inline:52px 22px;font-size:16px;background:#fff}
 .dsearch input:focus{outline:none;border-color:var(--purple-2)}
 .dsearch svg{position:absolute;inset-inline-start:20px;top:18px;color:var(--muted)}
-.dsty{padding-block:clamp(14px,1.8vw,24px) clamp(48px,7vw,96px);min-height:70vh}
+.dsty{padding-block:clamp(28px,3vw,40px) clamp(48px,7vw,96px);min-height:70vh}
 .ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;margin-bottom:20px}
 .ptop h2{font-size:clamp(26px,2.8vw,38px);font-weight:800}
 .ptop p{color:var(--muted);font-weight:600;margin-top:6px}
@@ -316,13 +315,6 @@ html[lang=ar] .ptile b{letter-spacing:0}
 .pchips .chip{display:inline-flex;align-items:center;min-height:42px;padding:.5em 1.05em;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .pchips .chip:hover{border-color:var(--purple-2);color:var(--purple)}
 .pchips .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.dhow,.dide,.dfaq{padding-block:clamp(48px,7vw,96px)}
-.dhow{background:var(--mist)}
-.steps3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
-.steps3 li{background:#fff;border-radius:22px;padding:24px;border:1px solid var(--line)}
-.steps3 .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--purple),var(--blue))}
-.steps3 h3{font-size:20px;font-weight:800;margin-top:16px}
-.steps3 p{color:var(--muted);margin-top:6px}
 .gfil{display:flex;flex-wrap:wrap;gap:8px}
 .gfil button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1.1em;min-height:42px;font-weight:700;font-size:14px;cursor:pointer}
 .gfil button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -337,84 +329,30 @@ html[lang=ar] .ptile b{letter-spacing:0}
 .dcard b{font-size:15px;font-weight:800;line-height:1.35;padding-bottom:12px}
 .dcard .btn{margin-top:auto;min-height:44px;padding:.6em 1em;font-size:14px}
 .dcard:hover .btn{border-color:var(--purple-2);color:var(--purple)}
-.ide4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ide4>div{border-radius:22px;padding:24px;background:#fff;border:1px solid var(--line)}
-.ide4 svg{width:30px;height:30px;fill:none;stroke:var(--purple);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ide4 h3{font-size:18px;font-weight:800;margin-top:14px}
-.ide4 p{color:var(--muted);margin-top:6px;font-size:14.5px}
-.ide4 a{color:var(--purple);font-weight:700}
-.dfaq{background:var(--mist)}
-.dfaq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
-.dfaq h2{font-size:clamp(28px,3vw,42px);font-weight:800}
-.faq details{background:#fff;border-radius:16px;border:1px solid var(--line);margin-bottom:10px}
+/* the Studio comes first: its name, its button and a look inside it */
+.dop{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:28px clamp(28px,4vw,64px);align-items:center;margin-top:18px}
+.dop .btn{margin-top:26px;font-size:18px;padding:1.02em 1.9em;min-height:60px}
+.dpic{display:block;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 40px 70px -44px rgba(20,18,56,.6);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.dpic:hover{transform:translateY(-3px);box-shadow:0 48px 76px -42px rgba(20,18,56,.65)}
+.dpic img{width:100%;height:auto}
+.dpic .ar{display:none}html[lang=ar] .dpic .ar{display:block}html[lang=ar] .dpic .en{display:none}
+.dfind{padding-block:clamp(26px,3vw,40px) 0}.dsearch{max-width:620px}
+.faqd{border:0;padding:0;border-radius:24px;width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;color:var(--ink);box-shadow:0 40px 100px -30px rgba(20,18,56,.55)}
+.faqd::backdrop{background:rgba(20,18,56,.45)}
+.faqd .faq{display:block}.faqd .in{position:relative;padding:28px}.faqd h2{font-size:26px;font-weight:800;margin-bottom:18px;padding-inline-end:52px}
+.faqd summary::after{border:0;width:auto;height:auto;transform:none}.faqd details[open] summary::after{content:"\2212";transform:none}
+.faq details{border-radius:16px;border:1px solid var(--line);margin-bottom:10px}
 .faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--purple)}
-.dfaq .faq details[open] summary::after{content:"\2212";transform:none}
-.dfaq .faq{display:block}.dfaq .faq summary::after{border:0;width:auto;height:auto;transform:none}
 .faq details p{padding:0 18px 16px;color:var(--muted)}
-.dend{padding-block:clamp(48px,7vw,96px)}
-.dend-box{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-radius:28px;padding:clamp(24px,4vw,48px);background:linear-gradient(135deg,#F1ECFF,#E3F0FF)}
-.dend h2{font-size:clamp(26px,3vw,40px);font-weight:800}
-.dend p{color:var(--muted);margin-top:8px}
-.dend .ctas{display:flex;gap:10px;flex-wrap:wrap}
-@media (max-width:980px){.dh .wrap{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}.ide4{grid-template-columns:repeat(2,minmax(0,1fr))}.dfaq-grid{grid-template-columns:1fr;gap:18px}}
-/* ready designs */
-.rdy{padding-block:8px clamp(44px,5vw,68px)}
-.rdy .ptop p{max-width:46em}
-.rgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}
-.rc{position:relative;min-width:0}
-.rc .op{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:20px}
-.rc .ph{display:block;position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#E4E4E3}
-.rc .ph img{width:100%;height:100%;object-fit:cover}
-.rc .bk{position:absolute;inset:0;opacity:0;transition:opacity .3s var(--ease)}
-.rc.on .bk{opacity:1}
-@media (hover:hover){.rc .op:hover .bk{opacity:1}}
-.rc .fl{position:absolute;top:12px;inset-inline-end:12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:700;font-size:13.5px;min-height:44px;padding:0 16px;cursor:pointer}
-.rc .fl:hover{color:var(--purple)}
-.rc .tx{padding:12px 4px 0}
-.rc b{display:block;font-size:16px;font-weight:800;line-height:1.35}
-.rc small{font-size:13.5px;font-weight:600;color:var(--muted)}
-.rmore{display:flex;justify-content:center;margin-top:30px}
-.rdyd{border:0;padding:0;border-radius:26px;width:min(1120px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;color:var(--ink);box-shadow:0 40px 100px -30px rgba(20,18,56,.55)}
-.rdyd::backdrop{background:rgba(20,18,56,.45)}
-.rd{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}
-.rp{display:flex;background:#E4E4E3;gap:2px}
-.rp img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover}
-.rt{position:relative;padding:32px 28px 28px;display:flex;flex-direction:column;gap:16px;align-items:stretch}
-.rt h2{font-size:28px;font-weight:800;padding-inline-end:44px}
-.rt .mu{color:var(--muted);font-size:14px;font-weight:600;margin-top:-10px}
-.rt .pr{font-weight:800;font-size:17px}
-.rt fieldset{border:0;margin:0;padding:0;min-width:0}
-.rt legend,.rt .nt{font-weight:700;font-size:14.5px;padding:0}
-.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.ops label{position:relative;cursor:pointer}
-.ops input{position:absolute;opacity:0;inset:0}
-.ops span{display:flex;align-items:center;min-height:44px;min-width:48px;justify-content:center;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;font-size:14px}
-.ops input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
-.ops input:focus-visible+span{outline:3px solid var(--purple-2);outline-offset:2px}
-.rt textarea{display:block;width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-weight:500;font-size:16px;resize:vertical}
-.rt .er{color:#B3261E;font-weight:700;font-size:14.5px}
-.rt .fi{font-size:13.5px;color:var(--muted)}
 .rx{position:absolute;top:20px;inset-inline-end:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--mist);font-size:24px;line-height:1;cursor:pointer}
-@media (max-width:1000px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.rd{grid-template-columns:1fr}.rp{aspect-ratio:3/2}}
-@media (max-width:560px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.rc .ph{border-radius:16px}.rc b{font-size:15px}.rgrid.few li:nth-child(n+9){display:none}.rc .fl{top:calc((50vw - 26px)*4/3 - 54px);inset-inline-end:10px;padding:0 14px}.rt{padding:22px 18px 24px}.rp.one{aspect-ratio:1}.rp.one img{object-position:50% 62%}}
-@media (prefers-reduced-motion:reduce){.rc .bk{transition:none}}
-/* request tray */
-.tray{position:fixed;inset-inline-end:20px;bottom:20px;z-index:50;display:none}
-.tray.on{display:block}
-.tray>button{display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;padding:14px 20px;cursor:pointer;box-shadow:0 20px 40px -16px rgba(20,18,56,.6);min-height:48px}
-.tray>button em{font-style:normal;background:var(--purple-2);border-radius:999px;padding:2px 9px;font-size:13px}
-.tpanel{position:absolute;inset-inline-end:0;bottom:62px;width:min(360px,calc(100vw - 40px));background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 60px -30px rgba(20,18,56,.5);display:none}
-.tray.open .tpanel{display:block;animation:ddIn .2s var(--ease)}
-.tpanel h3{font-size:18px;font-weight:800;margin-bottom:10px}
-.tpanel ul{list-style:none;padding:0;margin:0 0 14px;max-height:260px;overflow:auto}
-.tpanel li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
-.tpanel li button{border:0;background:none;color:var(--muted);cursor:pointer;font-weight:700;min-height:36px}
-.tpanel .row{display:flex;gap:10px;flex-wrap:wrap}
-.tpanel small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:12px}
-@media (max-width:560px){.tray{bottom:96px}}
-@media (max-width:560px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.ptile b{font-size:16px}.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ide4{grid-template-columns:1fr}.dcard b{font-size:14px}.pchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.pchips::-webkit-scrollbar{display:none}}
+.foot nav button{all:unset;cursor:pointer}.foot nav button:hover{color:var(--ink)}.foot nav button:focus-visible{outline:3px solid var(--purple-2);outline-offset:3px;border-radius:6px}
+@media (max-width:980px){.dop{grid-template-columns:1fr}}
+@media (max-width:560px){.dop .btn{width:100%}}
+/* a category is a view of its own: it opens with its name, not under the large title */
+.incat .dop{display:none}.incat .dh{padding-block:20px 0;background:none}.incat .dfind{padding-block:14px 0}
+@media (max-width:560px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.ptile b{font-size:16px}.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dcard b{font-size:14px}.pchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.pchips::-webkit-scrollbar{display:none}}
 @media (prefers-reduced-motion:reduce){.ptile img,.dcard{transition:none}}
 
 </style>
@@ -436,7 +374,11 @@ html[lang=ar] .ptile b{letter-spacing:0}
         </div></div>
       <div class="dd"><button type="button" class="ddb" aria-expanded="false">Industries<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="ddp ddp-ind"><a href="furniture.html">Furniture &amp; Interiors</a><a href="textiles-apparel.html">Textiles &amp; Apparel</a><a href="hotel-hospitality.html">Hotel &amp; Hospitality Supplies</a><a href="beauty-personal-care.html">Beauty &amp; Personal Care</a><a href="food-drinks.html">Food &amp; Beverage</a><a href="home-kitchen.html">Home &amp; Kitchen</a><a href="building-materials.html">Building Materials &amp; Finishes</a><a href="health-medical.html">Health &amp; Medical</a><a href="packaging.html">Packaging &amp; Printing</a><a href="electrical-industrial.html">Electrical &amp; Industrial</a><a href="metal-plastics-rubber.html">Metal, Plastics &amp; Rubber</a></div></div>
-      <a class="tl" href="ready-products.html">Ready Catalogue</a>
+      <div class="dd"><button type="button" class="ddb" aria-expanded="false">Ready Catalogue<svg class="chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddp">
+          <a href="ready-products.html"><b>Ready products</b><small>Finished products in every category. You add your logo</small></a>
+          <a href="ready-designs.html"><b>Ready designs</b><small>Clothing, furniture and wall art designed by our team</small></a>
+        </div></div>
       <a class="tl" href="hub.html">Intelligence Hub</a>
       <a class="tl" href="dashboard.html">Client Dashboard</a>
       <a class="tl" href="egypt-map.html">Egypt Manufacturing Map</a>
@@ -452,43 +394,23 @@ html[lang=ar] .ptile b{letter-spacing:0}
 <section class="dh">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / Design Your Own</p>
-    <div>
-      <h1>Design your own. <span class="grad">From one piece.</span></h1>
-      <p class="lead">Choose a category, pick a product you like, then add your art, logo or words in the Studio and see it live.</p>
+    <div class="dop">
+      <div>
+        <h1>Design your own. <span class="grad">From one piece.</span></h1>
+        <p class="lead">Open the Studio, choose a product, then add your art, logo or words and see it live.</p>
+        <a class="btn btn-primary" id="open-studio" href="studio.html">Open the Studio</a>
+      </div>
+      <a class="dpic" href="studio.html" aria-label="Open the Studio" tabindex="-1"><img class="en" src="img/studio/open-studio-en.webp" alt="" width="1600" height="1000"><img class="ar" src="img/studio/open-studio-ar.webp" alt="" width="1600" height="1000"></a>
     </div>
-    <div class="dsearch"><label for="q">Know what you want?</label><div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Try hoodie, tote bag, mug or box" autocomplete="off"></div></div>
   </div>
 </section>
 
-<section class="rdy" id="rdy" hidden></section>
+<section class="dfind"><div class="wrap"><div class="dsearch"><label for="q">Know what you want?</label><div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Try hoodie, tote bag, mug or box" autocomplete="off"></div></div></div></section>
 <section class="dsty" id="products"><div class="wrap" id="pick"></div></section>
+</main>
 
-<section class="dhow" id="how">
-  <div class="wrap">
-    <div class="shead"><div><h2>Three steps to your own piece.</h2></div><p>No design skills needed. Our Studio shows every change on the product as you make it.</p></div>
-    <ol class="steps3">
-      <li><span class="n">1</span><h3>Pick a product</h3><p>Clothing, bags, home, gifts, packaging and more.</p></li>
-      <li><span class="n">2</span><h3>Make it yours</h3><p>Choose the colour, upload your art or logo, and place it where you want it.</p></li>
-      <li><span class="n">3</span><h3>We make and deliver it</h3><p>Our production partners in Egypt print or stitch it, we check it, and it is delivered to you.</p></li>
-    </ol>
-  </div>
-</section>
 
-<section class="dide">
-  <div class="wrap">
-    <div class="shead"><div><h2>Made for your moments.</h2></div><p>One piece for you, or a few for the people around you.</p></div>
-    <div class="ide4">
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 9h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><h3>Gifts</h3><p>A birthday, a thank-you, an inside joke. A shirt nobody else has.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M14.5 15.2c2.6-.4 5 .8 6 4.8"/></svg><h3>Your team or club</h3><p>Matching shirts for your squad, your class or your running group.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><h3>Events</h3><p>Graduations, weddings, trips and launches worth remembering.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg><h3>The start of your brand</h3><p>Test your first designs one piece at a time. Ready to grow? <a href="launch-your-own-brand.html">Launch Your Own Brand</a></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="dfaq">
-  <div class="wrap dfaq-grid">
-    <div><h2>Questions, answered.</h2></div>
+<dialog class="faqd" id="faq" aria-labelledby="faq-t"><div class="in"><button type="button" class="rx" aria-label="Close">&times;</button><h2 id="faq-t">Questions, answered.</h2>
     <div class="faq">
       <details><summary>Is there a minimum order?</summary><p>No. You can order a single piece.</p></details>
       <details><summary>How much does it cost?</summary><p>The price depends on the style, the printing method and the quantity. You see it in your order before you pay.</p></details>
@@ -496,39 +418,10 @@ html[lang=ar] .ptile b{letter-spacing:0}
       <details><summary>Is my design safe?</summary><p>Yes. Your design stays yours. We only use it to make your order.</p></details>
       <details><summary>Can I order more later?</summary><p>Yes. For bigger quantities, start a project and your account manager prepares a better price.</p></details>
     </div>
-  </div>
-</section>
+</div></dialog>
 
-<section id="start" class="dend">
-  <div class="wrap">
-    <div class="dend-box">
-      <div><h2>Ready to make it yours?</h2><p>Design one piece now, or start a project for bigger quantities.</p></div>
-      <div class="ctas"><a class="btn btn-primary" href="studio.html">Open the Design Studio</a><a class="btn btn-ghost" href="index.html#quote">Send Your Request</a></div>
-    </div>
-  </div>
-</section>
-</main>
-
-
-<dialog class="rdyd" id="rdy-d" aria-labelledby="rdy-t"></dialog>
-<dialog class="sign" id="sign" aria-labelledby="sg-t">
-  <form class="sign-in" id="sg-form" method="dialog">
-    <h3 id="sg-t">Last step: save your project</h3>
-    <p>Sign in with your email to send your request and follow it in your dashboard.</p>
-    <label for="sg-mail" style="font-weight:800;font-size:13.5px">Email</label>
-    <input id="sg-mail" type="email" autocomplete="email" required>
-    <div class="row"><button type="button" class="btn btn-ghost" id="sg-x">Back</button><button type="submit" class="btn btn-primary">Send my request</button></div>
-  </form>
-  <div class="done" id="sg-done">
-    <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16784A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <b>Your project has started.</b>
-    <p>Your account manager will contact you within one working day.</p>
-    <button type="button" class="btn btn-primary" id="sg-ok" style="margin-top:18px">Done</button>
-  </div>
-</dialog>
-
-<footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="ready-products.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="blog.html">Blog</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><a href="#start">Contact</a></nav></div></footer>
-<div class="mbar" id="mbar"><a class="btn btn-primary" href="studio.html">Open the Design Studio</a></div>
+<footer><div class="wrap foot"><span>© 2026 Productory. Made in Egypt.</span><nav><a href="index.html">Home</a><a href="ready-products.html">Ready Catalogue</a><a href="hub.html">Intelligence Hub</a><a href="blog.html">Blog</a><a href="index.html#egypt">Why Egypt</a><a href="index.html#how">How it works</a><button type="button" id="faq-b">Questions</button><a href="index.html#quote">Contact</a></nav></div></footer>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="studio.html">Open the Studio</a></div>
 
 
 <script>
@@ -551,8 +444,10 @@ const num=n=>Math.round(n).toLocaleString("en-US");
 </script>
 <script src="sv2-data.js"></script>
 <script src="dyo.js"></script>
-<script src="rp-tray.js"></script>
-<script src="dyo-ready-data.js"></script>
-<script src="dyo-ready.js"></script>
+<script>
+/* old links to one ready design (#d=SD-43): these designs have a page of their own */
+if(/^#d=/.test(location.hash))location.replace("ready-designs.html"+location.hash);
+{const d=$("#faq");$("#faq-b").addEventListener("click",()=>{d.showModal();d.scrollTop=0});d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".rx"))d.close()})}
+</script>
 </body>
 </html>

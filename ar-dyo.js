@@ -357,5 +357,12 @@ window.PT_AR=Object.assign(window.PT_AR||{},{
 "Trousers & shorts":"بناطيل وشورتات",
 "Trousers, joggers, shorts and skirts.":"بناطيل وجوجر وشورتات وتنانير.",
 "Shorts":"شورتات",
-"Trousers and joggers":"بناطيل وجوجر"
+"Trousers and joggers":"بناطيل وجوجر",
+"Open the Studio, choose a product, then add your art, logo or words and see it live.":"افتح الاستوديو واختر المنتج، ثم أضف رسمك أو شعارك أو كلماتك وشاهد النتيجة فورًا.",
+"Open the Studio":"افتح الاستوديو",
+"All sections":"كل الأقسام",
+"Sections":"الأقسام",
+"See all in Clothing":"كل الملابس",
+"See all in Furniture":"كل الأثاث",
+"See all in Wall art and decor":"كل اللوحات والديكور"
 });

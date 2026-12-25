@@ -51,7 +51,7 @@
       '<ul class="ticks"><li>Your logo, colours and packaging</li><li>Sample before production</li><li>Fixed quote</li><li>WhatsApp reply in 24h</li></ul>'+acts(r)+'</div>';
     window.PTC&&PTC.paint();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
   document.addEventListener("click",function(e){var c=e.target.closest("[data-f]");
-    if(c){var v=c.dataset.v;if(c.dataset.f==="t")now=types[v]||null;else if(c.dataset.f==="m")mat=v;else who=v;url();draw();return}
+    if(c){var v=c.dataset.v;if(c.dataset.f==="t")now=types[v]||null;else if(c.dataset.f==="m")mat=v;else who=v;url();draw();window.PT_top&&PT_top();return}
     var p=e.target.closest("[data-v]");if(p){view(list[+p.dataset.v]);return}
     if(e.target===dlg||e.target.closest("#view .vx")){dlg.close();return}
     var b=e.target.closest("[data-n]");if(b)RPT.toggle({k:b.dataset.n,n:list[+b.dataset.i].n})});

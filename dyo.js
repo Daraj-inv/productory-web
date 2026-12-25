@@ -132,18 +132,20 @@ function draw(){
       var chips=cat.subs.length>1?'<nav class="pchips" aria-label="'+esc(T(cat.n))+'">'+cat.subs.map(function(s){return '<a class="chip'+(s===sub?' on" aria-current="page':'')+'" href="'+link(cat.n,s.n)+'">'+esc(T(s.n))+'</a>'}).join("")+'</nav>':'';
       var l2=a.filter(function(p){return g==="All"||p.g===g});
       H=crumb+'<div class="ptop"><div><h2>'+esc(T(sub.n))+'</h2><p>'+count(l2.length)+'</p></div>'+(gs.length>1?'<div class="gfil" role="group" aria-label="'+esc(T("Who it is for"))+'">'+["All"].concat(gs).map(function(x){return '<button type="button" data-g="'+x+'" aria-pressed="'+(x===g)+'">'+esc(T(x))+'</button>'}).join("")+'</div>':'')+'</div>'+chips+cards(l2)}}
-  $("#pick").innerHTML=H;
+  $("#pick").innerHTML=H;document.body.classList.toggle("incat",!!cat&&!q);
   var on=$(".pchips .on"),row=$(".pchips");if(on&&row.scrollWidth>row.clientWidth){var a=on.getBoundingClientRect(),b=row.getBoundingClientRect();row.scrollLeft+=a.left+a.width/2-b.left-b.width/2}}
 
 var jump=function(id,how){var x=document.getElementById("g-"+id);if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-90,behavior:how==="smooth"&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"instant"})};
 /* the hash moves the page: land at the top of the products, with working Back */
 var pos={},here=location.hash;
-function go(){pos[here]=scrollY;here=location.hash;read();draw();
+/* the place is noted at the click itself: by the time the address has changed, the phone may have moved the page */
+var noted=null;
+function go(){pos[here]=noted==null?scrollY:noted;noted=null;here=location.hash;read();draw();
   var back=popped;popped=false;
-  var y=back&&pos[here]!=null?pos[here]:cat?$("#products").getBoundingClientRect().top+scrollY-74:0;scrollTo({top:y,behavior:"instant"});if(grp&&!back)jump(grp)}
+  var y=back&&pos[here]!=null?pos[here]:0;scrollTo({top:y,behavior:"instant"});if(back)setTimeout(function(){scrollTo({top:y,behavior:"instant"})},0);if(grp&&!back)jump(grp)}
 var popped=false,clicked=false;
 document.addEventListener("click",function(e){var a=e.target.closest("#pick a[href^='#']");
-  if(a){clicked=true;if(a.getAttribute("href")==="#"){e.preventDefault();clicked=false;history.pushState(null,"",location.pathname+location.search);go()}return}
+  if(a){clicked=true;noted=scrollY;if(a.getAttribute("href")==="#"){e.preventDefault();clicked=false;history.pushState(null,"",location.pathname+location.search);go()}return}
   var j=e.target.closest("#pick [data-grp]");if(j){jump(j.dataset.grp,"smooth");return}
   var b=e.target.closest("#pick [data-g]");if(b){g=b.dataset.g;draw();return}
   if(e.target.closest("#pick [data-all]")){q="";$("#q").value="";if(location.hash)history.pushState(null,"",location.pathname+location.search);go()}});
@@ -153,5 +155,5 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";
 var t;$("#q").addEventListener("input",function(e){clearTimeout(t);t=setTimeout(function(){q=e.target.value.trim();draw()},180)});
 $("#q").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(t);q=e.target.value.trim();draw();$("#products").scrollIntoView({block:"start"})}});
 window.addEventListener("pt:lang",draw);
-read();draw();if(cat)addEventListener("load",function(){scrollTo({top:$("#products").getBoundingClientRect().top+scrollY-74,behavior:"instant"})});else if(grp)addEventListener("load",function(){jump(grp)});
+read();draw();if(grp&&(window.PT_land=true))addEventListener("load",function(){jump(grp)});
 })();

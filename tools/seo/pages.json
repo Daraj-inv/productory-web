@@ -271,6 +271,21 @@
  ],
  "type": "page"
 },
+"ready-designs.html": {
+ "short": [
+  "Ready designs",
+  "التصاميم الجاهزة"
+ ],
+ "title": [
+  "Ready Clothing and Furniture Designs to Order | Productory",
+  "تصاميم ملابس وأثاث جاهزة للطلب | Productory"
+ ],
+ "description": [
+  "Clothing, furniture and wall art designed by our team and ready to order. Take a piece as it is, or tell us which changes you want.",
+  "ملابس وأثاث ولوحات من تصميم فريقنا وجاهزة للطلب. اطلب القطعة كما هي، أو أخبرنا بالتعديلات التي تريدها."
+ ],
+ "type": "page"
+},
 "catalogue.html": {
  "short": [
   "Full product catalogue",

@@ -46,6 +46,12 @@
     return;
   }
 
+  /* a business is a page of its own, like a category */
+  if(biz){var bt=biz.t.map(function(s){return types[s]});
+    document.body.classList.add("incat");document.title=biz.n+": finished products | Productory";
+    $("#catview").innerHTML='<section class="chero"><div class="wrap"><p class="crumb"><bdi><a href="ready-products.html">Ready Catalogue</a></bdi> / <bdi>'+esc(biz.n)+'</bdi></p><h1>'+esc(biz.n)+'</h1><p class="cnt"><b>'+bt.length+' types</b></p></div></section><section class="csec"><div class="wrap"><div class="grid">'+bt.map(function(t){return card(t,1)}).join("")+'</div></div></section>';
+    covers(bt);return}
+
   document.querySelectorAll("img[data-rp]").forEach(function(i){i.src=PTP.src("img/rp/"+i.dataset.rp+".webp")});top();
   $("#cindex").innerHTML=D.groups.map(function(g){return '<section class="cgroup" id="g-'+g.id+'"><h3 class="sh">'+esc(g.n)+'</h3><div class="cindex">'+D.cats.filter(function(c){return c.g===g.id}).map(tile).join("")+'</div></section>'}).join("");
   $("#bgrid").innerHTML=D.biz.map(function(b){return '<a class="bcard" href="ready-products.html?b='+b.id+'"'+(b===biz?' aria-current="page"':'')+'>'+img(types[b.t[0]].p)+img(types[b.t[1]].p)+'<span class="bt"><b>'+esc(b.n)+'</b><small>'+b.t.length+' types</small></span></a>'}).join("");
@@ -76,6 +82,5 @@
   input.addEventListener("input",function(){names();clearTimeout(t);t=setTimeout(find,160)});
   input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(t);find();if(!box.hidden)box.scrollIntoView({block:"start"})}});
   window.addEventListener("pt:lang",function(){if(input.value.trim())find()});
-  if(biz){show(biz.n,biz.t.map(function(s){return types[s]}));box.scrollIntoView()}
-  else if(Q.get("q")){input.value=Q.get("q");names();find()}
+  if(Q.get("q")){input.value=Q.get("q");names();find()}
 })();
