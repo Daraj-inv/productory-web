@@ -1,0 +1,79 @@
+# code | group | name | home/pub/team | kind of choice (c clothes, s sofa and chair, w wood, t stone table, a framed art, l lamp)
+01 | Men | Denim jacket and jeans | pub | c
+02a | Men | Overshirt | pub | c
+02b | Men | Overshirt | team | c
+03 | Men | Bomber jacket | home | c
+04 | Men | Jacket | pub | c
+05 | Men | Hooded jacket | team | c
+06 | Men | Jacket | team | c
+07 | Men | Jacket | team | c
+08 | Men | Hooded jacket | team | c
+09 | Men | Long sleeve T-shirt | home | c
+10 | Men | T-shirt | team | c
+11 | Men | T-shirt | team | c
+12 | Men | T-shirt | team | c
+13 | Men | T-shirt | pub | c
+14 | Men | T-shirt | team | c
+15 | Men | T-shirt | team | c
+16 | Men | Hoodie | pub | c
+18 | Men | Rugby shirt | team | c
+20 | Men | Knitted polo | home | c
+21 | Men | Knitted polo | team | c
+22 | Men | Knitted polo | team | c
+23 | Men | Polo shirt | team | c
+24 | Men | Polo shirt | team | c
+26 | Men | Polo shirt | team | c
+27 | Men | Polo shirt | team | c
+28 | Men | Polo shirt | pub | c
+29 | Men | Shirt | team | c
+30 | Men | Shirt | home | c
+31 | Men | Short sleeve shirt | team | c
+32 | Men | Short sleeve shirt | team | c
+33 | Men | Short sleeve shirt | team | c
+34 | Men | Short sleeve shirt | pub | c
+35 | Men | Short sleeve shirt | team | c
+36 | Men | Short sleeve shirt | team | c
+37 | Men | Joggers | team | c
+38 | Men | Trousers | team | c
+39 | Men | Trousers | team | c
+40 | Men | Trousers | team | c
+41 | Men | Tracksuit | home | c
+42 | Men | Tracksuit | team | c
+44 | Women | Long coat | home | c
+48 | Women | Velvet pyjamas | team | c
+49 | Women | Satin gift set, 8 pieces | team | c
+50 | Women | Short pyjamas | team | c
+51 | Women | Linen set | pub | c
+52 | Women | Lounge set | team | c
+43 | Abayas | Open abaya | home | c
+45 | Abayas | Kimono | home | c
+46 | Abayas | Kimono set | pub | c
+47 | Abayas | Kimono set | home | c
+53 | Furniture | Curved sofa | home | s
+54a | Furniture | Chaise longue | team | s
+55a | Furniture | Curved sofa | team | s
+56a | Furniture | Curved sofa | home | s
+57a | Furniture | Sofa | team | s
+58 | Furniture | Sofa | pub | s
+59 | Furniture | Sofa | team | s
+60 | Furniture | Sofa | team | s
+61 | Furniture | Sofa with bookcase | pub | s
+62 | Furniture | Modular sofa | team | s
+63 | Furniture | Armchair | pub | s
+64 | Furniture | Armchair | team | s
+65a | Furniture | Armchair | home | s
+56c | Furniture | Coffee table | team | t
+57c | Furniture | Coffee table | pub | t
+55c | Furniture | Side table | team | t
+66 | Furniture | Sideboard | home | w
+67a | Furniture | Sideboard | team | w
+68 | Furniture | TV unit | team | w
+69 | Furniture | Wall unit | team | w
+55b | Wall art and decor | Round wall shelves | team | w
+54b | Wall art and decor | Wall panels with light | team | w
+65b | Wall art and decor | Floor lamp | pub | l
+55d | Wall art and decor | Framed art | team | a
+56b | Wall art and decor | Round wall relief | team | a
+57b | Wall art and decor | Framed art | home | a
+67b | Wall art and decor | Framed art | home | a
+70 | Wall art and decor | Framed art | pub | a

@@ -359,6 +359,61 @@ html[lang=ar] .ptile b{letter-spacing:0}
 .dend p{color:var(--muted);margin-top:8px}
 .dend .ctas{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:980px){.dh .wrap{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}.ide4{grid-template-columns:repeat(2,minmax(0,1fr))}.dfaq-grid{grid-template-columns:1fr;gap:18px}}
+/* ready designs */
+.rdy{padding-block:8px clamp(44px,5vw,68px)}
+.rdy .ptop p{max-width:46em}
+.rgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}
+.rc{position:relative;min-width:0}
+.rc .op{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:20px}
+.rc .ph{display:block;position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#E4E4E3}
+.rc .ph img{width:100%;height:100%;object-fit:cover}
+.rc .bk{position:absolute;inset:0;opacity:0;transition:opacity .3s var(--ease)}
+.rc.on .bk{opacity:1}
+@media (hover:hover){.rc .op:hover .bk{opacity:1}}
+.rc .fl{position:absolute;top:12px;inset-inline-end:12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:700;font-size:13.5px;min-height:44px;padding:0 16px;cursor:pointer}
+.rc .fl:hover{color:var(--purple)}
+.rc .tx{padding:12px 4px 0}
+.rc b{display:block;font-size:16px;font-weight:800;line-height:1.35}
+.rc small{font-size:13.5px;font-weight:600;color:var(--muted)}
+.rmore{display:flex;justify-content:center;margin-top:30px}
+.rdyd{border:0;padding:0;border-radius:26px;width:min(1120px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;color:var(--ink);box-shadow:0 40px 100px -30px rgba(20,18,56,.55)}
+.rdyd::backdrop{background:rgba(20,18,56,.45)}
+.rd{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}
+.rp{display:flex;background:#E4E4E3;gap:2px}
+.rp img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover}
+.rt{position:relative;padding:32px 28px 28px;display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.rt h2{font-size:28px;font-weight:800;padding-inline-end:44px}
+.rt .mu{color:var(--muted);font-size:14px;font-weight:600;margin-top:-10px}
+.rt .pr{font-weight:800;font-size:17px}
+.rt fieldset{border:0;margin:0;padding:0;min-width:0}
+.rt legend,.rt .nt{font-weight:700;font-size:14.5px;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0}
+.ops span{display:flex;align-items:center;min-height:44px;min-width:48px;justify-content:center;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;font-size:14px}
+.ops input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.ops input:focus-visible+span{outline:3px solid var(--purple-2);outline-offset:2px}
+.rt textarea{display:block;width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-weight:500;font-size:16px;resize:vertical}
+.rt .er{color:#B3261E;font-weight:700;font-size:14.5px}
+.rt .fi{font-size:13.5px;color:var(--muted)}
+.rx{position:absolute;top:20px;inset-inline-end:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--mist);font-size:24px;line-height:1;cursor:pointer}
+@media (max-width:1000px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.rd{grid-template-columns:1fr}.rp{aspect-ratio:3/2}}
+@media (max-width:560px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.rc .ph{border-radius:16px}.rc b{font-size:15px}.rgrid.few li:nth-child(n+9){display:none}.rc .fl{top:calc((50vw - 26px)*4/3 - 54px);inset-inline-end:10px;padding:0 14px}.rt{padding:22px 18px 24px}.rp.one{aspect-ratio:1}.rp.one img{object-position:50% 62%}}
+@media (prefers-reduced-motion:reduce){.rc .bk{transition:none}}
+/* request tray */
+.tray{position:fixed;inset-inline-end:20px;bottom:20px;z-index:50;display:none}
+.tray.on{display:block}
+.tray>button{display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;padding:14px 20px;cursor:pointer;box-shadow:0 20px 40px -16px rgba(20,18,56,.6);min-height:48px}
+.tray>button em{font-style:normal;background:var(--purple-2);border-radius:999px;padding:2px 9px;font-size:13px}
+.tpanel{position:absolute;inset-inline-end:0;bottom:62px;width:min(360px,calc(100vw - 40px));background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 60px -30px rgba(20,18,56,.5);display:none}
+.tray.open .tpanel{display:block;animation:ddIn .2s var(--ease)}
+.tpanel h3{font-size:18px;font-weight:800;margin-bottom:10px}
+.tpanel ul{list-style:none;padding:0;margin:0 0 14px;max-height:260px;overflow:auto}
+.tpanel li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.tpanel li button{border:0;background:none;color:var(--muted);cursor:pointer;font-weight:700;min-height:36px}
+.tpanel .row{display:flex;gap:10px;flex-wrap:wrap}
+.tpanel small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:12px}
+@media (max-width:560px){.tray{bottom:96px}}
 @media (max-width:560px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.ptile b{font-size:16px}.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ide4{grid-template-columns:1fr}.dcard b{font-size:14px}.pchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.pchips::-webkit-scrollbar{display:none}}
 @media (prefers-reduced-motion:reduce){.ptile img,.dcard{transition:none}}
 
@@ -405,6 +460,7 @@ html[lang=ar] .ptile b{letter-spacing:0}
   </div>
 </section>
 
+<section class="rdy" id="rdy" hidden></section>
 <section class="dsty" id="products"><div class="wrap" id="pick"></div></section>
 
 <section class="dhow" id="how">
@@ -454,6 +510,7 @@ html[lang=ar] .ptile b{letter-spacing:0}
 </main>
 
 
+<dialog class="rdyd" id="rdy-d" aria-labelledby="rdy-t"></dialog>
 <dialog class="sign" id="sign" aria-labelledby="sg-t">
   <form class="sign-in" id="sg-form" method="dialog">
     <h3 id="sg-t">Last step: save your project</h3>
@@ -494,5 +551,8 @@ const num=n=>Math.round(n).toLocaleString("en-US");
 </script>
 <script src="sv2-data.js"></script>
 <script src="dyo.js"></script>
+<script src="rp-tray.js"></script>
+<script src="dyo-ready-data.js"></script>
+<script src="dyo-ready.js"></script>
 </body>
 </html>
