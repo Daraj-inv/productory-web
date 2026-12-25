@@ -1,0 +1,3206 @@
+[
+{
+"id": "tee-m5",
+"n": "Henley T-shirt",
+"cat": "T-shirts",
+"type": "Long sleeve T-shirts"
+},
+{
+"id": "tee-m10",
+"n": "Long sleeve Henley T-shirt",
+"cat": "T-shirts",
+"type": "Long sleeve T-shirts"
+},
+{
+"id": "tee-m2",
+"n": "V-neck T-shirt",
+"cat": "T-shirts",
+"type": "V-neck and open neck T-shirts"
+},
+{
+"id": "tee-w3",
+"n": "Scoop neck T-shirt",
+"cat": "T-shirts",
+"type": "V-neck and open neck T-shirts"
+},
+{
+"id": "tee-k4",
+"n": "Baby envelope T-shirt",
+"cat": "T-shirts",
+"type": "Crew neck T-shirts"
+},
+{
+"id": "tee-u2",
+"n": "Heavyweight T-shirt 240 gsm",
+"cat": "T-shirts",
+"type": "Crew neck T-shirts"
+},
+{
+"id": "e-commerce-appa-shirts-k2",
+"n": "Kids casual short sleeve",
+"cat": "Shirts",
+"type": "Kids shirts"
+},
+{
+"id": "e-commerce-appa-shirts-k5",
+"n": "Kids oxford shirt",
+"cat": "Shirts",
+"type": "Kids shirts"
+},
+{
+"id": "e-commerce-appa-shirts-k6",
+"n": "Kids denim shirt",
+"cat": "Shirts",
+"type": "Kids shirts"
+},
+{
+"id": "e-commerce-appa-shirts-m16",
+"n": "Grandad shirt",
+"cat": "Shirts",
+"type": "Linen shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w12",
+"n": "Mandarin collar",
+"cat": "Shirts",
+"type": "Linen shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w13",
+"n": "Linen shirt",
+"cat": "Shirts",
+"type": "Linen shirts"
+},
+{
+"id": "e-commerce-appa-shirts-m7",
+"n": "French cuff shirt",
+"cat": "Shirts",
+"type": "Formal shirts"
+},
+{
+"id": "e-commerce-appa-shirts-m2",
+"n": "Formal short sleeve",
+"cat": "Shirts",
+"type": "Formal shirts"
+},
+{
+"id": "e-commerce-appa-shirts-m10",
+"n": "Tuxedo shirt",
+"cat": "Shirts",
+"type": "Formal shirts"
+},
+{
+"id": "e-commerce-appa-shirts-m11",
+"n": "Spread collar",
+"cat": "Shirts",
+"type": "Formal shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w3",
+"n": "Short sleeve fitted",
+"cat": "Shirts",
+"type": "Formal shirts"
+},
+{
+"id": "e-commerce-appa-shirts-m14",
+"n": "Short sleeve",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-m15",
+"n": "Western shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w2",
+"n": "Oversized",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w5",
+"n": "Wrap shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w6",
+"n": "Peplum shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w7",
+"n": "Cropped shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w11",
+"n": "Sleeveless button shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w15",
+"n": "Safari utility shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w16",
+"n": "Tunic shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w17",
+"n": "Modest long shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-u4",
+"n": "Chambray shirt",
+"cat": "Shirts",
+"type": "Casual shirts"
+},
+{
+"id": "e-commerce-appa-shirts-w4",
+"n": "Tie neck blouse",
+"cat": "Blouses",
+"type": "Blouses"
+},
+{
+"id": "e-commerce-appa-shirts-w8",
+"n": "Ruffle front blouse",
+"cat": "Blouses",
+"type": "Blouses"
+},
+{
+"id": "e-commerce-appa-shirts-w9",
+"n": "Puff sleeve blouse",
+"cat": "Blouses",
+"type": "Blouses"
+},
+{
+"id": "e-commerce-appa-shirts-w10",
+"n": "Peasant blouse",
+"cat": "Blouses",
+"type": "Blouses"
+},
+{
+"id": "e-commerce-appa-shirts-w18",
+"n": "Off shoulder blouse",
+"cat": "Blouses",
+"type": "Blouses"
+},
+{
+"id": "apparel-photogr-k2",
+"n": "Kids full zip hoodie",
+"cat": "Hoodies",
+"type": "Kids hoodies"
+},
+{
+"id": "apparel-photogr-w6",
+"n": "Fitted full zip hoodie",
+"cat": "Hoodies",
+"type": "Zip hoodies"
+},
+{
+"id": "apparel-photogr-m3",
+"n": "Oversized hoodie",
+"cat": "Hoodies",
+"type": "Oversized hoodies"
+},
+{
+"id": "apparel-photogr-w3",
+"n": "Oversized boyfriend hoodie",
+"cat": "Hoodies",
+"type": "Oversized hoodies"
+},
+{
+"id": "apparel-photogr-m7",
+"n": "Sleeveless hoodie",
+"cat": "Hoodies",
+"type": "Pullover hoodies"
+},
+{
+"id": "apparel-photogr-w1",
+"n": "Fitted pullover hoodie",
+"cat": "Hoodies",
+"type": "Pullover hoodies"
+},
+{
+"id": "apparel-photogr-w2",
+"n": "Cropped hoodie",
+"cat": "Hoodies",
+"type": "Pullover hoodies"
+},
+{
+"id": "apparel-photogr-w7",
+"n": "Hoodie dress",
+"cat": "Hoodies",
+"type": "Pullover hoodies"
+},
+{
+"id": "apparel-photogr-w8",
+"n": "Modest long hoodie",
+"cat": "Hoodies",
+"type": "Pullover hoodies"
+},
+{
+"id": "apparel-photogr-m5",
+"n": "Quarter zip sweatshirt",
+"cat": "Sweatshirts",
+"type": "Zip sweatshirts"
+},
+{
+"id": "apparel-photogr-w5",
+"n": "Cropped crewneck sweatshirt",
+"cat": "Sweatshirts",
+"type": "Crewneck sweatshirts"
+},
+{
+"id": "apparel-photogr-m4",
+"n": "Crewneck sweatshirt",
+"cat": "Sweatshirts",
+"type": "Crewneck sweatshirts"
+},
+{
+"id": "apparel-photogr-u2",
+"n": "Basic crewneck sweatshirt",
+"cat": "Sweatshirts",
+"type": "Crewneck sweatshirts"
+},
+{
+"id": "apparel-photogr-u3",
+"n": "Raglan crewneck sweatshirt",
+"cat": "Sweatshirts",
+"type": "Crewneck sweatshirts"
+},
+{
+"id": "apparel-photogr-jackets-w1",
+"n": "Bomber jacket",
+"cat": "Jackets",
+"type": "Bomber and varsity jackets"
+},
+{
+"id": "apparel-photogr-jackets-w3",
+"n": "Cropped puffer jacket",
+"cat": "Jackets",
+"type": "Puffer jackets and vests"
+},
+{
+"id": "apparel-photogr-jackets-m4",
+"n": "Windbreaker",
+"cat": "Jackets",
+"type": "Windbreakers",
+"p": "d9_26",
+"cm": 46
+},
+{
+"id": "apparel-photogr-jackets-k2",
+"n": "Kids windbreaker",
+"cat": "Jackets",
+"type": "Windbreakers"
+},
+{
+"id": "apparel-photogr-jackets-u3",
+"n": "Basic windbreaker",
+"cat": "Jackets",
+"type": "Windbreakers"
+},
+{
+"id": "apparel-photogr-jackets-u1",
+"n": "Basic zip up fleece",
+"cat": "Jackets",
+"type": "Softshell and fleece jackets"
+},
+{
+"id": "apparel-photogr-jackets-u2",
+"n": "Basic softshell jacket",
+"cat": "Jackets",
+"type": "Softshell and fleece jackets"
+},
+{
+"id": "apparel-photogr-jackets-w2",
+"n": "Denim jacket",
+"cat": "Jackets",
+"type": "Denim jackets"
+},
+{
+"id": "denim-trucker-jacket",
+"n": "Men's denim trucker jacket",
+"cat": "Jackets",
+"type": "Denim jackets"
+},
+{
+"id": "denim-oversized-jacket",
+"n": "Women's oversized denim jacket",
+"cat": "Jackets",
+"type": "Denim jackets"
+},
+{
+"id": "denim-kids-jacket",
+"n": "Kids classic denim jacket",
+"cat": "Jackets",
+"type": "Denim jackets"
+},
+{
+"id": "apparel-photogr-jackets-w6",
+"n": "Casual blazer style jacket",
+"cat": "Coats",
+"type": "Coats and blazers"
+},
+{
+"id": "apparel-photogr-jackets-w7",
+"n": "Modest long overcoat",
+"cat": "Coats",
+"type": "Coats and blazers"
+},
+{
+"id": "denim-mens-straight",
+"n": "Men's straight jeans",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-womens-wide",
+"n": "Women's wide leg jeans",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-mens-white",
+"n": "Men's plain jeans, any colour",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-womens-straight",
+"n": "Women's straight jeans, light blue",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-mens-black",
+"n": "Men's black jeans",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-mens-relaxed",
+"n": "Men's relaxed jeans, light blue",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-mens-slim",
+"n": "Men's slim jeans, dark indigo",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-womens-wide-black",
+"n": "Women's wide leg jeans, black",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-kids-jeans",
+"n": "Kids jeans",
+"cat": "Jeans & denim",
+"type": "Jeans"
+},
+{
+"id": "denim-long-skirt",
+"n": "Long denim skirt",
+"cat": "Jeans & denim",
+"type": "Denim skirts, shorts and shirts"
+},
+{
+"id": "denim-mens-shorts",
+"n": "Men's denim shorts",
+"cat": "Jeans & denim",
+"type": "Denim skirts, shorts and shirts"
+},
+{
+"id": "denim-denim-shirt",
+"n": "Unisex denim shirt",
+"cat": "Jeans & denim",
+"type": "Denim skirts, shorts and shirts"
+},
+{
+"id": "blank-dress-pro-dr-29",
+"n": "Evening gown",
+"cat": "Dresses",
+"type": "Evening and party dresses"
+},
+{
+"id": "blank-dress-pro-dr-30",
+"n": "Column evening dress",
+"cat": "Dresses",
+"type": "Evening and party dresses"
+},
+{
+"id": "blank-dress-pro-dr-28",
+"n": "Cocktail dress",
+"cat": "Dresses",
+"type": "Evening and party dresses"
+},
+{
+"id": "blank-dress-pro-dr-31",
+"n": "Modest maxi dress",
+"cat": "Dresses",
+"type": "Modest dresses"
+},
+{
+"id": "blank-dress-pro-dr-32",
+"n": "Modest tiered maxi",
+"cat": "Dresses",
+"type": "Modest dresses"
+},
+{
+"id": "blank-dress-pro-dr-33",
+"n": "Modest shirt maxi dress",
+"cat": "Dresses",
+"type": "Modest dresses"
+},
+{
+"id": "blank-dress-pro-dr-04",
+"n": "Polo dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "new-skater-tee-dress",
+"n": "Skater T-shirt dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "blank-dress-pro-dr-05",
+"n": "Hoodie dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "new-maxi-tee-dress",
+"n": "Maxi T-shirt dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "blank-dress-pro-dr-07",
+"n": "Tank dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "blank-dress-pro-dr-19",
+"n": "Sweater dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "blank-dress-pro-dr-38",
+"n": "Sporty tennis dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "t-shirt-dress-c-dr-41",
+"n": "Polo T-shirt dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "t-shirt-dress-c-dr-43",
+"n": "Long sleeve T-shirt dress",
+"cat": "Dresses",
+"type": "T-shirt and sweatshirt dresses"
+},
+{
+"id": "blank-dress-pro-dr-16",
+"n": "Tiered maxi dress",
+"cat": "Dresses",
+"type": "Maxi dresses"
+},
+{
+"id": "blank-dress-pro-dr-35",
+"n": "Jersey maxi dress",
+"cat": "Dresses",
+"type": "Maxi dresses"
+},
+{
+"id": "blank-dress-pro-dr-23",
+"n": "Halter neck maxi dress",
+"cat": "Dresses",
+"type": "Maxi dresses"
+},
+{
+"id": "white-dress-cat-26",
+"n": "Cut out back maxi",
+"cat": "Dresses",
+"type": "Maxi dresses"
+},
+{
+"id": "blank-dress-pro-dr-17",
+"n": "Babydoll dress",
+"cat": "Dresses",
+"type": "Mini dresses"
+},
+{
+"id": "blank-dress-pro-dr-40",
+"n": "Girls a line dress",
+"cat": "Dresses",
+"type": "Mini dresses"
+},
+{
+"id": "dress-product-c-dr-05",
+"n": "A line mini dress",
+"cat": "Dresses",
+"type": "Mini dresses"
+},
+{
+"id": "dress-product-c-dr-06",
+"n": "Babydoll mini dress",
+"cat": "Dresses",
+"type": "Mini dresses"
+},
+{
+"id": "dress-product-c-dr-07",
+"n": "Rib knit bodycon mini",
+"cat": "Dresses",
+"type": "Mini dresses"
+},
+{
+"id": "blank-dress-pro-dr-08",
+"n": "Slip dress",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "blank-dress-pro-dr-18",
+"n": "Ribbed knit midi dress",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "blank-dress-pro-dr-22",
+"n": "Pinafore dress",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "blank-dress-pro-dr-24",
+"n": "One shoulder midi dress",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "blank-dress-pro-dr-26",
+"n": "Cut out back midi dress",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "dress-product-c-dr-12",
+"n": "Satin slip midi dress",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "dress-product-c-dr-13",
+"n": "Shirt midi dress",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "dress-product-c-dr-17",
+"n": "Rib knit midi dress",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "dress-product-c-dr-19",
+"n": "Cut out waist midi",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "dress-product-c-dr-20",
+"n": "Linen button front midi",
+"cat": "Dresses",
+"type": "Midi dresses"
+},
+{
+"id": "blank-dress-pro-dr-11",
+"n": "A line dress",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "blank-dress-pro-dr-12",
+"n": "Fit and flare dress",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "blank-dress-pro-dr-13",
+"n": "Shift dress",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "blank-dress-pro-dr-14",
+"n": "Sheath dress",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "blank-dress-pro-dr-15",
+"n": "Smock dress",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "blank-dress-pro-dr-21",
+"n": "Denim look dress",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "blank-dress-pro-dr-36",
+"n": "Sleeveless",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "blank-dress-pro-dr-25",
+"n": "Off shoulder dress",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "blank-dress-pro-dr-39",
+"n": "Nursing maternity dress",
+"cat": "Dresses",
+"type": "Casual dresses"
+},
+{
+"id": "sportswear-prod-pajamas-k2",
+"n": "Kids short set",
+"cat": "Pyjamas & nightwear",
+"type": "Kids pyjamas"
+},
+{
+"id": "sportswear-prod-pajamas-k3",
+"n": "Kids hooded bathrobe",
+"cat": "Pyjamas & nightwear",
+"type": "Kids pyjamas"
+},
+{
+"id": "sportswear-prod-pajamas-w6",
+"n": "Short nightgown",
+"cat": "Pyjamas & nightwear",
+"type": "Nightgowns and robes"
+},
+{
+"id": "sportswear-prod-pajamas-w7",
+"n": "Long nightgown",
+"cat": "Pyjamas & nightwear",
+"type": "Nightgowns and robes"
+},
+{
+"id": "sportswear-prod-pajamas-w9",
+"n": "Satin look robe",
+"cat": "Pyjamas & nightwear",
+"type": "Nightgowns and robes"
+},
+{
+"id": "sportswear-prod-pajamas-m5",
+"n": "Lounge pants",
+"cat": "Pyjamas & nightwear",
+"type": "Lounge sets"
+},
+{
+"id": "sportswear-prod-pajamas-w5",
+"n": "Jersey lounge set",
+"cat": "Pyjamas & nightwear",
+"type": "Lounge sets"
+},
+{
+"id": "sportswear-prod-pajamas-w10",
+"n": "Hooded fleece set",
+"cat": "Pyjamas & nightwear",
+"type": "Lounge sets"
+},
+{
+"id": "sportswear-prod-pajamas-m1",
+"n": "Classic button set",
+"cat": "Pyjamas & nightwear",
+"type": "Pyjama sets"
+},
+{
+"id": "sportswear-prod-pajamas-m2",
+"n": "Short sleeve button set",
+"cat": "Pyjamas & nightwear",
+"type": "Pyjama sets"
+},
+{
+"id": "sportswear-prod-pajamas-m4",
+"n": "Flannel set",
+"cat": "Pyjamas & nightwear",
+"type": "Pyjama sets"
+},
+{
+"id": "sportswear-prod-pajamas-w2",
+"n": "Satin look set",
+"cat": "Pyjamas & nightwear",
+"type": "Pyjama sets"
+},
+{
+"id": "sportswear-prod-pajamas-w3",
+"n": "Short sleeve set",
+"cat": "Pyjamas & nightwear",
+"type": "Pyjama sets"
+},
+{
+"id": "sportswear-prod-pajamas-w4",
+"n": "Cami shorts set",
+"cat": "Pyjamas & nightwear",
+"type": "Pyjama sets"
+},
+{
+"id": "sportswear-prod-pajamas-w8",
+"n": "Modest pajama set",
+"cat": "Pyjamas & nightwear",
+"type": "Pyjama sets"
+},
+{
+"id": "sportswear-prod-pajamas-u2",
+"n": "Couple matching set",
+"cat": "Pyjamas & nightwear",
+"type": "Pyjama sets"
+},
+{
+"id": "moroccan-modest-b2",
+"n": "Long sleeve bodysuit",
+"cat": "Baby wear",
+"type": "Bodysuits and sleepsuits"
+},
+{
+"id": "moroccan-modest-b5",
+"n": "Linen romper",
+"cat": "Baby wear",
+"type": "Bodysuits and sleepsuits"
+},
+{
+"id": "sportswear-prod-pajamas-k4",
+"n": "Baby sleepsuit",
+"cat": "Baby wear",
+"type": "Bodysuits and sleepsuits"
+},
+{
+"id": "moroccan-modest-b10",
+"n": "Baby leggings",
+"cat": "Baby wear",
+"type": "Baby sets and accessories"
+},
+{
+"id": "moroccan-modest-k1",
+"n": "Girls cotton dress",
+"cat": "Kids wear",
+"type": "Girls dresses"
+},
+{
+"id": "moroccan-modest-k2",
+"n": "Girls smocked dress",
+"cat": "Kids wear",
+"type": "Girls dresses"
+},
+{
+"id": "moroccan-modest-k3",
+"n": "Girls long modest dress",
+"cat": "Kids wear",
+"type": "Girls dresses"
+},
+{
+"id": "moroccan-modest-k10",
+"n": "Girls occasion dress",
+"cat": "Kids wear",
+"type": "Girls dresses"
+},
+{
+"id": "moroccan-modest-k7",
+"n": "Girls leggings",
+"cat": "Kids wear",
+"type": "Kids sets and bottoms"
+},
+{
+"id": "moroccan-modest-k8",
+"n": "Kids convertible 2 piece set",
+"cat": "Kids wear",
+"type": "Kids sets and bottoms"
+},
+{
+"id": "moroccan-modest-k9",
+"n": "Kids occasion set",
+"cat": "Kids wear",
+"type": "Kids sets and bottoms"
+},
+{
+"id": "socks-collectio-13",
+"n": "Baby socks with anti-slip dots",
+"cat": "Socks & slippers",
+"type": "Kids socks"
+},
+{
+"id": "socks-collectio-14",
+"n": "School knee socks",
+"cat": "Socks & slippers",
+"type": "Kids socks"
+},
+{
+"id": "socks-collectio-08",
+"n": "Women's no show heel grip",
+"cat": "Socks & slippers",
+"type": "Women's socks"
+},
+{
+"id": "socks-collectio-10",
+"n": "Women's ribbed crew socks",
+"cat": "Socks & slippers",
+"type": "Women's socks"
+},
+{
+"id": "socks-collectio-11",
+"n": "Women's sheer socks",
+"cat": "Socks & slippers",
+"type": "Women's socks",
+"g": "d3_77",
+"a": ""
+},
+{
+"id": "socks-collectio-07",
+"n": "Women's ankle socks",
+"cat": "Socks & slippers",
+"type": "Women's socks"
+},
+{
+"id": "socks-collectio-09",
+"n": "Women's knee high socks",
+"cat": "Socks & slippers",
+"type": "Women's socks"
+},
+{
+"id": "socks-collectio-06",
+"n": "Men's compression knee high",
+"cat": "Socks & slippers",
+"type": "Sport and grip socks"
+},
+{
+"id": "socks-collectio-16",
+"n": "Unisex hiking socks",
+"cat": "Socks & slippers",
+"type": "Sport and grip socks"
+},
+{
+"id": "socks-collectio-17",
+"n": "Unisex grip socks yoga pilates",
+"cat": "Socks & slippers",
+"type": "Sport and grip socks"
+},
+{
+"id": "socks-collectio-19",
+"n": "Unisex five toe socks",
+"cat": "Socks & slippers",
+"type": "Sport and grip socks"
+},
+{
+"id": "moroccan-modest-mr13",
+"n": "Babouche slippers",
+"cat": "Socks & slippers",
+"type": "Slippers",
+"g": "d2_14",
+"a": ""
+},
+{
+"id": "socks-collectio-03",
+"n": "Men's ankle socks",
+"cat": "Socks & slippers",
+"type": "Everyday socks"
+},
+{
+"id": "socks-collectio-05",
+"n": "Men's quarter socks",
+"cat": "Socks & slippers",
+"type": "Everyday socks"
+},
+{
+"id": "socks-collectio-04",
+"n": "Men's no show socks",
+"cat": "Socks & slippers",
+"type": "Everyday socks"
+},
+{
+"id": "socks-collectio-18",
+"n": "Unisex thermal winter socks",
+"cat": "Socks & slippers",
+"type": "Everyday socks"
+},
+{
+"id": "new-kaftan-abaya",
+"n": "Kaftan abaya",
+"cat": "Abayas",
+"type": "Closed abayas"
+},
+{
+"id": "new-closed-butterfly",
+"n": "Closed butterfly abaya",
+"cat": "Abayas",
+"type": "Closed abayas"
+},
+{
+"id": "abaya-product-c-ab-07",
+"n": "Plisse abaya",
+"cat": "Abayas",
+"type": "Closed abayas"
+},
+{
+"id": "abaya-product-c-ab-08",
+"n": "Pleated abaya",
+"cat": "Abayas",
+"type": "Closed abayas"
+},
+{
+"id": "new-belted-abaya",
+"n": "Belted abaya",
+"cat": "Abayas",
+"type": "Belted and wrap abayas"
+},
+{
+"id": "abaya-product-c-ab-03",
+"n": "Blazer style abaya",
+"cat": "Abayas",
+"type": "Belted and wrap abayas"
+},
+{
+"id": "abaya-product-c-ab-04",
+"n": "Belted trench abaya",
+"cat": "Abayas",
+"type": "Belted and wrap abayas"
+},
+{
+"id": "abaya-product-c-ab-06",
+"n": "Wrap abaya",
+"cat": "Abayas",
+"type": "Belted and wrap abayas"
+},
+{
+"id": "abaya-product-c-ab-01",
+"n": "Wide sleeve open abaya",
+"cat": "Abayas",
+"type": "Butterfly and kimono abayas"
+},
+{
+"id": "new-oversized-abaya",
+"n": "Oversized abaya",
+"cat": "Abayas",
+"type": "Butterfly and kimono abayas"
+},
+{
+"id": "abaya-product-c-ab-05",
+"n": "Open butterfly abaya",
+"cat": "Abayas",
+"type": "Butterfly and kimono abayas"
+},
+{
+"id": "new-cape-abaya",
+"n": "Cape abaya",
+"cat": "Abayas",
+"type": "Butterfly and kimono abayas"
+},
+{
+"id": "abaya-product-c-ab-12",
+"n": "Sleeveless inner dress",
+"cat": "Abayas",
+"type": "Inner dresses and shaylas"
+},
+{
+"id": "abaya-product-c-ab-13",
+"n": "Fitted long sleeve inner dress",
+"cat": "Abayas",
+"type": "Inner dresses and shaylas"
+},
+{
+"id": "new-abaya-shayla",
+"n": "Gulf abaya with shayla",
+"cat": "Abayas",
+"type": "Inner dresses and shaylas"
+},
+{
+"id": "abaya-product-c-ab-02",
+"n": "Open front abaya",
+"cat": "Abayas",
+"type": "Open abayas"
+},
+{
+"id": "new-straight-open-abaya",
+"n": "Straight open abaya",
+"cat": "Abayas",
+"type": "Open abayas"
+},
+{
+"id": "abaya-product-c-ab-09",
+"n": "Abaya with pockets and cuffs",
+"cat": "Abayas",
+"type": "Open abayas"
+},
+{
+"id": "abaya-product-c-ab-10",
+"n": "Linen summer abaya",
+"cat": "Abayas",
+"type": "Open abayas"
+},
+{
+"id": "abaya-product-c-ab-11",
+"n": "Two-layer chiffon abaya",
+"cat": "Abayas",
+"type": "Open abayas"
+},
+{
+"id": "moroccan-modest-mr7",
+"n": "Moroccan lounge set",
+"cat": "Kaftans & jalabiyas",
+"type": "Moroccan kaftans and takchitas"
+},
+{
+"id": "white-dress-cat-33",
+"n": "Ramadan kaftan",
+"cat": "Kaftans & jalabiyas",
+"type": "Moroccan kaftans and takchitas"
+},
+{
+"id": "white-dress-cat-35",
+"n": "Moroccan kaftan",
+"cat": "Kaftans & jalabiyas",
+"type": "Moroccan kaftans and takchitas"
+},
+{
+"id": "white-dress-cat-36",
+"n": "Takchita set",
+"cat": "Kaftans & jalabiyas",
+"type": "Moroccan kaftans and takchitas"
+},
+{
+"id": "new-prayer-hood",
+"n": "One-piece prayer dress with hood",
+"cat": "Kaftans & jalabiyas",
+"type": "Prayer dresses"
+},
+{
+"id": "modest-fashion-w17",
+"n": "Prayer dress",
+"cat": "Kaftans & jalabiyas",
+"type": "Prayer dresses"
+},
+{
+"id": "modest-fashion-k3",
+"n": "Girls prayer dress",
+"cat": "Kaftans & jalabiyas",
+"type": "Prayer dresses"
+},
+{
+"id": "modest-fashion-w15",
+"n": "Long maxi dress",
+"cat": "Kaftans & jalabiyas",
+"type": "Modest sets and tunics"
+},
+{
+"id": "modest-fashion-w16",
+"n": "Long tunic",
+"cat": "Kaftans & jalabiyas",
+"type": "Modest sets and tunics"
+},
+{
+"id": "modest-fashion-w18",
+"n": "Two piece modest set",
+"cat": "Kaftans & jalabiyas",
+"type": "Modest sets and tunics"
+},
+{
+"id": "moroccan-modest-mr12",
+"n": "Sarouel pants",
+"cat": "Kaftans & jalabiyas",
+"type": "Modest sets and tunics"
+},
+{
+"id": "modest-fashion-k2",
+"n": "Girls abaya",
+"cat": "Kaftans & jalabiyas",
+"type": "Girls abayas"
+},
+{
+"id": "blank-dress-pro-dr-34",
+"n": "Kaftan dress",
+"cat": "Kaftans & jalabiyas",
+"type": "Kaftans and jalabiyas"
+},
+{
+"id": "moroccan-modest-mr1",
+"n": "Women's djellaba",
+"cat": "Kaftans & jalabiyas",
+"type": "Kaftans and jalabiyas"
+},
+{
+"id": "moroccan-modest-mr5",
+"n": "Home gandoura women",
+"cat": "Kaftans & jalabiyas",
+"type": "Kaftans and jalabiyas"
+},
+{
+"id": "moroccan-modest-mr6",
+"n": "Home kaftan",
+"cat": "Kaftans & jalabiyas",
+"type": "Kaftans and jalabiyas"
+},
+{
+"id": "moroccan-modest-mr4",
+"n": "Modern short djellaba",
+"cat": "Kaftans & jalabiyas",
+"type": "Kaftans and jalabiyas"
+},
+{
+"id": "modest-fashion-k1",
+"n": "Boys thobe saudi style",
+"cat": "Thobes & men's wear",
+"type": "Gulf thobes"
+},
+{
+"id": "modest-fashion-m1a",
+"n": "Emirati kandura",
+"cat": "Thobes & men's wear",
+"type": "Gulf thobes"
+},
+{
+"id": "modest-fashion-m1b",
+"n": "Saudi thobe",
+"cat": "Thobes & men's wear",
+"type": "Gulf thobes"
+},
+{
+"id": "modest-fashion-m1c",
+"n": "Qatari thobe",
+"cat": "Thobes & men's wear",
+"type": "Gulf thobes"
+},
+{
+"id": "modest-fashion-m1d",
+"n": "Omani dishdasha",
+"cat": "Thobes & men's wear",
+"type": "Gulf thobes"
+},
+{
+"id": "modest-fashion-m1e",
+"n": "Kuwaiti dishdasha",
+"cat": "Thobes & men's wear",
+"type": "Gulf thobes"
+},
+{
+"id": "modest-fashion-m1f",
+"n": "Bahraini thobe",
+"cat": "Thobes & men's wear",
+"type": "Gulf thobes"
+},
+{
+"id": "modest-fashion-m2",
+"n": "Egyptian jalabiya",
+"cat": "Thobes & men's wear",
+"type": "Djellabas and galabeyas"
+},
+{
+"id": "modest-fashion-m3",
+"n": "Moroccan djellaba",
+"cat": "Thobes & men's wear",
+"type": "Djellabas and galabeyas"
+},
+{
+"id": "modest-fashion-m4",
+"n": "Short kurta tunic",
+"cat": "Thobes & men's wear",
+"type": "Djellabas and galabeyas"
+},
+{
+"id": "moroccan-modest-mr8",
+"n": "Men's djellaba",
+"cat": "Thobes & men's wear",
+"type": "Djellabas and galabeyas"
+},
+{
+"id": "moroccan-modest-mr9",
+"n": "Burnous",
+"cat": "Thobes & men's wear",
+"type": "Djellabas and galabeyas"
+},
+{
+"id": "moroccan-modest-mr10",
+"n": "Jabador",
+"cat": "Thobes & men's wear",
+"type": "Djellabas and galabeyas"
+},
+{
+"id": "moroccan-modest-mr11",
+"n": "Men's gandoura",
+"cat": "Thobes & men's wear",
+"type": "Djellabas and galabeyas"
+},
+{
+"id": "hijab-e-commerc-19",
+"n": "Tube under cap",
+"cat": "Hijabs & scarves",
+"type": "Under caps"
+},
+{
+"id": "hijab-e-commerc-20",
+"n": "Bonnet under cap",
+"cat": "Hijabs & scarves",
+"type": "Under caps"
+},
+{
+"id": "hijab-e-commerc-21",
+"n": "Ninja under cap neck cover",
+"cat": "Hijabs & scarves",
+"type": "Under caps"
+},
+{
+"id": "hijab-e-commerc-22",
+"n": "Criss cross front under cap",
+"cat": "Hijabs & scarves",
+"type": "Under caps"
+},
+{
+"id": "hijab-e-commerc-11",
+"n": "Instant slip on hijab",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "hijab-e-commerc-12",
+"n": "Al amira two piece hijab",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "hijab-e-commerc-13",
+"n": "Khimar cape hijab",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "hijab-e-commerc-14",
+"n": "Niqab face covering",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "hijab-e-commerc-15",
+"n": "Pre tied turban hijab",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "hijab-e-commerc-16",
+"n": "Sports hijab mesh",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "hijab-e-commerc-17",
+"n": "Girls instant hijab",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "hijab-e-commerc-18",
+"n": "Prayer hijab long",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "hijab-e-commerc-23",
+"n": "Volumizing hijab",
+"cat": "Hijabs & scarves",
+"type": "Instant hijabs"
+},
+{
+"id": "headwear-catalo-31",
+"n": "Classic",
+"cat": "Hijabs & scarves",
+"type": "Scarves and wraps",
+"g": "d2_14",
+"a": ""
+},
+{
+"id": "hijab-e-commerc-03",
+"n": "Long maxi shawl hijab",
+"cat": "Hijabs & scarves",
+"type": "Everyday hijabs"
+},
+{
+"id": "hijab-e-commerc-02",
+"n": "Square hijab triangles",
+"cat": "Hijabs & scarves",
+"type": "Everyday hijabs"
+},
+{
+"id": "hijab-e-commerc-05",
+"n": "Jersey hijab stretch",
+"cat": "Hijabs & scarves",
+"type": "Everyday hijabs"
+},
+{
+"id": "hijab-e-commerc-06",
+"n": "Modal viscose hijab",
+"cat": "Hijabs & scarves",
+"type": "Everyday hijabs"
+},
+{
+"id": "hijab-e-commerc-07",
+"n": "Crinkle crepe hijab",
+"cat": "Hijabs & scarves",
+"type": "Everyday hijabs"
+},
+{
+"id": "hijab-e-commerc-08",
+"n": "Cotton voile hijab",
+"cat": "Hijabs & scarves",
+"type": "Everyday hijabs"
+},
+{
+"id": "hijab-e-commerc-09",
+"n": "Satin silk look hijab",
+"cat": "Hijabs & scarves",
+"type": "Everyday hijabs"
+},
+{
+"id": "hijab-e-commerc-10",
+"n": "Linen hijab",
+"cat": "Hijabs & scarves",
+"type": "Everyday hijabs"
+},
+{
+"id": "gym-yoga-leggings",
+"n": "High waist yoga leggings",
+"cat": "Gym & yoga wear",
+"type": "Leggings and yoga pants"
+},
+{
+"id": "gym-flared-yoga-pants",
+"n": "Flared yoga pants",
+"cat": "Gym & yoga wear",
+"type": "Leggings and yoga pants"
+},
+{
+"id": "new-womens-leggings",
+"n": "Women's sports leggings",
+"cat": "Gym & yoga wear",
+"type": "Leggings and yoga pants"
+},
+{
+"id": "gym-wide-yoga-pants",
+"n": "Wide leg yoga pants",
+"cat": "Gym & yoga wear",
+"type": "Leggings and yoga pants"
+},
+{
+"id": "gym-capri-leggings",
+"n": "Capri yoga leggings",
+"cat": "Gym & yoga wear",
+"type": "Leggings and yoga pants"
+},
+{
+"id": "gym-yoga-joggers",
+"n": "Yoga joggers",
+"cat": "Gym & yoga wear",
+"type": "Leggings and yoga pants"
+},
+{
+"id": "gym-v-waist-leggings",
+"n": "V waist gym leggings",
+"cat": "Gym & yoga wear",
+"type": "Leggings and yoga pants"
+},
+{
+"id": "gym-compression-tights",
+"n": "Compression tights",
+"cat": "Gym & yoga wear",
+"type": "Leggings and yoga pants"
+},
+{
+"id": "gym-biker-shorts",
+"n": "Biker shorts",
+"cat": "Gym & yoga wear",
+"type": "Gym shorts"
+},
+{
+"id": "sportswear-prod-w11",
+"n": "Training shorts",
+"cat": "Gym & yoga wear",
+"type": "Gym shorts"
+},
+{
+"id": "sportswear-prod-m6",
+"n": "Training shorts",
+"cat": "Gym & yoga wear",
+"type": "Gym shorts"
+},
+{
+"id": "gym-fitted-gym-jacket",
+"n": "Fitted zip gym jacket",
+"cat": "Gym & yoga wear",
+"type": "Gym jackets and hoodies"
+},
+{
+"id": "gym-quarter-zip-run",
+"n": "Quarter zip running top",
+"cat": "Gym & yoga wear",
+"type": "Gym jackets and hoodies"
+},
+{
+"id": "gym-running-jacket",
+"n": "Light running jacket",
+"cat": "Gym & yoga wear",
+"type": "Gym jackets and hoodies"
+},
+{
+"id": "gym-gym-hoodie",
+"n": "Performance gym hoodie",
+"cat": "Gym & yoga wear",
+"type": "Gym jackets and hoodies"
+},
+{
+"id": "sportswear-prod-w2",
+"n": "Sports bra",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "gym-cropped-gym-top",
+"n": "Cropped gym top",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "gym-modest-gym-top",
+"n": "Modest gym top with thumb holes",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "gym-split-hem-gym-top",
+"n": "Long modest gym top with side slits",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "gym-gym-tshirt",
+"n": "Gym T-shirt",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "gym-gym-tank",
+"n": "Sleeveless gym tank",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "sportswear-prod-w8",
+"n": "Racerback tank",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "sportswear-prod-m3",
+"n": "Long sleeve compression",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "new-long-sport-top",
+"n": "Long modest sports top",
+"cat": "Gym & yoga wear",
+"type": "Gym tops"
+},
+{
+"id": "new-crew-football",
+"n": "Crew neck football shirt",
+"cat": "Team sportswear",
+"type": "Football"
+},
+{
+"id": "sportswear-prod-j1",
+"n": "Goalkeeper jersey",
+"cat": "Team sportswear",
+"type": "Football"
+},
+{
+"id": "sportswear-prod-j2",
+"n": "Football jersey long sleeve",
+"cat": "Team sportswear",
+"type": "Football"
+},
+{
+"id": "sportswear-prod-j3",
+"n": "Women's football jersey",
+"cat": "Team sportswear",
+"type": "Football"
+},
+{
+"id": "gym-kids-football-kit",
+"n": "Kids football kit",
+"cat": "Team sportswear",
+"type": "Football"
+},
+{
+"id": "new-mesh-basketball",
+"n": "Mesh basketball jersey",
+"cat": "Team sportswear",
+"type": "Basketball, volleyball and handball"
+},
+{
+"id": "sportswear-prod-j4",
+"n": "Volleyball jersey",
+"cat": "Team sportswear",
+"type": "Basketball, volleyball and handball"
+},
+{
+"id": "sportswear-prod-j5",
+"n": "Handball jersey",
+"cat": "Team sportswear",
+"type": "Basketball, volleyball and handball"
+},
+{
+"id": "sportswear-prod-j9",
+"n": "Basketball shooting shirt",
+"cat": "Team sportswear",
+"type": "Basketball, volleyball and handball"
+},
+{
+"id": "sportswear-prod-t1",
+"n": "Men's tennis polo",
+"cat": "Team sportswear",
+"type": "Tennis and padel"
+},
+{
+"id": "sportswear-prod-t7",
+"n": "Kids tennis set",
+"cat": "Team sportswear",
+"type": "Tennis and padel"
+},
+{
+"id": "sportswear-prod-t3",
+"n": "Women's tennis dress",
+"cat": "Team sportswear",
+"type": "Tennis and padel"
+},
+{
+"id": "sportswear-prod-t4",
+"n": "Women's tennis skirt",
+"cat": "Team sportswear",
+"type": "Tennis and padel"
+},
+{
+"id": "sportswear-prod-t5",
+"n": "Women's tennis tank",
+"cat": "Team sportswear",
+"type": "Tennis and padel"
+},
+{
+"id": "sportswear-prod-j6",
+"n": "Padel tennis team jersey",
+"cat": "Team sportswear",
+"type": "Tennis and padel"
+},
+{
+"id": "sportswear-prod-k2",
+"n": "Kids training T-shirt",
+"cat": "Team sportswear",
+"type": "Running, cycling and training"
+},
+{
+"id": "sportswear-prod-u1",
+"n": "Team training bib",
+"cat": "Team sportswear",
+"type": "Running, cycling and training"
+},
+{
+"id": "sportswear-prod-j7",
+"n": "Cycling jersey",
+"cat": "Team sportswear",
+"type": "Running, cycling and training"
+},
+{
+"id": "sportswear-prod-j8",
+"n": "Esports gaming jersey",
+"cat": "Team sportswear",
+"type": "Running, cycling and training"
+},
+{
+"id": "sportswear-prod-w3",
+"n": "Classic triangle bikini",
+"cat": "Swimwear",
+"type": "Bikinis"
+},
+{
+"id": "sportswear-prod-w4",
+"n": "Bandeau bikini",
+"cat": "Swimwear",
+"type": "Bikinis"
+},
+{
+"id": "sportswear-prod-w5",
+"n": "Sporty bikini",
+"cat": "Swimwear",
+"type": "Bikinis"
+},
+{
+"id": "sportswear-prod-w6",
+"n": "High waist bikini",
+"cat": "Swimwear",
+"type": "Bikinis"
+},
+{
+"id": "sportswear-prod-w7",
+"n": "Tankini",
+"cat": "Swimwear",
+"type": "Bikinis"
+},
+{
+"id": "sportswear-prod-w10",
+"n": "Girls 2 piece swimsuit",
+"cat": "Swimwear",
+"type": "Bikinis"
+},
+{
+"id": "sportswear-prod-m2",
+"n": "Men's swim trunks",
+"cat": "Swimwear",
+"type": "Men's swimwear"
+},
+{
+"id": "sportswear-prod-w9",
+"n": "One piece halter neck",
+"cat": "Swimwear",
+"type": "Swimsuits"
+},
+{
+"id": "sportswear-prod-k1",
+"n": "Kids swim set",
+"cat": "Swimwear",
+"type": "Swimsuits"
+},
+{
+"id": "gym-rash-guard",
+"n": "Long sleeve rash guard",
+"cat": "Swimwear",
+"type": "Swimsuits"
+},
+{
+"id": "gym-swimsuit",
+"n": "Women's one piece swimsuit",
+"cat": "Swimwear",
+"type": "Swimsuits"
+},
+{
+"id": "sportswear-prod-b19",
+"n": "Swim turban",
+"cat": "Burkinis",
+"type": "Swim hijabs and turbans"
+},
+{
+"id": "gym-burkini-marble",
+"n": "Marble print burkini",
+"cat": "Burkinis",
+"type": "Printed burkinis",
+"none": 1
+},
+{
+"id": "gym-burkini-blocks",
+"n": "Colour block burkini",
+"cat": "Burkinis",
+"type": "Printed burkinis",
+"none": 1
+},
+{
+"id": "gym-burkini-botanical",
+"n": "Botanical print burkini",
+"cat": "Burkinis",
+"type": "Printed burkinis",
+"none": 1
+},
+{
+"id": "gym-burkini-gradient",
+"n": "Gradient burkini",
+"cat": "Burkinis",
+"type": "Printed burkinis",
+"none": 1
+},
+{
+"id": "gym-burkini-mosaic",
+"n": "Mosaic border burkini",
+"cat": "Burkinis",
+"type": "Printed burkinis",
+"none": 1
+},
+{
+"id": "gym-burkini-pleated",
+"n": "Long pleated burkini with belt",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis"
+},
+{
+"id": "gym-burkini-corset",
+"n": "Belted burkini with wrap skirt",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis"
+},
+{
+"id": "modest-swimwear-bk-04",
+"n": "Burkini with swim skirt",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis",
+"none": 1
+},
+{
+"id": "sportswear-prod-b17",
+"n": "Long swim skirt set",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis"
+},
+{
+"id": "sportswear-prod-b15",
+"n": "Zip front tunic burkini",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis"
+},
+{
+"id": "sportswear-prod-b14",
+"n": "Kaftan style burkini",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis"
+},
+{
+"id": "sportswear-prod-b5",
+"n": "Swim dress burkini",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis"
+},
+{
+"id": "sportswear-prod-b11",
+"n": "Wrap front burkini",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis"
+},
+{
+"id": "sportswear-prod-b13",
+"n": "Ruffle burkini",
+"cat": "Burkinis",
+"type": "Skirt and belted burkinis"
+},
+{
+"id": "modest-swimwear-bk-16",
+"n": "Wetsuit style burkini",
+"cat": "Burkinis",
+"type": "Classic and sport burkinis",
+"none": 1
+},
+{
+"id": "modest-swimwear-bk-02",
+"n": "Two piece burkini with swim hijab",
+"cat": "Burkinis",
+"type": "Classic and sport burkinis",
+"none": 1
+},
+{
+"id": "sportswear-prod-b20",
+"n": "Maternity burkini",
+"cat": "Burkinis",
+"type": "Classic and sport burkinis"
+},
+{
+"id": "sportswear-prod-b1",
+"n": "Classic 3 piece burkini",
+"cat": "Burkinis",
+"type": "Classic and sport burkinis"
+},
+{
+"id": "sportswear-prod-b3",
+"n": "One piece burkini suit",
+"cat": "Burkinis",
+"type": "Classic and sport burkinis"
+},
+{
+"id": "fitness-accesso-fa-01",
+"n": "Yoga mat",
+"cat": "Fitness accessories",
+"type": "Mats and training gear"
+},
+{
+"id": "fitness-accesso-fa-07",
+"n": "Neoprene dumbbells",
+"cat": "Fitness accessories",
+"type": "Mats and training gear",
+"g": "y1_25",
+"a": ""
+},
+{
+"id": "sportswear-prod-t8",
+"n": "Tennis headband wristband set",
+"cat": "Fitness accessories",
+"type": "Mats and training gear"
+},
+{
+"id": "uniform-catalog-h4",
+"n": "Housekeeping tunic dress women",
+"cat": "Hotel uniforms",
+"type": "Housekeeping"
+},
+{
+"id": "uniform-catalog-hk5",
+"n": "Housekeeping smock coat",
+"cat": "Hotel uniforms",
+"type": "Housekeeping"
+},
+{
+"id": "uniform-catalog-hk6",
+"n": "Housekeeping polo shirt",
+"cat": "Hotel uniforms",
+"type": "Housekeeping"
+},
+{
+"id": "uniform-catalog-hk7",
+"n": "Housekeeping waist apron",
+"cat": "Hotel uniforms",
+"type": "Housekeeping"
+},
+{
+"id": "uniform-catalog-hk8",
+"n": "Housekeeping bib apron",
+"cat": "Hotel uniforms",
+"type": "Housekeeping"
+},
+{
+"id": "uniform-catalog-hk10",
+"n": "Housekeeping head scarf",
+"cat": "Hotel uniforms",
+"type": "Housekeeping"
+},
+{
+"id": "uniform-catalog-r3",
+"n": "Chef hat toque",
+"cat": "Restaurant & kitchen uniforms",
+"type": "Chef wear",
+"g": "d3_90",
+"a": "",
+"c": "#FFFFFF"
+},
+{
+"id": "uniform-catalog-r4",
+"n": "Chef skull cap",
+"cat": "Restaurant & kitchen uniforms",
+"type": "Chef wear"
+},
+{
+"id": "e-commerce-appa-shirts-u2",
+"n": "Waiter service shirt",
+"cat": "Restaurant & kitchen uniforms",
+"type": "Waiters"
+},
+{
+"id": "uniform-catalog-wt3",
+"n": "Men's waistcoat",
+"cat": "Corporate wear",
+"type": "Suits and blazers"
+},
+{
+"id": "uniform-catalog-wt1",
+"n": "Men's blazer",
+"cat": "Corporate wear",
+"type": "Suits and blazers"
+},
+{
+"id": "uniform-catalog-wt2",
+"n": "Women's blazer",
+"cat": "Corporate wear",
+"type": "Suits and blazers"
+},
+{
+"id": "new-women-34-shirt",
+"n": "Women's 3/4 sleeve work shirt",
+"cat": "Corporate wear",
+"type": "Work shirts"
+},
+{
+"id": "e-commerce-appa-shirts-u3",
+"n": "Short sleeve staff shirt",
+"cat": "Corporate wear",
+"type": "Work shirts"
+},
+{
+"id": "uniform-catalog-c5",
+"n": "Women's corporate scarf",
+"cat": "Corporate wear",
+"type": "Ties and scarves"
+},
+{
+"id": "uniform-catalog-ww10",
+"n": "Scrub set",
+"cat": "Medical uniforms",
+"type": "Scrubs"
+},
+{
+"id": "new-long-scrub-top",
+"n": "Long modest scrub top",
+"cat": "Medical uniforms",
+"type": "Scrubs"
+},
+{
+"id": "uniform-catalog-hc6",
+"n": "Surgical cap",
+"cat": "Medical uniforms",
+"type": "Lab coats, gowns and caps"
+},
+{
+"id": "apparel-photogr-jackets-k3",
+"n": "Kids school zip jacket",
+"cat": "School uniforms",
+"type": "School uniforms"
+},
+{
+"id": "e-commerce-appa-shirts-k3",
+"n": "Kids school short sleeve",
+"cat": "School uniforms",
+"type": "School uniforms"
+},
+{
+"id": "e-commerce-appa-shirts-k4",
+"n": "Kids school long sleeve",
+"cat": "School uniforms",
+"type": "School uniforms"
+},
+{
+"id": "uniform-catalog-x2",
+"n": "Security trousers",
+"cat": "Security & service uniforms",
+"type": "Security"
+},
+{
+"id": "uniform-catalog-sc3",
+"n": "Security cap",
+"cat": "Security & service uniforms",
+"type": "Security"
+},
+{
+"id": "uniform-catalog-ww12",
+"n": "Driver jacket",
+"cat": "Security & service uniforms",
+"type": "Drivers, shops and cleaning"
+},
+{
+"id": "uniform-catalog-ww7",
+"n": "Long sleeve safety shirt",
+"cat": "Workwear & safety",
+"type": "Hi-vis and safety"
+},
+{
+"id": "uniform-catalog-ww8",
+"n": "Winter safety jacket",
+"cat": "Workwear & safety",
+"type": "Hi-vis and safety"
+},
+{
+"id": "uniform-catalog-ww6",
+"n": "Safety vest",
+"cat": "Workwear & safety",
+"type": "Hi-vis and safety"
+},
+{
+"id": "new-coverall-buttoned",
+"n": "Coverall with hidden buttons",
+"cat": "Workwear & safety",
+"type": "Coveralls and workwear"
+},
+{
+"id": "new-zip-work-jacket",
+"n": "Zip work jacket",
+"cat": "Workwear & safety",
+"type": "Coveralls and workwear"
+},
+{
+"id": "headwear-catalo-17",
+"n": "Toddler baseball cap (2 to 4 years)",
+"cat": "Caps",
+"type": "Kids caps"
+},
+{
+"id": "headwear-catalo-09",
+"n": "Rope cap",
+"cat": "Caps",
+"type": "Snapback, trucker and camp caps"
+},
+{
+"id": "headwear-catalo-15",
+"n": "Foldable packable cap",
+"cat": "Caps",
+"type": "Snapback, trucker and camp caps"
+},
+{
+"id": "headwear-catalo-11",
+"n": "Golf performance cap",
+"cat": "Caps",
+"type": "Sport caps"
+},
+{
+"id": "headwear-catalo-32",
+"n": "Sports",
+"cat": "Caps",
+"type": "Sport caps"
+},
+{
+"id": "headwear-catalo-13",
+"n": "Long brim fishing cap",
+"cat": "Caps",
+"type": "Sport caps"
+},
+{
+"id": "headwear-catalo-20",
+"n": "Sun visor",
+"cat": "Caps",
+"type": "Sport caps"
+},
+{
+"id": "sportswear-prod-t9",
+"n": "Tennis cap",
+"cat": "Caps",
+"type": "Sport caps"
+},
+{
+"id": "headwear-catalo-07",
+"n": "Low profile baseball cap",
+"cat": "Caps",
+"type": "Baseball caps"
+},
+{
+"id": "headwear-catalo-30",
+"n": "Trapper hat",
+"cat": "Hats & beanies",
+"type": "Beanies and winter hats"
+},
+{
+"id": "headwear-catalo-33",
+"n": "Neck gaiter",
+"cat": "Hats & beanies",
+"type": "Beanies and winter hats"
+},
+{
+"id": "headwear-catalo-25",
+"n": "Panama straw hat",
+"cat": "Hats & beanies",
+"type": "Bucket and sun hats",
+"g": "d3_84",
+"a": ""
+},
+{
+"id": "headwear-catalo-26",
+"n": "Baby sun hat",
+"cat": "Hats & beanies",
+"type": "Bucket and sun hats",
+"g": "c1_30",
+"a": ""
+},
+{
+"id": "headwear-catalo-14",
+"n": "Desert cap with neck",
+"cat": "Hats & beanies",
+"type": "Bucket and sun hats",
+"g": "d3_86",
+"a": ""
+},
+{
+"id": "headwear-catalo-23",
+"n": "Classic beret",
+"cat": "Hats & beanies",
+"type": "Berets, fedoras and flat caps"
+},
+{
+"id": "headwear-catalo-24",
+"n": "Classic fedora hat",
+"cat": "Hats & beanies",
+"type": "Berets, fedoras and flat caps"
+},
+{
+"id": "headwear-catalo-12",
+"n": "Military cadet cap",
+"cat": "Hats & beanies",
+"type": "Berets, fedoras and flat caps"
+},
+{
+"id": "headwear-catalo-22",
+"n": "Newsboy flat cap",
+"cat": "Hats & beanies",
+"type": "Berets, fedoras and flat caps"
+},
+{
+"id": "bags-catalogue-bags-04",
+"n": "Women's tote bag",
+"cat": "Bags",
+"type": "Tote bags"
+},
+{
+"id": "bags-catalogue-bags-16",
+"n": "Zip tote with inner pocket",
+"cat": "Bags",
+"type": "Tote bags"
+},
+{
+"id": "bags-catalogue-bags-17",
+"n": "Heavy canvas tote with gusset",
+"cat": "Bags",
+"type": "Tote bags"
+},
+{
+"id": "bags-catalogue-bags-18",
+"n": "Jute tote",
+"cat": "Bags",
+"type": "Tote bags"
+},
+{
+"id": "luxury-home-tex-h7-03",
+"n": "Cream canvas tote",
+"cat": "Bags",
+"type": "Tote bags"
+},
+{
+"id": "productory-blan-38",
+"n": "Cotton tote bag",
+"cat": "Bags",
+"type": "Tote bags"
+},
+{
+"id": "bags-catalogue-bags-03",
+"n": "Women's clutch",
+"cat": "Bags",
+"type": "Handbags",
+"g": "d2_14",
+"a": ""
+},
+{
+"id": "bags-catalogue-bags-02",
+"n": "Slouchy hobo bag",
+"cat": "Bags",
+"type": "Handbags",
+"g": "d3_73",
+"a": ""
+},
+{
+"id": "bags-catalogue-bags-01",
+"n": "Women's shoulder bag",
+"cat": "Bags",
+"type": "Handbags",
+"g": "d7_43",
+"a": ""
+},
+{
+"id": "bags-catalogue-bags-09",
+"n": "Men's crossbody sling bag",
+"cat": "Bags",
+"type": "Handbags",
+"g": "d3_83",
+"a": ""
+},
+{
+"id": "bags-catalogue-bags-07",
+"n": "Messenger bag",
+"cat": "Bags",
+"type": "Laptop and work bags"
+},
+{
+"id": "bags-catalogue-bags-08",
+"n": "Slim briefcase",
+"cat": "Bags",
+"type": "Laptop and work bags"
+},
+{
+"id": "bags-catalogue-bags-12",
+"n": "Laptop sleeve",
+"cat": "Bags",
+"type": "Laptop and work bags"
+},
+{
+"id": "bags-catalogue-bags-13",
+"n": "Document folder bag",
+"cat": "Bags",
+"type": "Laptop and work bags"
+},
+{
+"id": "bags-catalogue-bags-14",
+"n": "Conference bag",
+"cat": "Bags",
+"type": "Laptop and work bags"
+},
+{
+"id": "bags-catalogue-bags-27",
+"n": "Pencil case",
+"cat": "Bags",
+"type": "Laptop and work bags"
+},
+{
+"id": "luxury-home-tex-h7-07",
+"n": "Grey felt laptop sleeve",
+"cat": "Bags",
+"type": "Laptop and work bags",
+"g": "d3_86",
+"a": ""
+},
+{
+"id": "bags-catalogue-bags-10",
+"n": "Waist belt bag",
+"cat": "Bags",
+"type": "Travel and sport bags"
+},
+{
+"id": "bags-catalogue-bags-23",
+"n": "Shoe bag",
+"cat": "Bags",
+"type": "Travel and sport bags"
+},
+{
+"id": "bags-catalogue-bags-24",
+"n": "Garment bag",
+"cat": "Bags",
+"type": "Travel and sport bags"
+},
+{
+"id": "bags-catalogue-bags-25",
+"n": "Drawstring gym sack",
+"cat": "Bags",
+"type": "Travel and sport bags"
+},
+{
+"id": "bags-catalogue-bags-28",
+"n": "Insulated lunch bag",
+"cat": "Bags",
+"type": "Travel and sport bags"
+},
+{
+"id": "luxury-home-tex-h7-11",
+"n": "Clear PVC cosmetic pouch",
+"cat": "Bags",
+"type": "Cosmetic pouches",
+"g": "d3_77",
+"a": ""
+},
+{
+"id": "bags-catalogue-bags-20",
+"n": "Foldable shopping bag with pouch",
+"cat": "Bags",
+"type": "Shopping and gift bags"
+},
+{
+"id": "bags-catalogue-bags-29",
+"n": "Fabric drawstring gift bag",
+"cat": "Bags",
+"type": "Shopping and gift bags",
+"g": "d3_87",
+"a": ""
+},
+{
+"id": "bags-catalogue-bags-30",
+"n": "Bottle bag",
+"cat": "Bags",
+"type": "Shopping and gift bags",
+"g": "w1_45",
+"a": ""
+},
+{
+"id": "luxury-home-tex-h7-16",
+"n": "Lilac gift bag",
+"cat": "Bags",
+"type": "Shopping and gift bags",
+"g": "d3_73",
+"a": ""
+},
+{
+"id": "bedding-product-05",
+"n": "Standard fibre filled pillow",
+"cat": "Bedding",
+"type": "Pillows and pillowcases"
+},
+{
+"id": "bedding-product-07",
+"n": "Silicone fibre pillow",
+"cat": "Bedding",
+"type": "Pillows and pillowcases"
+},
+{
+"id": "bedding-product-08",
+"n": "Feather and down pillow",
+"cat": "Bedding",
+"type": "Pillows and pillowcases"
+},
+{
+"id": "bedding-product-09",
+"n": "Orthopaedic neck pillow",
+"cat": "Bedding",
+"type": "Pillows and pillowcases"
+},
+{
+"id": "bedding-product-12",
+"n": "Pillowcase pair",
+"cat": "Bedding",
+"type": "Pillows and pillowcases"
+},
+{
+"id": "luxury-home-tex-h7-26",
+"n": "Sateen pillowcase pair",
+"cat": "Bedding",
+"type": "Pillows and pillowcases"
+},
+{
+"id": "luxury-home-tex-h7-27",
+"n": "Filled pillow",
+"cat": "Bedding",
+"type": "Pillows and pillowcases"
+},
+{
+"id": "bedding-product-03",
+"n": "Duvet cover",
+"cat": "Bedding",
+"type": "Duvets and duvet covers"
+},
+{
+"id": "bedding-product-15",
+"n": "Duvet comforter",
+"cat": "Bedding",
+"type": "Duvets and duvet covers"
+},
+{
+"id": "luxury-home-tex-h7-24",
+"n": "Lilac and sky blue duvet cover",
+"cat": "Bedding",
+"type": "Duvets and duvet covers"
+},
+{
+"id": "bedding-product-02",
+"n": "Fitted sheet",
+"cat": "Bedding",
+"type": "Sheets and bedding sets"
+},
+{
+"id": "bedding-product-01",
+"n": "Flat sheet",
+"cat": "Bedding",
+"type": "Sheets and bedding sets"
+},
+{
+"id": "luxury-home-tex-h7-23",
+"n": "Percale sheet set",
+"cat": "Bedding",
+"type": "Sheets and bedding sets"
+},
+{
+"id": "bedding-product-35",
+"n": "Fitted crib sheet",
+"cat": "Bedding",
+"type": "Baby bedding"
+},
+{
+"id": "bedding-product-37",
+"n": "Muslin swaddle blanket",
+"cat": "Bedding",
+"type": "Baby bedding"
+},
+{
+"id": "new-plain-kitchen-towel",
+"n": "Plain kitchen towel",
+"cat": "Towels",
+"type": "Beach and kitchen towels"
+},
+{
+"id": "new-plain-bath-towel",
+"n": "Plain bath towel",
+"cat": "Towels",
+"type": "Bath towels"
+},
+{
+"id": "bedding-product-19",
+"n": "Fleece blanket",
+"cat": "Blankets & throws",
+"type": "Fleece and sherpa blankets"
+},
+{
+"id": "bedding-product-23",
+"n": "Sherpa blanket",
+"cat": "Blankets & throws",
+"type": "Fleece and sherpa blankets"
+},
+{
+"id": "bedding-product-31",
+"n": "Wearable hoodie blanket",
+"cat": "Blankets & throws",
+"type": "Fleece and sherpa blankets"
+},
+{
+"id": "bedding-product-14",
+"n": "Quilted pillow protector",
+"cat": "Blankets & throws",
+"type": "Quilts, travel and picnic"
+},
+{
+"id": "bedding-product-33",
+"n": "Travel blanket",
+"cat": "Blankets & throws",
+"type": "Quilts, travel and picnic"
+},
+{
+"id": "luxury-home-tex-h7-40",
+"n": "Three coordinated cushion covers",
+"cat": "Cushions, curtains & table linen",
+"type": "Cushions and curtains"
+},
+{
+"id": "productory-drin-drink-15",
+"n": "Square cushion cover",
+"cat": "Cushions, curtains & table linen",
+"type": "Cushions and curtains"
+},
+{
+"id": "productory-wall-09",
+"n": "Round canvas 50cm",
+"cat": "Wall art",
+"type": "Canvas",
+"g": "d3_55",
+"a": ""
+},
+{
+"id": "productory-wall-15",
+"n": "Calligraphy canvas gold 60 x 90 cm",
+"cat": "Wall art",
+"type": "Canvas"
+},
+{
+"id": "productory-wall-08",
+"n": "Gallery set of 3",
+"cat": "Wall art",
+"type": "Posters and framed prints",
+"g": "w1_46b",
+"a": ""
+},
+{
+"id": "productory-wall-06",
+"n": "Aluminium print A4",
+"cat": "Wall art",
+"type": "Posters and framed prints",
+"g": "w2_21",
+"a": ""
+},
+{
+"id": "productory-wall-13",
+"n": "Wall sticker A2",
+"cat": "Wall art",
+"type": "Tapestries, stickers and signs",
+"g": "w2_26b",
+"a": ""
+},
+{
+"id": "productory-wall-17",
+"n": "Kids growth chart",
+"cat": "Wall art",
+"type": "Tapestries, stickers and signs",
+"p": "d9_53"
+},
+{
+"id": "productory-pack-beauty-27",
+"n": "Lip balm stick",
+"cat": "Skincare, haircare & grooming",
+"type": "Skin and hair care",
+"g": "d3_77",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-22",
+"n": "Sheet mask sachet",
+"cat": "Skincare, haircare & grooming",
+"type": "Skin and hair care",
+"g": "w3_15",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-28",
+"n": "Lip liner pencil",
+"cat": "Makeup",
+"type": "Lips"
+},
+{
+"id": "productory-pack-beauty-33",
+"n": "Eyeliner pencil",
+"cat": "Makeup",
+"type": "Eyes"
+},
+{
+"id": "hotel-amenities-02",
+"n": "Conditioner bottle",
+"cat": "Hotel supplies",
+"type": "Shampoo, lotion and soap",
+"g": "y1_38",
+"a": ""
+},
+{
+"id": "hotel-amenities-04",
+"n": "Body lotion bottle",
+"cat": "Hotel supplies",
+"type": "Shampoo, lotion and soap",
+"g": "y1_38",
+"a": ""
+},
+{
+"id": "hotel-amenities-14",
+"n": "Comb in paper sleeve",
+"cat": "Hotel supplies",
+"type": "Guest kits",
+"g": "y1_38",
+"a": ""
+},
+{
+"id": "hotel-amenities-21",
+"n": "Kraft box set 3 sizes",
+"cat": "Hotel supplies",
+"type": "Guest kits",
+"g": "y1_38",
+"a": "",
+"c": "#1F4D3A"
+},
+{
+"id": "packaging-mocku-fb-05",
+"n": "Sugar sachets",
+"cat": "Hotel supplies",
+"type": "Welcome packs",
+"g": "y1_38",
+"a": ""
+},
+{
+"id": "blank-product-c-pr-02",
+"n": "Enamel mug",
+"cat": "Mugs",
+"type": "Mugs"
+},
+{
+"id": "blank-product-c-pr-08",
+"n": "Ceramic",
+"cat": "Mugs",
+"type": "Mugs"
+},
+{
+"id": "productory-drin-drink-02",
+"n": "Large ceramic mug",
+"cat": "Mugs",
+"type": "Mugs"
+},
+{
+"id": "productory-drin-drink-03",
+"n": "Magic colour change mug",
+"cat": "Mugs",
+"type": "Mugs"
+},
+{
+"id": "productory-drin-drink-05",
+"n": "Tall latte mug",
+"cat": "Mugs",
+"type": "Mugs"
+},
+{
+"id": "productory-drin-drink-04",
+"n": "Enamel camping mug",
+"cat": "Mugs",
+"type": "Mugs"
+},
+{
+"id": "new-slim-steel-bottle",
+"n": "Slim steel bottle",
+"cat": "Bottles, tumblers & glasses",
+"type": "Water bottles"
+},
+{
+"id": "blank-product-c-pr-05",
+"n": "Water bottle",
+"cat": "Bottles, tumblers & glasses",
+"type": "Water bottles"
+},
+{
+"id": "blank-product-c-pr-07",
+"n": "Glass bottle",
+"cat": "Bottles, tumblers & glasses",
+"type": "Water bottles"
+},
+{
+"id": "productory-drin-drink-06",
+"n": "Stainless steel water bottle",
+"cat": "Bottles, tumblers & glasses",
+"type": "Water bottles"
+},
+{
+"id": "productory-drin-drink-10",
+"n": "Kids water bottle flip straws",
+"cat": "Bottles, tumblers & glasses",
+"type": "Water bottles"
+},
+{
+"id": "productory-drin-drink-09",
+"n": "Glass bottle with bamboo lid",
+"cat": "Bottles, tumblers & glasses",
+"type": "Water bottles"
+},
+{
+"id": "blank-product-c-pr-04",
+"n": "Travel tumblers",
+"cat": "Bottles, tumblers & glasses",
+"type": "Tumblers"
+},
+{
+"id": "new-clear-lid-tumbler",
+"n": "Tumbler with clear lid",
+"cat": "Bottles, tumblers & glasses",
+"type": "Tumblers"
+},
+{
+"id": "productory-drin-drink-07",
+"n": "Insulated tumbler",
+"cat": "Bottles, tumblers & glasses",
+"type": "Tumblers"
+},
+{
+"id": "productory-drin-drink-08",
+"n": "Travel coffee tumblers",
+"cat": "Bottles, tumblers & glasses",
+"type": "Tumblers"
+},
+{
+"id": "blank-product-c-pr-03",
+"n": "Glass cup",
+"cat": "Bottles, tumblers & glasses",
+"type": "Glasses"
+},
+{
+"id": "productory-drin-drink-12",
+"n": "Frosted glass can cup",
+"cat": "Bottles, tumblers & glasses",
+"type": "Glasses"
+},
+{
+"id": "productory-drin-drink-13",
+"n": "Tall drinking glass",
+"cat": "Bottles, tumblers & glasses",
+"type": "Glasses"
+},
+{
+"id": "blank-product-c-pr-10",
+"n": "Leather diary",
+"cat": "Notebooks & stationery",
+"type": "Notebooks and diaries"
+},
+{
+"id": "blank-product-c-pr-11",
+"n": "Spiral notebook",
+"cat": "Notebooks & stationery",
+"type": "Notebooks and diaries"
+},
+{
+"id": "blank-product-c-pr-15",
+"n": "Plastic click pen",
+"cat": "Notebooks & stationery",
+"type": "Pens"
+},
+{
+"id": "blank-product-c-pr-16",
+"n": "Pen gift set",
+"cat": "Notebooks & stationery",
+"type": "Pens"
+},
+{
+"id": "blank-product-c-pr-19",
+"n": "Calendars",
+"cat": "Notebooks & stationery",
+"type": "Calendars"
+},
+{
+"id": "productory-drin-drink-21",
+"n": "A3 wall calendars",
+"cat": "Notebooks & stationery",
+"type": "Calendars"
+},
+{
+"id": "blank-product-c-pr-12",
+"n": "Sticky notes",
+"cat": "Notebooks & stationery",
+"type": "Desk items and covers"
+},
+{
+"id": "blank-product-c-pr-17",
+"n": "Card holder",
+"cat": "Notebooks & stationery",
+"type": "Desk items and covers",
+"g": "y1_38",
+"a": ""
+},
+{
+"id": "blank-product-c-pr-18",
+"n": "Desk organiser",
+"cat": "Notebooks & stationery",
+"type": "Desk items and covers",
+"g": "d3_86",
+"a": ""
+},
+{
+"id": "productory-blan-30",
+"n": "Passport cover",
+"cat": "Notebooks & stationery",
+"type": "Desk items and covers"
+},
+{
+"id": "productory-blan-37",
+"n": "Mouse pad",
+"cat": "Notebooks & stationery",
+"type": "Desk items and covers"
+},
+{
+"id": "blank-product-c-pr-20",
+"n": "Power bank",
+"cat": "Corporate gifts",
+"type": "Tech gifts",
+"g": "y1_38",
+"a": ""
+},
+{
+"id": "blank-product-c-pr-22",
+"n": "Wireless charger",
+"cat": "Corporate gifts",
+"type": "Tech gifts",
+"g": "d3_85",
+"a": ""
+},
+{
+"id": "blank-product-c-pr-23",
+"n": "Bluetooth speaker",
+"cat": "Corporate gifts",
+"type": "Tech gifts",
+"g": "y1_50",
+"a": ""
+},
+{
+"id": "productory-blan-41",
+"n": "Year end gift box",
+"cat": "Corporate gifts",
+"type": "Gift sets and boxes",
+"g": "y1_38",
+"a": ""
+},
+{
+"id": "productory-blan-42",
+"n": "Luxury food box",
+"cat": "Corporate gifts",
+"type": "Gift sets and boxes",
+"g": "y1_25",
+"a": ""
+},
+{
+"id": "productory-blan-26",
+"n": "Bifold wallet",
+"cat": "Corporate gifts",
+"type": "Gift sets and boxes",
+"g": "d3_86",
+"a": ""
+},
+{
+"id": "productory-blan-29",
+"n": "Luggage tag",
+"cat": "Corporate gifts",
+"type": "Gift sets and boxes",
+"g": "d3_02",
+"a": ""
+},
+{
+"id": "productory-blan-31",
+"n": "Badges and pins",
+"cat": "Event giveaways",
+"type": "Giveaways",
+"g": "d3_83",
+"a": ""
+},
+{
+"id": "productory-blan-35",
+"n": "Umbrella",
+"cat": "Event giveaways",
+"type": "Giveaways"
+},
+{
+"id": "productory-blan-34",
+"n": "Wristbands",
+"cat": "Event giveaways",
+"type": "Giveaways"
+},
+{
+"id": "productory-blan-28",
+"n": "Keychains three types",
+"cat": "Event giveaways",
+"type": "Giveaways",
+"g": "d3_86",
+"a": ""
+},
+{
+"id": "productory-blan-32",
+"n": "Stickers die cut",
+"cat": "Event giveaways",
+"type": "Giveaways"
+},
+{
+"id": "productory-blan-36",
+"n": "Fridge magnets",
+"cat": "Event giveaways",
+"type": "Giveaways",
+"g": "d3_84",
+"a": ""
+},
+{
+"id": "productory-drin-drink-17",
+"n": "Square coaster set of 4",
+"cat": "Event giveaways",
+"type": "Giveaways",
+"g": "d2_14",
+"a": ""
+},
+{
+"id": "productory-drin-drink-18",
+"n": "Acrylic keychains",
+"cat": "Event giveaways",
+"type": "Giveaways",
+"g": "c1_02",
+"a": ""
+},
+{
+"id": "productory-drin-drink-20",
+"n": "A4 jigsaw puzzle in box",
+"cat": "Event giveaways",
+"type": "Giveaways"
+},
+{
+"id": "productory-blan-33",
+"n": "Lanyard white woven",
+"cat": "Event giveaways",
+"type": "Lanyards and banners",
+"none": 1
+},
+{
+"id": "productory-mobi-mobile-04",
+"n": "Case for iPhone 16",
+"cat": "Phone cases",
+"type": "iPhone cases"
+},
+{
+"id": "productory-mobi-mobile-05",
+"n": "Case for iPhone 16 pro",
+"cat": "Phone cases",
+"type": "iPhone cases"
+},
+{
+"id": "productory-mobi-mobile-06",
+"n": "Case for iPhone 16 pro max",
+"cat": "Phone cases",
+"type": "iPhone cases"
+},
+{
+"id": "productory-mobi-mobile-07",
+"n": "Case for iPhone 15",
+"cat": "Phone cases",
+"type": "iPhone cases"
+},
+{
+"id": "productory-mobi-mobile-08",
+"n": "Case for iPhone 15 pro",
+"cat": "Phone cases",
+"type": "iPhone cases"
+},
+{
+"id": "productory-mobi-mobile-01",
+"n": "Case for iPhone 17",
+"cat": "Phone cases",
+"type": "iPhone cases"
+},
+{
+"id": "productory-mobi-mobile-02",
+"n": "Case for iPhone 17 pro",
+"cat": "Phone cases",
+"type": "iPhone cases"
+},
+{
+"id": "productory-mobi-mobile-03",
+"n": "Case for iPhone 17 pro max",
+"cat": "Phone cases",
+"type": "iPhone cases"
+},
+{
+"id": "productory-mobi-mobile-19",
+"n": "Case for google pixel 9",
+"cat": "Phone cases",
+"type": "Samsung, Google, Oppo and Huawei cases"
+},
+{
+"id": "productory-mobi-mobile-09",
+"n": "Case for galaxy s25",
+"cat": "Phone cases",
+"type": "Samsung, Google, Oppo and Huawei cases"
+},
+{
+"id": "productory-mobi-mobile-11",
+"n": "Case for galaxy s24",
+"cat": "Phone cases",
+"type": "Samsung, Google, Oppo and Huawei cases"
+},
+{
+"id": "productory-mobi-mobile-12",
+"n": "Case for galaxy a55",
+"cat": "Phone cases",
+"type": "Samsung, Google, Oppo and Huawei cases"
+},
+{
+"id": "productory-mobi-mobile-13",
+"n": "Case for galaxy A35",
+"cat": "Phone cases",
+"type": "Samsung, Google, Oppo and Huawei cases"
+},
+{
+"id": "productory-mobi-mobile-14",
+"n": "Case for oppo reno 12",
+"cat": "Phone cases",
+"type": "Samsung, Google, Oppo and Huawei cases"
+},
+{
+"id": "productory-mobi-mobile-18",
+"n": "Case for huawei nova 12",
+"cat": "Phone cases",
+"type": "Samsung, Google, Oppo and Huawei cases"
+},
+{
+"id": "productory-mobi-mobile-24",
+"n": "MagSafe case",
+"cat": "Phone cases",
+"type": "Cases by style"
+},
+{
+"id": "productory-mobi-mobile-26",
+"n": "Case with card pocket",
+"cat": "Phone cases",
+"type": "Cases by style"
+},
+{
+"id": "productory-mobi-mobile-21",
+"n": "Tough double layer case",
+"cat": "Phone cases",
+"type": "Cases by style"
+},
+{
+"id": "productory-mobi-mobile-27",
+"n": "Case with crossbody strap",
+"cat": "Phone cases",
+"type": "Cases by style"
+},
+{
+"id": "blank-product-c-pr-24",
+"n": "Earbuds case cover",
+"cat": "Tech accessories",
+"type": "Tech accessories",
+"g": "y1_50",
+"a": ""
+},
+{
+"id": "productory-mobi-mobile-31",
+"n": "Phone strap lanyard",
+"cat": "Tech accessories",
+"type": "Tech accessories"
+},
+{
+"id": "productory-mobi-mobile-32",
+"n": "Wireless charging pad",
+"cat": "Tech accessories",
+"type": "Tech accessories"
+},
+{
+"id": "productory-mobi-mobile-34",
+"n": "Laptop skin",
+"cat": "Tech accessories",
+"type": "Tech accessories"
+},
+{
+"id": "blank-packaging-pk-07",
+"n": "Pizza food box",
+"cat": "Boxes",
+"type": "Food boxes",
+"g": "d3_83",
+"a": ""
+},
+{
+"id": "blank-packaging-pk-08",
+"n": "Cake box",
+"cat": "Boxes",
+"type": "Food boxes",
+"g": "c1_24",
+"a": ""
+},
+{
+"id": "blank-packaging-pk-10",
+"n": "Counter display box",
+"cat": "Boxes",
+"type": "Retail boxes",
+"g": "d3_90",
+"a": ""
+},
+{
+"id": "blank-packaging-pk-26",
+"n": "Tissue paper",
+"cat": "Boxes",
+"type": "Retail boxes"
+},
+{
+"id": "blank-packaging-pk-28",
+"n": "Belly band sleeve",
+"cat": "Boxes",
+"type": "Retail boxes"
+},
+{
+"id": "luxury-packagin-pl-36",
+"n": "Velvet jewellery box",
+"cat": "Luxury boxes",
+"type": "Jewellery, watch and perfume boxes",
+"g": "y1_38",
+"a": ""
+},
+{
+"id": "blank-packaging-pk-13",
+"n": "Paper bag",
+"cat": "Bags & pouches",
+"type": "Paper bags",
+"g": "w2_21",
+"a": ""
+},
+{
+"id": "blank-packaging-pk-16",
+"n": "Poly mailer",
+"cat": "Bags & pouches",
+"type": "Mailers"
+},
+{
+"id": "blank-packaging-pk-15",
+"n": "Non woven bag",
+"cat": "Bags & pouches",
+"type": "Pouches and sachets"
+},
+{
+"id": "blank-packaging-pk-21",
+"n": "Three side seal sachet",
+"cat": "Bags & pouches",
+"type": "Pouches and sachets"
+},
+{
+"id": "blank-packaging-pk-22",
+"n": "Spout pouch",
+"cat": "Bags & pouches",
+"type": "Pouches and sachets"
+},
+{
+"id": "packaging-produ-pk-22",
+"n": "Clear zip lock bag",
+"cat": "Bags & pouches",
+"type": "Pouches and sachets"
+},
+{
+"id": "packaging-produ-pk-23",
+"n": "Clear vacuum bag",
+"cat": "Bags & pouches",
+"type": "Pouches and sachets"
+},
+{
+"id": "productory-pack-beauty-16",
+"n": "Double wall plastic jar",
+"cat": "Bottles, jars & tubes",
+"type": "Jars and tins",
+"g": "w3_18",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-20",
+"n": "Mini tube 5 ml",
+"cat": "Bottles, jars & tubes",
+"type": "Tubes and samples",
+"g": "d3_73",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-23",
+"n": "Sample sachet 5 ml",
+"cat": "Bottles, jars & tubes",
+"type": "Tubes and samples",
+"g": "w2_09",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-05",
+"n": "Frosted glass pump bottle",
+"cat": "Bottles, jars & tubes",
+"type": "Pumps, sprays and droppers",
+"g": "d7_36",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-01",
+"n": "Boston round bottle",
+"cat": "Bottles, jars & tubes",
+"type": "Bottles",
+"g": "w3_18",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-04",
+"n": "Square bottle",
+"cat": "Bottles, jars & tubes",
+"type": "Bottles",
+"g": "w1_45",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-12",
+"n": "Disc top cap bottle",
+"cat": "Bottles, jars & tubes",
+"type": "Bottles",
+"g": "w3_15",
+"a": ""
+},
+{
+"id": "productory-pack-beauty-13",
+"n": "Flip top cap bottle",
+"cat": "Bottles, jars & tubes",
+"type": "Bottles",
+"g": "d7_47",
+"a": ""
+},
+{
+"id": "packaging-comme-pk-40",
+"n": "Greeting card",
+"cat": "Printed material",
+"type": "Cards and vouchers"
+}
+]

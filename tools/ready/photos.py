@@ -4,11 +4,13 @@ import sys,os,io,re,glob,zipfile
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from finished import SETS,items,NEW
+import more
 import numpy as np
 from PIL import Image
 W,H=560,700
 def path(p):
     if p[:3]=='rp:': return f'img/rp/{p[3:]}.webp'
+    if p[:2]=='d:': return f'img/rd/{p[2:]}.webp'      # drawn.py
     if p[:3]=='cg:': return f'img/cg/{p[3:]}.webp'
     return f"img/rf/{p.replace('j','burk').replace('g','gym') if p[0] in 'jg' else p}.webp"
 def job(a):
@@ -23,14 +25,15 @@ def job(a):
     im.resize((W,H),Image.LANCZOS).save(path(p),quality=74,method=5)
 def main():
     os.makedirs('img/rf',exist_ok=True);src=sys.argv[1];names={}
-    for l,(z,f) in SETS.items():
-        names[l]=[(q,n) for q in sorted(glob.glob(f'{src}/stitch_{z}.zip')) for n in zipfile.ZipFile(q).namelist() if n.lower().endswith(('jpg','jpeg','png'))]
+    sets={**SETS,**more.SETS}
+    for l,(z,f) in sets.items():
+        names[l]=[(q,n) for q in sorted({q for x in z.split('|') for q in glob.glob(f'{src}/stitch_{x}.zip')}) for n in zipfile.ZipFile(q).namelist() if n.lower().endswith(('jpg','jpeg','png'))]
     todo=[];bad=[]
     for p in sorted({q for v in items().values() for q,*_ in v}|{n[6] for n in NEW}):
         if ':' in p:
             if not os.path.exists(path(p)): bad.append(p)
             continue
-        l,no=p[0],p[1:];pre=SETS[l][1].format(no)
+        l=p[:2] if p[:2] in more.SETS and p[2:].isdigit() else p[0];no=p[len(l):];pre=tuple(f.format(no) for f in sets[l][1].split('|'))
         hit=[(q,n) for q,n in names[l] if any(d.startswith(pre) for d in n.split('/')[:-1])]
         if len(hit)!=1: bad.append((p,pre,[n for _,n in hit][:3]));continue
         if not os.path.exists(path(p)): todo.append((p,)+hit[0])

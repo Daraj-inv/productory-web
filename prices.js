@@ -29,7 +29,7 @@ window.PT_PRICES={
     FURN:[2400,"piece"],DECOR:[380,"piece"],AMENITY:[6,"piece"],FOOD:[35,"pack"],GIFT:[450,"box"],PROMO:[12,"piece"],PRINT_ITEM:[4,"piece"],SIGN:[650,"piece"],
     COSM:[38,"piece"],MED:[2.5,"piece"],MEDEQ:[4500,"piece"],FABRIC:[85,"metre"],SOAP:[14,"piece"],FRAG:[120,"piece"],KITCH:[55,"piece"],CLEAN:[28,"litre"],CANDLE:[85,"piece"],TILE:[260,"m²"],STONE:[900,"m²"],ALU:[3200,"m²"],
     SANIT:[1400,"piece"],PAINT:[75,"litre"],METAL_PART:[60,"piece"],BUILD_BASIC:[90,"piece"],PKG_BOX:[9,"piece"],PKG_LABEL:[0.4,"piece"],PKG_FLEX:[3,"piece"],PAPERBAG:[6,"piece"],
-    PKG_CONT:[5,"piece"],ELEC:[45,"piece"],CABLE:[22,"metre"],APPLIANCE:[480,"piece"],PLASTIC_PART:[8,"piece"]},
+    PKG_CONT:[5,"piece"],ELEC:[45,"piece"],CABLE:[22,"metre"],APPLIANCE:[480,"piece"],COOLING:[2400,"piece"],LARGEAPP:[14500,"piece"],PLASTIC_PART:[8,"piece"]},
   /* Design Studio v2: blank product per piece by quantity break (1,12,50,100,250,500,1000). SAMPLE numbers. */
   sv2:{tee:[420,300,205,182,165,152,140],long:[520,380,260,232,210,195,182],polo:[590,430,300,268,245,228,214],
     top:[560,420,300,268,240,222,205],"long-garment":[1250,980,760,690,630,590,560],bottom:[620,470,340,300,272,250,232],apron:[380,280,190,168,150,140,130],
