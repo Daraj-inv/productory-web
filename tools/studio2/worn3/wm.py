@@ -4,8 +4,10 @@ sys.path[:0]=['/tmp/t2','/home/user/productory-web/tools/studio2']
 from use import E,S
 from tab import *
 FILES={}
-for f in sorted(glob.glob('/tmp/new5/1[3-7]/*')):
-    b=os.path.basename(f).replace('.jpg','');k=b[1:6];s='b' if b[6]=='b' else 'f'
+for f in sorted(glob.glob('/tmp/new5/1[3-9]/*')):
+    b=os.path.basename(f).replace('.jpg','')
+    if b[0]!='s':continue
+    k=b[1:6];s='b' if b[6]=='b' else 'f'
     FILES[k+s]=(f if os.path.isfile(f) else glob.glob(f+'/*')[0],b)
 def base(n):
     f,b=FILES[n];im=cv2.imread(f);p=cv2.imread(f'/tmp/w2/p/{b}.png',0)
@@ -28,12 +30,13 @@ def mask(n):
     elif C=='black':m=per&(L<62)&~skin
     elif C=='grey':m=per&~skin&(L>105)&(L<205)
     elif C=='hi':m=per&(((b>32)&(a<4))|((L>125)&(abs(a)<9)&(b<12)))
+    elif C=='or':m=per&((a>22)|((L>105)&(abs(a)<10)&(b<12)))
     elif C=='tan':m=per&(b>9)&(L>70)&(a<9)
     elif C=='lea':m=per&(a+b>8)&~((L>150)&(b<30))
     elif C=='hat':m=per&(L>95)
     else:
         d=DARK.get(k,120);m=per&~skin&(L>d)
-    if k in CREAM:m=per&(L>150)&(a<8)
+    if k in CREAM:m=per&(L>95)&(a<9)&(b>1)
     if C in('denim','black','grey'):m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((21,21)))>0;m&=per&~skin
     if k in HIJ:   # pale grey scarf worn with the garment
         xx=np.arange(W)[None]*np.ones((H,1),int);h=cv2.medianBlur(im,7).max(2);s=((h<213)&(yy<350)&(yy>90)&(xx>350)&(xx<525)&(abs(a)<9)&(abs(b)<12)).astype(np.uint8);s=cv2.morphologyEx(cv2.morphologyEx(s,cv2.MORPH_CLOSE,np.ones((7,7))),cv2.MORPH_OPEN,np.ones((9,9)))
@@ -52,7 +55,8 @@ def mask(n):
         from worn import seam
         r=END[k][n[5]=='b'and len(END[k])>1];q=seam(im,m,r,13);m[yy>q]=0;m=comps(m,2500)
     c,l,st,_=cv2.connectedComponentsWithStats(m)
-    if n[:2]!='17':
+    if n[:2]=='19'and k>'19_45':m=m
+    elif n[:2]!='17':
         for i in range(1,c):
             if st[i,1]>1050:m[l==i]=0
     elif n<'17_39':
