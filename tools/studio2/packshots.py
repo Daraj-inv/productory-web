@@ -34,6 +34,8 @@ def main():
             cs=[q for q in cv2.findContours(m,0,1)[0] if cv2.contourArea(q)>15000];m[:]=0;cv2.fillPoly(m,cs,255)
             for q in CUT.get(k,[]):cv2.fillPoly(m,[pts(q)],0)
             if k in HAND:m[:]=0;cv2.fillPoly(m,[pts(HAND[k])],255)
+        if m is not None and k!='cap-box':  # over the light rim of the cloth, so that no white line is left around a colour
+            r=9 if k in('blanket-band','sock-band','sock-card') else 5;soft=m;m=cv2.dilate(m,np.ones((r,r),np.uint8))
         e={}
         if k=='cap-box':
             cap=m*0;cv2.fillPoly(cap,[pts(CAP)],255);e['only']=contours(cv2.subtract(m,cap));m=cap
@@ -41,10 +43,11 @@ def main():
             e['only']=PAPER[k]
             if m is not None:
                 for q in PAPER[k]:cv2.fillPoly(m,[pts(q)],0)
+                if k=='sock-card':m[:245,340:660]=0
         if m is not None:
             e['cloth']=contours(m)
             if neu:
-                a=cv2.GaussianBlur(m,(0,0),1.2)/255.;g=L/255.;w=cv2.GaussianBlur(a,(0,0),28);bl=cv2.GaussianBlur(g*a,(0,0),28)/np.maximum(w,.03);det=np.clip(g/np.maximum(bl,.05),.3,1.6);big=np.clip(bl/np.percentile(bl[m>0],80),.4,1.1)
+                m0=cv2.bitwise_and(soft,m);a=cv2.GaussianBlur(m0,(0,0),1.2)/255.;g=L/255.;w=cv2.GaussianBlur(a,(0,0),28);bl=cv2.GaussianBlur(g*a,(0,0),28)/np.maximum(w,.03);det=np.clip(g/np.maximum(bl,.05),.3,1.6);big=np.clip(bl/np.percentile(bl[m0>0],80),.4,1.1)
                 n=np.clip(.90*det**(.35 if k in('bag-leggings','bag-burkini') else .8)*big**.22,0,1)*255
                 x=(x*(1-a[...,None])+np.dstack([n,n,n])*a[...,None]).astype(np.uint8)
         if k in HAND: # dark cloth seen again through the edge of the bag
