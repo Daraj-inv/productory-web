@@ -18,7 +18,7 @@ var by=function(n){return L.filter(function(d){return no(d)===n})[0]};
 /* the "back" photo of these three shows the side of the leg */
 var second=function(d){return /^3[789]$/.test(d[0])?"Side":"Back"};
 function card(d){return '<li class="rc"><button type="button" class="op" data-d="'+no(d)+'" aria-label="'+esc(T(d[2]))+'"><span class="ph"><img src="'+src(d)+'" alt="'+esc(T(d[2]))+'" width="330" height="440">'+(d[5]>1?'<img class="bk" src="'+src(d,1)+'" alt="" width="330" height="440">':'')+'</span></button>'+
-  (d[5]>1?'<button type="button" class="fl" aria-pressed="false">'+esc(T(second(d)))+'</button>':'')+'<div class="tx"><b>'+esc(T(d[2]))+'</b><small>'+esc(T(d[1]))+'</small></div></li>'}
+  '<div class="tx"><b>'+esc(T(d[2]))+'</b><small>'+esc(T(d[1]))+'</small></div></li>'}
 function packs(){PTP.load("photos/in-1.txt").catch(function(){}).then(function(){if(wide||grp||cur||ALL)rest()})}
 function rest(){PTP.load("photos/in-2.txt").catch(function(){});if(ALL)PTP.load("photos/in-3.txt").catch(function(){})}
 /* the page keeps this section on its first view only: not over a category or search results */
@@ -41,8 +41,7 @@ function show(d){
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 box.addEventListener("click",function(e){var b=e.target.closest("[data-rg]");
   if(b){grp=b.dataset.rg;rest();draw();var on=box.querySelector('[data-rg="'+grp+'"]');if(on)on.focus({preventScroll:true});return}
-  if(e.target.closest("[data-rall]")){wide=true;rest();draw();return}
-  var f=e.target.closest(".fl");if(f){var li=f.parentNode,o=!li.classList.contains("on");rest();li.classList.toggle("on",o);f.setAttribute("aria-pressed",o);var d=by(li.querySelector("[data-d]").dataset.d);f.textContent=T(o?"Front":second(d))}});
+  if(e.target.closest("[data-rall]")){wide=true;rest();draw()}});
 box.addEventListener("pointerover",function once(){rest();box.removeEventListener("pointerover",once)});
 /* the browser's Back closes the window by itself (i18n.js) */
 box.addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(b)show(by(b.dataset.d))});

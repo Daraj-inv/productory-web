@@ -150,19 +150,26 @@ var root=document.documentElement,KEY="pt-trail",RET="pt-return",nav=window.navi
 var file=function(p){return p.split("/").pop()||"index.html"},here=file(location.pathname)+location.search;
 function get(){try{return JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){return []}}
 function put(t){try{sessionStorage.setItem(KEY,JSON.stringify(t.slice(-40)))}catch(e){}}
+/* "back" only when it is certain: our own button, or the very same place in the tab's history. The frame of the preview may call a normal link "back". */
 function returning(){try{var r=sessionStorage.getItem(RET);sessionStorage.removeItem(RET);if(r===here)return true}catch(e){}
+  if(nav&&nav.currentEntry)return get().some(function(e){return e.u===here&&e.id===nav.currentEntry.id});
   var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];return !!n&&n.type==="back_forward"}
 function arrive(back){var t=get(),i=-1;if(back)for(i=t.length-1;i>=0&&t[i].u!==here;i--);
   if(i>=0){t=t.slice(0,i+1);put(t);return t[i].y}
   if(!t.length||t[t.length-1].u!==here)t.push({u:here,h:location.hash,y:0});put(t);return 0}
 var y=arrive(returning());
-window.addEventListener("pagehide",function(){var t=get(),e=t[t.length-1];if(e&&e.u===here){e.y=Math.round(scrollY);e.h=location.hash;if(nav&&nav.currentEntry)e.k=nav.currentEntry.key;put(t)}});
+window.addEventListener("pagehide",function(){var t=get(),e=t[t.length-1];if(e&&e.u===here){e.y=Math.round(scrollY);e.h=location.hash;if(nav&&nav.currentEntry){e.k=nav.currentEntry.key;e.id=nav.currentEntry.id}put(t)}});
 window.addEventListener("pageshow",function(e){if(e.persisted)arrive(true)});
-/* back at the same place: pages that draw themselves reach their height a little later */
-if(y>0){var stop=false,to=function(){if(!stop&&Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:"instant"})};
-  ["wheel","touchstart","pointerdown","keydown"].forEach(function(n){window.addEventListener(n,function(){stop=true},{once:true,passive:true})});
+/* THE RULE FOR EVERY PAGE: a page opens at its top. Only Back returns to the place the visitor left, and only a link to a section (#name) opens lower.
+   Pages that draw themselves reach their height a little later, so the place is checked again until the visitor moves.
+   A page that changes its content without a new address calls PT_top() for every new view. Test: node tools/check/top.js */
+window.PT_top=function(){window.scrollTo({top:0,behavior:"instant"})};
+if(y>0||!location.hash||/=/.test(location.hash)){var stop=false,to=function(){if(!stop&&!window.PT_land&&Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:"instant"})};
+  ["wheel","touchstart","pointerdown","mousedown","keydown"].forEach(function(n){window.addEventListener(n,function(){stop=true},{once:true,passive:true})});
+  /* the preview's frame remembers one place per file, whatever comes after "?", and puts a new category at the last one's place: undo it at once */
+  var late=false;window.addEventListener("scroll",function(){if(!late)to()});
   document.addEventListener("DOMContentLoaded",function(){setTimeout(to,0)});
-  window.addEventListener("load",function(){[0,250,800].forEach(function(d){setTimeout(to,d)})})}
+  window.addEventListener("load",function(){[0,250,800].forEach(function(d){setTimeout(to,d)});setTimeout(function(){late=true},900)})}
 function leave(){
   var t=get(),p=t[t.length-2],link=p?p.u+(p.h||""):/^blog-/.test(here)?"blog.html":PARENT[file(location.pathname)]||"index.html";
   var go=function(){if(p)try{sessionStorage.setItem(RET,p.u)}catch(e){}location.href=link};
