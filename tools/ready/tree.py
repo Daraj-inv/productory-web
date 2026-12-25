@@ -17,7 +17,8 @@ GROUPS=[
  ("home-textiles","Home Textiles","Bedding, towels, blankets and curtains.","مفارش أسرّة ومناشف وبطاطين وستائر.","rp:49"),
  ("rugs","Carpets and Rugs","Handmade and machine-made, for homes, hotels and mosques.","يدوي وميكانيكي للبيوت والفنادق والمساجد.","rp:53"),
  ("decor","Home Decor and Scents","Vases, wall art, candles and diffusers.","مزهريات ولوحات وشموع ومعطرات.","rp:69"),
- ("luxury","Handcrafted and Luxury Decor","New pieces in classic and modern style, made by skilled craftsmen.","قطع جديدة بطراز كلاسيكي وحديث من صنع حرفيين مهرة.","rp:69"),
+ ("modern-luxury","Modern Luxury Design","Sculptural furniture, lighting and objects in marble, burl, lacquer and bronze.","أثاث وإضاءة وقطع فنية حديثة من الرخام والخشب النادر واللاكيه والبرونز.","c14-02"),
+ ("luxury","Handcrafted and Classic Pieces","New pieces in classic style, made by skilled craftsmen.","قطع جديدة بطراز كلاسيكي من صنع حرفيين مهرة.","c8-10"),
  ("cleaning","Cleaning and Household","Detergents, cleaners and wipes.","منظفات ومساحيق ومناديل مبللة.","rp:71")]),
 ("fashion","Fashion & uniforms","الأزياء والزي الموحد",[
  ("clothing","Clothing","From T-shirts to coats and evening dresses.","من التيشيرتات إلى المعاطف وفساتين السهرة.","rp:4"),
@@ -49,6 +50,8 @@ GROUPS=[
 ]
 # categories and doors before 2025-12-25: links to them still open the right page
 OLDCAT={'fashion':'clothing','hometex':'home-textiles','tableware':'kitchen','promo':'gifts'}
+# subcategory tile with a photo of its own (else: the first type)
+SUBCOVER={'clothing-lingerie-and-underwear':'c15-29'}
 # business cards and kits: types by English name ("Sub>Type" when two share it)
 BIZ=[
 ("cafe","Cafés & restaurants","المقاهي والمطاعم",["Paper and cold cups","Takeaway boxes and bowls","Cutlery, straws and napkins","Food and bakery bags","Coffee","Aprons","Restaurant and café sets","Café chairs","Cup and saucer sets","Dinner sets","Water and juice glasses","Menus and table cards","Coffee machines"]),
@@ -76,10 +79,13 @@ def drawn_rule(r,D):
     r,*w=r.split(':');s,_,t=r.partition('/')
     ok=lambda n:all((x.lstrip('-').lower() in n.lower())!=(x[0]=='-') for x in w)
     return [(s,)+p[:4] for p in D.get(s,[]) if (not t or p[4]==t) and ok(p[1])]
-def read(items,D={}):
+def read(items,D={},RC={}):
     """items: door -> [(photo, English, Arabic, who)]. Returns categories with their types and the products (door, photo) of each."""
     allp=[(d,)+tuple(x) for d,v in items.items() for x in v];cats=[];err=[]
     alld=[(s,)+p[:4] for s,v in D.items() for p in v]
+    new={}                                     # rc.py: type (or Category>Type) -> its photos
+    for c,x in RC.items():
+        for t in x['types']: new.setdefault(t,[]).append(('rc',c,x['n'],'',x['who']))
     for l in open(os.path.join(HERE,'tree.txt'),encoding='utf8'):
         a=[x.strip() for x in l.strip().split('|')]
         if not a[0]: continue
@@ -96,11 +102,13 @@ def read(items,D={}):
             else:
                 k,_,d=r.partition('!');d,_,x=d.partition(':')
                 h=[p for p in allp if (p[2].lower()==k[1:] if k[0]=='=' else re.search(r'(?<![\w-])'+re.escape(k)+r'(?:s|es)?(?![\w])',p[2].lower())) and (not d or p[0]==d) and (x[1:] not in p[2].lower() if x[:1]=='-' else x in p[2].lower())]
-            if not h: err.append((en,r))
+            if not h and mode!='S': err.append((en,r))
             got+=h
-        seen={};names=set()
-        for p in got:
-            if p[1] not in seen and p[2] not in names: seen[p[1]]=p;names.add(p[2])
+        # the new photos first, the drawn ones last
+        got=new.pop(cats[-1]['n']+'>'+en,[])+new.pop(en,[])+[p for p in got if p[1][:2]!='d:']+[p for p in got if p[1][:2]=='d:']
+        seen={}
+        for p in got: seen.setdefault(p[1],p)
         cats[-1]['subs'][-1]['types'].append(dict(n=en,ar=ar,p=list(seen.values())))
+    err+=[('no such type',t) for t in new]
     used={p[1] for c in cats for s in c['subs'] for t in s['types'] for p in t['p']}
     return cats,err,[p for p in allp+alld if p[1] not in used]

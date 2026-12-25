@@ -7,14 +7,15 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 from finished import *
 from photos import path
 from PIL import Image
-import match,more,tree,materials,drawn
+import match,more,tree,materials,drawn,rc,names
 os.chdir(os.path.dirname(os.path.dirname(HERE)))
 dump=lambda v:json.dumps(v,ensure_ascii=False,separators=(',',':'))
-IT=items();DR=drawn.load();CATS,err,left=tree.read(IT,DR)
+IT=items();DR=drawn.load();RC=rc.load();CATS,err,left=tree.read(IT,DR,RC)
 assert not err and not left,(err,left)
 S=match.build();G={'M':'Men','W':'Women','K':'Kids','B':'Baby','U':'Unisex','':''}
 key=lambda p:path(p)[4:-5]                      # rf/N4, rp/12: photo key in the data
 def price(door,p):
+    if door=='rc': return RC[p]['price'] or ''
     if p[:2]=='d:': return PRICE[drawn.PRICED[door]]
     if door+'/'+p in PRICE_ITEM: return PRICE_ITEM[door+'/'+p]
     for t in (PRICE,more.PRICE):
@@ -25,6 +26,16 @@ old=json.load(open(os.path.join(HERE,'ar_words.json')));meta={x[1]:x+(g[0],) for
 ar={};clash=[]
 def say(en,a):
     if ar.setdefault(en,a)!=a: clash.append((en,ar[en],a))
+# a new photo without a price group takes the one most products of its type have, or of its subcategory (rc.NEAR)
+from collections import Counter
+for c in CATS:
+    for s in c['subs']:
+        most=lambda T:([k for k,_ in Counter(price(x[0],x[1]) for t in T for x in t['p'] if price(x[0],x[1])).most_common(1)]+[''])[0]
+        near=most(s['types']) if c['n'] in rc.NEAR else ''
+        got=[(t,most([t]) or near) for t in s['types']]
+        for t,k in got:
+            for x in t['p']:
+                if x[0]=='rc' and RC[x[1]]['price'] is None: RC[x[1]]['price']=k
 # types: slugs, products, covers
 P=[];at={};words={};cats=[];place={};slugs=set();bykind={}
 for c in sorted(CATS,key=lambda c:[x[1] for g in tree.GROUPS for x in g[3]].index(c['n'])):
@@ -39,7 +50,7 @@ for c in sorted(CATS,key=lambda c:[x[1] for g in tree.GROUPS for x in g[3]].inde
             slugs.add(u);ids=[]
             for door,p,n,a,who in t['p']:
                 if (door,p) not in at:
-                    at[door,p]=len(P);P.append([key(p),n,G[who],(p[2:] if p[:2]=='d:' else S.get(door+'/'+p) or 0),price(door,p) or '',materials.of(p,n,t['n'])]);say(n,a)
+                    at[door,p]=len(P);sh=names.short(c['n'],t['n'],n,a);P.append([key(p),sh[0],G[who],(p[2:] if p[:2]=='d:' else S.get(door+'/'+p) or 0),price(door,p) or '',materials.of(p,n,t['n'])]);say(*sh)
                 ids.append(at[door,p]);place.setdefault(door,[]).append(('t',u,cid+'-'+tree.slug(s['n'])))
             cv=next((p[1] for p in t['p'] if p[1] not in taken),t['p'][0][1]);taken.add(cv)
             T.append(dict(s=u,n=t['n'],p=cv,i=ids));say(t['n'],t['ar']);bykind.setdefault(t['n'],u)
@@ -79,6 +90,7 @@ for c in cats:
     c['p']=cover(c['p'])[7:-5];top.append('img/rc/'+c['p']+'.webp')
     l=[]
     for s in c['subs']:
+        if s['id'] in tree.SUBCOVER: s['p']=cover(tree.SUBCOVER[s['id']])[7:-5];l.append('img/rc/'+s['p']+'.webp')
         for t in s['t']: o=cover(t['p']);t['p']=o[7:-5];l.append(o)
     l=list(dict.fromkeys(l))
     if not rc or len(rc[-1])+len(l)>110: rc.append([])
@@ -93,11 +105,11 @@ top+=[tcover[t] for b in biz for t in b['t'][:2]]+[tcover[t] for k in kits for t
 # links to the doors of before 2025-12-25: the type that holds most of the door, or its subcategory when it was split
 fold={}
 for d,v in place.items():
-    if d in DR: continue
+    if d in DR or d=='rc': continue
     n=len(IT[d]);t=[x[1] for x in v];b=max(set(t),key=t.count);s=[x[2] for x in v if x[1]==b][0]
     fold[d]=b if t.count(b)>=.6*n else 's:'+max({x[2] for x in v},key=[x[2] for x in v].count)
 for a,b in FOLD.items(): fold[a]=fold[b]
-fold.update(rug='woven-rugs',olive_oil='olive-oil',first_aid_kit='first-aid-kits',skirt='skirts',kids_pyjama='kids-pyjamas',wardrobe_nightstand='wardrobes')
+fold.update(underwear='mens-underwear',rug='woven-rugs',olive_oil='olive-oil',first_aid_kit='first-aid-kits',skirt='skirts',kids_pyjama='kids-pyjamas',wardrobe_nightstand='wardrobes')
 fold={a:b for a,b in fold.items() if a not in slugs and a not in more.PRICE}
 groups=[dict(id=g[0],n=g[1]) for g in tree.GROUPS]
 open('rp-data.js','w').write('/* made by tools/ready/build.py */\nwindow.RP_DATA='+dump(dict(q=len({p[0] for p in P}),groups=groups,cats=cats,oldcat=tree.OLDCAT,fold=fold,biz=biz,kits=kits))+';')

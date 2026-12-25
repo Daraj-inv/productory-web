@@ -30,7 +30,7 @@
     if(sub&&sub.t.length<2){location.replace("ready-type.html?t="+sub.t[0].s);return}
     var used={},go=function(s){return s.t.length<2?"ready-type.html?t="+s.t[0].s:"ready-products.html?c="+cat.id+"&amp;s="+s.id};
     var stile=function(s){var t=s.t.filter(function(t){return !used[t.p]})[0]||s.t[0];used[t.p]=1;
-      return '<article class="stile"><a href="'+go(s)+'"><figure>'+img(t.p)+'</figure><h2>'+esc(s.n)+'</h2></a><span class="n">'+many(s.q)+'</span>'+(s.t.length>1?'<ul>'+s.t.slice(0,5).map(function(t){return '<li><a href="ready-type.html?t='+t.s+'">'+esc(t.n)+'</a></li>'}).join("")+(s.t.length>5?'<li><a href="'+go(s)+'">See all kinds</a></li>':'')+'</ul>':'')+'</article>'};
+      return '<article class="stile"><a href="'+go(s)+'"><figure>'+img(s.p||t.p)+'</figure><h2>'+esc(s.n)+'</h2></a><span class="n">'+many(s.q)+'</span>'+(s.t.length>1?'<ul>'+s.t.slice(0,5).map(function(t){return '<li><a href="ready-type.html?t='+t.s+'">'+esc(t.n)+'</a></li>'}).join("")+(s.t.length>5?'<li><a href="'+go(s)+'">See all kinds</a></li>':'')+'</ul>':'')+'</article>'};
     var N=sub||cat,all_="ready-type.html?s="+(sub?sub.id:"");
     document.title=N.n+": finished products | Productory";
     $("#catview").innerHTML='<section class="chero"><div class="wrap"><p class="crumb"><bdi><a href="ready-products.html">Ready Catalogue</a></bdi> / '+(sub?'<bdi><a href="ready-products.html?c='+cat.id+'">'+esc(cat.n)+'</a></bdi> / ':'')+'<bdi>'+esc(N.n)+'</bdi></p><h1>'+esc(N.n)+'</h1>'+(sub?'':'<p class="lead">'+esc(cat.d)+'</p>')+'<p class="cnt"><b>'+many(N.q)+'</b></p>'+

@@ -20,7 +20,10 @@ Food & drinks=packaging-mocku-fb-21
 Hotel supplies=hotel-amenities-20
 Corporate gifts=productory-blan-39
 Boxes=blank-packaging-pk-02
-Luxury boxes=luxury-packagin-pl-42
+Luxury boxes=luxury-packagin-pl-35
+T-shirts=tee-u2
+Hoodies=apparel-photogr-w3
+Burkinis=sportswear-prod-b17
 Bottles, jars & tubes=productory-pack-beauty-07
 '''
 TREE=open('tools/dyo/tree.js',encoding='utf-8').read()
@@ -34,6 +37,10 @@ const ph={};window.RP_ITEMS.forEach(x=>{if(x[3]&&!x[0].startsWith("rd/"))(ph[x[3
     return json.loads(subprocess.check_output(['node','-e',js],text=True))
 if __name__=='__main__':
     from choose import PHOTO,DRAW
+    # cards.txt: new photos chosen by eye, they win; placed/list.txt: a design placed on the white product (tools/dyo/placed/cards.py <white> /tmp/placed)
+    CARDS=dict(l.split('//')[0].strip().split('=') for l in open('tools/dyo/cards.txt') if '=' in l)
+    PHOTO.update({k:'rf/'+v for k,v in CARDS.items()});PLACED=[l.split(' = ')[0] for l in open('tools/dyo/placed/list.txt') if ' = ' in l]
+    for k in CARDS: DRAW.pop(k,None)
     P,ph=shelves();fin={}
     for x in P:
         if x['id'] in PHOTO: fin[x['id']]=PHOTO[x['id']]
@@ -43,8 +50,11 @@ if __name__=='__main__':
         json.dump(jobs,open('tools/dyo/jobs.json','w'),ensure_ascii=False,indent=0);print(len(P),'products,',len(fin),'finished photos,',len(jobs),'to draw');sys.exit()
     src=sys.argv[1];os.makedirs('img/dc',exist_ok=True);miss=[];order=[]
     for x in P:
-        f=f'img/{fin[x["id"]]}.webp' if x['id'] in fin else f'{src}/{x["id"]}.jpg'
-        if not os.path.exists(f): miss.append(x['n']);continue
+        o=f'img/dc/{x["id"]}.webp';f=f'/tmp/placed/{x["id"]}.jpg' if x['id'] in PLACED else f'img/{fin[x["id"]]}.webp' if x['id'] in fin else f'{src}/{x["id"]}.jpg'
+        if not os.path.exists(f):   # not drawn again: the card made earlier stays
+            if os.path.exists(o): order.append(x)
+            else: miss.append(x['n'])
+            continue
         im=Image.open(f).convert('RGB');w,h=im.size;W=min(w,round(h*.8));H=min(h,round(w/.8))
         im.crop(((w-W)//2,(h-H)//2 if h>H else 0,(w+W)//2,((h-H)//2 if h>H else 0)+H)).resize((360,450),Image.LANCZOS).save(f'img/dc/{x["id"]}.webp',quality=64,method=6);order.append(x)
     # packs: whole categories together, about 1.6 MB each

@@ -31,7 +31,7 @@ page=f'''<!doctype html>
 </section>
 <nav class="cbar" aria-label="Categories"><div class="wrap" id="cbar"></div></nav>
 <section id="browse"><div class="wrap">
- <div class="shead"><div><span class="kicker">Browse by category</span><h2>Everything, at a glance</h2></div><p>14 categories. Open one to see every product type, then pick the exact version you want.</p></div>
+ <div class="shead"><div><span class="kicker">Browse by category</span><h2>Everything, at a glance</h2></div><p>32 categories and more than 2,300 finished products. Open one and pick what you like.</p></div>
  <div class="cindex" id="cindex"></div>
 </div></section>
 <section id="business" style="background:var(--mist)"><div class="wrap">

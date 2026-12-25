@@ -1,35 +1,11 @@
 [
 [
-"tee-m5",
-"Henley T-shirt, tiger print",
-"تيشيرت هينلي بأزرار برسمة نمر",
-"M",
-"T-shirts",
-"Long sleeve T-shirts"
-],
-[
 "tee-m10",
 "Long sleeve Henley T-shirt, koi wave print",
 "تيشيرت هينلي بأزرار وأكمام طويلة برسمة موجة وسمكة كوي",
 "M",
 "T-shirts",
 "Long sleeve T-shirts"
-],
-[
-"tee-m2",
-"V-neck T-shirt, rose print",
-"تيشيرت بياقة على شكل V برسمة وردة",
-"M",
-"T-shirts",
-"V-neck and open neck T-shirts"
-],
-[
-"tee-w3",
-"Scoop neck T-shirt, line-art face",
-"تيشيرت بياقة واسعة مستديرة برسم وجه بخط واحد",
-"W",
-"T-shirts",
-"V-neck and open neck T-shirts"
 ],
 [
 "tee-k4",
@@ -40,30 +16,6 @@
 "Crew neck T-shirts"
 ],
 [
-"tee-u2",
-"Heavyweight T-shirt 240 gsm, roaring tiger print",
-"تيشيرت ثقيل 240 جرامًا للمتر المربع برسمة نمر قوي",
-"U",
-"T-shirts",
-"Crew neck T-shirts"
-],
-[
-"e-commerce-appa-shirts-k2",
-"Kids casual shirt, blue gingham",
-"قميص كاجوال للأطفال بكم قصير بكاروهات أزرق",
-"K",
-"Shirts",
-"Kids shirts"
-],
-[
-"e-commerce-appa-shirts-k5",
-"Kids oxford shirt, sailboat print",
-"قميص أكسفورد للأطفال بنقشة مراكب",
-"K",
-"Shirts",
-"Kids shirts"
-],
-[
 "e-commerce-appa-shirts-k6",
 "Kids denim shirt, butterfly print",
 "قميص جينز للأطفال بنقشة فراشات",
@@ -72,57 +24,9 @@
 "Kids shirts"
 ],
 [
-"e-commerce-appa-shirts-m16",
-"Grandad shirt, hibiscus print",
-"قميص بياقة دائرية (جراندد) بنقشة كركديه",
-"M",
-"Shirts",
-"Linen shirts"
-],
-[
-"e-commerce-appa-shirts-w12",
-"Mandarin collar shirt, blue bloom print",
-"قميص بياقة ماندرين بنقشة ورد أزرق",
-"W",
-"Shirts",
-"Linen shirts"
-],
-[
-"e-commerce-appa-shirts-w13",
-"Linen shirt, coral cut-out print",
-"قميص كتان بنقشة مرجان ملوّن",
-"W",
-"Shirts",
-"Linen shirts"
-],
-[
-"e-commerce-appa-shirts-m7",
-"French cuff shirt, fine stripes",
-"قميص بأساور فرنسية بخطوط رفيعة",
-"M",
-"Shirts",
-"Formal shirts"
-],
-[
-"e-commerce-appa-shirts-m2",
-"Formal short sleeve shirt, navy star print",
-"قميص رسمي بكم قصير بنقشة نجوم على كحلي",
-"M",
-"Shirts",
-"Formal shirts"
-],
-[
 "e-commerce-appa-shirts-m10",
 "Tuxedo shirt, blue gingham",
 "قميص سهرة (توكسيدو) بكاروهات أزرق",
-"M",
-"Shirts",
-"Formal shirts"
-],
-[
-"e-commerce-appa-shirts-m11",
-"Spread collar shirt, navy dot print",
-"قميص بياقة عريضة بنقاط على كحلي",
 "M",
 "Shirts",
 "Formal shirts"
@@ -134,14 +38,6 @@
 "W",
 "Shirts",
 "Formal shirts"
-],
-[
-"e-commerce-appa-shirts-m14",
-"Short sleeve shirt, fine stripes",
-"قميص بكم قصير بخطوط رفيعة",
-"M",
-"Shirts",
-"Casual shirts"
 ],
 [
 "e-commerce-appa-shirts-m15",
@@ -176,41 +72,9 @@
 "Casual shirts"
 ],
 [
-"e-commerce-appa-shirts-w7",
-"Cropped shirt, blue bloom print",
-"قميص قصير (كروب) بنقشة ورد أزرق",
-"W",
-"Shirts",
-"Casual shirts"
-],
-[
-"e-commerce-appa-shirts-w11",
-"Sleeveless button shirt, blue bird print",
-"قميص بأزرار بدون أكمام بنقشة طيور زرقاء",
-"W",
-"Shirts",
-"Casual shirts"
-],
-[
-"e-commerce-appa-shirts-w15",
-"Safari utility shirt, willow leaf print",
-"قميص سفاري عملي بنقشة أوراق الصفصاف",
-"W",
-"Shirts",
-"Casual shirts"
-],
-[
 "e-commerce-appa-shirts-w16",
 "Tunic shirt, navy star print",
 "قميص طويل (تونيك) بنقشة نجوم على كحلي",
-"W",
-"Shirts",
-"Casual shirts"
-],
-[
-"e-commerce-appa-shirts-w17",
-"Modest long shirt, fine stripes",
-"قميص طويل محتشم بخطوط رفيعة",
 "W",
 "Shirts",
 "Casual shirts"
@@ -224,98 +88,10 @@
 "Casual shirts"
 ],
 [
-"e-commerce-appa-shirts-w4",
-"Tie neck blouse, garden rose print",
-"بلوزة بربطة عند الرقبة بنقشة ورد الحديقة",
-"W",
-"Blouses",
-"Blouses"
-],
-[
-"e-commerce-appa-shirts-w8",
-"Ruffle front blouse, blue bloom print",
-"بلوزة بكشكش أمامي بنقشة ورد أزرق",
-"W",
-"Blouses",
-"Blouses"
-],
-[
-"e-commerce-appa-shirts-w9",
-"Puff sleeve blouse, sage sprig print",
-"بلوزة بأكمام منفوخة بنقشة أغصان على أخضر هادئ",
-"W",
-"Blouses",
-"Blouses"
-],
-[
-"e-commerce-appa-shirts-w10",
-"Peasant blouse, peony print",
-"بلوزة فلاحي بنقشة فاوانيا",
-"W",
-"Blouses",
-"Blouses"
-],
-[
-"e-commerce-appa-shirts-w18",
-"Off shoulder blouse, vintage vine print",
-"بلوزة مكشوفة الكتفين بنقشة نباتية كلاسيكية",
-"W",
-"Blouses",
-"Blouses"
-],
-[
-"apparel-photogr-k2",
-"Kids full zip hoodie, fennec fox print",
-"هودي أطفال بسحاب كامل برسمة ثعلب",
-"K",
-"Hoodies",
-"Kids hoodies"
-],
-[
-"apparel-photogr-w6",
-"Fitted full zip hoodie, eagle print",
-"هودي مضبوط بسحاب كامل برسمة نسر",
-"W",
-"Hoodies",
-"Zip hoodies"
-],
-[
-"apparel-photogr-m3",
-"Oversized hoodie, compass emblem",
-"هودي واسع (أوفرسايز) بشعار بوصلة",
-"M",
-"Hoodies",
-"Oversized hoodies"
-],
-[
-"apparel-photogr-w3",
-"Oversized boyfriend hoodie, coast drive print",
-"هودي واسع بقصة بوي فريند برسمة طريق ساحلي",
-"W",
-"Hoodies",
-"Oversized hoodies"
-],
-[
 "apparel-photogr-m7",
 "Sleeveless hoodie, red sun and cranes",
 "هودي بدون أكمام برسمة شمس وطيور",
 "M",
-"Hoodies",
-"Pullover hoodies"
-],
-[
-"apparel-photogr-w1",
-"Fitted pullover hoodie, sunset drift print",
-"هودي مضبوط بدون سحاب برسمة سيارة وغروب",
-"W",
-"Hoodies",
-"Pullover hoodies"
-],
-[
-"apparel-photogr-w2",
-"Cropped hoodie, hot air balloon print",
-"هودي قصير (كروب) برسمة منطاد",
-"W",
 "Hoodies",
 "Pullover hoodies"
 ],
@@ -328,42 +104,10 @@
 "Pullover hoodies"
 ],
 [
-"apparel-photogr-w8",
-"Modest long hoodie, wave and moon print",
-"هودي طويل محتشم برسمة موج وقمر",
-"W",
-"Hoodies",
-"Pullover hoodies"
-],
-[
-"apparel-photogr-m5",
-"Quarter zip sweatshirt, mountain club badge",
-"سويت شيرت بربع سحاب بشعار جبال",
-"M",
-"Sweatshirts",
-"Zip sweatshirts"
-],
-[
 "apparel-photogr-w5",
 "Cropped crewneck sweatshirt, surf club badge",
 "سويت شيرت قصير برقبة دائرية بشعار نادي أمواج",
 "W",
-"Sweatshirts",
-"Crewneck sweatshirts"
-],
-[
-"apparel-photogr-m4",
-"Crewneck sweatshirt, harbour badge",
-"سويت شيرت برقبة دائرية بشعار ميناء",
-"M",
-"Sweatshirts",
-"Crewneck sweatshirts"
-],
-[
-"apparel-photogr-u2",
-"Basic crewneck sweatshirt, compass emblem",
-"سويت شيرت أساسي برقبة دائرية بشعار بوصلة",
-"U",
 "Sweatshirts",
 "Crewneck sweatshirts"
 ],
@@ -374,46 +118,6 @@
 "U",
 "Sweatshirts",
 "Crewneck sweatshirts"
-],
-[
-"apparel-photogr-jackets-w1",
-"Bomber jacket, gold falcon emblem",
-"جاكيت بومبر بشعار صقر ذهبي",
-"W",
-"Jackets",
-"Bomber and varsity jackets"
-],
-[
-"apparel-photogr-jackets-w3",
-"Cropped puffer jacket, eagle print",
-"جاكيت منفوخ قصير برسمة نسر",
-"W",
-"Jackets",
-"Puffer jackets and vests"
-],
-[
-"apparel-photogr-jackets-m4",
-"Windbreaker, colour block print",
-"جاكيت واقٍ من الرياح بنقشة هندسية ملوّنة",
-"M",
-"Jackets",
-"Windbreakers"
-],
-[
-"apparel-photogr-jackets-k2",
-"Kids windbreaker, colour block print",
-"جاكيت واقٍ من الرياح للأطفال بنقشة هندسية ملوّنة",
-"K",
-"Jackets",
-"Windbreakers"
-],
-[
-"apparel-photogr-jackets-u3",
-"Basic windbreaker, red and blue curves",
-"جاكيت أساسي واقٍ من الرياح بمنحنيات حمراء وزرقاء",
-"U",
-"Jackets",
-"Windbreakers"
 ],
 [
 "apparel-photogr-jackets-u1",
@@ -430,14 +134,6 @@
 "U",
 "Jackets",
 "Softshell and fleece jackets"
-],
-[
-"apparel-photogr-jackets-w2",
-"Denim jacket, rose print",
-"جاكيت جينز برسمة وردة",
-"W",
-"Jackets",
-"Denim jackets"
 ],
 [
 "denim-trucker-jacket",
@@ -576,116 +272,12 @@
 "Denim skirts, shorts and shirts"
 ],
 [
-"blank-dress-pro-dr-29",
-"Evening gown, black and gold flowers",
-"فستان سهرة بزهور ذهبية على أسود",
-"",
-"Dresses",
-"Evening and party dresses"
-],
-[
-"blank-dress-pro-dr-30",
-"Column evening dress, art deco pattern",
-"فستان سهرة مستقيم بنقشة آرت ديكو",
-"",
-"Dresses",
-"Evening and party dresses"
-],
-[
-"blank-dress-pro-dr-28",
-"Cocktail dress, emerald art deco pattern",
-"فستان كوكتيل بنقشة آرت ديكو زمردي",
-"",
-"Dresses",
-"Evening and party dresses"
-],
-[
-"blank-dress-pro-dr-31",
-"Modest maxi dress, blue bloom print",
-"فستان ماكسي محتشم بنقشة ورد أزرق",
-"",
-"Dresses",
-"Modest dresses"
-],
-[
-"blank-dress-pro-dr-32",
-"Modest tiered maxi, green botanical print",
-"فستان ماكسي محتشم بطبقات بنقشة نباتات خضراء",
-"",
-"Dresses",
-"Modest dresses"
-],
-[
 "blank-dress-pro-dr-33",
 "Modest shirt maxi dress, navy sprig print",
 "فستان قميص ماكسي محتشم بنقشة أغصان على كحلي",
 "",
 "Dresses",
 "Modest dresses"
-],
-[
-"blank-dress-pro-dr-04",
-"Polo dress, coral cut-out print",
-"فستان بولو بنقشة مرجان ملوّن",
-"",
-"Dresses",
-"T-shirt and sweatshirt dresses"
-],
-[
-"new-skater-tee-dress",
-"Skater T-shirt dress, fine stripes",
-"فستان تيشيرت بتنورة واسعة بخطوط رفيعة",
-"",
-"Dresses",
-"T-shirt and sweatshirt dresses"
-],
-[
-"blank-dress-pro-dr-05",
-"Hoodie dress, arch print",
-"فستان هودي بنقشة أقواس",
-"",
-"Dresses",
-"T-shirt and sweatshirt dresses"
-],
-[
-"new-maxi-tee-dress",
-"Maxi T-shirt dress, leaf cut-out print",
-"فستان تيشيرت طويل بنقشة أوراق ملوّنة",
-"",
-"Dresses",
-"T-shirt and sweatshirt dresses"
-],
-[
-"blank-dress-pro-dr-07",
-"Tank dress, painted stripes",
-"فستان بحمالات (تانك) بخطوط مرسومة",
-"",
-"Dresses",
-"T-shirt and sweatshirt dresses"
-],
-[
-"blank-dress-pro-dr-19",
-"Sweater dress, retro flower print",
-"فستان تريكو بنقشة زهور ريترو",
-"",
-"Dresses",
-"T-shirt and sweatshirt dresses"
-],
-[
-"blank-dress-pro-dr-38",
-"Sporty tennis dress, desert cactus print",
-"فستان تنس رياضي بنقشة صبار",
-"",
-"Dresses",
-"T-shirt and sweatshirt dresses"
-],
-[
-"t-shirt-dress-c-dr-41",
-"Polo T-shirt dress, coral cut-out print",
-"فستان تيشيرت بولو بنقشة مرجان ملوّن",
-"",
-"Dresses",
-"T-shirt and sweatshirt dresses"
 ],
 [
 "t-shirt-dress-c-dr-43",
@@ -696,129 +288,9 @@
 "T-shirt and sweatshirt dresses"
 ],
 [
-"blank-dress-pro-dr-16",
-"Tiered maxi dress, blue bloom print",
-"فستان ماكسي بطبقات بنقشة ورد أزرق",
-"",
-"Dresses",
-"Maxi dresses"
-],
-[
-"blank-dress-pro-dr-35",
-"Jersey maxi dress, garden rose print",
-"فستان ماكسي جيرسيه بنقشة ورد الحديقة",
-"",
-"Dresses",
-"Maxi dresses"
-],
-[
-"blank-dress-pro-dr-23",
-"Halter neck maxi dress, blue floral print",
-"فستان ماكسي برقبة هالتر بنقشة زهور زرقاء",
-"",
-"Dresses",
-"Maxi dresses"
-],
-[
-"white-dress-cat-26",
-"Cut out back maxi, peony print",
-"فستان ماكسي بفتحة في الظهر بنقشة فاوانيا",
-"",
-"Dresses",
-"Maxi dresses"
-],
-[
-"blank-dress-pro-dr-17",
-"Babydoll dress, retro flower print",
-"فستان بيبي دول بنقشة زهور ريترو",
-"",
-"Dresses",
-"Mini dresses"
-],
-[
-"blank-dress-pro-dr-40",
-"Girls a line dress, poppy print",
-"فستان بقصة A للبنات بنقشة خشخاش أحمر",
-"",
-"Dresses",
-"Mini dresses"
-],
-[
-"dress-product-c-dr-05",
-"A line mini dress, red rose print",
-"فستان قصير بقصة A بنقشة ورد أحمر",
-"",
-"Dresses",
-"Mini dresses"
-],
-[
-"dress-product-c-dr-06",
-"Babydoll mini dress, vintage vine print",
-"فستان بيبي دول قصير بنقشة نباتية كلاسيكية",
-"",
-"Dresses",
-"Mini dresses"
-],
-[
-"dress-product-c-dr-07",
-"Rib knit bodycon mini, peach rose print",
-"فستان قصير ضيق تريكو مضلع بنقشة ورد خوخي",
-"",
-"Dresses",
-"Mini dresses"
-],
-[
-"blank-dress-pro-dr-08",
-"Slip dress, wildflower print",
-"فستان سليب بنقشة زهور برية",
-"",
-"Dresses",
-"Midi dresses"
-],
-[
-"blank-dress-pro-dr-18",
-"Ribbed knit midi dress, black and gold flowers",
-"فستان ميدي تريكو مضلع بزهور ذهبية على أسود",
-"",
-"Dresses",
-"Midi dresses"
-],
-[
-"blank-dress-pro-dr-22",
-"Pinafore dress, golden tulip print",
-"فستان مريلة (بينافور) بنقشة توليب ذهبي",
-"",
-"Dresses",
-"Midi dresses"
-],
-[
-"blank-dress-pro-dr-24",
-"One shoulder midi dress, daisy print",
-"فستان ميدي بكتف واحد بنقشة أقحوان",
-"",
-"Dresses",
-"Midi dresses"
-],
-[
-"blank-dress-pro-dr-26",
-"Cut out back midi dress, blue bird print",
-"فستان ميدي بفتحة في الظهر بنقشة طيور زرقاء",
-"",
-"Dresses",
-"Midi dresses"
-],
-[
 "dress-product-c-dr-12",
 "Satin slip midi dress, sage tonal flowers",
 "فستان ميدي سليب ساتان بزهور هادئة خضراء",
-"",
-"Dresses",
-"Midi dresses"
-],
-[
-"dress-product-c-dr-13",
-"Shirt midi dress, willow leaf print",
-"فستان قميص ميدي بنقشة أوراق الصفصاف",
 "",
 "Dresses",
 "Midi dresses"
@@ -848,92 +320,12 @@
 "Midi dresses"
 ],
 [
-"blank-dress-pro-dr-11",
-"A line dress, herb print",
-"فستان بقصة A بنقشة أعشاب",
-"",
-"Dresses",
-"Casual dresses"
-],
-[
-"blank-dress-pro-dr-12",
-"Fit and flare dress, green botanical print",
-"فستان مضبوط ومتسع بنقشة نباتات خضراء",
-"",
-"Dresses",
-"Casual dresses"
-],
-[
 "blank-dress-pro-dr-13",
 "Shift dress, navy leaf print",
 "فستان شيفت بنقشة أوراق كحلي",
 "",
 "Dresses",
 "Casual dresses"
-],
-[
-"blank-dress-pro-dr-14",
-"Sheath dress, coral cut-out print",
-"فستان ضيق (شيث) بنقشة مرجان ملوّن",
-"",
-"Dresses",
-"Casual dresses"
-],
-[
-"blank-dress-pro-dr-15",
-"Smock dress, arch print",
-"فستان سموك بنقشة أقواس",
-"",
-"Dresses",
-"Casual dresses"
-],
-[
-"blank-dress-pro-dr-21",
-"Denim look dress, leaf cut-out print",
-"فستان بمظهر الجينز بنقشة أوراق ملوّنة",
-"",
-"Dresses",
-"Casual dresses"
-],
-[
-"blank-dress-pro-dr-36",
-"Sleeveless dress, terracotta line print",
-"فستان بدون أكمام بنقشة خطوط تراكوتا",
-"",
-"Dresses",
-"Casual dresses"
-],
-[
-"blank-dress-pro-dr-25",
-"Off shoulder dress, colour block print",
-"فستان مكشوف الكتفين بنقشة هندسية ملوّنة",
-"",
-"Dresses",
-"Casual dresses"
-],
-[
-"blank-dress-pro-dr-39",
-"Nursing maternity dress, red and blue curves",
-"فستان حمل ورضاعة بمنحنيات حمراء وزرقاء",
-"",
-"Dresses",
-"Casual dresses"
-],
-[
-"sportswear-prod-pajamas-k2",
-"Kids short pyjamas, rainbow sky print",
-"طقم شورت للأطفال بنقشة قوس قزح",
-"K",
-"Pyjamas & nightwear",
-"Kids pyjamas"
-],
-[
-"sportswear-prod-pajamas-k3",
-"Kids hooded bathrobe, road map print",
-"روب حمام للأطفال بغطاء رأس بنقشة طرق وسيارات",
-"K",
-"Pyjamas & nightwear",
-"Kids pyjamas"
 ],
 [
 "sportswear-prod-pajamas-w6",
@@ -984,14 +376,6 @@
 "Lounge sets"
 ],
 [
-"sportswear-prod-pajamas-m1",
-"Classic pyjamas, garden rose print",
-"طقم بيجامة كلاسيكي بأزرار بنقشة ورد الحديقة",
-"M",
-"Pyjamas & nightwear",
-"Pyjama sets"
-],
-[
 "sportswear-prod-pajamas-m2",
 "Short pyjamas, navy star print",
 "طقم بيجامة بأزرار وكم قصير بنقشة نجوم على كحلي",
@@ -1016,25 +400,9 @@
 "Pyjama sets"
 ],
 [
-"sportswear-prod-pajamas-w3",
-"Short sleeve pyjamas, blue floral print",
-"طقم بيجامة بكم قصير بنقشة زهور زرقاء",
-"W",
-"Pyjamas & nightwear",
-"Pyjama sets"
-],
-[
 "sportswear-prod-pajamas-w4",
 "Cami and shorts pyjamas, blush blossom print",
 "طقم كامي وشورت بنقشة زهور وردي هادئ",
-"W",
-"Pyjamas & nightwear",
-"Pyjama sets"
-],
-[
-"sportswear-prod-pajamas-w8",
-"Modest pyjamas, blue gingham",
-"طقم بيجامة محتشم بكاروهات أزرق",
 "W",
 "Pyjamas & nightwear",
 "Pyjama sets"
@@ -1078,46 +446,6 @@
 "",
 "Baby wear",
 "Baby sets and accessories"
-],
-[
-"moroccan-modest-k1",
-"Girls cotton dress, wildflower print",
-"فستان قطن للبنات بنقشة زهور برية",
-"",
-"Kids wear",
-"Girls dresses"
-],
-[
-"moroccan-modest-k2",
-"Girls smocked dress, garden rose print",
-"فستان سموك للبنات بنقشة ورد الحديقة",
-"",
-"Kids wear",
-"Girls dresses"
-],
-[
-"moroccan-modest-k3",
-"Girls long modest dress, blush blossom print",
-"فستان طويل محتشم للبنات بنقشة زهور وردي هادئ",
-"",
-"Kids wear",
-"Girls dresses"
-],
-[
-"moroccan-modest-k10",
-"Girls occasion dress, lemon print",
-"فستان مناسبات للبنات بنقشة ليمون",
-"",
-"Kids wear",
-"Girls dresses"
-],
-[
-"moroccan-modest-k7",
-"Girls leggings, fruit print",
-"ليجنز بنات بنقشة فواكه",
-"",
-"Kids wear",
-"Kids sets and bottoms"
 ],
 [
 "moroccan-modest-k8",
@@ -1240,94 +568,6 @@
 "Everyday socks"
 ],
 [
-"new-kaftan-abaya",
-"Kaftan abaya, gold star lattice",
-"عباية قفطان بنقشة نجوم ذهبية متشابكة",
-"",
-"Abayas",
-"Closed abayas"
-],
-[
-"new-closed-butterfly",
-"Closed butterfly abaya, gold wave pattern",
-"عباية فراشة مغلقة بنقشة موج ذهبي",
-"",
-"Abayas",
-"Closed abayas"
-],
-[
-"abaya-product-c-ab-08",
-"Pleated abaya, gold stripe pattern",
-"عباية بكسرات (بليسيه) بخطوط ذهبية",
-"",
-"Abayas",
-"Closed abayas"
-],
-[
-"new-belted-abaya",
-"Belted abaya, gold lattice pattern",
-"عباية بحزام بنقشة شبكية ذهبية",
-"",
-"Abayas",
-"Belted and wrap abayas"
-],
-[
-"abaya-product-c-ab-03",
-"Blazer style abaya, art deco pattern",
-"عباية بتصميم بليزر بنقشة آرت ديكو",
-"",
-"Abayas",
-"Belted and wrap abayas"
-],
-[
-"abaya-product-c-ab-04",
-"Belted trench abaya, gold rosette pattern",
-"عباية ترنش بحزام بنقشة دوائر ذهبية",
-"",
-"Abayas",
-"Belted and wrap abayas"
-],
-[
-"abaya-product-c-ab-06",
-"Wrap abaya, lantern pattern",
-"عباية ملفوفة بنقشة فوانيس",
-"",
-"Abayas",
-"Belted and wrap abayas"
-],
-[
-"abaya-product-c-ab-01",
-"Wide sleeve open abaya, navy and gold stars",
-"عباية مفتوحة بأكمام واسعة بنجوم ذهبية على كحلي",
-"",
-"Abayas",
-"Butterfly and kimono abayas"
-],
-[
-"new-oversized-abaya",
-"Oversized abaya, gold sparkle pattern",
-"عباية واسعة بنقشة لمعة ذهبية",
-"",
-"Abayas",
-"Butterfly and kimono abayas"
-],
-[
-"abaya-product-c-ab-05",
-"Open butterfly abaya, gold star lattice",
-"عباية فراشة مفتوحة بنقشة نجوم ذهبية متشابكة",
-"",
-"Abayas",
-"Butterfly and kimono abayas"
-],
-[
-"new-cape-abaya",
-"Cape abaya, gold wave pattern",
-"عباية كاب بنقشة موج ذهبي",
-"",
-"Abayas",
-"Butterfly and kimono abayas"
-],
-[
 "abaya-product-c-ab-12",
 "Sleeveless inner dress, sage",
 "فستان داخلي بدون أكمام، لون أخضر هادئ",
@@ -1342,94 +582,6 @@
 "",
 "Abayas",
 "Inner dresses and shaylas"
-],
-[
-"new-abaya-shayla",
-"Gulf abaya with shayla, camel",
-"عباية خليجية مع شيلة، لون جملي",
-"",
-"Abayas",
-"Inner dresses and shaylas"
-],
-[
-"abaya-product-c-ab-02",
-"Open front abaya, black and gold flowers",
-"عباية مفتوحة من الأمام بزهور ذهبية على أسود",
-"",
-"Abayas",
-"Open abayas"
-],
-[
-"new-straight-open-abaya",
-"Straight open abaya, gold stripe pattern",
-"عباية مفتوحة بقصة مستقيمة بخطوط ذهبية",
-"",
-"Abayas",
-"Open abayas"
-],
-[
-"abaya-product-c-ab-09",
-"Abaya with pockets and cuffs, gold lattice pattern",
-"عباية بجيوب وأساور بنقشة شبكية ذهبية",
-"",
-"Abayas",
-"Open abayas"
-],
-[
-"abaya-product-c-ab-10",
-"Linen summer abaya, art deco pattern",
-"عباية كتان صيفية بنقشة آرت ديكو",
-"",
-"Abayas",
-"Open abayas"
-],
-[
-"abaya-product-c-ab-11",
-"Two-layer chiffon abaya, gold rosette pattern",
-"عباية شيفون بطبقتين بنقشة دوائر ذهبية",
-"",
-"Abayas",
-"Open abayas"
-],
-[
-"moroccan-modest-mr7",
-"Moroccan lounge set, terracotta star tile",
-"طقم بيتي مغربي بنقشة بلاط نجوم تراكوتا",
-"",
-"Kaftans & jalabiyas",
-"Moroccan kaftans and takchitas"
-],
-[
-"white-dress-cat-33",
-"Ramadan kaftan, blue star tile",
-"قفطان رمضان بنقشة بلاط نجوم زرقاء",
-"",
-"Kaftans & jalabiyas",
-"Moroccan kaftans and takchitas"
-],
-[
-"white-dress-cat-35",
-"Moroccan kaftan, teal zellige pattern",
-"قفطان مغربي بنقشة زليج أخضر مزرق",
-"",
-"Kaftans & jalabiyas",
-"Moroccan kaftans and takchitas"
-],
-[
-"white-dress-cat-36",
-"Takchita set, green arabesque pattern",
-"طقم تكشيطة بنقشة أرابيسك أخضر",
-"",
-"Kaftans & jalabiyas",
-"Moroccan kaftans and takchitas"
-],
-[
-"new-prayer-hood",
-"One-piece prayer dress with hood, sage sprig print",
-"إسدال صلاة قطعة واحدة بغطاء رأس بنقشة أغصان على أخضر هادئ",
-"",
-"Kaftans & jalabiyas",
-"Prayer dresses"
 ],
 [
 "modest-fashion-w17",
@@ -1448,54 +600,6 @@
 "Prayer dresses"
 ],
 [
-"modest-fashion-w15",
-"Long maxi dress, lotus medallion pattern",
-"فستان ماكسي طويل بنقشة لوتس",
-"",
-"Kaftans & jalabiyas",
-"Modest sets and tunics"
-],
-[
-"modest-fashion-w16",
-"Long tunic, navy star tile",
-"تونيك طويل بنقشة بلاط نجوم على كحلي",
-"",
-"Kaftans & jalabiyas",
-"Modest sets and tunics"
-],
-[
-"modest-fashion-w18",
-"Two piece modest set, medallion pattern",
-"طقم محتشم من قطعتين بنقشة ميدالية شرقية",
-"",
-"Kaftans & jalabiyas",
-"Modest sets and tunics"
-],
-[
-"moroccan-modest-mr12",
-"Sarouel pants, green and gold tile",
-"سروال بنقشة بلاط أخضر وذهبي",
-"",
-"Kaftans & jalabiyas",
-"Modest sets and tunics"
-],
-[
-"modest-fashion-k2",
-"Girls abaya, black and gold flowers",
-"عباية بنات بزهور ذهبية على أسود",
-"",
-"Kaftans & jalabiyas",
-"Girls abayas"
-],
-[
-"blank-dress-pro-dr-34",
-"Kaftan dress, folk rosette pattern",
-"فستان قفطان بنقشة وردات تراثية",
-"",
-"Kaftans & jalabiyas",
-"Kaftans and jalabiyas"
-],
-[
 "moroccan-modest-mr1",
 "Women's djellaba, gold wave pattern",
 "جلابة نسائية بنقشة موج ذهبي",
@@ -1510,46 +614,6 @@
 "",
 "Kaftans & jalabiyas",
 "Kaftans and jalabiyas"
-],
-[
-"moroccan-modest-mr6",
-"Home kaftan, black and gold flowers",
-"قفطان بيتي بزهور ذهبية على أسود",
-"",
-"Kaftans & jalabiyas",
-"Kaftans and jalabiyas"
-],
-[
-"moroccan-modest-mr4",
-"Modern short djellaba, emerald art deco pattern",
-"جلابة قصيرة عصرية بنقشة آرت ديكو زمردي",
-"",
-"Kaftans & jalabiyas",
-"Kaftans and jalabiyas"
-],
-[
-"modest-fashion-k1",
-"Boys thobe saudi style, cream",
-"ثوب أولاد بالطراز السعودي، لون كريمي",
-"",
-"Thobes & men's wear",
-"Gulf thobes"
-],
-[
-"modest-fashion-m1a",
-"Emirati kandura, navy",
-"كندورة إماراتية، لون كحلي",
-"",
-"Thobes & men's wear",
-"Gulf thobes"
-],
-[
-"modest-fashion-m1b",
-"Saudi thobe, camel",
-"ثوب سعودي، لون جملي",
-"",
-"Thobes & men's wear",
-"Gulf thobes"
 ],
 [
 "modest-fashion-m1c",
@@ -1584,33 +648,9 @@
 "Gulf thobes"
 ],
 [
-"modest-fashion-m2",
-"Egyptian jalabiya, cream",
-"جلابية مصرية، لون كريمي",
-"",
-"Thobes & men's wear",
-"Djellabas and galabeyas"
-],
-[
-"modest-fashion-m3",
-"Moroccan djellaba, navy",
-"جلابة مغربية، لون كحلي",
-"",
-"Thobes & men's wear",
-"Djellabas and galabeyas"
-],
-[
 "modest-fashion-m4",
 "Short kurta tunic, camel",
 "كورتا تونيك قصيرة، لون جملي",
-"",
-"Thobes & men's wear",
-"Djellabas and galabeyas"
-],
-[
-"moroccan-modest-mr8",
-"Men's djellaba, charcoal",
-"جلابة رجالي، لون فحمي",
 "",
 "Thobes & men's wear",
 "Djellabas and galabeyas"
@@ -1736,30 +776,6 @@
 "Instant hijabs"
 ],
 [
-"hijab-e-commerc-03",
-"Long maxi shawl hijab, blue bloom print",
-"شال حجاب طويل بنقشة ورد أزرق",
-"",
-"Hijabs & scarves",
-"Everyday hijabs"
-],
-[
-"hijab-e-commerc-02",
-"Square hijab triangles, blue bird print",
-"حجاب مربع بنقشة طيور زرقاء",
-"",
-"Hijabs & scarves",
-"Everyday hijabs"
-],
-[
-"hijab-e-commerc-05",
-"Jersey hijab stretch, vintage vine print",
-"حجاب جيرسيه مطاط بنقشة نباتية كلاسيكية",
-"",
-"Hijabs & scarves",
-"Everyday hijabs"
-],
-[
 "hijab-e-commerc-06",
 "Modal viscose hijab, black and gold flowers",
 "حجاب مودال فسكوز بزهور ذهبية على أسود",
@@ -1792,41 +808,9 @@
 "Everyday hijabs"
 ],
 [
-"hijab-e-commerc-10",
-"Linen hijab, lotus medallion pattern",
-"حجاب كتان بنقشة لوتس",
-"",
-"Hijabs & scarves",
-"Everyday hijabs"
-],
-[
-"gym-yoga-leggings",
-"High waist yoga leggings, blue tie-dye",
-"ليغنز يوغا بخصر عالٍ بنقشة تاي داي أزرق",
-"W",
-"Gym & yoga wear",
-"Leggings and yoga pants"
-],
-[
 "gym-flared-yoga-pants",
 "Flared yoga pants, sage tonal flowers",
 "بنطلون يوغا واسع من الأسفل بزهور هادئة خضراء",
-"W",
-"Gym & yoga wear",
-"Leggings and yoga pants"
-],
-[
-"new-womens-leggings",
-"Women's sports leggings, brush stroke print",
-"ليغنز رياضي نسائي بنقشة ضربات فرشاة",
-"W",
-"Gym & yoga wear",
-"Leggings and yoga pants"
-],
-[
-"gym-wide-yoga-pants",
-"Wide leg yoga pants, coral cut-out print",
-"بنطلون يوغا بساق واسعة بنقشة مرجان ملوّن",
 "W",
 "Gym & yoga wear",
 "Leggings and yoga pants"
@@ -1848,42 +832,10 @@
 "Leggings and yoga pants"
 ],
 [
-"gym-v-waist-leggings",
-"V waist gym leggings, wave line print",
-"ليغنز جيم بخصر على شكل V بخطوط متموجة",
-"W",
-"Gym & yoga wear",
-"Leggings and yoga pants"
-],
-[
-"gym-compression-tights",
-"Compression tights, teal wave print",
-"بنطلون ضاغط بنقشة موج أخضر مزرق",
-"M",
-"Gym & yoga wear",
-"Leggings and yoga pants"
-],
-[
-"gym-biker-shorts",
-"Biker shorts, blue tie-dye",
-"شورت بايكر بنقشة تاي داي أزرق",
-"W",
-"Gym & yoga wear",
-"Gym shorts"
-],
-[
 "sportswear-prod-w11",
 "Training shorts, sage tonal flowers",
 "شورت تدريب بزهور هادئة خضراء",
 "W",
-"Gym & yoga wear",
-"Gym shorts"
-],
-[
-"sportswear-prod-m6",
-"Training shorts, brush stroke print",
-"شورت تدريب بنقشة ضربات فرشاة",
-"M",
 "Gym & yoga wear",
 "Gym shorts"
 ],
@@ -1920,14 +872,6 @@
 "Gym jackets and hoodies"
 ],
 [
-"sportswear-prod-w2",
-"Sports bra, coral cut-out print",
-"حمالة صدر رياضية بنقشة مرجان ملوّن",
-"W",
-"Gym & yoga wear",
-"Gym tops"
-],
-[
 "gym-cropped-gym-top",
 "Cropped gym top, terracotta line print",
 "توب جيم قصير بنقشة خطوط تراكوتا",
@@ -1944,380 +888,12 @@
 "Gym tops"
 ],
 [
-"gym-split-hem-gym-top",
-"Long modest gym top with side slits, wave line print",
-"توب جيم طويل محتشم بفتحات جانبية بخطوط متموجة",
-"W",
-"Gym & yoga wear",
-"Gym tops"
-],
-[
-"gym-gym-tshirt",
-"Gym T-shirt, teal wave print",
-"تيشيرت جيم بنقشة موج أخضر مزرق",
-"M",
-"Gym & yoga wear",
-"Gym tops"
-],
-[
-"gym-gym-tank",
-"Sleeveless gym tank, blue tie-dye",
-"فانلة جيم بدون أكمام بنقشة تاي داي أزرق",
-"M",
-"Gym & yoga wear",
-"Gym tops"
-],
-[
-"sportswear-prod-w8",
-"Racerback tank, sage tonal flowers",
-"توب رياضي بظهر رياضي بزهور هادئة خضراء",
-"W",
-"Gym & yoga wear",
-"Gym tops"
-],
-[
-"sportswear-prod-m3",
-"Long sleeve compression, brush stroke print",
-"قميص ضاغط بكم طويل بنقشة ضربات فرشاة",
-"M",
-"Gym & yoga wear",
-"Gym tops"
-],
-[
-"new-long-sport-top",
-"Long modest sports top, coral cut-out print",
-"توب رياضي طويل محتشم بنقشة مرجان ملوّن",
-"W",
-"Gym & yoga wear",
-"Gym tops"
-],
-[
-"new-crew-football",
-"Crew neck football shirt, red and blue curves",
-"قميص كرة قدم برقبة دائرية بمنحنيات حمراء وزرقاء",
-"M",
-"Team sportswear",
-"Football"
-],
-[
-"sportswear-prod-j1",
-"Goalkeeper jersey, painted stripes",
-"قميص حارس مرمى بخطوط مرسومة",
-"",
-"Team sportswear",
-"Football"
-],
-[
-"sportswear-prod-j2",
-"Football jersey long sleeve, sailboat print",
-"قميص كرة قدم بكم طويل بنقشة مراكب",
-"",
-"Team sportswear",
-"Football"
-],
-[
-"sportswear-prod-j3",
-"Women's football jersey, terracotta line print",
-"قميص كرة قدم نسائي بنقشة خطوط تراكوتا",
-"",
-"Team sportswear",
-"Football"
-],
-[
-"gym-kids-football-kit",
-"Kids football kit, blue tie-dye",
-"طقم كرة قدم للأطفال بنقشة تاي داي أزرق",
-"K",
-"Team sportswear",
-"Football"
-],
-[
-"new-mesh-basketball",
-"Mesh basketball jersey, red spark print",
-"قميص كرة سلة شبكي بنقشة شرارات",
-"M",
-"Team sportswear",
-"Basketball, volleyball and handball"
-],
-[
-"sportswear-prod-j4",
-"Volleyball jersey, colour block print",
-"قميص كرة طائرة بنقشة هندسية ملوّنة",
-"",
-"Team sportswear",
-"Basketball, volleyball and handball"
-],
-[
-"sportswear-prod-j5",
-"Handball jersey, great wave print",
-"قميص كرة يد بنقشة أمواج",
-"",
-"Team sportswear",
-"Basketball, volleyball and handball"
-],
-[
-"sportswear-prod-j9",
-"Basketball shooting shirt, red and blue curves",
-"قميص تسديد لكرة السلة بمنحنيات حمراء وزرقاء",
-"",
-"Team sportswear",
-"Basketball, volleyball and handball"
-],
-[
-"sportswear-prod-t1",
-"Men's tennis polo, painted stripes",
-"بولو تنس رجالي بخطوط مرسومة",
-"",
-"Team sportswear",
-"Tennis and padel"
-],
-[
-"sportswear-prod-t7",
-"Kids tennis set, sailboat print",
-"طقم تنس للأطفال بنقشة مراكب",
-"",
-"Team sportswear",
-"Tennis and padel"
-],
-[
-"sportswear-prod-t3",
-"Women's tennis dress, terracotta line print",
-"فستان تنس نسائي بنقشة خطوط تراكوتا",
-"",
-"Team sportswear",
-"Tennis and padel"
-],
-[
-"sportswear-prod-t4",
-"Women's tennis skirt, blue tie-dye",
-"تنورة تنس نسائية بنقشة تاي داي أزرق",
-"",
-"Team sportswear",
-"Tennis and padel"
-],
-[
-"sportswear-prod-t5",
-"Women's tennis tank, red spark print",
-"توب تنس نسائي بنقشة شرارات",
-"",
-"Team sportswear",
-"Tennis and padel"
-],
-[
-"sportswear-prod-j6",
-"Padel tennis team jersey, colour block print",
-"قميص فريق بادل تنس بنقشة هندسية ملوّنة",
-"",
-"Team sportswear",
-"Tennis and padel"
-],
-[
-"sportswear-prod-k2",
-"Kids training T-shirt, great wave print",
-"تيشيرت تدريب للأطفال بنقشة أمواج",
-"K",
-"Team sportswear",
-"Running, cycling and training"
-],
-[
-"sportswear-prod-u1",
-"Team training bib, red and blue curves",
-"صديري تدريب للفرق بمنحنيات حمراء وزرقاء",
-"U",
-"Team sportswear",
-"Running, cycling and training"
-],
-[
-"sportswear-prod-j7",
-"Cycling jersey, painted stripes",
-"قميص دراجات بخطوط مرسومة",
-"",
-"Team sportswear",
-"Running, cycling and training"
-],
-[
-"sportswear-prod-j8",
-"Esports gaming jersey, sailboat print",
-"قميص ألعاب إلكترونية بنقشة مراكب",
-"",
-"Team sportswear",
-"Running, cycling and training"
-],
-[
-"sportswear-prod-w3",
-"Classic triangle bikini, hibiscus print",
-"بيكيني مثلث كلاسيكي بنقشة كركديه",
-"",
-"Swimwear",
-"Bikinis"
-],
-[
-"sportswear-prod-w4",
-"Bandeau bikini, sailboat print",
-"بيكيني باندو بنقشة مراكب",
-"",
-"Swimwear",
-"Bikinis"
-],
-[
-"sportswear-prod-w5",
-"Sporty bikini, great wave print",
-"بيكيني رياضي بنقشة أمواج",
-"",
-"Swimwear",
-"Bikinis"
-],
-[
-"sportswear-prod-w6",
-"High waist bikini, blue tie-dye",
-"بيكيني بخصر عالٍ بنقشة تاي داي أزرق",
-"",
-"Swimwear",
-"Bikinis"
-],
-[
-"sportswear-prod-w7",
-"Tankini, lemon grove print",
-"تانكيني بنقشة ليمون وأوراق",
-"",
-"Swimwear",
-"Bikinis"
-],
-[
-"sportswear-prod-w10",
-"Girls 2 piece swimsuit, coral cut-out print",
-"مايوه بنات من قطعتين بنقشة مرجان ملوّن",
-"",
-"Swimwear",
-"Bikinis"
-],
-[
-"sportswear-prod-m2",
-"Men's swim trunks, teal wave print",
-"مايوه سباحة رجالي بنقشة موج أخضر مزرق",
-"",
-"Swimwear",
-"Men's swimwear"
-],
-[
-"sportswear-prod-w9",
-"Halter neck swimsuit, hibiscus print",
-"مايوه قطعة واحدة برقبة هالتر بنقشة كركديه",
-"",
-"Swimwear",
-"Swimsuits"
-],
-[
-"sportswear-prod-k1",
-"Kids swim set, sailboat print",
-"طقم سباحة للأطفال بنقشة مراكب",
-"",
-"Swimwear",
-"Swimsuits"
-],
-[
-"gym-rash-guard",
-"Long sleeve rash guard, great wave print",
-"راش جارد بأكمام طويلة بنقشة أمواج",
-"U",
-"Swimwear",
-"Swimsuits"
-],
-[
-"gym-swimsuit",
-"Women's one piece swimsuit, blue tie-dye",
-"مايوه نسائي قطعة واحدة بنقشة تاي داي أزرق",
-"W",
-"Swimwear",
-"Swimsuits"
-],
-[
-"sportswear-prod-b19",
-"Swim turban, blue bloom print",
-"توربان سباحة بنقشة ورد أزرق",
-"",
-"Burkinis",
-"Swim hijabs and turbans"
-],
-[
 "gym-burkini-blocks",
 "Colour block burkini",
 "بوركيني بقطع ألوان",
 "W",
 "Burkinis",
 "Printed burkinis"
-],
-[
-"gym-burkini-pleated",
-"Long pleated burkini with belt, coral cut-out print",
-"بوركيني طويل بكسرات وحزام بنقشة مرجان ملوّن",
-"W",
-"Burkinis",
-"Skirt and belted burkinis"
-],
-[
-"gym-burkini-corset",
-"Belted burkini with wrap skirt, teal wave print",
-"بوركيني بحزام وتنورة ملفوفة بنقشة موج أخضر مزرق",
-"W",
-"Burkinis",
-"Skirt and belted burkinis"
-],
-[
-"modest-swimwear-bk-04",
-"Burkini with swim skirt",
-"بوركيني بتنورة سباحة",
-"",
-"Burkinis",
-"Skirt and belted burkinis"
-],
-[
-"sportswear-prod-b17",
-"Long swim skirt set, garden rose print",
-"طقم تنورة سباحة طويلة بنقشة ورد الحديقة",
-"",
-"Burkinis",
-"Skirt and belted burkinis"
-],
-[
-"sportswear-prod-b15",
-"Zip front tunic burkini, blue floral print",
-"بوركيني بتونيك بسحاب أمامي بنقشة زهور زرقاء",
-"",
-"Burkinis",
-"Skirt and belted burkinis"
-],
-[
-"sportswear-prod-b14",
-"Kaftan style burkini, peony print",
-"بوركيني بطراز القفطان بنقشة فاوانيا",
-"",
-"Burkinis",
-"Skirt and belted burkinis"
-],
-[
-"sportswear-prod-b5",
-"Swim dress burkini, retro flower print",
-"بوركيني بفستان سباحة بنقشة زهور ريترو",
-"",
-"Burkinis",
-"Skirt and belted burkinis"
-],
-[
-"sportswear-prod-b11",
-"Wrap front burkini, poppy print",
-"بوركيني ملفوف من الأمام بنقشة خشخاش أحمر",
-"",
-"Burkinis",
-"Skirt and belted burkinis"
-],
-[
-"sportswear-prod-b13",
-"Ruffle burkini, coral cut-out print",
-"بوركيني بكشكش بنقشة مرجان ملوّن",
-"",
-"Burkinis",
-"Skirt and belted burkinis"
 ],
 [
 "modest-swimwear-bk-16",
@@ -2339,22 +915,6 @@
 "sportswear-prod-b20",
 "Maternity burkini, terracotta line print",
 "بوركيني للحوامل بنقشة خطوط تراكوتا",
-"",
-"Burkinis",
-"Classic and sport burkinis"
-],
-[
-"sportswear-prod-b1",
-"Classic 3 piece burkini, colour block print",
-"بوركيني كلاسيكي 3 قطع بنقشة هندسية ملوّنة",
-"",
-"Burkinis",
-"Classic and sport burkinis"
-],
-[
-"sportswear-prod-b3",
-"One piece burkini suit, red and blue curves",
-"بدلة بوركيني قطعة واحدة بمنحنيات حمراء وزرقاء",
 "",
 "Burkinis",
 "Classic and sport burkinis"
@@ -2448,44 +1008,12 @@
 "Suits and blazers"
 ],
 [
-"new-women-34-shirt",
-"Women's 3/4 sleeve work shirt, gold falcon emblem",
-"قميص عمل نسائي بأكمام ثلاثة أرباع بشعار صقر ذهبي",
-"W",
-"Corporate wear",
-"Work shirts"
-],
-[
-"e-commerce-appa-shirts-u3",
-"Short sleeve staff shirt, gold falcon emblem",
-"قميص موظفين بكم قصير بشعار صقر ذهبي",
-"U",
-"Corporate wear",
-"Work shirts"
-],
-[
 "uniform-catalog-c5",
 "Women's corporate scarf, paisley pattern",
 "إيشارب نسائي للشركات بنقشة بيزلي",
 "",
 "Corporate wear",
 "Ties and scarves"
-],
-[
-"uniform-catalog-ww10",
-"Scrub set, gold laurel emblem",
-"طقم سكراب بشعار إكليل ذهبي",
-"",
-"Medical uniforms",
-"Scrubs"
-],
-[
-"new-long-scrub-top",
-"Long modest scrub top, gold laurel emblem",
-"سكراب علوي طويل محتشم بشعار إكليل ذهبي",
-"W",
-"Medical uniforms",
-"Scrubs"
 ],
 [
 "uniform-catalog-hc6",
@@ -2499,14 +1027,6 @@
 "apparel-photogr-jackets-k3",
 "Kids school zip jacket, sports crest",
 "جاكيت مدرسي بسحاب للأطفال بشعار رياضي",
-"K",
-"School uniforms",
-"School uniforms"
-],
-[
-"e-commerce-appa-shirts-k3",
-"Kids school short sleeve, sports crest",
-"قميص مدرسي للأطفال بكم قصير بشعار رياضي",
 "K",
 "School uniforms",
 "School uniforms"
@@ -2566,22 +1086,6 @@
 "",
 "Workwear & safety",
 "Hi-vis and safety"
-],
-[
-"new-coverall-buttoned",
-"Coverall with hidden buttons, workshop badge",
-"أفرول بأزرار مخفية بشعار ورشة",
-"M",
-"Workwear & safety",
-"Coveralls and workwear"
-],
-[
-"new-zip-work-jacket",
-"Zip work jacket, motor club badge",
-"جاكيت عمل بسحاب بشعار نادي سيارات",
-"M",
-"Workwear & safety",
-"Coveralls and workwear"
 ],
 [
 "headwear-catalo-17",
@@ -2712,14 +1216,6 @@
 "Tote bags"
 ],
 [
-"bags-catalogue-bags-17",
-"Heavy canvas tote with gusset, surf club badge",
-"حقيبة توت كانفاس ثقيلة بجوانب بشعار نادي أمواج",
-"",
-"Bags",
-"Tote bags"
-],
-[
 "bags-catalogue-bags-18",
 "Jute tote, mango print",
 "حقيبة توت جوت برسمة مانجو",
@@ -2736,33 +1232,9 @@
 "Tote bags"
 ],
 [
-"productory-blan-38",
-"Cotton tote bag, hot air balloon print",
-"حقيبة قطن برسمة منطاد",
-"",
-"Bags",
-"Tote bags"
-],
-[
-"bags-catalogue-bags-07",
-"Messenger bag, compass emblem",
-"حقيبة ماسنجر بشعار بوصلة",
-"",
-"Bags",
-"Laptop and work bags"
-],
-[
 "bags-catalogue-bags-08",
 "Slim briefcase, gold falcon emblem",
 "حقيبة مستندات رفيعة بشعار صقر ذهبي",
-"",
-"Bags",
-"Laptop and work bags"
-],
-[
-"bags-catalogue-bags-12",
-"Laptop sleeve, gold laurel emblem",
-"جيب لابتوب بشعار إكليل ذهبي",
 "",
 "Bags",
 "Laptop and work bags"
@@ -2824,14 +1296,6 @@
 "Travel and sport bags"
 ],
 [
-"bags-catalogue-bags-20",
-"Foldable shopping bag with pouch, coral cut-out print",
-"حقيبة تسوق قابلة للطي مع جراب بنقشة مرجان ملوّن",
-"",
-"Bags",
-"Shopping and gift bags"
-],
-[
 "bedding-product-05",
 "Standard fibre filled pillow, sage tonal flowers",
 "مخدة حشو ألياف قياسية بزهور هادئة خضراء",
@@ -2856,22 +1320,6 @@
 "Pillows and pillowcases"
 ],
 [
-"bedding-product-09",
-"Orthopaedic neck pillow, blue bird print",
-"مخدة رقبة طبية بنقشة طيور زرقاء",
-"",
-"Bedding",
-"Pillows and pillowcases"
-],
-[
-"bedding-product-12",
-"Pillowcase pair, willow leaf print",
-"زوج أكياس مخدات بنقشة أوراق الصفصاف",
-"",
-"Bedding",
-"Pillows and pillowcases"
-],
-[
 "luxury-home-tex-h7-26",
 "Sateen pillowcase pair, navy sprig print",
 "زوج أكياس مخدات ساتان قطني بنقشة أغصان على كحلي",
@@ -2886,14 +1334,6 @@
 "",
 "Bedding",
 "Pillows and pillowcases"
-],
-[
-"bedding-product-03",
-"Duvet cover, green botanical print",
-"غطاء لحاف (دوفيه) بنقشة نباتات خضراء",
-"",
-"Bedding",
-"Duvets and duvet covers"
 ],
 [
 "bedding-product-15",
@@ -2920,70 +1360,6 @@
 "Sheets and bedding sets"
 ],
 [
-"bedding-product-01",
-"Flat sheet, garden rose print",
-"ملاية مسطحة بنقشة ورد الحديقة",
-"",
-"Bedding",
-"Sheets and bedding sets"
-],
-[
-"luxury-home-tex-h7-23",
-"Percale sheet set, blue bloom print",
-"طقم ملايات بركال بنقشة ورد أزرق",
-"",
-"Bedding",
-"Sheets and bedding sets"
-],
-[
-"bedding-product-35",
-"Fitted crib sheet, woodland print",
-"ملاية سرير أطفال بأستك بنقشة حيوانات الغابة",
-"",
-"Bedding",
-"Baby bedding"
-],
-[
-"bedding-product-37",
-"Muslin swaddle blanket, rainbow animal print",
-"بطانية لف موسلين بنقشة حيوانات ملوّنة",
-"",
-"Bedding",
-"Baby bedding"
-],
-[
-"new-plain-kitchen-towel",
-"Kitchen towel, hibiscus print",
-"منشفة مطبخ بنقشة كركديه",
-"",
-"Towels",
-"Beach and kitchen towels"
-],
-[
-"new-plain-bath-towel",
-"Bath towel, painted stripes",
-"منشفة حمام بخطوط مرسومة",
-"",
-"Towels",
-"Bath towels"
-],
-[
-"bedding-product-19",
-"Fleece blanket, folk stripe pattern",
-"بطانية فليس بنقشة تراثية",
-"",
-"Blankets & throws",
-"Fleece and sherpa blankets"
-],
-[
-"bedding-product-23",
-"Sherpa blanket, medallion pattern",
-"بطانية شيربا بنقشة ميدالية شرقية",
-"",
-"Blankets & throws",
-"Fleece and sherpa blankets"
-],
-[
 "bedding-product-31",
 "Wearable hoodie blanket, tartan check",
 "بطانية هودي قابلة للارتداء بكاروهات اسكتلندي",
@@ -3000,25 +1376,9 @@
 "Quilts, travel and picnic"
 ],
 [
-"bedding-product-33",
-"Travel blanket, bandana patchwork",
-"بطانية سفر بنقشة باندانا",
-"",
-"Blankets & throws",
-"Quilts, travel and picnic"
-],
-[
 "luxury-home-tex-h7-40",
 "Three coordinated cushion covers, golden tulip print",
 "ثلاثة أغطية خداديات متناسقة بنقشة توليب ذهبي",
-"",
-"Cushions, curtains & table linen",
-"Cushions and curtains"
-],
-[
-"productory-drin-drink-15",
-"Square cushion cover, lotus medallion pattern",
-"غطاء خدادية مربع بنقشة لوتس",
 "",
 "Cushions, curtains & table linen",
 "Cushions and curtains"
@@ -3064,14 +1424,6 @@
 "Mugs"
 ],
 [
-"new-slim-steel-bottle",
-"Slim steel bottle, mountain club badge",
-"زجاجة ستيل رفيعة بشعار جبال",
-"",
-"Bottles, tumblers & glasses",
-"Water bottles"
-],
-[
 "blank-product-c-pr-05",
 "Water bottle, red sun and cranes",
 "زجاجة مياه برسمة شمس وطيور",
@@ -3115,14 +1467,6 @@
 "blank-product-c-pr-04",
 "Travel tumblers, gold falcon emblem",
 "أكواب سفر بشعار صقر ذهبي",
-"",
-"Bottles, tumblers & glasses",
-"Tumblers"
-],
-[
-"new-clear-lid-tumbler",
-"Tumbler with clear lid, mountain club badge",
-"كوب حراري بغطاء شفاف بشعار جبال",
 "",
 "Bottles, tumblers & glasses",
 "Tumblers"
@@ -3299,14 +1643,6 @@
 "productory-mobi-mobile-21",
 "Tough double layer case, daisy print",
 "جراب متين بطبقتين بنقشة أقحوان",
-"",
-"Phone cases",
-"Cases by style"
-],
-[
-"productory-mobi-mobile-27",
-"Case with crossbody strap, red and blue curves",
-"جراب بحزام كروس بمنحنيات حمراء وزرقاء",
 "",
 "Phone cases",
 "Cases by style"
