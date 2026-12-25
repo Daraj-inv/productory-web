@@ -15,7 +15,7 @@ ARMY={**dict.fromkeys(['14_01','14_24','14_08','14_17','14_26'],.285),**dict.fro
 ARM.update({'w18':ARM['w16'],'l18':ARM['w14'],'m18':ARM['m15']})
 def who(k):
     s,i=k[:2],int(k[3:]);
-    if s=='18':return 'w'if i<10 or i>36 else 'l'if i==10 or 26<i<37 else 'm'
+    if s=='18':return 'm'if i==9 else 'w'if i<10 or i>36 else 'l'if i==10 or 26<i<37 else 'm'
     if s=='19':return 'b'if k in('19_23','19_24','19_26')else'w'if i<10 or 39<i<46 else'm'
     if s=='13':return 'w'if i<12 else 'm'if i<23 else 'b'if i<25 else 'g'
     if s=='14':return 'w'
@@ -77,13 +77,13 @@ def one(n):
         if b is not None:im=white(im,b)
     it,sub=P[(p+s)[0]];H,W=m.shape;w={'id':'x'+n,'p':p,'l':WHO[who(k)]+(', full body'if k[:2]!='17'else'')+(', back'if back else'')}
     if s:w['q']=s
-    if k>='17_39':w['l']='On the feet'
+    if k[:2]=='17'and k>='17_39':w['l']='On the feet'
     set_=b is not None;w['side']='back'if back else'top'if set_ and any('bottom'in P[i][0]['v']for i in p+s)else'front'
     ge={}
     if k in HJR:x0,y0,x1,y1=HJR[k];ge={'r':[round(x0/W,3),round(y0/H,3),round(x1/W,3),round(y1/H,3)]}
     elif k in RC:
         w['r']=[[round(v/(H if j%2 else W),4)for j,v in enumerate(r)]for r in RC[k]]
-        if k<'17_39':w['hd']=.05
+        if k[:2]!='17'or k<'17_39':w['hd']=.05
     elif it['t']!='bottom'and it['t']!='apron':
         t=m.copy()
         if 30<=int(k[3:])<38 and k[:2]=='16'or k in('16_20','16_43'):t[:(300 if k!='16_43' else 345)]=0   # the hood of a burkini is not the shoulder
