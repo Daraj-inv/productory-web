@@ -314,7 +314,7 @@ window.PT_AR=Object.assign(window.PT_AR||{},{
 "T-shirt":"تيشيرت",
 "Hoodie":"هودي",
 "Rugby shirt":"قميص رجبي",
-"Knitted polo":"بولو تريكو","Knitted sweater":"كنزة تريكو",
+"Knitted polo":"بولو تريكو","Knitted jumpers":"بلوفرات تريكو","Crewneck and collar sweatshirts":"سويت شيرتات برقبة دائرية أو ياقة","Casual jackets":"جاكيتات كاجوال","Eye masks":"أقنعة نوم للعين","Pyjama tops, shorts and trousers":"قطع بيجامة منفصلة","Knitted sweater":"كنزة تريكو",
 "Polo shirt":"قميص بولو",
 "Shirt":"قميص",
 "Short sleeve shirt":"قميص بكم قصير",
