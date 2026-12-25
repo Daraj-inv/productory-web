@@ -105,12 +105,14 @@ function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
     if(it.v.back)C.T.top.areas.filter(a=>a.v==="back").forEach(a=>out.push(Object.assign({},a)))}
   else r.areas.concat(it.t==="top"&&LONGWEAR.test(it.n||"")?C.TRIM.filter(a=>/^o[lr]$/.test(a.id)?opens(it)||/abaya/i.test(it.n)&&!CLOSED.test(it.n):a.id==="nk"?!(opens(it)||/abaya/i.test(it.n)&&!CLOSED.test(it.n)):true):[]).forEach(a=>{if(a.v==="back"&&!it.v.back)return;out.push(Object.assign({},a))});
   /* a skirt has no legs: one print on each side of the front, nothing down the side */
-  if(!legsIn(it))out=out.filter(a=>!/^b?[lr]o$|^k[lr]$/.test(a.id)).map(a=>/skirt/i.test(it.n||"")&&/^[lr]l$/.test(a.id)?Object.assign(a,a.id==="ll"?{l:"Left side",h:"On the front, left side"}:{l:"Right side",h:"On the front, right side"}):a);
+  if(/short/i.test(it.n||""))out=out.filter(a=>!/^b?[lr]f$/.test(a.id));
+  if(!legsIn(it))out=out.filter(a=>!/^b?[lr][of]$|^k[lr]$|^b?wl$/.test(a.id)).map(a=>/skirt/i.test(it.n||"")&&/^[lr]l$/.test(a.id)?Object.assign(a,a.id==="ll"?{l:"Left side",h:"On the front, left side"}:{l:"Right side",h:"On the front, right side"}):a);
   if(/sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau/i.test(it.n||""))out=out.filter(a=>!/^[tb]?[lr]s$/.test(a.id));
   /* wall art: the print has the size in its name */
   if(it.t==="print"){const n=it.n,q=/ (\d+) x (\d+) cm/.exec(n),m=q?[+q[1],+q[2]]:/A4/.test(n)?[21,29.7]:/A2/.test(n)?[42,59.4]:/50\s?cm/.test(n)?[50,50]:/panoramic/i.test(n)?[90,30]:/roll up/i.test(n)?[85,200]:/growth/i.test(n)?[20,120]:/name sign/i.test(n)?[40,15]:null;out.forEach(a=>{if(C.WALL[it.id])a.r=C.WALL[it.id]});if(m)out.forEach(a=>{a.cm=[m[0]*(a.r[2]-a.r[0]),m[1]*(a.r[3]-a.r[1])];a.max=m})}
   if(it.ar&&it.id!=="tee-w7")out=out.filter(a=>it.ar[a.id]!==null).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a);
   /* a sleeve print needs a sleeve in the photo */
+  const once={};out=out.filter(a=>once[a.id]?false:once[a.id]=true);
   return out.filter(a=>{const m=a.id.match(/^t?([lr])[sk]$/);if(!m)return true;const g=gv(it.id,a.v);return !(g&&g.ge&&g.ge.k&&!(g.ge[m[1]==="l"?"R":"L"]||[]).length)})}
 const isSleeve=id=>/^t?[lr]s$/.test(id);
 const gv=(pid,view)=>G.v&&G.v[pid+"-"+view];
@@ -127,8 +129,11 @@ function legsOf(sp){if("legs" in sp)return sp.legs;const C=clothOf(sp),w=C.w,h=C
 /* real length of trousers from the waist to the hem, in cm */
 function legLen(x,L){const n=x.n+" "+(x.g||""),k=/baby/i.test(n)?.42:/kids|girls|boys/i.test(n)?.7:1,r=(L.y1-L.y0)/L.wide;return k*(/biker/i.test(n)?45:r>1.75?/capri|cropped/i.test(n)?78:100:r>1.2?70:/bikini|swimsuit|tankini/i.test(n)?22:42)}
 function legFrame(id,sp){const L=legsOf(sp);if(!L)return null;const x=it(),home=specs[S.pid+"-"+(x.v.bottom?"bottom":"front")]||sp,HL=home===sp?L:legsOf(home)||L,len=legLen(x,HL),own=!sp.worn||!sp.worn.ge.k,u=own?(L.y1-L.y0)*LW/L.w/len:sp.ge.k*LW,s=LW/L.w,q=u/s,right=id[0]==="l"; /* the left leg is on the right of the picture */
+  if(id==="wl"){const y0=len*.1,y1=len*.03,h=len-y0-y1,yc=L.y0+(y0+h/2)*q;let l=1e9,r=0;for(let y=L.y0;y<=L.y1;y+=4){const a=L.row(y);l=Math.min(l,a.l);r=Math.max(r,a.r)}return {x:(l+r)/2*s,y:yc*s,w:(r-l)/q*.98,h,ang:0,u}}
+  if(id[1]==="f"){const top=len*.14,bot=len*.05,h=len-top-bot,m=r=>right?(r.ir+r.r)/2:(r.l+r.il)/2,a=L.row(L.y1-(bot+h*.92)*q),b=L.row(L.y1-(bot+h*.08)*q),ax=m(a),bx=m(b);let w=0;for(let i=0;i<=12;i++){const r=L.row(L.y1-(bot+h*i/12)*q);w=Math.max(w,(right?r.r-r.ir:r.il-r.l)/q)}
+    return {x:(ax+bx)/2*s,y:(L.y1-(bot+h/2)*q)*s,w:Math.min(w,34),h,ang:-Math.atan2(bx-ax,h*.84*q)*180/Math.PI,u}}
   if(id[1]==="l"){const long=len>60,h=len>60?len*.34:len*.42,yc=L.y1-(long?len*.6:len*.3)*q,a=L.row(yc-h*.4*q),b=L.row(yc+h*.4*q),m=r=>right?(r.ir+r.r)/2:(r.l+r.il)/2,wd=r=>(right?r.r-r.ir:r.il-r.l)/q,ax=m(a),bx=m(b);
-    return {x:(ax+bx)/2*s,y:yc*s,w:clamp(Math.min(wd(a),wd(b),wd(L.row(yc)))*.95,4,20),h,ang:-Math.atan2(bx-ax,h*.8*q)*180/Math.PI,u}}
+    return {x:(ax+bx)/2*s,y:yc*s,w:clamp(Math.min(wd(a),wd(L.row(yc)))*.96,4,26),h,ang:-Math.atan2(bx-ax,h*.8*q)*180/Math.PI,u}}
   const top=len*(len>60?.2:.16),bot=len*.07,w=clamp(len*.06,2.5,6),ys=[],xe=[];for(let i=0;i<=16;i++){const y=L.y1-(bot+(len-top-bot)*i/16)*q,r=L.row(y);ys.push(y);xe.push(right?r.r:r.l)}
   const n=ys.length,my=ys.reduce((a,b)=>a+b)/n,mx=xe.reduce((a,b)=>a+b)/n;let sxy=0,syy=0;ys.forEach((y,i)=>{sxy+=(y-my)*(xe[i]-mx);syy+=(y-my)**2});const k=sxy/syy,sg=right?1:-1,off=ys.map((y,i)=>(xe[i]-(mx+k*(y-my)))*sg).sort((a,b)=>a-b)[4];
   return {x:(mx+sg*off-sg*(w/2+.6)*q)*s,y:my*s,w,h:len-top-bot,ang:-Math.atan(k)*180/Math.PI,u}}
@@ -145,7 +150,7 @@ function cuffOf(sp,K){const c=sp.cuffs=sp.cuffs||{};if(K in c)return c[K];const 
 function lowUnit(sp){const x=it(),b=sp.box||[0,0,1,1],H=LW*sp.h/sp.w,L=legsOf(sp),r=(b[3]-b[1])*H/((b[2]-b[0])*LW);return (b[3]-b[1])*H/(L?legLen(x,L):(/kids|girls|boys/i.test(x.n+" "+(x.g||""))?.7:1)*(r>1.4?88:42))}
 function stdFrame(a,sp){
   /* the back of a leg: seen from behind the left leg is on the left of the picture; the print starts below the pocket */
-  if(!it().pcs){if(/^k[lr]$/.test(a.id)){const F=legFrame(a.id==="kl"?"rl":"ll",sp);if(F){const d=6*F.u,t=(F.ang||0)*Math.PI/180;return Object.assign(F,{x:F.x-Math.sin(t)*d,y:F.y+Math.cos(t)*d})}}if(/^b?[lr][lo]$/.test(a.id)){const F=legFrame(a.id.slice(-2),sp);if(F)return F}}const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-z]{2}$)/,"");
+  if(!it().pcs){if(/^k[lr]$/.test(a.id)){const F=legFrame(a.id==="kl"?"rl":"ll",sp);if(F){const d=6*F.u,t=(F.ang||0)*Math.PI/180;return Object.assign(F,{x:F.x-Math.sin(t)*d,y:F.y+Math.cos(t)*d})}}if(/^b?([lr][lof]|wl)$/.test(a.id)){const F=legFrame(a.id.slice(-2),sp);if(F)return F}}const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-z]{2}$)/,"");
   if(ge.k&&ge.b){const u=ge.k*LW,b=ge.b,s=ge.s*H,cx=ge.cx*LW,end=ge.y[1]*H,deep=ge.d||0;
     const box=(x,y,w,h,ang)=>({x,y,w,h,ang:ang||0,u});
     const avail=t=>Math.max(8,Math.min((end-s)/u,ge.ln||999)-t-(ge.ln?9:6));
@@ -180,7 +185,7 @@ function frame(a,sp){const F=stdFrame(a,sp),c=S.fr&&S.fr[a.id];if(!c)return F;co
   return Object.assign({},F,{x:F.x+(c.dx*Math.cos(t)-c.dy*Math.sin(t))*F.u,y:F.y+(c.dx*Math.sin(t)+c.dy*Math.cos(t))*F.u,w:c.w,h:c.h})}
 
 /* ---------- state ---------- */
-const blank=()=>({step:0,sub:0,pid:"",mat:"",col:"#FFFFFF",colN:"White",parts:null,aop:null,belt:null,design:{},fr:{},emb:{},meth:{},area:"",view:"front",shot:"",tool:"des",tab:"g",cat:"",lab:{type:"printed",brand:"",line:"Made in Egypt",bg:"#1C1B1A",fg:"#FFFFFF",tag:false,tagBg:"#FFFFFF",tagFg:"#1C1B1A",tagText:"",qr:true,care:true},pack:"",box:{col:"#FFFFFF",pat:"",size:50,art:"",up:"",text:null,line:"",fg:"#1C1B1A",font:"Instrument Sans"},sizes:{},slist:"",reg:"eu",alen:"",mine:null,names:"",order:{kind:"sample",where:"egypt",notes:""},nav:{c:-1,s:-1,q:"",g:""},name:"My design"});
+const blank=()=>({step:0,sub:0,pid:"",mat:"",col:"#FFFFFF",colN:"White",parts:null,aop:null,belt:null,design:{},fr:{},emb:{},meth:{},area:"",view:"front",shot:"",tool:"des",tab:"g",cat:"",lab:{type:"printed",brand:"",line:"Made in Egypt",bg:"#1C1B1A",fg:"#FFFFFF",tag:false,tagBg:"#FFFFFF",tagFg:"#1C1B1A",tagText:"",qr:true,care:true},pack:"",box:{col:"#FFFFFF",pat:"",size:50,art:"",up:"",text:null,line:"",fg:"#1C1B1A",font:"Instrument Sans"},sizes:{},slist:"",reg:"eu",alen:"",mine:null,refs:[],names:"",order:{kind:"sample",where:"egypt",notes:""},nav:{c:-1,s:-1,q:"",g:""},name:"My design"});
 let S=blank();
 /* a product named after a colour opens in that colour */
 function startCol(){const c=C.COL.find(q=>q[0]===P[S.pid].it.dc);if(c){S.colN=c[0];S.col=c[1]}}
@@ -203,6 +208,7 @@ const money=v=>window.PTC?PTC.money(v):("EGP "+Math.round(v).toLocaleString());
 function baseFor(x){const t=rules(x),b=PR.sv2||{};const k=x.tee?(x.pq?"polo":/long/i.test(x.n)?"long":"tee"):(isLong(x)?"long-garment":x.t);return b[k]||b.top||[400,300,220,190,170,155,145]}
 function unit(q){const x=it();if(!x)return 0;const i=bi(q);let p=baseFor(x)[i];const fd=(PR.fabric||{})[S.mat];if(fd)p+=fd;
   const small=q<50?(PR.methodSmall||1.6):1;usedAreas().forEach(a=>{const m=S.meth[a]||defMeth(a);p+=((PR.method||{})[m]||(PR.method2||{})[m]||35)*small*(/(ff|bf)$/.test(a)?1:.6)});
+  Object.values(S.design).forEach(a=>(a||[]).forEach(o=>{if(o.acc)p+=((PR.acc||{})[(ACC.by[o.acc[0]]||[])[5]]||40)*(q<50?1.3:1)}));
   if(S.aop)p+=((PR.method||{})["all-over"]||130)*small;
   if(rules(x).lab&&S.lab.type!=="none")p+=(PR.label||{})["label-"+S.lab.type]||6;if(S.lab.tag)p+=(PR.hangtag||5)+(S.lab.qr?(PR.qr||1):0);
   if(S.pack)p+=(PR.pack2||{})[S.pack]||8;return p}
@@ -218,7 +224,7 @@ function steps(){$("#sv-steps").innerHTML=STEPS.map((s,i)=>`<button type="button
 const nextTo=k=>`<span>${esc(T("Next"))}: ${esc(T(k))}</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function foot(){const f=$("#sv-foot"),x=it();f.hidden=!(S.step===0&&x)&&S.step!==3;if(f.hidden){f.innerHTML="";return}
   const l=S.step===3?subs():[],last=S.step===3&&S.sub>=l.length-1,to=S.step===3&&!last?SUBN[l[S.sub+1]]:"";
-  f.innerHTML=`<div class="sv-fsum"><b data-noi18n>${esc(T(x.n))}</b><small>${S.step===3?`${esc(T("From"))} <span data-noi18n>${esc(money(unit(totalQty()||1)))}</span> ${esc(T("per piece"))}`:esc(T(P[S.pid].sub))}</small></div><button type="button" class="sv-btn" data-act="${S.step===0?"next":last?"send":"nextsub"}">${to?nextTo(to):esc(T(S.step===0?"Design this product":"Send my design"))}</button>`;
+  f.innerHTML=`<div class="sv-fsum"${last?" hidden":""}><b data-noi18n>${esc(T(x.n))}</b><small>${S.step===3?`${esc(T("From"))} <span data-noi18n>${esc(money(unit(totalQty()||1)))}</span> ${esc(T("per piece"))}`:esc(T(P[S.pid].sub))}</small></div><button type="button" class="sv-btn" data-act="${S.step===0?"next":last?"send":"nextsub"}">${to?nextTo(to):esc(T(S.step===0?"Design this product":"Send my order"))}</button>`;
   if(S.step===3)f.insertAdjacentHTML("afterbegin",`<button type="button" class="sv-btn ghost" data-act="back">${esc(T("Back"))}</button>`)}
 function depth(){return S.step>0?2+S.step+(S.step===3?S.sub:0):(S.nav.q?1:0)+(S.nav.c>=0?1:0)+(S.nav.s>=0?1:0)}
 /* opened on one product from another page: one Back returns to that page */
@@ -253,7 +259,7 @@ function rProduct(){
     body=(gs.length>1?`<div class="sv-gf" role="group" aria-label="${esc(T("Filter"))}">${["",...gs].map(g=>`<button type="button" data-g="${g}" class="${n.g===g?"on":""}">${esc(T(g||"All"))}</button>`).join("")}</div>`:"")+grid(ids);loadThumbs(D.cats[n.c].n).then(paintThumbs)}
   const sel=it();
   v.innerHTML=`<div class="sv-pick"><div class="sv-pmain"><h1>${esc(T("What do you want to make?"))}</h1><p class="sv-lead">${esc(T("Pick a category, then a product. Then you design it."))}</p>
-    <div class="sv-search"><input type="search" id="sv-q" value="${esc(n.q)}" placeholder="${esc(T("Search all products, e.g. hoodie, abaya, mug"))}" aria-label="${esc(T("Search all products"))}"></div>
+    ${cart().length&&!(S.cid&&S.pid)?`<div class="oc"><span>${esc(T("Products in your order"))}: <b data-noi18n>${cart().length}</b></span><button type="button" class="sv-btn ghost" data-act="seecart">${esc(T("See my order"))}</button></div>`:""}<div class="sv-search"><input type="search" id="sv-q" value="${esc(n.q)}" placeholder="${esc(T("Search all products, e.g. hoodie, abaya, mug"))}" aria-label="${esc(T("Search all products"))}"></div>
     <nav class="sv-crumbs" aria-label="${esc(T("Where you are"))}">${crumbs.join('<span aria-hidden="true">/</span>')}</nav>${body}</div>
     <aside class="sv-pside" aria-live="polite">${sel?pcard(sel):`<div class="sv-pempty"><b>${esc(T("How it works"))}</b><ol><li>${esc(T("Choose the product"))}</li><li>${esc(T("Add your design, pattern or name"))}</li><li>${esc(T("See it on the product and zoom in"))}</li><li>${esc(T("Choose labels, packaging and sizes, then order"))}</li></ol><p>${esc(T("Order from 1 piece. Samples in 5 to 14 days."))}</p></div>`}</aside></div>`;
   paintThumbs();if(sel)paintSide();foot();syncHist();
@@ -404,12 +410,17 @@ function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp|
   const g=lay.getContext("2d"),t=ltmp.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
   const LH=LW*sp.h/sp.w,sx=W/(view[2]*LW),sy=H/(view[3]*LH),tx=-view[0]*LW*sx,ty=-view[1]*LH*sy,x=it();
   const home=specs[S.pid+"-"+sp.side]||sp,by={};(sp.at&&x.pcs?allObjs():live[sp.side]||[]).forEach(o=>{(by[o.area]=by[o.area]||[]).push(o)});
-  areaList().forEach(a=>{const os=by[a.id];if(!os)return;const Q=frame(a,specs[S.pid+"-"+a.v]||home);(sp.at?usedAt(a,sp,home):[frame(a,sp)]).forEach(F=>{const rad=F.ang*Math.PI/180;
+  const extra=[];areaList().forEach(a=>{if(!by[a.id])return;const os=by[a.id].filter(o=>!o.acc),ac=by[a.id].filter(o=>o.acc);const Q=frame(a,specs[S.pid+"-"+a.v]||home);(sp.at?usedAt(a,sp,home):[frame(a,sp)]).forEach(F=>{const rad=F.ang*Math.PI/180;
     t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const base=()=>{t.setTransform(sx,0,0,sy,tx,ty);if(F.m)t.transform(...F.m);t.translate(F.x,F.y);t.rotate(rad)};
+    if(ac.length)extra.push([ac,base,F,Q]);if(!os.length)return;
+    if(isEmb(S.meth[a.id]||defMeth(a.id,os))&&!moving()){const E=embArt(a,os,Q,sx*F.u);if(E){t.save();base();t.scale(F.u,F.u);t.imageSmoothingQuality="high";t.drawImage(E.cv,-F.w/2,-F.h/2,F.w,F.h);t.restore();methodFx(t,a,os,F,base,sx*F.u,Q,1);g.drawImage(ltmp,0,0);return}}
     t.save();base();t.scale(F.u,F.u);t.beginPath();t.rect(-F.w/2,-F.h/2,F.w,F.h);t.clip();
     base();t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);
     os.forEach(o=>{const c=o.clipPath;o.clipPath=null;o.render(t);o.clipPath=c});t.restore();
     methodFx(t,a,os,F,base,sx*F.u,Q);g.drawImage(ltmp,0,0)})});
+  /* accessories are sewn on last, above every print */
+  extra.forEach(([ac,base,F,Q])=>{t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);t.save();base();t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);t.imageSmoothingQuality="high";ac.forEach(o=>o.render(t));t.restore();
+    const p=sx*F.u;g.save();g.shadowColor="rgba(0,0,0,.42)";g.shadowBlur=.22*p;g.shadowOffsetX=.05*p;g.shadowOffsetY=.12*p;g.drawImage(ltmp,0,0);g.restore()});
   return lay}
 
 /* ---------- each print method shows its own surface ---------- */
@@ -428,9 +439,22 @@ function fxTile(k){if(fxCache[k])return fxCache[k];const c=document.createElemen
   return fxCache[k]=c}
 const RAISED={"embroidery":[.4,.1,.05],"puff-embroidery":[.5,.25,.15],"puff-print":[.4,.2,.1],"rubber-patch":[.35,.15,.1],"chenille-patch":[.35,.2,.1],"woven-patch":[.25,.1,.05]};
 /* embroidery: S.emb[area]={st: kind of stitch, col: one thread colour for a picture, "" = the colours of the picture} */
-const STITCH=[["satin","Satin stitch","Smooth and shiny. Best for letters and borders."],["fill","Full fill","Flat rows of thread. Best for large shapes."],["outline","Outline","Only the edge is stitched. Light and elegant."],["chain","Chain stitch","Loops of thread. A vintage look for denim and jackets."],["cross","Cross stitch","Small crosses. A traditional, hand-made look."]];
-const THREAD=[["#C9A24A","Gold thread"],["#C4C8CD","Silver thread"],["#D39A86","Rose gold thread"],["#FFFFFF","White"],["#F1E6D2","Cream"],["#D8BE94","Sand"],["#8A5A34","Brown"],["#1C1B1A","Black"],["#7D8287","Grey"],["#C92A0F","Red"],["#7A2433","Burgundy"],["#F07F3C","Orange"],["#F2C230","Yellow"],["#F3B7C0","Pink"],["#E0457B","Fuchsia"],["#26345E","Navy"],["#2F57B8","Royal blue"],["#8EC3E6","Sky blue"],["#1E8C8C","Teal"],["#2F5240","Bottle green"],["#4E9A51","Green"],["#A9B98C","Sage"]];
+const STITCH=[["satin","Satin stitch","Threads follow the shape. Smooth and shiny, best for flowers and letters."],["fill","Full fill","Flat rows of thread. Best for large shapes."],["outline","Outline","Only the edge is stitched. Light and elegant."],["chain","Chain stitch","Loops of thread. A vintage look for denim and jackets."],["cross","Cross stitch","Small crosses. A traditional, hand-made look."],["knot","French knots","Tiny raised knots of thread. Soft and hand-made."],["sequin","Sequin stitch","The design is filled with shiny sequins."],["bead","Bead stitch","The design is filled with small round beads."]];
+const THREAD=[["#C9A24A","Gold thread"],["#C4C8CD","Silver thread"],["#D39A86","Rose gold thread"],["#FFFFFF","White"],["#F1E6D2","Cream"],["#D8BE94","Sand"],["#8A5A34","Brown"],["#1C1B1A","Black"],["#7D8287","Grey"],["#C92A0F","Red"],["#7A2433","Burgundy"],["#F07F3C","Orange"],["#F2C230","Yellow"],["#F3B7C0","Pink"],["#E0457B","Fuchsia"],["#26345E","Navy"],["#2F57B8","Royal blue"],["#8EC3E6","Sky blue"],["#1E8C8C","Teal"],["#2F5240","Bottle green"],["#4E9A51","Green"],["#A9B98C","Sage"],["#4A2F1E","Dark brown"],["#B9713D","Copper"],["#E8A06A","Peach"],["#F6D9A8","Vanilla"],["#6B3FA0","Violet"],["#B79BD6","Lavender"],["#8FD0B4","Mint"],["#C9CF3F","Lime"],["#3E4246","Charcoal"],["#A9ADB2","Light grey"],["#0F5C6E","Petrol"],["#5FA8A0","Aqua"]];
 const METAL=THREAD.slice(0,3).map(t=>t[0]);
+Stitch.setThreads(THREAD.map(t=>t[0]),METAL);
+const MOOD=[["","Original colours"],["gold","Gold"],["silver","Silver"],["rose","Rose gold"],["tone","Tone on tone"],["jewel","Jewel"],["earth","Earth"],["soft","Soft"],["sadu","Sadu"],["night","Night"]];
+/* the finished stitches of one place, kept until something in it changes. palOf[place] = the threads used */
+const embKeep=new Map(),palOf={},oid=new WeakMap();let oidN=0;const idOf=o=>{if(!oid.has(o))oid.set(o,++oidN);return oid.get(o)};
+const moving=()=>!!(fc&&fc._currentTransform&&fc._currentTransform.actionPerformed);
+function embArt(a,os,Q,pc){const e=embOf(a.id),big=Math.max(Q.w,Q.h);let R=6;while(R<pc*.98)R*=1.25;R=Math.min(R,1500/big);const f=v=>Math.round(v*1000)/1000;
+  const key=JSON.stringify([os.map(o=>[idOf(o),o.text||"",o.type==="i-text"||o.type==="text"?[o.fill,o.stroke,o.strokeWidth,o.styles,o.fontFamily,o.fontWeight,o.charSpacing]:0,f((o.left-Q.x)/Q.u),f((o.top-Q.y)/Q.u),f(o.scaleX/Q.u),f(o.scaleY/Q.u),f(o.angle-Q.ang),o.flipX]),e,R.toFixed(2),f(Q.w),f(Q.h),e.mood==="tone"?S.col:""]);
+  let E=embKeep.get(key);if(E){embKeep.delete(key);embKeep.set(key,E);if(E.pal)setPal(a.id,E.pal);return E.cv?E:null}
+  const c=document.createElement("canvas");c.width=Math.max(2,Math.ceil(Q.w*R));c.height=Math.max(2,Math.ceil(Q.h*R));const g=c.getContext("2d",{willReadFrequently:true});g.translate(c.width/2,c.height/2);g.scale(R/Q.u,R/Q.u);g.rotate(-Q.ang*Math.PI/180);g.translate(-Q.x,-Q.y);
+  os.forEach(o=>{const k=o.clipPath;o.clipPath=null;o.render(g);o.clipPath=k});if(e.st==="outline"){g.setTransform(1,0,0,1,0,0);edge(g,Math.max(2,.17*R))}
+  let out=null;try{out=Stitch.run(c,0,0,c.width,c.height,{st:e.st==="outline"?"satin":e.st,n:e.n||9,map:e.map,mood:e.mood,one:e.col,cloth:S.col,cm:R,metal:METAL})}catch(q){}
+  E=out?{cv:out.cv,pal:out.pal}:{};embKeep.set(key,E);if(embKeep.size>14)embKeep.delete(embKeep.keys().next().value);if(E.pal)setPal(a.id,E.pal);return E.cv?E:null}
+let palT=0;function setPal(id,p){const k=JSON.stringify(p.map(q=>q.slice(0,2)));if(palOf[id]&&palOf[id].k===k)return;palOf[id]={k,p};clearTimeout(palT);palT=setTimeout(()=>{const b=$("#sv-right .emb");if(b&&b.dataset.at===id)b.outerHTML=embBox(id)},80)}
 const embOf=id=>Object.assign({st:"satin",col:""},(S.emb||{})[id]);
 const isEmb=m=>m==="embroidery"||m==="puff-embroidery";
 /* keep only a line along the edge of what is drawn */
@@ -464,19 +488,24 @@ let letOn=-1;
 /* one letter, or the whole text; joined Arabic letters keep one colour per word */
 const partsIn=t=>/[\u0600-\u06FF]/.test(t)?[...t.matchAll(/\S+/g)].map(m=>[m.index,m[0].length,m[0]]):[...t].reduce((a,c,i,l)=>{const at=l.slice(0,i).join("").length;if(c.trim())a.push([at,c.length,c]);return a},[]);
 function letCol(o,i,c){const p=partsIn(o.text)[i];if(p)o.setSelectionStyles({fill:c},p[0],p[0]+p[1])}
-function textCol(o,c){if(letOn>=0)letCol(o,letOn,c);else{o.set("fill",c);o.removeStyle&&o.removeStyle("fill")}o.dirty=true;commit();side();redraw()}
+function textCol(o,c){o.au=0;if(letOn>=0)letCol(o,letOn,c);else{o.set("fill",c);o.removeStyle&&o.removeStyle("fill")}o.dirty=true;commit();side();redraw()}
 const letFill=(o,p)=>{const q=(o.getSelectionStyles(p[0],p[0]+1)||[])[0];return q&&q.fill||o.fill};
 function threads(attr,cur,none){return `<div class="sv-sw thr">${none?`<button type="button" data-${attr}="" class="org${cur?"":" on"}" aria-label="${esc(T("Original colours"))}" title="${esc(T("Original colours"))}"></button>`:""}${THREAD.map(([c,n],i)=>`<button type="button" data-${attr}="${c}" style="--c:${c}" class="${i<3?"mt":""}${String(cur).toUpperCase()===c?" on":""}" aria-label="${esc(T(n))}" title="${esc(T(n))}"></button>`).join("")}</div>`}
 function textColours(o,emb){const P_=partsIn(o.text),ar=/[\u0600-\u06FF]/.test(o.text);if(letOn>=P_.length)letOn=-1;const cur=letOn<0?o.fill:letFill(o,P_[letOn]);
   return `<h3>${esc(T(emb?"Thread colour":"Text colour"))}</h3>${P_.length>1?`<div class="let"><button type="button" data-let="-1" class="${letOn<0?"on":""}">${esc(T(ar?"All words":"All letters"))}</button>${P_.slice(0,40).map((p,i)=>`<button type="button" data-let="${i}" class="${letOn===i?"on":""}" data-noi18n><b style="--c:${letFill(o,p)}">${esc(p[2])}</b></button>`).join("")}</div>`:""}${emb?threads("ocol",cur):swatches("ocol",cur)}${P_.length>1?`<button type="button" class="sv-link" data-mix="1">${esc(T(ar?"A different colour for each word":"A different colour for each letter"))}</button>`:""}`}
-function mixLetters(o,emb){const base=(emb?["#C92A0F","#F2C230","#2F57B8","#4E9A51","#F07F3C","#E0457B","#1E8C8C"]:["#C92A0F","#D7A532","#2F57B8","#2F5240","#FF4D2E","#7A2433"]);partsIn(o.text).forEach((p,i)=>letCol(o,i,base[i%base.length]));letOn=-1;o.dirty=true;commit();side();redraw()}
-function embBox(aid){const m=S.meth[aid]||defMeth(aid),x=it();if(!rules(x).meth.includes("embroidery"))return "";if(!isEmb(m))return `<button type="button" class="sv-btn ghost wide" data-emb-on="${aid}">${esc(T("Make it embroidery"))}</button>`;
-  const e=embOf(aid),o=sel(),art=artIn(aid),pic=art.length?art.some(q=>!/text/.test(q.type)):true,strip=/^[tb]?(ol|or|lk|rk|hm|bh|ls|rs|lo|ro|nk)$/.test(aid),a=areaById(aid),F=strip&&a.v===sp0.side?frame(a,sp0):null;
-  return `<div class="emb"><h3>${esc(T("Kind of stitch"))}</h3><div class="st">${STITCH.map(([k,l])=>`<button type="button" data-stitch="${k}" data-aid="${aid}" class="${e.st===k?"on":""}" aria-pressed="${e.st===k}"><i style="background-image:url(${stitchPic(k)})"></i>${esc(T(l))}</button>`).join("")}</div><p class="sm">${esc(T(STITCH.find(q=>q[0]===e.st)[2]))}</p>
-   ${pic&&!(o&&/text/.test(o.type))?`<h3>${esc(T("Thread colour"))}</h3>${threads("thr",e.col,!art.some(q=>q.kind==="border"))}`:""}
+function mixLetters(o,emb){o.au=0;const base=(emb?["#C92A0F","#F2C230","#2F57B8","#4E9A51","#F07F3C","#E0457B","#1E8C8C"]:["#C92A0F","#D7A532","#2F57B8","#2F5240","#FF4D2E","#7A2433"]);partsIn(o.text).forEach((p,i)=>letCol(o,i,base[i%base.length]));letOn=-1;o.dirty=true;commit();side();redraw()}
+let thOn="";
+function embBox(aid){const m=S.meth[aid]||defMeth(aid),x=it();if(!rules(x).meth.includes("embroidery"))return "";if(!isEmb(m))return `<div class="emb0"><button type="button" class="sv-btn ghost wide" data-emb-on="${aid}">${esc(T("Turn it into embroidery"))}</button></div>`;
+  const e=embOf(aid),o=sel(),art=artIn(aid).filter(q=>!q.acc),strip=/^[tb]?(ol|or|lk|rk|hm|bh|ls|rs|lo|ro|nk)$/.test(aid),a=areaById(aid),F=strip&&a.v===sp0.side?frame(a,sp0):null,txt=o&&/text/.test(o.type),pal=art.length&&palOf[aid]?palOf[aid].p:[];if(!pal.some(q=>q[0]===thOn))thOn="";const cur=thOn?(pal.find(q=>q[0]===thOn)||[])[1]:e.col;
+  return `<div class="emb" data-at="${aid}"><h3>${esc(T("Kind of stitch"))}</h3><div class="st">${STITCH.map(([k,l])=>`<button type="button" data-stitch="${k}" data-aid="${aid}" class="${e.st===k?"on":""}" aria-pressed="${e.st===k}"><i style="background-image:url(${stitchPic(k)})"></i>${esc(T(l))}</button>`).join("")}</div><p class="sm">${esc(T(STITCH.find(q=>q[0]===e.st)[2]))}</p>
+   <h3>${esc(T("Colour mood"))}</h3><div class="md">${MOOD.map(([k,l])=>`<button type="button" data-mood="${k}" class="${(e.mood||"")===k&&!e.col?"on":""}" aria-pressed="${(e.mood||"")===k}"><i>${(k==="tone"?Stitch.tones(S.col):k?Stitch.MOODS[k]:["#C92A0F","#F2C230","#4E9A51","#2F57B8"]).map(c=>`<u style="background:${c}"></u>`).join("")}</i>${esc(T(l))}</button>`).join("")}</div>
+   ${pal.length&&!txt?`<h3>${esc(T("Threads in this design"))}</h3><p class="sm">${esc(T("Press a thread, then choose its new colour."))}</p><div class="th">${pal.map(q=>`<button type="button" data-thm="${q[0]}" class="${thOn===q[0]?"on":""}" style="--c:${q[1]}" aria-label="${esc(T((THREAD.find(t=>t[0]===q[1])||[0,"Thread"])[1]))}"><i></i></button>`).join("")}<button type="button" data-thm="" class="al${thOn?"":" on"}">${esc(T("All in one colour"))}</button></div>${threads("thr",cur,true)}`:""}
+   ${pal.length>3?`<h3>${esc(T("Number of threads"))}</h3><div class="seg">${[3,6,9,14].map(n=>`<button type="button" data-thn="${n}" data-noi18n class="${(e.n||9)===n?"on":""}">${n}</button>`).join("")}</div>`:""}
+   ${art.length?`<button type="button" class="sv-btn ghost wide" data-act="near">${esc(T("See the stitches close"))}</button>`:""}
    ${F?`<h3>${esc(T("Ready borders"))}</h3><div class="bd">${BORDERS.map(([k,l])=>`<button type="button" data-border="${k}" title="${esc(T(l))}" aria-label="${esc(T(l))}"><img alt="" src="${esc(borderSvg(k,9,3))}"></button>`).join("")}</div>${pairOf(aid)?`<p class="sm">${esc(T("The border goes on both sides."))}</p>`:""}`:""}</div>`}
-const stPics={};function stitchPic(k){if(stPics[k])return stPics[k];const c=document.createElement("canvas");c.width=96;c.height=60;const g=c.getContext("2d");g.fillStyle="#26345E";g.fillRect(0,0,96,60);const d=document.createElement("canvas");d.width=96;d.height=60;const t=d.getContext("2d");t.font="700 50px Georgia,serif";t.textAlign="center";t.textBaseline="middle";t.fillStyle="#E9C46A";t.fillText("A",48,33);if(k==="outline")edge(t,3);t.globalCompositeOperation="source-atop";const p=t.createPattern(fxTile("st-"+(k==="outline"?"satin":k)),"repeat");t.fillStyle=p;t.fillRect(0,0,96,60);g.drawImage(d,0,0);return stPics[k]=c.toDataURL()}
-function methodFx(t,a,os,F,base,pc,Q){const m=S.meth[a.id]||defMeth(a.id,os);
+const stPics={};function stitchPic(k){if(stPics[k])return stPics[k];const c=document.createElement("canvas");c.width=192;c.height=120;const d=document.createElement("canvas");d.width=192;d.height=120;const t=d.getContext("2d");petalPic(t);if(k==="outline")edge(t,8);const g=c.getContext("2d");g.fillStyle="#26345E";g.fillRect(0,0,192,120);const E=Stitch.run(d,0,0,192,120,{st:k==="outline"?"satin":k,n:6,cm:k==="satin"||k==="fill"||k==="outline"?46:38,metal:METAL});if(E){g.shadowColor="rgba(0,0,0,.4)";g.shadowBlur=5;g.shadowOffsetY=2;g.drawImage(E.cv,0,0)}return stPics[k]=c.toDataURL("image/webp",.9)}
+function petalPic(t){t.translate(96,60);[["#F3B7C0",50],["#E0457B",30],["#F2C230",12]].forEach(([c,r],j)=>{t.fillStyle=c;if(j===2){t.beginPath();t.arc(0,0,r,0,7);t.fill();return}for(let i=0;i<6;i++){t.save();t.rotate(i*1.0472+j*.52);t.beginPath();t.ellipse(r*.62,0,r*.5,r*.33,0,0,7);t.fill();t.restore()}});t.fillStyle="#4E9A51";[[-78,20,.5],[78,-20,.5]].forEach(([x,y,a])=>{t.beginPath();t.ellipse(x,y,17,8,a,0,7);t.fill()});t.setTransform(1,0,0,1,0,0)}
+function methodFx(t,a,os,F,base,pc,Q,done){const m=S.meth[a.id]||defMeth(a.id,os);
   /* the printed items' box inside the area, in cm */
   let b=null;os.forEach(o=>{const c=o.getCenterPoint(),w=o.getScaledWidth()/Q.u,h=o.getScaledHeight()/Q.u,q=(o.angle-Q.ang)*Math.PI/180,W=Math.abs(w*Math.cos(q))+Math.abs(h*Math.sin(q)),H=Math.abs(w*Math.sin(q))+Math.abs(h*Math.cos(q));
     const r=-Q.ang*Math.PI/180,dx=(c.x-Q.x)/Q.u,dy=(c.y-Q.y)/Q.u,x=dx*Math.cos(r)-dy*Math.sin(r),y=dx*Math.sin(r)+dy*Math.cos(r),v=[x-W/2,y-H/2,x+W/2,y+H/2];b=b?[Math.min(b[0],v[0]),Math.min(b[1],v[1]),Math.max(b[2],v[2]),Math.max(b[3],v[3])]:v});
@@ -490,9 +519,10 @@ function methodFx(t,a,os,F,base,pc,Q){const m=S.meth[a.id]||defMeth(a.id,os);
     t.globalCompositeOperation="source-over";t.strokeStyle=line;t.lineWidth=p*.22;t.setLineDash(dash?[p*.5,p*.35]:[]);const i=p*.3;rr(x+i,y+i,w-2*i,h-2*i,Math.max(.01,r-i));t.stroke();t.setLineDash([])};
   switch(m){
     case"embroidery":case"puff-embroidery":{const e=embOf(a.id),cl=e.col;
+      if(done){relief(t,Math.max(1,(m==="puff-embroidery"?.09:.045)*pc));if(m==="puff-embroidery")atop(lin([[0,"rgba(255,255,255,.22)"],[.5,"rgba(255,255,255,0)"],[1,"rgba(0,0,0,.22)"]]));break}
       if(e.st==="outline")edge(t,Math.max(1.6,.16*pc));
       if(cl)atop(cl,os.every(o=>o.type==="image"&&!o.emb)?.9:1);
-      atop(pat(e.st==="outline"?"st-satin":"st-"+e.st,{satin:.62,fill:.8,chain:.9,cross:1.1}[e.st]||.5));
+      atop(pat("st-"+({fill:"fill",chain:"chain",cross:"cross"}[e.st]||"satin"),{satin:.62,fill:.8,chain:.9,cross:1.1}[e.st]||.5));
       if(METAL.includes((cl||"").toUpperCase())||!cl&&os.some(o=>METAL.includes(String(o.fill).toUpperCase())))for(let y=Y,k=0;y<-Y;y+=1.1,k++){const g=t.createLinearGradient(X,y,X+1.2,y+1.1);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,250,225,"+(k%3?.3:.62)+")");g.addColorStop(1,"rgba(60,40,0,.18)");t.globalCompositeOperation="source-atop";t.fillStyle=g;t.fillRect(X,y,F.w,1.1)}
       atop("rgba(255,246,220,.04)");relief(t,Math.max(1,.05*pc));
       if(m==="puff-embroidery")atop(lin([[0,"rgba(255,255,255,.35)"],[.5,"rgba(255,255,255,0)"],[1,"rgba(0,0,0,.3)"]]));break}
@@ -581,12 +611,16 @@ const sideOf=v=>isSleeve(v)?(areaById(v)||{v:"front"}).v:v;
 const setOnly=()=>curView==="front"&&isSet(it());
 function defMeth(aid,os){const r=rules(it()).meth;const a=areaById(aid);if(!a)return r[0];if(a.full){const m=["digital-print","sublimation","giclee","dtf","uv-print","offset"].find(k=>r.includes(k));if(m)return m}if(r.includes("embroidery")&&(/^(ol|or|lk|rk|hm|bh|nk)$/.test(aid)||LONGWEAR.test(it().n||"")))return "embroidery";const pic=(os||(live[a.v]||[]).filter(o=>o.area===aid)).some(o=>o.dk||o.kind==="image"||o.kind==="patch");
   if(!pic&&/lc|rc|bn|lg|sd|bk/.test(a.id.slice(-2))&&r.includes("embroidery"))return "embroidery";if(r.includes("dtf"))return "dtf";return pic&&r.find(m=>/digital|sublimation|uv-print|giclee|offset|dtg/.test(m))||r[0]}
-const TOOLS=[["des","Designs",'<path d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.200 6-5.300-3-5.300 3 1.200-6L3.400 9.300l6-.700z"/>'],["text","Text",'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],["up","Upload",'<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>'],["names","Names",'<path d="M4 5h16v14H4zM8 15c1-3 7-3 8 0M12 11a2 2 0 100-4 2 2 0 000 4"/>'],["col","Colour",'<path d="M12 3c4 5 6 7.500 6 11a6 6 0 01-12 0c0-3.500 2-6 6-11z"/>']];
+const ICO={des:'<path d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.200 6-5.300-3-5.300 3 1.200-6L3.400 9.300l6-.700z"/>',pat:'<path d="M4 4h7v7H4zM13 13h7v7h-7z"/><circle cx="16.500" cy="7.500" r="3"/><path d="M7.500 13.500l3.500 6.500H4z"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',emb:'<path d="M20 4L9 15M20 4l-3 .600L19.400 7zM9 15c-3 3-6 1-5-1.500s4-1 3 1.500-1 5 3 5 4-3 7-3"/>',acc:'<path d="M7 4h10l4 5-9 11L3 9zM3 9h18M9 4l3 5 3-5M12 9v11"/>',names:'<path d="M4 5h16v14H4zM8 15c1-3 7-3 8 0M12 11a2 2 0 100-4 2 2 0 000 4"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>',col:'<path d="M12 3c4 5 6 7.500 6 11a6 6 0 01-12 0c0-3.500 2-6 6-11z"/>',mat:'<path d="M4 7c3-3 5 2 8 0s5-3 8 0v11c-3-3-5 2-8 0s-5-3-8 0zM4 12c3-3 5 2 8 0s5-3 8 0"/>',belt:'<path d="M3 9h18v6H3zM10 7.500h4v9h-4zM12 12h4"/>',place:'<path d="M12 21s7-6.500 7-12A7 7 0 005 9c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',size:'<path d="M4 14v6h6M20 10V4h-6M4 20l7-7M20 4l-7 7"/>',meth:'<path d="M7 8V4h10v4M5 8h14v8h-3v4H8v-4H5zM8 14h8"/>',layers:'<path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/>'};
+const ico=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const TOOLS=[["des","Designs"],["pat","All-over"],["text","Text"],["names","Names"],["emb","Embroidery"],["acc","Accessories"],["col","Colour"],["mat","Fabric"],["belt","Belt"],["up","Upload"]];
+const accOk=x=>rules(x).meth.includes("embroidery")&&!/^(towel|bedding|apron)$/.test(x.t);
+const toolsOf=x=>TOOLS.filter(([k])=>k==="emb"?rules(x).meth.includes("embroidery"):k==="acc"?accOk(x):k==="belt"?canBelt(x):k==="mat"?matsFor(x,C.MAT[rules(x).mat]||[]).length>0:k==="col"?canRecolour(x):true);
 function rDesign(){document.body.dataset.toolFirst=1;const x=it(),vs=viewsOf(x),al=areaList();
   if(!areaById(S.area)){const op=/jacket|coat|blazer|bomber|windbreaker|cardigan|full zip|zip hoodie|(?<!t-)\bshirt\b|waistcoat|gilet/i.test(x.n)&&al.find(a=>/^t?lc$/.test(a.id));S.area=(op||al[0]||{}).id}if(!vs.find(q=>q[0]===S.view))S.view=vs[0][0];
   if(!S.mat){const m=matsFor(x,C.MAT[rules(x).mat]||[]);if(m[0])S.mat=(m.find(q=>q.ph&&q.ph===x.k)||m[0]).id}
   $("#sv-v1").innerHTML=`<div class="ds">
-   <nav class="ds-rail" aria-label="${esc(T("Design tools"))}">${TOOLS.map(([k,l,p])=>`<button type="button" data-tool="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${esc(T(l))}</button>`).join("")}</nav>
+   <nav class="ds-rail" aria-label="${esc(T("Design tools"))}">${toolsOf(it()).map(([k,l])=>`<button type="button" data-tool="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>${esc(T(l))}</button>`).join("")}</nav>
    <section class="ds-pan" id="sv-panel"></section>
    <section class="ds-st"><div class="ds-pic" id="sv-stage"><canvas id="sv-pc" role="img" aria-label="${esc(T("Your product with your design"))}"></canvas><div class="ds-fc"><canvas id="sv-cv"></canvas></div><p class="ds-note" id="sv-pvnote" hidden></p><span class="ds-load" id="sv-load" hidden></span></div>
      <div class="ds-bar"><div class="ds-v" role="group" aria-label="${esc(T("Views"))}">${vs.map(([k,l])=>`<button type="button" data-view="${k}">${esc(T(l))}</button>`).join("")}</div><div class="ds-v ds-z" dir="ltr"><button type="button" data-z="-1" aria-label="${esc(T("Zoom out"))}">−</button><button type="button" data-z="0" id="sv-zl" aria-label="${esc(T("Whole product"))}">100%</button><button type="button" data-z="1" aria-label="${esc(T("Zoom in"))}">+</button></div></div></section>
@@ -595,22 +629,22 @@ function rDesign(){document.body.dataset.toolFirst=1;const x=it(),vs=viewsOf(x),
 /* ---- live objects of every side ---- */
 async function wake(){if(liveFor===S.pid&&live._ok)return;live={};liveFor=S.pid;await rebuild(S.design);live._ok=1}
 async function rebuild(design){for(const k of Object.keys(design||{})){const arr=[];for(const j of design[k]||[]){const o=await revive(j);if(o)arr.push(o)}live[k]=arr}}
-async function revive(j){j=JSON.parse(JSON.stringify(j));const src=async()=>j.dk?DES.full(j.dk).catch(()=>DES.thumb(j.dk)):j.up?UP.get(j.up):"";
+async function revive(j){j=JSON.parse(JSON.stringify(j));const src=async()=>j.acc?accPic(j.acc):j.mk?MOT.svg(j.mk):j.dk?DES.full(j.dk).catch(()=>DES.thumb(j.dk)):j.up?UP.get(j.up):"";
   if(j.kind==="patch"){const im=await img(await src().catch(()=>""));if(!im)return null;const o=patchObj(im,j.width,j.height,j.pcm);o.set({left:j.left,top:j.top,scaleX:j.scaleX,scaleY:j.scaleY,angle:j.angle,originX:"center",originY:"center"});return tag(o,j)}
   if(j.type==="image"){j.src=await src().catch(()=>"");if(!j.src)return null}
   return new Promise(r=>fabric.util.enlivenObjects([j],a=>r(a[0]?tag(a[0],j):null)))}
-function tag(o,j){["area","kind","dk","up","srcW","pcm","sty","emb"].forEach(k=>{if(j[k]!=null)o[k]=j[k]});o.objectCaching=false;o.setCoords();return o}
-const pack=o=>{const j=o.toObject(["area","kind","dk","up","srcW","pcm","sty","emb"]);delete j.clipPath;if(j.dk||j.up){j.src="";if(o.kind==="patch"){j.fill="";j.type="patch"}}return j};
+function tag(o,j){["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv"].forEach(k=>{if(j[k]!=null)o[k]=j[k]});o.objectCaching=false;o.setCoords();return o}
+const pack=o=>{const j=o.toObject(["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv"]);delete j.clipPath;if(j.dk||j.up||j.acc||j.mk){j.src="";if(o.kind==="patch"){j.fill="";j.type="patch"}}return j};
 function keepView(){Object.keys(live).forEach(k=>{if(Array.isArray(live[k]))S.design[k]=live[k].map(pack)});save()}
 const allObjs=()=>Object.keys(live).filter(k=>Array.isArray(live[k])).reduce((a,k)=>a.concat(live[k]),[]);
-function usedAreas(){const out=new Set();Object.values(S.design).forEach(a=>(a||[]).forEach(o=>out.add(o.area)));return [...out]}
+function usedAreas(all){const out=new Set();Object.values(S.design).forEach(a=>(a||[]).forEach(o=>{if(all||!o.acc)out.add(o.area)}));return [...out]}
 /* ---- undo ---- */
 let hist=[],hidx=-1;
 const stateNow=()=>JSON.stringify({design:S.design,fr:S.fr||{},emb:S.emb||{},aop:S.aop,belt:S.belt||null,col:S.col,colN:S.colN,parts:S.parts,meth:S.meth,mat:S.mat});
 function snap(){const st=stateNow();if(hist[hidx]===st)return;hist=hist.slice(0,hidx+1);hist.push(st);if(hist.length>50)hist.shift();hidx=hist.length-1;undoState()}
 function undoState(){const u=$("#sv-undo"),r=$("#sv-redo");if(u){u.disabled=hidx<1;r.disabled=hidx>=hist.length-1}}
 async function travel(d){if(hidx+d<0||hidx+d>=hist.length)return;hidx+=d;const j=JSON.parse(hist[hidx]);Object.assign(S,j);if(S.aop)aopWhere=aopAt();live={_ok:1};liveFor=S.pid;await rebuild(S.design);save();await readyAop();showObjs();panel();side();redraw();undoState()}
-function commit(){keepView();snap();price()}
+function commit(){allObjs().forEach(o=>{if(!o.au)return;const k=S.area;S.area=o.area;const c=autoCol();S.area=k;if(o.fill!==c)o.set("fill",c)});keepView();snap();price()}
 
 /* ---- canvas ---- */
 /* take the items out first: Fabric empties every picture that is still on a canvas it closes */
@@ -739,20 +773,30 @@ function frameBox(){const a=frameArea();if(!a)return "";const F=frame(a,sp0),L=f
 function frameTxt(id){const a=areaById(id),sp=a&&specs[S.pid+"-"+a.v];if(!a||!sp)return "";const F=frame(a,sp),c=S.fr&&S.fr[id],n=x=>Math.round(Math.abs(x)*10)/10,l=[`<span data-noi18n>${n(F.w)} × ${n(F.h)}</span> ${esc(T("cm"))}`],mv=(x,p,m)=>{if(Math.abs(x)>=.5)l.push(esc(T(x>0?p:m)).replace("{0}",n(x)))};
   if(c){const S0=stdFrame(a,sp);mv(c.dx,"moved {0} cm to the right","moved {0} cm to the left");mv(c.dy,"moved {0} cm down","moved {0} cm up")}return l.join(document.documentElement.dir==="rtl"?"، ":", ")}
 function setArea(id){const a=areaById(id);if(!a)return;S.area=id;save();if(isSleeve(id)){if(curView!==id)return openView(id)}else if(sideOf(curView)!==a.v||isSleeve(curView))return openView(a.v);guides();frameOn();side()}
+/* the picture travels to a place and comes closer to it */
+let glideN=0;
+function near(id,m){const a=areaById(id);if(!a||!sp0||S.step!==1)return;const F=frame(a,sp0),H=LW*sp0.h/sp0.w;let c=[F.x/LW,F.y/H],z;if(m){const o=sel()||artIn(id)[0];if(o){const q=o.getCenterPoint();c=[q.x/LW,q.y/H]}z=m}else{const t=F.ang*Math.PI/180,w=(Math.abs(F.w*Math.cos(t))+Math.abs(F.h*Math.sin(t)))*F.u/LW,h=(Math.abs(F.w*Math.sin(t))+Math.abs(F.h*Math.cos(t)))*F.u/H,el=$("#sv-stage"),b=fitView(sp0,el.clientWidth,el.clientHeight,sp0.box,PADV);z=clamp(Math.min(b[2]/(w*1.9),b[3]/(h*1.7)),1,2.3);if(z<1.2){z=1}}
+  const z0=zoom,c0=zoom>1.001?cen.slice():[.5,.5],n=++glideN;if(z===1&&z0<=1.001)return;const D_=matchMedia("(prefers-reduced-motion:reduce)").matches?1:420,t0=performance.now();
+  const step=()=>{if(n!==glideN||!fc||S.step!==1)return;const k=Math.min(1,(performance.now()-t0)/D_),e=1-Math.pow(1-k,3);zoom=k===1?z:z0+(z-z0)*e;cen=[c0[0]+(c[0]-c0[0])*e,c0[1]+(c[1]-c0[1])*e];place0();if(k<1)requestAnimationFrame(step)};step()}
 /* put something in the chosen area */
 async function place(o,kind,fill,x){if(setOnly()||!sp0||sp0.pid!==S.pid||(areaById(S.area)||{}).v!==sideOf(curView))await openView(isSleeve(S.area)?S.area:areaById(S.area).v);
   const a=areaById(S.area),F=frame(a,sp0);Object.assign(o,x||{});o.area=a.id;o.kind=kind;o.objectCaching=false;
   /* words on a long sleeve run down the arm */
-  const turn=(kind==="text"||kind==="name")&&F.h>F.w*2&&o.width>o.height*1.6,ow=o.width*(o.scaleX||1),oh=o.height*(o.scaleY||1);
-  const k=Math.min(F.w*F.u*(fill||.8)/(turn?oh:ow),F.h*F.u*(fill||.8)/(turn?ow:oh));o.scaleX=(o.scaleX||1)*k;o.scaleY=(o.scaleY||1)*k;
+  /* something is already in this place: use the empty part above or below it */
+  const oth=(live[a.v]||[]).filter(q=>q!==o&&q.area===a.id),T0=F.ang*Math.PI/180;let FH=F.h*F.u,sh=0,squeezed=false;
+  if(oth.length&&kind!=="patch"){let t=1e9,b=-1e9;oth.forEach(q=>{const c=q.getCenterPoint(),y=-(c.x-F.x)*Math.sin(T0)+(c.y-F.y)*Math.cos(T0),h=(turned(q,F)?q.getScaledWidth():q.getScaledHeight())/2;t=Math.min(t,y-h);b=Math.max(b,y+h)});const up=t+FH/2,dn=FH/2-b,g=Math.max(up,dn);
+    if(g>FH*.12){sh=dn>=up?FH/2-dn/2:-FH/2+up/2;FH=g*.94;squeezed=true}else if(kind==="text"||kind==="name"){FH*=.2;sh=F.h*F.u*.4;squeezed=true}}
+  const turn=(kind==="text"||kind==="name")&&FH>F.w*F.u*2&&o.width>o.height*1.6,ow=o.width*(o.scaleX||1),oh=o.height*(o.scaleY||1);
+  const k=Math.min(F.w*F.u*(fill||.8)/(turn?oh:ow),FH*(fill||.8)/(turn?ow:oh));o.scaleX=(o.scaleX||1)*k;o.scaleY=(o.scaleY||1)*k;
   /* big pictures sit at the top of the frame, like a real chest print */
-  const dy=F.ang||!sp0.ge.b?0:-Math.max(0,(F.h*F.u-o.getScaledHeight())/2)*(/ff|bf/.test(a.id)?.75:0);
-  o.set({left:F.x,top:F.y+dy,originX:"center",originY:"center",angle:F.ang+(turn?(a.id.endsWith("ls")?90:-90):0)});o.setCoords();(live[a.v]=live[a.v]||[]).push(o);fc.add(o);fc.setActiveObject(o);guides();commit();side();toast(T("Added to")+" "+areaName(a))}
+  const dy=squeezed?sh:F.ang||!sp0.ge.b?0:-Math.max(0,(F.h*F.u-o.getScaledHeight())/2)*(/ff|bf/.test(a.id)?.75:0);
+  o.set({left:F.x-(squeezed?Math.sin(T0)*dy:0),top:F.y+(squeezed?Math.cos(T0):1)*dy,originX:"center",originY:"center",angle:F.ang+(turn?(a.id.endsWith("ls")?90:-90):0)});o.setCoords();(live[a.v]=live[a.v]||[]).push(o);fc.add(o);fc.setActiveObject(o);guides();commit();side();if(!typing)toast(T("Added to")+" "+areaName(a))}
 const turned=(o,F)=>{const q=Math.abs(((o.angle-F.ang)%180+180)%180-90);return q<45};
 const sel=()=>{const o=fc&&fc.getActiveObject();return o&&!o.guide?o:null};
 function drop(o){const l=live[sideOf(curView)]||[],i=l.indexOf(o);if(i>=0)l.splice(i,1);fc.remove(o);fc.discardActiveObject();guides();frameOn();commit();side()}
 /* move an item to another area, keeping it as large as fits */
-async function moveTo(o,id){const a=areaById(id),from=areaById(o.area);if(!a||id===o.area)return;const l=live[from.v];l.splice(l.indexOf(o),1);swapping=true;fc.remove(o);swapping=false;const sm=S.meth[from.id];if(sm&&!S.meth[id])S.meth[id]=sm;S.area=id;const kd=o.kind,x={};o.scaleX=o.scaleY=1;await place(o,kd,.8,x)}
+async function moveTo(o,id){const a=areaById(id),from=areaById(o.area);if(!a)return;const vw=isSleeve(id)?id:a.v;if(id===o.area)return near(id);S.area=id;if(curView!==vw)await openView(vw);S.area=id;const l=live[from.v];l.splice(l.indexOf(o),1);swapping=true;fc.remove(o);swapping=false;const sm=S.meth[from.id];if(sm&&!S.meth[id])S.meth[id]=sm;S.area=id;const kd=o.kind,x={};o.scaleX=o.scaleY=1;await place(o,kd,.8,x);if(o.acc)accSize(o);movedFrom={o,from:from.id};near(id);side()}
+let movedFrom=null;
 
 /* ---------- left panel ---------- */
 let tcol="",tfont="Instrument Sans",tsty=0,shown=60;
@@ -770,7 +814,7 @@ const TPL=[{n:"Brand basic",d:"Logo text on the chest, big brand on the back",f:
 let aopLum={k:"",v:0};
 function aopBright(){const K=(AI[S.aop.key]||{}).key;if(aopLum.k===K)return aopLum.v;const c=document.createElement("canvas");c.width=c.height=24;const g=c.getContext("2d");try{g.fillStyle="#fff";g.fillRect(0,0,24,24);g.drawImage(aopImg,0,0,24,24);const d=g.getImageData(0,0,24,24).data;let t=0;for(let i=0;i<d.length;i+=4)t+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;aopLum={k:K,v:t/576};return aopLum.v}catch(e){return 255}}
 function autoCol(){const x=it();if(!x)return "#1C1B1A";if(S.aop&&aopImg&&cutKey((areaById(S.area)||{}).v==="back"?"bk":isSleeve(S.area)?S.area.slice(-2):"fl")===S.aop.key)return aopBright()<120?"#FFFFFF":"#1C1B1A";const c=(canRecolour(x)?S.col:x.v.front[5])||"#FFFFFF";const v=c.match(/\w\w/g).map(h=>parseInt(h,16));return (v[0]*.3+v[1]*.59+v[2]*.11)<120?"#FFFFFF":"#1C1B1A"}
-const TABS=[["g","Graphics"],["p","All-over"],["c","Countries"],["a","Art"]];
+const TABS=[["g","Graphics"],["c","Countries"],["a","Art"]];
 const RELIG=/^(d7_6[5-9]|d2_1[67])_/;
 /* designs of the open tab. Religious words are offered for wall art and print, never for clothes */
 function pool(){const wall=/^(print|flat)$/.test(it().t);return DES.list.filter(d=>(S.tab==="c"?d.cats.some(c=>c[0]==="@"):d.kind===S.tab)&&(wall||!RELIG.test(d.key)))}
@@ -797,9 +841,9 @@ function colourBox(x){const L=partsOf(x);if(!L.length)return colours();const on=
 async function comboPics(){const l=$$("[data-combo]");if(!l.length)return;const pid=S.pid,s=await spec("front");if(!s||S.pid!==pid)return;for(const b of l){if(!b.isConnected)return;const c=comboOf(COMBOS[+b.dataset.combo][1]),o={w:220,h:220,view:fitView(s,220,220,s.box,1.06),col:c.col,parts:partHex(c.parts)},g=$("canvas",b).getContext("2d");g.clearRect(0,0,220,220);g.drawImage(SVK.draw(s,o),0,0);await new Promise(r=>setTimeout(r))}}
 function setCol(h,n){if(S.parts&&S.tool==="col"&&partOn!=="b")S.parts=Object.assign({},S.parts,{[partOn]:[h,n]});else{if(S.parts)partsOf(it()).forEach(([k])=>{if(k!=="b"&&!S.parts[k])S.parts=Object.assign({},S.parts,{[k]:[S.col,S.colN]})});S.col=h;S.colN=n}}
 function partMode(on){if(on===!!S.parts)return;if(on){S.parts={};partsOf(it()).forEach(([k])=>{if(k!=="b")S.parts[k]=[S.col,S.colN]});partOn="s";if(it().pcs)partOn="b";else if(!partsOf(it()).some(p=>p[0]==="s"))partOn="h"}else S.parts=null;commit();panel();side();redraw()}
-function panel(){const k=S.tool,p=$("#sv-panel");if(!p)return;const x=it();$$(".ds-rail [data-tool]").forEach(b=>{const on=b.dataset.tool===k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-  if(k==="des"){const cs=catsOf(pool());if(S.cat&&!cs.includes(S.cat))S.cat="";
-    p.innerHTML=`<h2>${esc(T("Designs"))}</h2><div class="ds-tabs" role="tablist">${TABS.map(([t,l])=>`<button type="button" role="tab" data-tab="${t}" aria-selected="${S.tab===t}" class="${S.tab===t?"on":""}">${esc(T(l))}</button>`).join("")}</div>${S.tab==="p"&&canAop(x)?cutBox():""}
+function panel(){const p=$("#sv-panel");if(!p)return;const x=it();if(S.tool==="des"&&S.tab==="p")S.tool="pat";if(S.tool==="pat")S.tab="p";if(!toolsOf(x).some(t=>t[0]===S.tool)){S.tool="des";if(S.tab==="p")S.tab="g"}const k=S.tool;$$(".ds-rail [data-tool]").forEach(b=>{const on=b.dataset.tool===k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  if(k==="des"||k==="pat"){const cs=catsOf(pool());if(S.cat&&!cs.includes(S.cat))S.cat="";
+    p.innerHTML=`<h2>${esc(T(k==="pat"?"All-over print":"Designs"))}</h2>${k==="pat"?"":`<div class="ds-tabs" role="tablist">${TABS.map(([t,l])=>`<button type="button" role="tab" data-tab="${t}" aria-selected="${S.tab===t}" class="${S.tab===t?"on":""}">${esc(T(l))}</button>`).join("")}</div>`}${S.tab==="p"&&canAop(x)?cutBox():""}
      <input type="search" id="sv-dq" class="ds-s" value="${esc(query)}" placeholder="${esc(T(S.tab==="p"?"Search patterns":"Search designs"))}" aria-label="${esc(T("Search designs"))}">
      <div class="ds-ch"><button type="button" data-cat="" class="${S.cat?"":"on"}">${esc(T("All"))}</button>${cs.map(c=>`<button type="button" data-cat="${esc(c)}" class="${S.cat===c?"on":""}">${esc(T(DES.cats[c]))}</button>`).join("")}</div>
      ${S.tab==="p"&&!canAop(x)?`<p class="sv-note">${esc(T("On this product a pattern fills the print area only."))}</p>`:""}<div id="sv-grid">${gridHtml()}</div>`;shown=60;wireGrid();const on=$(".ds-ch .on",p);if(on&&phone())on.scrollIntoView({block:"nearest",inline:"center"})}
@@ -813,11 +857,48 @@ function panel(){const k=S.tool,p=$("#sv-panel");if(!p)return;const x=it();$$(".
     <p class="sv-lab">${esc(T("Press a style to add the name"))}</p><div class="sv-nstyles">${NST.map((s,i)=>`<button type="button" data-nst="${i}"><span style="font-family:'${s.f}';color:${s.c==="#FFFFFF"?"#1C1B1A":s.c}">${esc(s.demo)}</span><small>${esc(T(s.n))}</small></button>`).join("")}</div>
     <h3>${esc(T("Name frames"))}</h3><p class="sv-note">${esc(T("Your name goes inside the frame."))}</p><div class="ds-g">${fr.map(d=>`<button type="button" data-frame="${d.key}" class="g" aria-label="${esc(nameOf(d))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("")}</div>
     <p class="sv-note">${esc(T("Team order? Add a list of names at the Sizes step. We print each name on its own piece."))}</p>`;wireGrid()}
-  else if(k==="up")p.innerHTML=`<h2>${esc(T("Upload"))}</h2><p class="sv-note">${esc(T("Your logo or artwork"))}</p><label class="sv-chk"><input type="checkbox" id="sv-rights"> ${esc(T("I own this artwork or have the right to print it"))}</label><label class="sv-chk"><input type="checkbox" id="sv-rmbg" checked> ${esc(T("Remove a plain background"))}</label>
-    <label class="sv-drop"><input type="file" id="sv-file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><b>${esc(T("Choose a file"))}</b><small>${esc(T("PNG with a clear background is best. JPG, WebP and SVG work too."))}</small></label><p class="sv-note">${esc(T("For a sharp print, use at least 300 dpi at print size. We check every file before printing."))}</p>`;
-  else{const mats=matsFor(x,C.MAT[rules(x).mat]||[]);p.innerHTML=`<h2>${esc(T("Colour"))}</h2>${canRecolour(x)?colourBox(x)+(S.aop?`<p class="sv-note">${esc(T("The pattern covers the colour. The plain parts use this colour."))}</p>`:`<p class="sv-note">${esc(T("Colours are dyed to match. We send a colour swatch with your sample."))}</p>`):`<p class="sv-note">${esc(T("This product is made in the colour shown. Ask us for other colours in the notes at the last step."))}</p>`}
-    ${mats.length?`<h3>${esc(T("Fabric and material"))}</h3><div class="sv-mats">${mats.map(m=>`<button type="button" class="sv-mat${S.mat===m.id?" on":""}" data-mat="${m.id}" aria-pressed="${S.mat===m.id}">${photoKey(m.ph)?`<img alt="" src="${esc(photoKey(m.ph))}" width="64" height="64">`:`<span class="sv-noph"></span>`}<span><b>${esc(T(m.n))}</b><small>${esc(T(m.a))}</small></span></button>`).join("")}</div>`:""}`;comboPics();
+  else if(k==="up")upPanel(p,x);
+  else if(k==="emb")embPanel(p,x);
+  else if(k==="acc")accPanel(p,x);
+  else if(k==="belt")p.innerHTML=`<h2>${esc(T("Belt"))}</h2><p class="sv-note">${esc(T("A wide belt over the waist: plain, with a pattern or embroidered."))}</p>${beltBox()}`,$$("[data-bt=pick] img",p).forEach(im=>DES.thumb(im.dataset.dt).then(s=>{im.src=s}).catch(()=>{}));
+  else if(k==="col")p.innerHTML=`<h2>${esc(T("Colour"))}</h2>${colourBox(x)+(S.aop?`<p class="sv-note">${esc(T("The pattern covers the colour. The plain parts use this colour."))}</p>`:`<p class="sv-note">${esc(T("Colours are dyed to match. We send a colour swatch with your sample."))}</p>`)}`;
+  else{const mats=matsFor(x,C.MAT[rules(x).mat]||[]);p.innerHTML=`<h2>${esc(T("Fabric and material"))}</h2><p class="sv-note">${esc(T("Press a fabric to see it on the product."))}</p><div class="sv-mats">${mats.map(m=>`<button type="button" class="sv-mat${S.mat===m.id?" on":""}" data-mat="${m.id}" aria-pressed="${S.mat===m.id}">${photoKey(m.ph)?`<img alt="" src="${esc(photoKey(m.ph))}" width="64" height="64">`:`<span class="sv-noph"></span>`}<span><b>${esc(T(m.n))}</b><small>${esc(T(m.a))}</small></span></button>`).join("")}</div>`;comboPics();
     Promise.all(["Clothing",MATCAT[rules(x).mat]].filter(Boolean).map(loadThumbs)).then(()=>$$(".sv-mat",p).forEach(b=>{const m=mats.find(q=>q.id===b.dataset.mat),s=m&&photoKey(m.ph),e=$(".sv-noph",b);if(s&&e)e.outerHTML=`<img alt="" src="${esc(s)}" width="64" height="64">`}))}}
+
+/* ---------- embroidery: ready stitched designs, letters and borders ---------- */
+const EMBL=[["d2_02_arabian_horse","n"],["d2_01_falcon_head","n"],["d2_84_hummingbird","n"],["d2_82_owl_on_branch","n"],["d3_74_tiger_head","n"],["d2_88_spread_eagle_wings","n"],["d2_87_flamingo","n"],["d6_42_camel_babouche_pop","a"],["d3_73_hand_with_rose","f"],["d2_34_sakura_tree_moon","f"],["eg1_01_blue_lotus","f"],["eg1_39_egyptian_cotton_branch","f"],["d2_03_dallah_coffee_pot","a"],["d2_08_mabkhara","a"],["d2_15_geometric_hamsa_hand","a"],["d2_83_elephant_mandala","n"],["eg1_42_bedouin_tatreez_medallion","a"],["d2_11_moroccan_lantern","a"],["d6_61_karakou_embroidery_gold_badge","a"],["eg1_08_winged_sun_disc","a"],["d3_85_anchor_with_rope","c"],["d3_86_compass_rose","c"],["d1_badge_college_crest","c"],["d1_badge_laurel","c"],["y1_32_collegiate_laurel_crest_chest","c"],["d3_77_cherry_pair","n"],["d3_80_broken_heart","c"],["d2_85_vintage_octopus","n"]];
+const EMBG=[["f","Flowers"],["a","Heritage"],["n","Nature"],["c","Crests"],["l","Letters"],["b","Borders"]];let embG="f",embTx="",accG="p";
+const ELET=[["Gold serif","Playfair Display",METAL[0],700],["Varsity","Bebas Neue","#C92A0F",400,"#FFFFFF"],["Script","Pacifico","#26345E",400],["Arabic gold","Amiri",METAL[0],700],["Kufi","Reem Kufi","#2F5240",700],["Silver block","Bebas Neue",METAL[1],400],["Rose script","Pacifico",METAL[2],400],["Arabic modern","Cairo","#7A2433",800]];
+const thumbKeep={};
+async function embThumb(k,st){const id=k+(st||"");if(thumbKeep[id])return thumbKeep[id];const mo=MOT.by[k],im=await img(mo?MOT.svg(k):await DES.thumb(k));if(!im)return "";const N=208,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d",{willReadFrequently:true}),q=Math.min(190/im.naturalWidth,190/im.naturalHeight),w=im.naturalWidth*q,h=im.naturalHeight*q;g.drawImage(im,(N-w)/2,(N-h)/2,w,h);const E=Stitch.run(c,0,0,N,N,{st:st||mo&&mo[3]||"satin",n:9,cm:30,metal:METAL});if(!E)return "";const o=document.createElement("canvas");o.width=o.height=N;const t=o.getContext("2d");t.shadowColor="rgba(0,0,0,.4)";t.shadowBlur=3;t.shadowOffsetY=2;t.drawImage(E.cv,0,0);return thumbKeep[id]=o.toDataURL("image/webp",.9)}
+const letterPic=(l,tx)=>{const c=document.createElement("canvas");c.width=300;c.height=130;const g=c.getContext("2d",{willReadFrequently:true});let z=92;g.textAlign="center";g.textBaseline="middle";const f=()=>{g.font=`${l[3]} ${z}px '${l[1]}'`};f();while(z>18&&g.measureText(tx).width>264){z-=4;f()}if(l[4]){g.strokeStyle=l[4];g.lineWidth=12;g.lineJoin="round";g.strokeText(tx,150,68)}g.fillStyle=l[2];g.fillText(tx,150,68);const E=Stitch.run(c,0,0,300,130,{st:"satin",n:4,cm:34,metal:METAL});if(!E)return "";const o=document.createElement("canvas");o.width=300;o.height=130;const t=o.getContext("2d");t.shadowColor="rgba(0,0,0,.4)";t.shadowBlur=3;t.shadowOffsetY=2;t.drawImage(E.cv,0,0);return o.toDataURL("image/webp",.9)};
+const isAr=t=>/[\u0600-\u06FF]/.test(t);
+function embPanel(p,x){const strips=areaList().filter(a=>/^[tb]?(ol|or|lk|rk|hm|bh|ls|rs|lo|ro|nk|wb)$/.test(a.id));if(embG==="b"&&!strips.length)embG="f";
+  p.innerHTML=`<h2>${esc(T("Embroidery"))}</h2><p class="sv-note">${esc(T("Stitched with real thread. Choose a design, then change the stitch and every thread colour."))}</p>
+   <div class="eg" role="tablist">${EMBG.filter(g=>g[0]!=="b"||strips.length).map(([k,l])=>`<button type="button" role="tab" data-eg="${k}" aria-selected="${embG===k}" class="${embG===k?"on":""}">${esc(T(l))}</button>`).join("")}</div>
+   ${embG==="l"?`<label class="sv-lab" for="sv-etxt">${esc(T("Name, initials or a few words"))}</label><input id="sv-etxt" type="text" maxlength="28" value="${esc(embTx)}" placeholder="${esc(T("e.g. Laila or ليلى"))}"><p class="sv-lab">${esc(T("Press a style to stitch it"))}</p><div class="el" id="sv-el"></div>`
+    :embG==="b"?`<div class="eb">${BORDERS.map(([k,l])=>`<button type="button" data-ebd="${k}"><img alt="" src="${esc(borderSvg(k,12,3))}"><span>${esc(T(l))}</span></button>`).join("")}</div>`
+    :`<div class="ds-g emg">${MOT.list.filter(m=>m[2]===embG).map(m=>`<button type="button" class="g" data-mot="${m[0]}" aria-label="${esc(T(m[1]))}" title="${esc(T(m[1]))}"><img alt=""></button>`).join("")}${EMBL.filter(e=>e[1]===embG&&DES.by[e[0]]).map(([k])=>`<button type="button" class="g" data-emd="${k}" aria-label="${esc(nameOf(DES.by[k]))}"><img alt=""></button>`).join("")}</div><p class="sv-note">${esc(T("Any design or logo can become embroidery: add it, then press Turn it into embroidery."))}</p>`}`;
+  if(embG==="l")embLetters();else(async()=>{for(const b of $$(".emg button",p)){if(!b.isConnected)return;const s=await embThumb(b.dataset.mot||b.dataset.emd).catch(()=>"");if(s)$("img",b).src=s;await new Promise(r=>setTimeout(r,0))}})()}
+async function embLetters(){const e=$("#sv-el");if(!e)return;const tx=embTx.trim();await Promise.all(ELET.map(l=>fontReady(l[1])));if(!e.isConnected||tx!==embTx.trim())return;e.innerHTML=ELET.map((l,i)=>[l,i,tx||(/^(Amiri|Reem Kufi|Cairo)$/.test(l[1])?"ليلى":"Laila")]).map(([l,i,t])=>`<button type="button" data-elt="${i}"><img alt="" src="${letterPic(l,t)}"><small>${esc(T(l[0]))}</small></button>`).join("")}
+const embPlace=()=>{const a=areaById(S.area);if(!a||a.full){const n=areaList().find(q=>!q.full);if(n)S.area=n.id}};
+async function toEmb(st){embPlace();const id=S.area,a=areaById(id),vw=isSleeve(id)?id:a.v;if(curView!==vw&&sideOf(curView)!==a.v){await openView(vw);S.area=id}if(!isEmb(S.meth[id]))setMeth(id,"embroidery");S.emb=S.emb||{};if(!artIn(id).filter(o=>!o.acc).length)S.emb[id]=st?{st}:{};else if(embOf(id).col)S.emb[id]=Object.assign(embOf(id),{col:""})}
+async function addMotif(k){const m=MOT.by[k];if(/^yoke/.test(k)&&areaById("nk")&&!artIn("nk").length)S.area="nk";await toEmb(m[3]);const o=await new Promise(r=>fabric.Image.fromURL(MOT.svg(k),r));await place(o,"gfx",.95,{mk:k,srcW:4096});if(/^yoke/.test(k)&&S.area==="nk"&&artIn("nk").length===1){const F=frame(areaById("nk"),sp0);o.top=F.y-F.h*F.u/2+o.getScaledHeight()/2;o.setCoords();commit();redraw()}}
+async function addLetter(i){const t=embTx.trim();if(!t){$("#sv-etxt").focus();toast(T("Type a name first"));return}const l=ELET[i];await fontReady(l[1]);await toEmb();const o=new fabric.IText(t,Object.assign({fontFamily:l[1],fontSize:80,fontWeight:String(l[3]),fill:l[2],textAlign:"center"},l[4]?{stroke:l[4],strokeWidth:9,paintFirst:"stroke",strokeLineJoin:"round"}:{}));await place(o,"text",.85)}
+
+/* ---------- accessories ---------- */
+const accPic=q=>ACC.draw(q[0],q[1],q[2],q[3],q[4]).toDataURL("image/webp",.92);
+/* the real size in cm: a line follows the whole edge, a single piece keeps its own size */
+function accSize(o){const a=areaById(o.area),F=frame(a,sp0),q=o.acc,l=ACC.by[q[0]],w=(q[4]?q[3]:q[2]),k=l[2]==="row"?1:Math.min(1,F.w*1.1/q[2],F.h*1.25/q[3]);o.scaleX=o.scaleY=w*k*F.u/o.width;o.setCoords()}
+async function addAcc(k){const l=ACC.by[k];embPlace();const id=S.area,a=areaById(id),vw=isSleeve(id)?id:a.v;if(curView!==vw&&sideOf(curView)!==a.v){await openView(vw);S.area=id}const F=frame(a,sp0),up=l[2]==="row"&&F.h>F.w*2,q=l[2]==="row"?[k,l[4],Math.round((up?F.h:F.w)*10)/10,l[3],up?1:0]:[k,l[4],l[3][0],l[3][1],0];
+  const o=await new Promise(r=>fabric.Image.fromURL(accPic(q),r));await place(o,"acc",.6,{acc:q,srcW:4096});accSize(o);
+  if(l[2]==="row"&&!artIn(id).some(b=>b!==o&&b.acc)&&artIn(id).length<2&&!up&&/^(ff|bf|cc)$/.test(id)){o.top=F.y-F.h*F.u*.42;o.left=F.x}o.setCoords();commit();redraw();side()}
+async function accCol(c){const o=sel();if(!o||!o.acc)return;const q=o.acc.slice();q[1]=c;const im=await img(accPic(q)),w=o.getScaledWidth();o.setElement(im);o.scaleX=o.scaleY=w/o.width;o.acc=q;o.setCoords();commit();redraw();side()}
+const accThumb={};
+function accPanel(p,x){p.innerHTML=`<h2>${esc(T("Accessories"))}</h2><p class="sv-note">${esc(T("Sewn on by hand after printing or embroidery. Add as many as you like, then move each one."))}</p>
+   <div class="eg" role="tablist">${ACC.groups.map(([k,l])=>`<button type="button" role="tab" data-ag="${k}" aria-selected="${accG===k}" class="${accG===k?"on":""}">${esc(T(l))}</button>`).join("")}</div>
+   <div class="ac">${ACC.list.filter(l=>l[5]===accG).map(l=>`<button type="button" data-acc="${l[0]}" class="${l[2]}"><img alt="" src="${accThumb[l[0]]=accThumb[l[0]]||(()=>{const q=l[2]==="row"?[14,l[3]]:l[3];return ACC.draw(l[0],l[4],q[0],q[1]).toDataURL("image/webp",.9)})()}"><span><b>${esc(T(l[1]))}</b><small>${esc(T(l[2]==="row"?"Follows the edge":"Single piece"))}</small></span></button>`).join("")}</div>`}
+const accOf=()=>allObjs().filter(o=>o.acc),accNames=()=>{const n={};accOf().forEach(o=>{n[o.acc[0]]=(n[o.acc[0]]||0)+1});return Object.entries(n).map(([k,c])=>esc(T(ACC.by[k][1]))+(c>1?` <span data-noi18n>× ${c}</span>`:"")).join(document.documentElement.dir==="rtl"?"، ":", ")};
 
 /* ---------- adding things ---------- */
 const fontReady=f=>document.fonts&&document.fonts.load?document.fonts.load("40px '"+f+"'").catch(()=>{}):Promise.resolve();
@@ -843,7 +924,21 @@ async function setAop(key){busy(key,true);
 function reCut(){const e=$(".ct");if(!e)return;e.outerHTML=cutBox();$$(".ct img[data-dt]").forEach(im=>DES.thumb(im.dataset.dt).then(s=>{im.src=s}).catch(()=>{}))}
 function patchObj(im,w,h,pcm){const p=new fabric.Pattern({source:im,repeat:"repeat"});const k=pcm/im.naturalWidth;p.patternTransform=[k,0,0,k,0,0];return new fabric.Rect({width:w,height:h,fill:p,objectCaching:false})}
 async function patch(key){busy(key,true);const s=await DES.full(key).catch(()=>"");busy(key,false);const im=await img(s);if(!im)return;const a=areaById(S.area);if(!sp0)return;const F=frame(a,sp0);place(patchObj(im,F.w*F.u,F.h*F.u,F.w*F.u*.6),"patch",1,{dk:key,pcm:F.w*F.u*.6})}
-function addText(txt,opt){const o=new fabric.IText(txt,Object.assign({fontFamily:tfont,fontSize:80,fill:tcol||autoCol(),textAlign:"center"},isEmb(S.meth[S.area])?{fontWeight:"700"}:{},TSTY[tsty][1],opt||{}));if(opt&&opt.fill==="#1C1B1A"&&autoCol()==="#FFFFFF")o.set("fill","#FFFFFF");if(TSTY[tsty][0]==="Outline"&&autoCol()==="#FFFFFF")o.set("stroke","#FFFFFF");return place(o,"text",.85)}
+function addText(txt,opt){const o=new fabric.IText(txt,Object.assign({fontFamily:tfont,fontSize:80,fill:tcol||autoCol(),textAlign:"center"},isEmb(S.meth[S.area])?{fontWeight:"700"}:{},TSTY[tsty][1],opt||{}));if(opt&&opt.fill==="#1C1B1A"&&autoCol()==="#FFFFFF")o.set("fill","#FFFFFF");if(TSTY[tsty][0]==="Outline"&&autoCol()==="#FFFFFF")o.set("stroke","#FFFFFF");if(!tcol&&!(TSTY[tsty][1].fill)&&!(opt&&opt.fill))o.au=1;return place(o,"text",.85)}
+/* the words appear on the product while the person types. txNow = the text that the box is writing */
+let txNow=null,typing=false,txWait=null;
+const txLive=()=>txNow&&Object.values(live).some(l=>(l||[]).includes(txNow))?txNow:txNow=null;
+const txBtn=()=>{const b=$('[data-act="addtext"]');if(b)b.textContent=T(txLive()?"Add another text":"Add text")};
+async function typeText(){const e=$("#sv-tx");if(!e||S.step!==1)return;if(typing){txWait=1;return}typing=true;
+  try{do{txWait=null;const v=e.value.trimEnd(),o=txLive();
+    if(!v){if(o){txNow=null;drop(o)}}
+    else if(!o){await fontReady(tfont);await addText(v);const c=fc&&fc.getActiveObject();if(c&&c.kind==="text"&&c.text===v)txNow=c}
+    else if(o.text!==v){o.set("text",v);refit(o);redraw();const t=$("#sv-etx");if(t)t.value=v;clearTimeout(typeText.t);typeText.t=setTimeout(commit,400)}
+  }while(txWait)}finally{typing=false}txBtn()}
+/* keeps a text inside its place while it grows */
+function refit(o){const a=areaById(o.area);if(!a||!sp0||a.v!==sideOf(curView))return;const F=frame(a,sp0),t=turned(o,F),w=o.getScaledWidth(),h=o.getScaledHeight();o.hMax=o.hMax||Math.max(h,1);const k=Math.min((t?F.h:F.w)*F.u*.92/w,Math.max(1,Math.min((t?F.w:F.h*.5)*F.u*.9,o.hMax)/h));o.scaleX*=k;o.scaleY*=k;o.setCoords()}
+/* font, style and colour chosen in the text panel change the text that was just typed */
+async function reText(){const o=txLive()||(sel()&&sel().kind==="text"?sel():null);if(!o)return;const st=TSTY[tsty],s=Object.assign({stroke:null,strokeWidth:0,shadow:null,charSpacing:0,paintFirst:"fill",fontWeight:"normal",fontFamily:tfont,fill:tcol||autoCol()},st[1]);if(st[0]==="Outline")s.stroke=tcol||autoCol();else if(tcol)s.fill=tcol;if(typeof s.shadow==="string")s.shadow=new fabric.Shadow(s.shadow);await fontReady(s.fontFamily);o.au=!tcol&&!st[1].fill?1:0;o.styles={};o.set(s);if(o.initDimensions)o.initDimensions();refit(o);redraw();commit()}
 let nameTx="";
 async function addName(i){const nm=nameTx.trim();if(!nm){$("#sv-nm").focus();toast(T("Type a name first"));return}const s=NST[i];await fontReady(s.f);
   const t=new fabric.Text(s.up?nm.toUpperCase():nm,Object.assign({fontFamily:s.f,fontSize:90,fill:s.c==="#1C1B1A"?autoCol():s.c},s.o||{}));let o=t;
@@ -861,25 +956,49 @@ function hole(im){const W=im.naturalWidth,H=im.naturalHeight,c=document.createEl
   while(go){go=false;if(okc(x0-1,y0,y1)){x0--;go=true}if(okc(x1+1,y0,y1)){x1++;go=true}if(okr(y0-1,x0,x1)){y0--;go=true}if(okr(y1+1,x0,x1)){y1++;go=true}}
   let w=(x1-x0)/n*W,hh=(y1-y0)/h*H;if(w<W*.2||hh<H*.08){x0=n*.2;x1=n*.8;y0=h*.35;y1=h*.65;w=W*.6;hh=H*.3}
   return {x:(x0+x1)/2/n*W,y:(y0+y1)/2/h*H,w,h:hh,fill:A[3]<60?"":(A[0]*.3+A[1]*.59+A[2]*.11)<130?"#FFFFFF":"#1C1B1A"}}
-/* reads a picture, makes it at most 3000 px, takes a plain background away and keeps it in this browser */
-function prep(file,rm,then){const rd=new FileReader();rd.onload=()=>{const src=rd.result,im=new Image();im.onerror=()=>toast(T("We cannot open this file. Use PNG, JPG, WebP or SVG."));im.onload=async()=>{let out=src;const w=im.width||1200,h=im.height||1200;if(!/svg/.test(file.type)){const q=Math.min(1,3000/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*q);c.height=Math.round(h*q);const g=c.getContext("2d");g.drawImage(im,0,0,c.width,c.height);
-      if(rm){const d=g.getImageData(0,0,c.width,c.height),p=d.data;const k=[p[0],p[1],p[2]];if(p[3]>250){for(let i=0;i<p.length;i+=4){const dd=Math.abs(p[i]-k[0])+Math.abs(p[i+1]-k[1])+Math.abs(p[i+2]-k[2]);if(dd<36)p[i+3]=0;else if(dd<70)p[i+3]=Math.round(255*(dd-36)/34)}g.putImageData(d,0,0)}}out=c.toDataURL("image/webp",.95)}
-    const id="u"+Date.now();await UP.put(id,out);then(id,out,/svg/.test(file.type)?9999:w)};im.src=src};rd.readAsDataURL(file)}
-function upload(file){if(!file)return;if(!$("#sv-rights").checked){toast(T("Please tick the box to confirm you have the right to print this artwork"));$("#sv-rights").focus();return}
-  prep(file,$("#sv-rmbg").checked,(id,out,srcW)=>fabric.Image.fromURL(out,o=>place(o,"image",.8,{up:id,srcW})))}
+/* ---- the client's own files: a logo, a finished print file, or a picture of a finished product ---- */
+let upOk=0,upBusy="";
+const UPK=[["logo","My logo","A logo or a small drawing. We take away the plain background and put it on the product.",'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500l1.400 3 3.300.400-2.400 2.200.600 3.300-2.900-1.600-2.900 1.600.600-3.300-2.400-2.200 3.300-.400z"/>'],["art","My finished design","A print file that is ready. It fills the whole print area. A PDF with two pages goes on the front and the back.",'<path d="M5 3h10l4 4v14H5zM15 3v4h4M8 17l3-4 2 2.500 1.500-2L17 17z"/>'],["ref","A picture of a finished product","A photo or a mockup. We keep it with your order and our team makes the print file from it.",'<path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 01-8 0z"/>']];
+function upPanel(p){p.innerHTML=`<h2>${esc(T("Upload your design"))}</h2><p class="sv-note">${esc(T("Choose what you have. You see it on the product right away."))}</p><label class="sv-chk"><input type="checkbox" id="sv-rights"${upOk?" checked":""}> ${esc(T("I own this artwork or have the right to print it"))}</label>
+  <div class="up-k">${UPK.map(([k,n,d,i])=>`<label data-upk="${k}" class="${upBusy===k?"busy":""}"><input type="file" data-upf="${k}" accept="${k==="ref"?"image/png,image/jpeg,image/webp,application/pdf":UPL.ACCEPT}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><span><b>${esc(T(n))}</b><small>${esc(T(upBusy===k?"Opening your file…":d))}</small></span></label>`).join("")}</div>
+  ${refs().length?`<h3>${esc(T("Pictures kept with your order"))}</h3><div class="up-r">${refs().map((q,i)=>`<div><img alt="" data-upi="${q.id}"><button type="button" class="sv-btn" data-upcut="${i}">${esc(T("Cut the design out and try it on"))}</button><button type="button" class="sv-link" data-updel="${i}">${esc(T("Remove"))}</button></div>`).join("")}</div>`:""}
+  <p class="sv-note">${esc(T("PDF, AI, SVG, PNG, JPG or WebP. For a Photoshop file, save it as PNG first."))}</p><p class="sv-note">${esc(T("For a sharp print, use at least 300 dpi at print size. We check every file before printing."))}</p>
+  ${S.pid&&usedAreas(1).length?`<button type="button" class="sv-btn ghost wide" data-act="next">${esc(T("See it on the finished product"))}</button>`:""}`;upPics(p)}
+const refs=()=>S.refs||[];
+const upPics=r=>$$("[data-upi]",r).forEach(i=>UP.get(i.dataset.upi).then(s=>{if(s)i.src=s}));
+const upRight=()=>{if(upOk)return true;toast(T("Please tick the box to confirm you have the right to print this artwork"));const b=$("#sv-rights");if(b){b.focus();b.closest("label").classList.add("need")}return false};
+let upN=0;const keepUp=async q=>{const id="u"+Date.now()+"_"+(++upN);await UP.put(id,q.src);return id};
+const upObj=q=>new Promise(a=>fabric.Image.fromURL(q.src,a));
+/* the big print area of a side */
+const bigArea=v=>{const l=areaList().filter(a=>a.v===v);return l.find(a=>/^t?(ff|bf)$|^wl$/.test(a.id))||l.slice().sort((a,b)=>(b.r[2]-b.r[0])*(b.r[3]-b.r[1])-(a.r[2]-a.r[0])*(a.r[3]-a.r[1]))[0]};
+async function upload(file,k){if(!file||upBusy||!upRight())return;k=k||"logo";const pid=S.pid;upBusy=k;panel();let l=null;
+  try{l=await UPL.read(file,k==="ref"?"":k==="logo"?"all":"edge")}catch(e){}
+  upBusy="";if(S.pid!==pid||S.step!==1)return;if(!l||!l.length){panel();toast(T(/\.(psd|eps|cdr|tiff?|heic)$/i.test(file.name)?"We cannot open this kind of file here. Save it as PNG or PDF, then try again.":"We cannot open this file. Use PDF, PNG, JPG, WebP or SVG."));return}
+  if(k==="ref"){S.refs=refs().concat({id:await keepUp(l[0]),n:file.name.slice(0,60)}).slice(-4);save();panel();toast(T("Picture kept with your order"));return}
+  const sides=k==="art"?[...new Set([sideOf(curView)].concat(l.length>1?viewsOf(it()).map(v=>v[0]).filter(v=>!isSleeve(v)&&v!==sideOf(curView)):[]))]:[""];
+  for(let i=0;i<Math.min(l.length,sides.length);i++){if(sides[i]){const a=bigArea(sides[i]);if(!a)continue;S.area=a.id}await place(await upObj(l[i]),"image",sides[i]?.98:.8,{up:await keepUp(l[i]),srcW:l[i].w})}
+  if(l.length>1&&sides.length>1){await openView(sides[0]);toast(T("Page 1 is on the front and page 2 is on the back"))}panel()}
+/* takes the design out of a photo or a mockup and shows it on the real product */
+async function upCut(i){const q=refs()[i],src=q&&await UP.get(q.id);if(!src)return;const c=await UPL.crop(src,T);if(!c||S.step!==1)return;const a=bigArea(sideOf(curView));if(a)S.area=a.id;await place(await upObj(c),"image",.9,{up:await keepUp(c),srcW:c.w,pv:1});panel()}
+/* one clean picture for the box */
+async function prep(file,rm,then){let l=null;try{l=await UPL.read(file,rm?"all":"")}catch(e){}if(!l||!l.length){toast(T("We cannot open this file. Use PDF, PNG, JPG, WebP or SVG."));return}then(await keepUp(l[0]),l[0].src,l[0].w)}
 async function applyTpl(i){for(const [aid,txt,o] of TPL[i].f){if(!areaById(aid))continue;S.area=aid;await fontReady(o.fontFamily);const q=tsty;tsty=0;await openView(areaById(aid).v);S.area=aid;await addText(txt,Object.assign({fill:"#1C1B1A"},o));tsty=q}
   await openView("front");toast(T("Layout added. Press any text to edit it."))}
 
 /* ---------- right panel: only what matters for the thing you selected ---------- */
 const methPhoto=m=>C.M[m][3]?"img/studio/"+m+".webp":photoKey(C.MPHOTO[m]);
-function methBox(aid){const m=S.meth[aid]||defMeth(aid);return `<div><h3>${esc(T("Print method"))}</h3><div class="ds-m"><img alt="" src="${esc(methPhoto(m)||"")}" width="64" height="64"><div><b>${esc(T(C.M[m][0]))}</b><button type="button" class="sv-link" data-act="meth">${esc(T("Change method"))}</button></div></div></div>`}
-function placeBox(cur){return `<div><h3>${esc(T("Where to print"))}${manyPcs(it())?": "+esc(T((it().pcs.find(p=>p[0]===sideOf(curView))||[])[1]||"")):""}</h3><div class="ds-ch wrap">${areaList().filter(a=>!manyPcs(it())||a.v===sideOf(curView)).map(a=>`<button type="button" data-area="${a.id}" class="${cur===a.id?"on":""}" aria-pressed="${cur===a.id}">${esc(manyPcs(it())?T(a.l):areaName(a))}</button>`).join("")}${canAop(it())?["all"].concat(sleeves().length?["sleeves"]:[]).map(w=>`<button type="button" data-aopgo="${w}" class="pat${aopAt()===w?" on":""}" aria-pressed="${aopAt()===w}">${esc(T(AOPL[w]))}</button>`).join("")+(cutsOf(it()).length?`<button type="button" data-aopgo="cuts" class="pat${aopAt()==="cuts"?" on":""}" aria-pressed="${aopAt()==="cuts"}">${esc(T(aopCuts()))}</button>`:""):""}</div></div>`}
+function methBox(aid){const m=S.meth[aid]||defMeth(aid);return `<div><h3>${ico("meth")}${esc(T("Print method"))}</h3><div class="ds-m"><img alt="" src="${esc(methPhoto(m)||"")}" width="64" height="64"><div><b>${esc(T(C.M[m][0]))}</b><button type="button" class="sv-link" data-act="meth">${esc(T("Change method"))}</button></div></div></div>`}
+function placeBox(cur){const o=sel(),mv=movedFrom&&o&&movedFrom.o===o&&movedFrom.from!==o.area&&areaById(movedFrom.from);
+  return `<div class="pl-b"><h3>${ico("place")}${esc(T(o&&o.acc?"Where it goes":"Where to print"))}${manyPcs(it())?": "+esc(T((it().pcs.find(p=>p[0]===sideOf(curView))||[])[1]||"")):""}</h3><div class="pl">${areaList().filter(a=>!manyPcs(it())||a.v===sideOf(curView)).map(a=>`<button type="button" data-area="${a.id}" class="${cur===a.id?"on":""}" aria-pressed="${cur===a.id}"><canvas width="116" height="116" data-pp="${a.id}" aria-hidden="true"></canvas><span>${esc(manyPcs(it())?T(a.l):areaName(a))}</span></button>`).join("")}</div>${mv?`<button type="button" class="sv-btn ghost wide" data-act="keepold">${esc(T("Also keep it on:"))} ${esc(areaName(mv))}</button>`:""}</div>`}
+/* the product with the place marked on it */
+function placePics(r){$$("[data-pp]",r).forEach(async c=>{const a=areaById(c.dataset.pp);if(!a)return;const pid=S.pid,sp=a.v===sp0.side?sp0:await spec(a.v);if(!sp||pid!==S.pid||!c.isConnected)return;const g=c.getContext("2d"),v=fitView(sp,116,116,sp.box,1.12),F=frame(a,sp),H=LW*sp.h/sp.w,k=116/(v[2]*LW);
+  g.drawImage(sp.img,-v[0]/v[2]*116,-v[1]/v[3]*116,116/v[2],116/v[3]);g.translate((F.x-v[0]*LW)*k,(F.y-v[1]*H)*k);g.rotate(F.ang*Math.PI/180);const w=Math.max(8,F.w*F.u*k),h=Math.max(8,F.h*F.u*k);g.fillStyle="rgba(201,42,15,.78)";g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.rect(-w/2,-h/2,w,h);g.fill();g.stroke()})}
 const priceBox=()=>`<div class="end"><div class="ds-pr" id="sv-price"></div><button type="button" class="sv-btn wide" data-act="next">${nextTo("Preview")}</button></div>`;
 function price(){const e=$("#sv-price");if(e)e.innerHTML=`<span>${esc(T("From"))}</span> <b data-noi18n>${esc(money(unit(BR[BR.length-1])))}</b> <span>${esc(T("per piece"))}</span>`}
 const maxW=(o,F)=>turned(o,F)?Math.min(F.h,F.w*o.width/o.height):Math.min(F.w,F.h*o.width/o.height);
 const cmTxt=c=>`<span data-noi18n>${Math.round(c*10)/10}</span>`;
 function sizeNote(c){const e=$("#sv-szn"),o=sel();if(!e||!o)return;const F=frame(areaById(o.area),sp0),big=c>=maxW(o,F)*.97;e.innerHTML=esc(T(big?"{0} cm wide, the largest size here.":"{0} cm wide on the real product.")).replace("{0}",cmTxt(c))}
-function qual(o){if(o.type!=="image"&&o.kind!=="patch"||o.kind==="border")return "";if(o.dk||o.kind==="name")return `<div class="ok"><b>${esc(T("Print quality: sharp"))}</b><br>${esc(T("Our team prepares this design at full print size."))}</div>`;
+function qual(o){if(o.type!=="image"&&o.kind!=="patch"||o.kind==="border"||o.acc||o.mk)return "";if(o.pv)return `<div class="ok low"><b>${esc(T("Preview only"))}</b><br>${esc(T("This piece was cut out of a picture. Our team redraws it sharp before printing."))}</div>`;if(o.dk||o.kind==="name")return `<div class="ok"><b>${esc(T("Print quality: sharp"))}</b><br>${esc(T("Our team prepares this design at full print size."))}</div>`;
   const F=frame(areaById(o.area),sp0),dpi=Math.round((o.srcW||o.width)/(o.getScaledWidth()/F.u/2.54));const l=dpi>=250?["","Print quality: sharp","{0} dpi at this size."]:dpi>=150?["","Print quality: good","{0} dpi at this size."]:["low","Print quality: low","{0} dpi at this size. Make it smaller or use a bigger file."];return `<div class="ok ${l[0]}"><b>${esc(T(l[1]))}</b><br>${esc(T(l[2])).replace("{0}",Math.min(dpi,1200))}</div>`}
 const colRow=()=>S.parts&&partsOf(it()).length?`<div><h3>${esc(T(it().pcs?"A colour for each piece":"Colour by part"))}</h3><div class="pt-m">${partsOf(it()).map(([k,l])=>`<button type="button" data-pt="${k}" style="--c:${partCol(k)[0]}" aria-label="${esc(T(l))}" title="${esc(T(l))}"></button>`).join("")}<button type="button" class="sv-link" data-tool="col">${esc(T("Change"))}</button></div></div>`:canRecolour(it())&&(!S.aop||aopAt()!=="all")?`<div><h3>${esc(T("Product colour"))}</h3><div class="sv-sw">${[0,2,5,14,9,17].map(i=>C.COL[i]).map(([n,h])=>`<button type="button" data-col="${h}" data-coln="${esc(n)}" style="--c:${h}" class="${S.col.toUpperCase()===h?"on":""}" aria-label="${esc(T(n))}"></button>`).join("")}<button type="button" class="sv-link" data-tool="col">${esc(T("More"))}</button></div>${partsOf(it()).length?`<button type="button" class="sv-btn ghost wide pt-go" data-pm="1">${esc(T(it().pcs?"A colour for each piece":"Colour by part: hood, sleeves, pocket"))}</button>`:""}</div>`:"";
 let methOpen=false;
@@ -887,18 +1006,19 @@ function side(){const r=$("#sv-right");if(!r||!sp0)return;const x=it(),o=sel();
   if(methOpen){const aid=o?o.area:S.area,m=S.meth[aid]||defMeth(aid);r.innerHTML=`<div class="ds-hd"><h2>${esc(T("Print method"))}</h2><button type="button" class="sv-link" data-act="methx">${esc(T("Done"))}</button></div><button type="button" class="sv-link st" data-act="help">${esc(T("Help me choose"))}</button><div id="sv-help" class="sv-help" hidden></div><div class="sv-meths">${rules(x).meth.map(k=>`<button type="button" class="sv-meth${m===k?" on":""}" data-meth="${k}" aria-pressed="${m===k}"><img alt="" data-mp="${k}" src="${esc(methPhoto(k)||"")}" width="56" height="56"><span><b>${esc(T(C.M[k][0]))}</b><small>${esc(T(C.M[k][1]))}</small><em>${esc(T("Best for:"))} ${esc(T(C.M[k][2]))}</em>${C.LIM[k]?`<em class="lm">${esc(T("Size:"))} ${ltr(C.LIM[k][0]+" × "+C.LIM[k][1])} ${esc(T("cm at most"))}</em>`:""}</span></button>`).join("")}</div>${priceBox()}`;price();
     loadThumbs("Packaging & printing").then(()=>$$("img[data-mp]",r).forEach(i=>{const s=methPhoto(i.dataset.mp);if(s&&i.getAttribute("src")!==s)i.src=s}));return}
   if(o){const F=frame(areaById(o.area),sp0),txt=o.type==="i-text"||o.type==="text",cm=o.getScaledWidth()/F.u;
-    r.innerHTML=`<h2>${esc(T(txt?"Text":o.kind==="name"?"Name":o.kind==="border"?"Border":o.kind==="patch"?"Pattern":o.kind==="image"?"Your file":DES.by[o.dk]&&DES.by[o.dk].kind==="a"?"Art":"Graphic"))}</h2>
+    r.innerHTML=`<h2>${esc(T(txt?"Text":o.acc?ACC.by[o.acc[0]][1]:o.mk?MOT.by[o.mk][1]:o.kind==="name"?"Name":o.kind==="border"?"Border":o.kind==="patch"?"Pattern":o.kind==="image"?"Your file":DES.by[o.dk]&&DES.by[o.dk].kind==="a"?"Art":"Graphic"))}</h2>
      ${txt?`<div><label class="sv-lab" for="sv-etx">${esc(T("Edit text"))}</label><input id="sv-etx" type="text" value="${esc(o.text)}">${textColours(o,isEmb(S.meth[o.area]||defMeth(o.area,[o])))}</div>`:""}
-     <div><h3 id="sv-szl">${esc(T("Print size"))}</h3><input type="range" id="sv-sz" aria-labelledby="sv-szl" min="${Math.max(1,Math.round(F.w*.12))}" max="${Math.round(maxW(o,F)*10)/10}" step="0.5" value="${cm}"><p class="sm" id="sv-szn"></p></div>
+     <div><h3 id="sv-szl">${ico("size")}${esc(T(o.acc||o.mk?"Size":"Print size"))}</h3><input type="range" id="sv-sz" aria-labelledby="sv-szl" min="${Math.max(1,Math.round(F.w*.12))}" max="${Math.round(maxW(o,F)*10)/10}" step="0.5" value="${cm}"><p class="sm" id="sv-szn"></p></div>
      <div class="ds-act"><button type="button" data-o="center">${esc(T("Centre"))}</button><button type="button" data-o="dup">${esc(T("Copy"))}</button><button type="button" data-o="up">${esc(T("To front"))}</button><button type="button" data-o="del" class="del">${esc(T("Delete"))}</button></div>
-     ${qual(o)}${DES.by[o.dk]&&DES.by[o.dk].fl.includes("d")&&autoCol()==="#FFFFFF"&&!S.aop?`<div class="ok low">${esc(T("This design is dark. It looks better on a light colour."))}</div>`:""}${embBox(o.area)}${placeBox(o.area)}${frameBox()}${methBox(o.area)}${colRow()}${priceBox()}`;sizeNote(cm)}
+     ${qual(o)}${DES.by[o.dk]&&DES.by[o.dk].fl.includes("d")&&autoCol()==="#FFFFFF"&&!S.aop?`<div class="ok low">${esc(T("This design is dark. It looks better on a light colour."))}</div>`:""}${o.acc?`<div class="emb"><h3>${esc(T("Colour"))}</h3><div class="sv-sw thr">${ACC.COL.map(([c,n])=>`<button type="button" data-accol="${c}" style="--c:${c}" class="${o.acc[1]===c?"on":""}" aria-label="${esc(T(n))}" title="${esc(T(n))}"></button>`).join("")}</div></div>${placeBox(o.area)}`:`${placeBox(o.area)}${embBox(o.area)}${frameBox()}${methBox(o.area)}`}${priceBox()}`;sizeNote(cm)}
   else if(S.aop){const sl=sleeves().length;r.innerHTML=`<h2>${esc(T("Pattern"))}</h2><div><h3 id="sv-psl">${esc(T("Pattern size"))}</h3><input type="range" id="sv-ps" aria-labelledby="sv-psl" min="8" max="70" step="1" value="${S.aop.cm}"><p class="sm" id="sv-psn">${psNote()}</p></div>
      ${sl?`<div><h3>${esc(T("Where the pattern goes"))}</h3><div class="seg">${[["all","Everywhere"],["body","Body only"],["sleeves","Sleeves only"]].map(([w,l])=>`<button type="button" data-sl="${w}" class="${aopAt()===w?"on":""}" aria-pressed="${aopAt()===w}">${esc(T(l))}</button>`).join("")}</div>${cutsOf(x).length?`<button type="button" class="sv-btn ghost wide pt-go" data-aopgo="cuts">${esc(T(aopCuts()))}</button>`:""}</div>`:""}
-     <div class="ok"><b>${esc(T("Best method: all-over print"))}</b><br>${esc(T("Printed on the fabric before sewing."))}</div><button type="button" class="sv-btn ghost" data-act="aopoff">${esc(T("Remove the pattern"))}</button>${colRow()}${beltBox()}${layersBox()}${placeBox("")}${priceBox()}`}
-  else r.innerHTML=`<h2 data-noi18n>${esc(T(x.n))}</h2>${beltBox()}${layersBox()}${placeBox(S.area)}${frameBox()}${S.area&&areaById(S.area)&&(isEmb(S.meth[S.area]||defMeth(S.area)))?embBox(S.area):""}${colRow()}${priceBox()}`;
-  $$("[data-bt=pick] img",r).forEach(im=>DES.thumb(im.dataset.dt).then(s=>{im.src=s}).catch(()=>{}));price()}
+     <div class="ok"><b>${esc(T("Best method: all-over print"))}</b><br>${esc(T("Printed on the fabric before sewing."))}</div><button type="button" class="sv-btn ghost" data-act="aopoff">${esc(T("Remove the pattern"))}</button>${layersBox()}${placeBox("")}${priceBox()}`}
+  else r.innerHTML=`<h2 data-noi18n>${esc(T(x.n))}</h2>${layersBox()}${placeBox(S.area)}${frameBox()}${S.area&&areaById(S.area)&&(isEmb(S.meth[S.area]||defMeth(S.area)))?embBox(S.area):""}${priceBox()}`;
+  if(S.tool==="belt"){const b=$("#sv-panel .blt");if(b&&!b.contains(document.activeElement)||b&&document.activeElement.tagName==="BUTTON"){b.outerHTML=beltBox();$$("#sv-panel [data-bt=pick] img").forEach(im=>DES.thumb(im.dataset.dt).then(s=>{im.src=s}).catch(()=>{}))}}
+  $$("[data-bt=pick] img",r).forEach(im=>DES.thumb(im.dataset.dt).then(s=>{im.src=s}).catch(()=>{}));placePics(r);price()}
 const psNote=()=>esc(T("One repeat is {0} cm wide on the product.")).replace("{0}",cmTxt(S.aop.cm));
-function layersBox(){const l=allObjs();return l.length?`<div><h3>${esc(T("On this product"))}</h3><div class="ds-l">${l.map((o,i)=>`<button type="button" data-layer="${i}"><b>${esc(/text/.test(o.type)?(o.text||"").replace(/\n/g," ").slice(0,22):o.dk?(DES.by[o.dk]?nameOf(DES.by[o.dk]):T("Graphic")):T(o.kind==="name"?"Name":o.kind==="border"?"Border":"Your file"))}</b><small>${esc(areaName(areaById(o.area)))}</small></button>`).join("")}</div></div>`:""}
+function layersBox(){const l=allObjs();return l.length?`<div><h3>${ico("layers")}${esc(T("On this product"))}</h3><div class="ds-l">${l.map((o,i)=>`<button type="button" data-layer="${i}"><b>${esc(/text/.test(o.type)?(o.text||"").replace(/\n/g," ").slice(0,22):o.dk?(DES.by[o.dk]?nameOf(DES.by[o.dk]):T("Graphic")):T(o.acc?ACC.by[o.acc[0]][1]:o.mk?MOT.by[o.mk][1]:o.kind==="name"?"Name":o.kind==="border"?"Border":"Your file"))}</b><small>${esc(areaName(areaById(o.area)))}</small></button>`).join("")}</div><button type="button" class="sv-link" data-act="clearall">${esc(T("Remove everything"))}</button></div>`:""}
 
 function helpBox(){const h=$("#sv-help");if(!h.hidden){h.hidden=true;return}const r=rules(it());
   h.hidden=false;h.innerHTML=`<p><b>${esc(T("How many pieces?"))}</b></p><div class="sv-chips"><button type="button" data-hq="few">${esc(T("1 to 49"))}</button><button type="button" data-hq="many">${esc(T("50 or more"))}</button></div><p><b>${esc(T("What is your design?"))}</b></p><div class="sv-chips"><button type="button" data-hd="photo">${esc(T("Photo or many colours"))}</button><button type="button" data-hd="flat">${esc(T("1 to 3 flat colours"))}</button><button type="button" data-hd="logo">${esc(T("Small logo or text"))}</button></div><p class="sv-hres" id="sv-hres"></p>`;h.dataset.q="";h.dataset.d=""}
@@ -911,7 +1031,7 @@ function helpPick(){const h=$("#sv-help"),q=h.dataset.q,d=h.dataset.d;if(!q||!d)
 function kindOf(x){const n=(x.n+" "+P[x.id].sub).toLowerCase();return x.wk||""}
 function shotsOf(x){const out=[];WORN.filter(w=>w.p.includes(x.id)).forEach(w=>out.push({id:"w-"+w.id,l:w.l,w}));
   viewsOf(x).forEach(([k,l])=>{if(!isSleeve(k))out.push({id:k,l,view:k})});
-  const us=usedAreas();sleeves().forEach(a=>{if(us.includes(a.id)||cutKey(a.id.slice(-2))&&(a.id.endsWith("ls")||cutKey("rs")!==cutKey("ls")))out.push({id:"z-"+a.id,l:a.id.endsWith("ls")?"Left sleeve":"Right sleeve",view:a.v,zoom:a.id})});
+  const us=usedAreas(1);sleeves().forEach(a=>{if(us.includes(a.id)||cutKey(a.id.slice(-2))&&(a.id.endsWith("ls")||cutKey("rs")!==cutKey("ls")))out.push({id:"z-"+a.id,l:a.id.endsWith("ls")?"Left sleeve":"Right sleeve",view:a.v,zoom:a.id})});
   const m=us.find(i=>!isSleeve(i))||(S.aop&&(areaList()[0]||{}).id);if(m)out.push({id:"z-"+m,l:"Close-up",view:areaById(m).v,zoom:m,close:1});return out}
 let shot=null,shotSp=null,shotView=null,pz=1,pc_=null;
 async function rPreview(){const x=it(),v=$("#sv-v2"),sh=shotsOf(x);if(!sh.find(s=>s.id===S.shot))S.shot=sh[0].id;
@@ -945,10 +1065,10 @@ async function share(){const c=$("#pv-c");if(!c)return;const b=await new Promise
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click();toast(T("Picture saved. You can send it to anyone."))}
 
 /* ---------- step 4: order (labels and packaging, sizes, sample or full order) ---------- */
-const SUBN={lab:"Brand label",pack:"Packaging",size:"Sizes & quantity",order:"Sample or order"};
+const SUBN={lab:"Brand label",pack:"Packaging",size:"Sizes & quantity",order:"Your order"};
 const subs=()=>rules(it()).lab?["lab","pack","size","order"]:["pack","size","order"];
 function rOrderAll(){const v=$("#sv-v3"),l=subs();S.sub=clamp(S.sub,0,l.length-1);
-  v.innerHTML=`<div class="or"><nav class="or-t" aria-label="${esc(T("Order steps"))}">${l.map((k,i)=>`<button type="button" data-sub="${i}" class="${S.sub===i?"on":i<S.sub?"done":""}" ${S.sub===i?'aria-current="step"':""}><i data-noi18n>${i<S.sub?"✓":i+1}</i>${esc(T(SUBN[k]))}</button>`).join("")}</nav><div id="or-b"></div></div>`;
+  v.innerHTML=`<div class="or"><nav class="or-t" aria-label="${esc(T("Order steps"))}">${l.map((k,i)=>`<button type="button" data-sub="${i}" class="${S.sub===i?"on":i<S.sub?"done":""}" ${S.sub===i?'aria-current="step"':""}><i data-noi18n>${i<S.sub?"✓":i+1}</i>${esc(T(SUBN[k]))}</button>`).join("")}</nav><div class="or-k"${l[S.sub]==="order"?" hidden":""}><button type="button" class="sv-btn ghost" data-act="back1">${ico("des")}${esc(T("Back to my design"))}</button><button type="button" class="sv-btn ghost del" data-act="ask">${esc(T("Delete this design"))}</button></div><div id="or-b"></div></div>`;
   ({lab:rLabels,pack:rPack,size:rSizes,order:rOrder})[l[S.sub]]();foot();const on=$(".or-t .on",v);if(on&&phone())on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-16}
 /* only the packaging that fits the product: its shape, its size and how easily it breaks (PACKS in sv2-config.js) */
 const packsFor=x=>C.packIds(x,P[x.id].cat,P[x.id].sub).map(id=>{const d=C.PKD[id];return {id,n:d[0],a:d[1],ph:d[2]}});
@@ -970,24 +1090,25 @@ const BXF=["Instrument Sans","Playfair Display","Bebas Neue","Pacifico","Space M
 let bxShown=11,bxTab="p",bxQ="";
 const bxText=()=>S.box.text==null?S.lab.brand:S.box.text;
 const bxList=()=>{const q=fold(bxQ.trim()),qs=q?q.split(/\s+/).map(words):[];return DES.list.filter(d=>d.kind===bxTab&&!RELIG.test(d.key)&&qs.every(ws=>{const h=fold(d.n+" "+d.cats.map(c=>DES.cats[c]+" "+T(DES.cats[c])).join(" "));return ws.some((w,i)=>i?(" "+h).includes(" "+w):h.includes(w))}))};
+const bxUsed=()=>{const b=S.box;return !!(b.text||b.line||b.up||b.art||b.pat||String(b.col).toUpperCase()!=="#FFFFFF")};
 function rPack(){const v=$("#or-b"),packs=fixPack(),b=S.box,k=SVX.K[S.pack]||{},p=packs.find(q=>q.id===S.pack)||{},free=k.col!==0;
   const own=S.aop&&DES.by[S.aop.key];
   v.innerHTML=`<div class="bx"><div class="bx-l"><h2>${esc(T("Choose the packaging"))}</h2><p class="sv-note">${esc(T("Only packaging that suits this product is shown."))}</p>${C.FRAGILE.test(it().n.toLowerCase())&&!/^Packaging/.test(P[S.pid].cat)?`<p class="sv-note fragile">${esc(T("This product can break, so every piece is wrapped and cushioned inside its box."))}</p>`:""}
      <div class="sv-packs">${packs.map(q=>`<button type="button" class="sv-pack${S.pack===q.id?" on":""}" data-pack="${q.id}" aria-pressed="${S.pack===q.id}"><img alt="" data-pk="${esc(q.ph)}" width="160" height="160"><span><b>${esc(T(q.n))}</b><small>${esc(T(q.a))}</small></span></button>`).join("")}</div></div>
    <div class="bx-p"><div class="bx-s"><canvas id="bx-c" role="img" aria-label="${esc(T("Your packaging with your design"))}"></canvas><span class="ds-load" id="bx-load"></span></div><p class="sv-note">${esc(T(k.disc?"Your sticker closes the tissue paper. A pattern is printed on the paper.":free?"This is how your packaging will look. Every change shows at once.":/^(polybag|zip-bag)$/.test(S.pack)?"Your logo and text are printed on the clear bag.":S.pack==="crate"?"Your logo and text are burned or printed on the wood.":"Your logo and text are printed on natural brown board."))}</p></div>
-   <div class="bx-r"><h2>${esc(T("Design it"))}</h2><p class="sv-lead2">${esc(T(p.n||""))}</p>
+   <div class="bx-r"><h2>${esc(T("Design it"))}</h2><p class="sv-lead2">${esc(T(p.n||""))}</p>${bxUsed()?`<button type="button" class="sv-btn ghost wide del" data-bx="reset">${esc(T("Clear this packaging design"))}</button>`:""}
      <label class="sv-lab" for="bx-t">${esc(T("Brand name"))}</label><input id="bx-t" type="text" maxlength="24" value="${esc(bxText())}" placeholder="${esc(T("Your brand"))}">
      <label class="sv-lab" for="bx-n">${esc(T("Second line (optional)"))}</label><input id="bx-n" type="text" maxlength="40" value="${esc(b.line)}" placeholder="${esc(T("e.g. Thank you for choosing us"))}">
      <p class="sv-lab">${esc(T("Letter style"))}</p><div class="bx-f">${BXF.map(f=>`<button type="button" data-bxf="${f}" class="${b.font===f?"on":""}" style="font-family:'${f}'" aria-pressed="${b.font===f}" data-noi18n>${/Cairo|Amiri|Reem/.test(f)?"علامتك":"Brand"}</button>`).join("")}</div>
      <p class="sv-lab">${esc(T("Text colour"))}</p>${swatches("bfg",b.fg)}
      ${free?`<p class="sv-lab">${esc(T(k.disc?"Sticker colour":"Packaging colour"))}</p>${swatches("bbg",b.col)}`:""}
-     <h3>${esc(T("Your logo"))}</h3>${b.up?`<div class="bx-u"><img alt="" id="bx-ui"><button type="button" class="sv-link" data-bx="noup">${esc(T("Remove the logo"))}</button></div>`:`<label class="sv-chk"><input type="checkbox" id="bx-ok"> ${esc(T("I own this artwork or have the right to print it"))}</label><label class="sv-drop bx-d"><input type="file" id="bx-file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><b>${esc(T("Upload your logo"))}</b><small>${esc(T("A plain background is removed for you."))}</small></label>`}
+     <h3>${esc(T("Your logo"))}</h3>${b.up?`<div class="bx-u"><img alt="" id="bx-ui"><button type="button" class="sv-link" data-bx="noup">${esc(T("Remove the logo"))}</button></div>`:`<label class="sv-chk"><input type="checkbox" id="bx-ok"> ${esc(T("I own this artwork or have the right to print it"))}</label><label class="sv-drop bx-d"><input type="file" id="bx-file" accept="${UPL.ACCEPT}"><b>${esc(T("Upload your logo"))}</b><small>${esc(T("A plain background is removed for you."))}</small></label>`}
      <h3>${esc(T("Add a design"))}</h3><div class="ds-tabs" role="tablist">${[["p","Patterns"],["g","Graphics"],["a","Art"]].filter(q=>q[0]!=="p"||free).map(([t,l])=>`<button type="button" role="tab" data-bxt="${t}" aria-selected="${bxTab===t}" class="${bxTab===t?"on":""}">${esc(T(l))}</button>`).join("")}</div>
      <input type="search" id="bx-q" class="ds-s" value="${esc(bxQ)}" placeholder="${esc(T("Search designs"))}" aria-label="${esc(T("Search designs"))}">
      ${own&&free&&bxTab==="p"&&b.pat!==S.aop.key?`<button type="button" class="sv-btn ghost wide" data-bxd="${S.aop.key}">${esc(T("Use the same pattern as my product"))}</button>`:""}
      <div id="bx-g"></div>
      ${free?`<div id="bx-sz" ${b.pat?"":"hidden"}><label class="sv-lab" for="bx-z">${esc(T("Pattern size"))}</label><input type="range" id="bx-z" min="15" max="100" value="${b.size}"></div>`:""}
-     <button type="button" class="sv-link" data-bx="reset">${esc(T("Start this packaging again"))}</button></div></div>`;
+     </div></div>`;
   if(!free&&bxTab==="p"){bxTab="g";return rPack()}
   bxGrid();bxDraw();if(b.up)UP.get(b.up).then(s=>{const e=$("#bx-ui");if(e&&s)e.src=s});
   Promise.all(["Packaging & printing","Clothing","Bags, caps & accessories"].map(loadThumbs)).then(()=>$$("img[data-pk]").forEach(im=>{const s=packPic(im.dataset.pk);if(s)im.src=s}))}
@@ -1057,25 +1178,43 @@ function pcardPrice(){const el=$("#sv-pcard");if(!el)return;const q=totalQty();
    <table><caption>${esc(T("Price per piece by quantity"))}</caption><thead><tr><th>${esc(T("Pieces"))}</th><th>${esc(T("From"))}</th></tr></thead><tbody>${BR.map((b,i)=>`<tr class="${q&&bi(q)===i?"on":""}"><td data-noi18n>${b}+</td><td data-noi18n>${esc(money(unit(b)))}</td></tr>`).join("")}</tbody></table>
    <p class="sv-note">${esc(T("From prices. The final price depends on fabric, quantity and method, and on quotes from up to 5 production partners. You see the final price before you pay."))}</p>`}
 
-async function rOrder(){fixPack();const x=it(),v=$("#or-b"),o=S.order,q=totalQty();
-  const vs=viewsOf(x).filter(q=>!isSleeve(q[0]));
-  v.innerHTML=`<div class="sv-two"><div><h2>${esc(T("Your design"))}</h2><div class="sv-sum">${vs.map(([k,l])=>`<figure><canvas data-sum="${k}" width="480" height="480"></canvas><figcaption>${esc(T(l))}</figcaption></figure>`).join("")}<figure><canvas id="or-bx" width="480" height="480"></canvas><figcaption>${esc(T("Packaging"))}</figcaption></figure></div>
-   <dl class="sv-dl"><dt>${esc(T("Product"))}</dt><dd data-noi18n>${esc(T(x.n))}</dd>${(m=>m?`<dt>${esc(T("Fabric"))}</dt><dd>${esc(T(m.n))}</dd>`:"")((C.MAT[rules(x).mat]||[]).find(m=>m.id===S.mat))}<dt>${esc(T("Colour"))}</dt><dd>${S.parts&&partsOf(x).length?partsOf(x).map(([k,l])=>`<span class="pt-o"><i style="--c:${partCol(k)[0]}"></i>${esc(T(l))}: ${esc(T(partCol(k)[1]))}</span>`).join("")+(x.pcs?"":`<small class="pt-n">${esc(T("Cut and sewn in parts. We confirm the minimum quantity and the price with you."))}</small>`):esc(T(S.colN))}${S.aop?`<span class="pt-o">${esc(T(aopTxt()))}</span>${S.aop.cuts?cutsOf(x).map(([k,l])=>`<span class="pt-o">${esc(T(l))}: ${esc(cutKey(k)&&DES.by[cutKey(k)]?nameOf(DES.by[cutKey(k)]):T("Plain"))}</span>`).join(""):""}`:""}</dd>
-   ${beltOn()?`<dt>${esc(T("Belt"))}</dt><dd>${beltTxt()}</dd>`:""}<dt>${esc(T("Print areas"))}</dt><dd>${usedAreas().map(a=>`<span class="pt-o">${esc(areaName(areaById(a))||a)} (${esc(T(C.M[S.meth[a]||defMeth(a)][0]))})<small class="fr-t">${frameTxt(a)}</small></span>`).join("")||esc(T(S.aop?aopTxt():"No design yet"))}</dd>${rules(x).lab?`<dt>${esc(T("Brand label"))}</dt><dd data-noi18n>${esc(T(C.LABELS.find(l=>l[0]===S.lab.type)[1]))}${S.lab.type!=="none"&&S.lab.brand?" · "+esc(S.lab.brand):""}${S.lab.tag?" · "+esc(T("Hang tag")):""}</dd>`:""}<dt>${esc(T("Packaging"))}</dt><dd data-noi18n>${esc(packTxt())}</dd><dt>${esc(T("Pieces"))}</dt><dd data-noi18n>${o.kind==="sample"?"1":`<span class="sv-tq">${q}</span>`}</dd>${fitOf(x)?`<dt>${esc(FT("Sizes"))}</dt><dd id="sz-sum" data-noi18n>${sizeSum()}</dd>${fitOf(x).ab?`<dt>${esc(FT("Abaya length"))}</dt><dd data-noi18n id="sz-al">${alenTxt()}</dd>`:""}`:""}</dl></div>
+/* CART: every product of this order, each one a full copy of its design with its own pictures */
+const CK="pt_sv3_cart";let askDel="";
+const cart=()=>{try{return JSON.parse(localStorage.getItem(CK)||"[]").filter(c=>P[c.pid])}catch(e){return []}};
+const cartSave=l=>{try{localStorage.setItem(CK,JSON.stringify(l))}catch(e){toast(T("Your browser storage is full. Delete an old design first."))}};
+function cartPut(pics){S.cid=S.cid||"c"+Date.now();const l=cart(),i=l.findIndex(c=>c.cid===S.cid),e=JSON.parse(JSON.stringify(S));e.pics=pics||(i>=0?l[i].pics:null)||[];if(i>=0)l[i]=e;else l.push(e);cartSave(l);save()}
+/* run something as if another product of the order was open */
+function asItem(c,fn){if(c.cid===S.cid)return fn();const k=S;S=Object.assign(blank(),c);S.order=Object.assign({},c.order,{kind:k.order.kind});try{return fn()}catch(e){return ""}finally{S=k}}
+function cartOpen(c,step,sub){const o=S.order;const n=Object.assign(blank(),JSON.parse(JSON.stringify(c)));delete n.pics;n.order=Object.assign({},n.order,{kind:o.kind,where:o.where,notes:o.notes});n.step=step;n.sub=sub||0;reset(n);if(step===3&&sub){S.sub=sub;save();render()}}
+const sampleSize=x=>S.order.size||sizeLists(x)[0][1][Math.min(2,sizeLists(x)[0][1].length-1)];
+function itemDl(){const x=it(),o=S.order;return `<dl class="sv-dl">${(m=>m?`<dt>${esc(T("Fabric"))}</dt><dd>${esc(T(m.n))}</dd>`:"")((C.MAT[rules(x).mat]||[]).find(m=>m.id===S.mat))}<dt>${esc(T("Colour"))}</dt><dd>${S.parts&&partsOf(x).length?partsOf(x).map(([k,l])=>`<span class="pt-o"><i style="--c:${partCol(k)[0]}"></i>${esc(T(l))}: ${esc(T(partCol(k)[1]))}</span>`).join("")+(x.pcs?"":`<small class="pt-n">${esc(T("Cut and sewn in parts. We confirm the minimum quantity and the price with you."))}</small>`):esc(T(S.colN))}${S.aop?`<span class="pt-o">${esc(T(aopTxt()))}</span>${S.aop.cuts?cutsOf(x).map(([k,l])=>`<span class="pt-o">${esc(T(l))}: ${esc(cutKey(k)&&DES.by[cutKey(k)]?nameOf(DES.by[cutKey(k)]):T("Plain"))}</span>`).join(""):""}`:""}</dd>
+   ${beltOn()?`<dt>${esc(T("Belt"))}</dt><dd>${beltTxt()}</dd>`:""}<dt>${esc(T("Print areas"))}</dt><dd>${usedAreas().map(a=>`<span class="pt-o">${esc(areaName(areaById(a))||a)} (${esc(T(C.M[S.meth[a]||defMeth(a)][0]))})<small class="fr-t">${frameTxt(a)}</small></span>`).join("")||esc(T(S.aop?aopTxt():"No design yet"))}</dd>${accOf().length?`<dt>${esc(T("Accessories"))}</dt><dd>${accNames()}</dd>`:""}${rules(x).lab?`<dt>${esc(T("Brand label"))}</dt><dd data-noi18n>${esc(T(C.LABELS.find(l=>l[0]===S.lab.type)[1]))}${S.lab.type!=="none"&&S.lab.brand?" · "+esc(S.lab.brand):""}${S.lab.tag?" · "+esc(T("Hang tag")):""}</dd>`:""}${refs().length?`<dt>${esc(T("Your pictures"))}</dt><dd>${esc(T("Our team makes the print file from them and sends it to you to approve."))}</dd>`:""}<dt>${esc(T("Packaging"))}</dt><dd data-noi18n>${esc(packTxt())}</dd>${fitOf(x)&&fitOf(x).ab?`<dt>${esc(FT("Abaya length"))}</dt><dd data-noi18n>${alenTxt()}</dd>`:""}</dl>`}
+function itemRow(c,i,n){const me=c.cid===S.cid;return asItem(c,()=>{const x=it(),o=S.order,q=totalQty(),smp=o.kind==="sample",ls=sizeLists(x),vs=viewsOf(x).filter(v=>!isSleeve(v[0]));
+  return `<li class="oi${!smp&&!q?" need":""}" data-cid="${c.cid}"><div class="oi-h"><i data-noi18n>${i+1}</i><h3>${esc(T(x.n))}</h3><button type="button" class="sv-btn ghost" data-oi="edit">${esc(T("Edit"))}</button><button type="button" class="sv-btn ghost del" data-oi="ask">${esc(T("Delete"))}</button></div>
+   ${askDel===c.cid?`<div class="oi-q" role="alert"><b>${esc(T("Delete this product from your order?"))}</b><button type="button" class="sv-btn del" data-oi="del">${esc(T("Yes, delete"))}</button><button type="button" class="sv-btn ghost" data-oi="no">${esc(T("Keep it"))}</button></div>`:""}
+   <div class="oi-p">${me?vs.map(([k,l])=>`<figure><canvas data-sum="${k}" width="360" height="360"></canvas><figcaption>${esc(T(l))}</figcaption></figure>`).join("")+`<figure><canvas id="or-bx" width="360" height="360"></canvas><figcaption>${esc(T("Packaging"))}</figcaption></figure>`:(c.pics||[]).map(p=>`<figure><img alt="" src="${p[1]}" width="360" height="360"><figcaption>${esc(T(p[0]))}</figcaption></figure>`).join("")}${refs().map(q=>`<figure><img alt="" data-upi="${q.id}" width="360" height="360" class="rf"><figcaption>${esc(T("Your picture"))}</figcaption></figure>`).join("")}</div>
+   <div class="oi-b">${smp?`<label for="ss-${c.cid}">${esc(T("Sample size"))}</label><select id="ss-${c.cid}" data-ssz="${c.cid}" data-noi18n>${ls.map(([l,zs])=>{const u=zs.map(z=>`<option value="${esc(z)}" ${sampleSize(x)===z?"selected":""}>${esc(sizeTxt(z,x))}</option>`).join("");return ls.length>1?`<optgroup label="${esc(FT(LISTN[l]))}">${u}</optgroup>`:u}).join("")}</select><span>${esc(T("1 sample piece"))}</span>`
+     :`<div><b>${q?`<span data-noi18n>${q}</span> ${esc(T("pieces"))}`:esc(T("No quantity yet"))}</b>${q?`<small data-noi18n>${sizeSum()}</small>`:""}</div><button type="button" class="sv-btn ghost" data-oi="qty">${esc(T(q?"Change quantity":"Choose quantity"))}</button>${q?`<span class="oi-m" data-noi18n>${esc(money(unit(q)*q))}</span>`:""}`}</div>
+   <details><summary>${esc(T("All the details"))}</summary>${itemDl()}</details></li>`})}
+async function rOrder(){fixPack();const x=it(),v=$("#or-b"),o=S.order;cartPut();const l=cart(),n=l.length,tot=o.kind==="order"?l.reduce((a,c)=>{const r=asItem(c,()=>[totalQty(),totalQty()?unit(totalQty())*totalQty():0]);return [a[0]+r[0],a[1]+r[1]]},[0,0]):0;
+  v.innerHTML=`<div class="sv-two oo"><div><h2>${esc(T("Products in your order"))} <span class="oo-n" data-noi18n>${n}</span></h2><ol class="ol">${l.map((c,i)=>itemRow(c,i,n)).join("")}</ol><button type="button" class="sv-btn ghost wide oo-a" data-act="addprod">+ ${esc(T("Add another product"))}</button></div>
    <div><h2>${esc(T("Sample or full order?"))}</h2><div class="sv-cards">
     <button type="button" class="sv-card${o.kind==="sample"?" on":""}" data-ok="sample" aria-pressed="${o.kind==="sample"}"><b>${esc(T("Order a sample first"))}</b><small>${esc(T("One finished piece to check fit, colour and print. Ready in 5 to 14 days. The sample fee is credited to your order."))}</small></button>
     <button type="button" class="sv-card${o.kind==="order"?" on":""}" data-ok="order" aria-pressed="${o.kind==="order"}"><b>${esc(T("Place the full order"))}</b><small>${esc(T("We confirm the final price and timeline with you before production starts."))}</small></button></div>
-    ${o.kind==="sample"?`<div class="sv-obox"><label class="sv-lab" for="sv-ssz">${esc(T("Size of your sample piece"))}</label><select id="sv-ssz" data-noi18n>${((ls,df)=>ls.map(([l,zs])=>{const o2=zs.map(z=>`<option value="${esc(z)}" ${(o.size||df)===z?"selected":""}>${esc(sizeTxt(z,x))}</option>`).join("");return ls.length>1?`<optgroup label="${esc(FT(LISTN[l]))}">${o2}</optgroup>`:o2}).join(""))(sizeLists(x),sizeLists(x)[0][1][Math.min(2,sizeLists(x)[0][1].length-1)])}</select><p class="sv-note">${esc(T("One piece, made exactly like your design. After you approve it, you place the full order."))}</p></div>`:`<div class="sv-obox"><h3>${esc(T("How many pieces in each size?"))}</h3><div id="sz-g">${sizeGrid()}</div><p class="sv-note">${esc(T("You can change the quantities until we confirm your order."))}</p></div>`}
+    ${o.kind==="order"&&tot[0]?`<div class="sv-obox oo-t"><span>${esc(T("Your whole order"))}</span><b><span data-noi18n>${tot[0]}</span> ${esc(T("pieces"))}</b><b data-noi18n>${esc(money(tot[1]))}</b></div>`:""}
     <h2>${esc(T("Delivery"))}</h2><div class="sv-cards"><button type="button" class="sv-card${o.where==="egypt"?" on":""}" data-ow="egypt" aria-pressed="${o.where==="egypt"}"><b>${esc(T("Inside Egypt"))}</b><small>${esc(T("1 to 2 days after it is ready."))}</small></button><button type="button" class="sv-card${o.where==="abroad"?" on":""}" data-ow="abroad" aria-pressed="${o.where==="abroad"}"><b>${esc(T("Outside Egypt"))}</b><small>${esc(T("3 to 5 days after it is ready."))}</small></button></div>
     <label class="sv-lab" for="sv-notes">${esc(T("Notes for our team (optional)"))}</label><textarea id="sv-notes" rows="3">${esc(o.notes)}</textarea>
     </div></div>`;
-  bxPaint($("#or-bx"),480,480);await wake();await readyAop();
-  for(const [k] of vs){const c=$(`canvas[data-sum="${k}"]`),q=await spec(k);if(c&&q)paintOn(c,q,480,480,fitView(q,480,480,q.box,1.12),{bg:"#EDF1F3"})}}
+  upPics(v);bxPaint($("#or-bx"),360,360);await wake();await readyAop();
+  const vs=viewsOf(x).filter(q=>!isSleeve(q[0]));for(const [k] of vs){const c=$(`canvas[data-sum="${k}"]`),q=await spec(k);if(c&&q)paintOn(c,q,360,360,fitView(q,360,360,q.box,1.12),{bg:"#EDF1F3"})}
+  /* keep small pictures of this product, for when another one is open */
+  const id=S.cid;setTimeout(()=>{if(S.step!==3||S.cid!==id)return;const f=c=>{const m=document.createElement("canvas");m.width=m.height=280;m.getContext("2d").drawImage(c,0,0,280,280);return m.toDataURL("image/jpeg",.8)};try{cartPut(vs.map(([k,l])=>[l,$(`canvas[data-sum="${k}"]`)]).filter(q=>q[1]).map(q=>[q[0],f(q[1])]).concat($("#or-bx")?[["Packaging",f($("#or-bx"))]]:[]))}catch(e){}},1200)}
+function cartDel(cid){askDel="";const l=cart().filter(c=>c.cid!==cid);cartSave(l);if(cid!==S.cid){rOrder();return}if(l.length)cartOpen(l[l.length-1],3,subs().length-1);else reset(blank());toast(T("Deleted"))}
 
 /* ---------- My Designs ---------- */
 function lib(){try{return JSON.parse(localStorage.getItem(LIB)||"[]")}catch(e){return []}}
 function keep(){keepView();const l=lib();const i=l.findIndex(d=>d.id===S.id);S.id=S.id||("d"+Date.now());S.saved=new Date().toISOString().slice(0,10);const e=JSON.parse(JSON.stringify(S));if(i>=0)l[i]=e;else l.unshift(e);try{localStorage.setItem(LIB,JSON.stringify(l.slice(0,30)))}catch(err){toast(T("Your browser storage is full. Delete an old design first."));return}toast(T("Saved to My Designs"))}
-function openLib(){const d=$("#sv-lib"),l=lib();d.innerHTML=`<div class="sv-libin"><h2>${esc(T("My Designs"))}</h2>${l.length?`<ul>${l.map((x,i)=>`<li><button type="button" data-open="${i}"><b data-noi18n>${esc(P[x.pid]?T(P[x.pid].it.n):"")}</b><small data-noi18n>${esc(x.saved||"")}</small></button><button type="button" data-ldelx="${i}" aria-label="${esc(T("Delete"))}">×</button></li>`).join("")}</ul>`:`<p>${esc(T("No saved designs yet. Press Save while you design."))}</p>`}<div class="sv-row"><button type="button" class="sv-btn ghost" data-act="newd">${esc(T("Start a new design"))}</button><button type="button" class="sv-btn" data-act="closelib">${esc(T("Close"))}</button></div></div>`;d.showModal()}
+function openLib(){const d=$("#sv-lib"),l=lib();d.innerHTML=`<div class="sv-libin"><h2>${esc(T("My Designs"))}</h2>${l.length?`<ul>${l.map((x,i)=>`<li><button type="button" data-open="${i}"><b data-noi18n>${esc(P[x.pid]?T(P[x.pid].it.n):"")}</b><small data-noi18n>${esc(x.saved||"")}</small></button><button type="button" data-ldelx="${i}" aria-label="${esc(T("Delete"))}">${esc(T("Delete"))}</button></li>`).join("")}</ul>`:`<p>${esc(T("No saved designs yet. Press Save while you design."))}</p>`}<div class="sv-row"><button type="button" class="sv-btn ghost" data-act="newd">${esc(T("Start a new design"))}</button><button type="button" class="sv-btn" data-act="closelib">${esc(T("Close"))}</button></div></div>`;d.showModal()}
 
 /* ---------- render ---------- */
 function render(){document.body.dataset.step=S.step;steps();if(S.step!==1)closeCanvas();$$(".sv-view").forEach(v=>{v.hidden=+v.dataset.v!==S.step;if(v.hidden)v.innerHTML=""});[rProduct,rDesign,rPreview,rOrderAll][S.step]();foot();syncHist()}
@@ -1086,12 +1225,20 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(d.act){const a=d.act;
     if(a==="next"){if(S.step===0&&!S.pid)return;go(S.step+1)}
     else if(a==="back1")go(1);
+    else if(a==="near")near((sel()||{}).area||S.area,5);
+    else if(a==="keepold"){const o=sel(),m=movedFrom;if(o&&m)revive(pack(o)).then(c=>{if(!c)return;S.area=m.from;movedFrom=null;c.scaleX=c.scaleY=1;place(c,o.kind,.8).then(()=>{if(c.acc)accSize(c);near(m.from)})})}
+    else if(a==="clearall"){Object.keys(live).forEach(k=>{if(Array.isArray(live[k]))live[k]=[]});S.aop=null;aopImg=null;aopWhere="all";S.belt=null;showObjs();commit();panel();side();redraw();toast(T("Removed. Press Undo to bring it back."))}
+    else if(a==="ask"){const b=t.parentNode;b.innerHTML=`<b>${esc(T("Delete this design? You cannot bring it back."))}</b><button type="button" class="sv-btn del" data-act="deldes">${esc(T("Yes, delete"))}</button><button type="button" class="sv-btn ghost" data-act="noask">${esc(T("Keep it"))}</button>`;$("button",b).focus()}
+    else if(a==="noask")render();
+    else if(a==="deldes"){if(S.id){const l=lib().filter(q=>q.id!==S.id);try{localStorage.setItem(LIB,JSON.stringify(l))}catch(q){}}if(S.cid)cartDel(S.cid);else{reset(blank());toast(T("Deleted"))}}
+    else if(a==="addprod"){cartPut();const o=S.order,b=S.lab;S=blank();S.order=Object.assign(S.order,{kind:o.kind,where:o.where,notes:o.notes});S.lab=Object.assign({},b);reset(S)}
+    else if(a==="seecart"){const l=cart();if(l.length){const c=l[l.length-1];cartOpen(c,3,asItem(c,()=>subs().length)-1)}}
     else if(a==="nextsub"){S.sub++;save();render();top0()}
     else if(a==="back")uiBack();
     else if(a==="meth"){methOpen=true;side();$("#sv-right").scrollTop=0}
     else if(a==="methx"){methOpen=false;side()}
     else if(a==="help")helpBox();
-    else if(a==="addtext"){const v=($("#sv-tx").value||"").trim();if(!v){$("#sv-tx").focus();toast(T("Type your text first"));return}fontReady(tfont).then(()=>addText(v))}
+    else if(a==="addtext"){const v=($("#sv-tx").value||"").trim();if(!v){$("#sv-tx").focus();toast(T("Type your text first"));return}if(txLive()&&txNow.text.trim()===v){txNow=null;$("#sv-tx").value="";txBtn();$("#sv-tx").focus();toast(T("Type the next text"));return}typeText()}
     else if(a==="undo")travel(-1);
     else if(a==="redo")travel(1);
     else if(a==="cutoff"){const c=allCuts();c[cutOn]="";const l=Object.values(c).filter(Boolean);if(!l.length){S.aop=null;aopImg=null}else{S.aop.cuts=c;if(!l.includes(S.aop.key))S.aop.key=l[0]}readyAop().then(redraw);commit();$$(".ds-g button.on[data-des]").forEach(b=>b.classList.remove("on"));reCut();guides();side()}
@@ -1121,21 +1268,23 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(d.bbd){beltSet({bd:d.bbd});return}if(d.bth!=null){beltSet({th:d.bth});return}if(d.bcol){beltSet({col:d.bcol});return}if(d.bmet){beltSet({met:d.bmet});return}
   if(d.aopgo){goAop(d.aopgo);return}
   if(d.cut){cutOn=d.cut;const v=/^([lr]s|h|r)$/.test(cutOn)&&curView==="back"?"back":cutView(it(),cutOn);/* always the whole garment, never zoomed on one sleeve */S.area="";if(curView!==v)openView(v);reCut();$$(".ds-g button[data-des]").forEach(b=>b.classList.toggle("on",b.dataset.des===cutKey(cutOn)));return}
-  if(d.tool){S.tool=d.tool;save();document.body.dataset.toolFirst=1;panel();$("#sv-panel").scrollTop=0;if(phone())scrollTo(0,0);return}
+  if(d.upcut!=null){upCut(+d.upcut);return}
+  if(d.updel!=null){S.refs=refs().filter((q,i)=>i!==+d.updel);save();panel();return}
+  if(d.tool){if(d.tool==="pat"&&S.tool!=="pat"||d.tool==="des"&&S.tab==="p"){S.cat="";beltPick=0}S.tool=d.tool;S.tab=d.tool==="pat"?"p":d.tool==="des"&&S.tab==="p"?"g":S.tab;save();document.body.dataset.toolFirst=1;panel();$("#sv-panel").scrollTop=0;if(phone())scrollTo(0,0);return}
   if(d.tab){S.tab=d.tab;S.cat="";save();panel();return}
   if(d.cat!=null&&t.closest(".ds-ch")){S.cat=d.cat;save();$$(".ds-ch [data-cat]").forEach(b=>b.classList.toggle("on",b===t));regrid();return}
   if(d.des){pick(d.des);return}
   if(d.frame){addFrame(d.frame);return}
   if(d.view){const a=areaById(S.area);if(!isSleeve(d.view)&&a&&(isSleeve(a.id)||a.v!==d.view))S.area="";openView(d.view);return}
-  if(d.area){const o=sel();if(o)moveTo(o,d.area);else setArea(d.area);return}
+  if(d.area){const o=sel();if(o)moveTo(o,d.area);else Promise.resolve(setArea(d.area)).then(()=>near(d.area));return}
   if(d.sl){S.aop.sleeves=d.sl!=="body";S.aop.body=d.sl!=="sleeves";delete S.aop.cuts;aopWhere=d.sl;reCut();commit();side();redraw();return}
   if(d.meth){const o=sel();setMeth(o?o.area:S.area,d.meth);commit();$$(".sv-meth").forEach(b=>{const on=b===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});redraw();toast(T("Print method:")+" "+T(C.M[d.meth][0]));return}
   if(d.hq){$("#sv-help").dataset.q=d.hq;$$("[data-hq]").forEach(b=>b.classList.toggle("on",b===t));helpPick();return}
   if(d.hd){$("#sv-help").dataset.d=d.hd;$$("[data-hd]").forEach(b=>b.classList.toggle("on",b===t));helpPick();return}
-  if(d.font){tfont=d.font;$$("[data-font]").forEach(b=>b.classList.toggle("on",b===t));return}
-  if(d.tsty){tsty=+d.tsty;$$("[data-tsty]").forEach(b=>b.classList.toggle("on",b===t));return}
-  if(d.tcol){tcol=d.tcol;$$("[data-tcol]").forEach(b=>b.classList.toggle("on",b===t));return}
-  if(d.idea){$("#sv-tx").value=d.idea;fontReady(tfont).then(()=>addText(d.idea));return}
+  if(d.font){tfont=d.font;$$("[data-font]").forEach(b=>b.classList.toggle("on",b===t));reText();return}
+  if(d.tsty){tsty=+d.tsty;$$("[data-tsty]").forEach(b=>b.classList.toggle("on",b===t));reText();return}
+  if(d.tcol){tcol=d.tcol;$$("[data-tcol]").forEach(b=>b.classList.toggle("on",b===t));reText();return}
+  if(d.idea){$("#sv-tx").value=d.idea;typeText();return}
   if(d.nst!=null){addName(+d.nst);return}
   if(d.tpl!=null){applyTpl(+d.tpl);return}
   if(d.layer!=null){const o=allObjs()[+d.layer];if(!o)return;const a=areaById(o.area),want=isSleeve(a.id)?a.id:a.v;(async()=>{if(curView!==want){S.area=a.id;await openView(want)}fc.setActiveObject(o);guides()})();return}
@@ -1152,8 +1301,18 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(d.bigm){const a=frameArea();if(a){setMeth(a.id,d.bigm);commit();side();redraw();toast(T("Now pull the frame bigger."))}return}
   if(d.embOn){setMeth(d.embOn,"embroidery");commit();side();redraw();return}
   if(d.stitch){S.emb=S.emb||{};S.emb[d.aid]=Object.assign(embOf(d.aid),{st:d.stitch});commit();side();redraw();return}
-  if(d.thr!=null){const id=(sel()||{}).area||S.area;S.emb=S.emb||{};[id,artIn(id).some(o=>o.kind==="border")?pairOf(id):""].filter(Boolean).forEach(q=>{S.emb[q]=Object.assign(embOf(q),{col:d.thr})});commit();side();redraw();return}
+  if(d.thr!=null){const id=(sel()||{}).area||S.area;S.emb=S.emb||{};[id,artIn(id).some(o=>o.kind==="border")?pairOf(id):""].filter(Boolean).forEach(q=>{const e=embOf(q);if(thOn){const m=Object.assign({},e.map);if(d.thr)m[thOn]=d.thr;else delete m[thOn];S.emb[q]=Object.assign(e,{map:m,col:""})}else S.emb[q]=Object.assign(e,{col:d.thr},d.thr?{}:{map:null,mood:""})});commit();side();redraw();return}
   if(d.border){addBorder(d.border);return}
+  if(d.ebd){const L=areaList(),ok=/^[tb]?(ol|or|lk|rk|hm|bh|ls|rs|lo|ro|nk|wb)$/;if(!ok.test(S.area)){const n=["nk","hm","ol","lk","thm","ls","lo","wb"].map(areaById).find(Boolean)||L.find(a=>ok.test(a.id));if(!n)return;S.area=n.id}const at=S.area;addBorder(d.ebd).then(()=>near(at));return}
+  if(d.eg){embG=d.eg;panel();return}
+  if(d.ag){accG=d.ag;panel();return}
+  if(d.mot){addMotif(d.mot);return}
+  if(d.emd){t.classList.add("wait");toEmb().then(()=>pick(d.emd)).finally(()=>t.classList.remove("wait"));return}
+  if(d.elt!=null){addLetter(+d.elt);return}
+  if(d.acc){addAcc(d.acc);return}
+  if(d.accol){accCol(d.accol);return}
+  if(d.thm!=null){thOn=d.thm;side();return}
+  if(d.mood!=null||d.thn){const id=(sel()||{}).area||S.area;S.emb=S.emb||{};[id,artIn(id).some(o=>o.kind==="border")?pairOf(id):""].filter(Boolean).forEach(q=>{S.emb[q]=Object.assign(embOf(q),d.thn?{n:+d.thn}:{mood:d.mood,col:"",map:null})});thOn="";commit();side();redraw();return}
   if(d.lab){S.lab.type=d.lab;save();rLabels();return}
   if(d.lbg){S.lab.bg=d.lbg;save();rLabels();return}
   if(d.lfg){S.lab.fg=d.lfg;save();rLabels();return}
@@ -1170,6 +1329,12 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(d.sl2){S.slist=d.sl2;save();regridSizes(`[data-sl2="${d.sl2}"]`);return}
   if(d.rg){S.reg=d.rg;save();regridSizes(`[data-rg="${d.rg}"]`);qtyChanged();return}
   if(d.al){S.alen=S.alen===d.al?"":d.al;save();regridSizes(`[data-al="${d.al}"]`);const u=$("#sz-al");if(u)u.innerHTML=alenTxt();return}
+  if(d.oi){const cid=t.closest("[data-cid]").dataset.cid,c=cart().find(q=>q.cid===cid);if(!c)return;const me=cid===S.cid;
+    if(d.oi==="edit"){if(me)go(1);else cartOpen(c,1)}
+    else if(d.oi==="qty"){const i=asItem(c,()=>subs().indexOf("size"));if(me){S.sub=i;save();render();top0()}else cartOpen(c,3,i)}
+    else if(d.oi==="ask"){askDel=cid;rOrder()}
+    else if(d.oi==="no"){askDel="";rOrder()}
+    else if(d.oi==="del")cartDel(cid);return}
   if(d.ok){S.order.kind=d.ok;save();rOrder();return}
   if(d.ow){S.order.where=d.ow;save();rOrder();return}
   if(d.open!=null){const x=lib()[+d.open];if(x&&P[x.pid]){$("#sv-lib").close();x.step=1;reset(Object.assign(blank(),x))}return}
@@ -1186,6 +1351,8 @@ document.addEventListener("input",e=>{const t=e.target;
   if(t.dataset&&"bcolOwn" in t.dataset&&S.belt){S.belt.col=t.value.toUpperCase();redraw();clearTimeout(t._t);t._t=setTimeout(commit,300);return}
   if(t.id==="sv-ps"&&S.aop){S.aop.cm=+t.value;$("#sv-psn").innerHTML=psNote();redraw();clearTimeout(t._t);t._t=setTimeout(commit,300);return}
   if(t.id==="sv-sz"){const o=sel();if(!o)return;const F=frame(areaById(o.area),sp0),k=+t.value*F.u/o.getScaledWidth();o.scaleX*=k;o.scaleY*=k;o.setCoords();sizeNote(+t.value);redraw();clearTimeout(t._t);t._t=setTimeout(commit,300);return}
+  if(t.id==="sv-tx"){typeText();return}
+  if(t.id==="sv-etxt"){embTx=t.value;clearTimeout(t._t);t._t=setTimeout(embLetters,180);return}
   if(t.id==="sv-nm"){nameTx=t.value;return}
   if(t.dataset&&t.dataset.size!=null){S.sizes[t.dataset.size]=Math.max(0,parseInt(t.value||"0",10)||0);save();$$("[data-size]").forEach(i=>{if(i!==t&&i.dataset.size===t.dataset.size)i.value=t.value});qtyChanged();return}
   if(t.id==="bx-t"||t.id==="bx-n"||t.id==="bx-z"){const b=S.box;if(t.id==="bx-t")b.text=t.value;else if(t.id==="bx-n")b.line=t.value;else b.size=+t.value;save();clearTimeout(t._t);t._t=setTimeout(bxDraw,60);return}
@@ -1195,15 +1362,16 @@ document.addEventListener("input",e=>{const t=e.target;
   if(t.id==="sv-notes"){S.order.notes=t.value;save();return}
   if(t.id==="sv-etx"){const o=sel();if(o){o.set("text",t.value);redraw();clearTimeout(t._t);t._t=setTimeout(commit,300)}return}
   if(!t.hasAttribute)return;
-  if(t.hasAttribute("data-tcol-own")){tcol=t.value;return}
+  if(t.hasAttribute("data-tcol-own")){tcol=t.value;reText();return}
   if(t.hasAttribute("data-ocol-own")){const o=sel();if(o){if(letOn>=0)letCol(o,letOn,t.value);else o.set("fill",t.value);redraw();clearTimeout(t._t);t._t=setTimeout(commit,300)}return}
   if(t.id==="sv-lb"||t.id==="sv-ll"||t.id==="sv-tt"){if(t.id==="sv-lb")S.lab.brand=t.value;if(t.id==="sv-ll")S.lab.line=t.value;if(t.id==="sv-tt")S.lab.tagText=t.value;save();
     const lp=$(".lab b");if(lp&&t.id==="sv-lb")lp.textContent=t.value||T("Your brand");const ls=$(".lab small");if(ls&&t.id==="sv-ll")ls.textContent=t.value;const tb=$(".tag b");if(tb&&t.id==="sv-lb")tb.textContent=t.value||T("Your brand");const ts=$(".tag small");if(ts&&t.id==="sv-tt")ts.textContent=t.value;return}
   if(t.hasAttribute("data-lbg-own")||t.hasAttribute("data-lfg-own")||t.hasAttribute("data-tbg-own")){if(t.hasAttribute("data-lbg-own"))S.lab.bg=t.value;if(t.hasAttribute("data-lfg-own"))S.lab.fg=t.value;if(t.hasAttribute("data-tbg-own"))S.lab.tagBg=t.value;save();const l=$(".lab");if(l){l.style.setProperty("--bg",S.lab.bg);l.style.setProperty("--fg",S.lab.fg)}const g=$(".tag");if(g)g.style.setProperty("--bg",S.lab.tagBg)}
 });
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="sv-fw"||t.id==="sv-fh"){const v=parseFloat(t.value);if(v>0)frameSize(t.id==="sv-fw"?v:0,t.id==="sv-fh"?v:0);else side();return}
-  if(t.id==="sv-ssz"){S.order.size=t.value;save();qtyChanged();return}
-  if(t.id==="sv-file"){upload(t.files[0]);t.value="";return}
+  if(t.dataset.ssz){const cid=t.dataset.ssz;if(cid===S.cid){S.order.size=t.value;save()}else{const l=cart(),c=l.find(q=>q.cid===cid);if(c){c.order=Object.assign({},c.order,{size:t.value});cartSave(l)}}return}
+  if(t.dataset.upf){const f=t.files[0],k=t.dataset.upf;upload(f,k);t.value="";return}
+  if(t.id==="sv-rights"){upOk=t.checked?1:0;t.closest("label").classList.remove("need");return}
   if(t.id==="bx-file"){const f=t.files[0];t.value="";if(!f)return;if(!$("#bx-ok").checked){toast(T("Please tick the box to confirm you have the right to print this artwork"));$("#bx-ok").focus();return}prep(f,true,id=>{S.box.up=id;S.box.art="";save();if($("#bx-c"))rPack()});return}
   if(t.id==="sv-tag"){S.lab.tag=t.checked;save();rLabels();return}
   if(t.id==="sv-qr"){S.lab.qr=t.checked;save();rLabels();return}});
@@ -1212,11 +1380,16 @@ document.addEventListener("keydown",e=>{if(S.step!==1||!fc)return;if(/INPUT|TEXT
   if(!o||o.isEditing)return;
   if(e.key==="Delete"||e.key==="Backspace"){drop(o);e.preventDefault()}
   const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();const k=e.shiftKey?6:1.5;o.set({left:o.left+m[0]*k,top:o.top+m[1]*k});o.setCoords();redraw();clearTimeout(sel._t);sel._t=setTimeout(commit,300)}});
-function send(){if(!usedAreas().length&&!S.aop&&!beltOn()){toast(T("Your design is empty. Add text, a name or a graphic first."));return}if(S.order.kind==="order"&&!totalQty()){toast(T("Enter how many pieces you need in each size."));const f=$(".sv-obox input");if(f)f.focus();return}if(S.order.kind==="sample"&&!S.order.size){S.order.size=($("#sv-ssz")||{}).value||sizeSet(it())[0];save()}keep();const d=$("#sign");$("#sg-form").hidden=false;$("#sg-done").hidden=true;d.showModal();$("#sg-mail").focus()}
-document.addEventListener("submit",e=>{if(e.target.id!=="sg-form")return;e.preventDefault();const m=$("#sg-mail");if(!m.checkValidity()){m.reportValidity();return}$("#sg-form").hidden=true;$("#sg-done").hidden=false;$("#sg-ok").focus()});
-document.addEventListener("click",e=>{if(e.target.id==="sg-x"||e.target.id==="sg-ok")$("#sign").close()});
+function send(){cartPut();const l=cart();for(const c of l){const bad=asItem(c,()=>!usedAreas(1).length&&!S.aop&&!beltOn()&&!refs().length?"empty":S.order.kind==="order"&&!totalQty()?"qty":"");if(bad){toast((l.length>1?T(P[c.pid].it.n)+": ":"")+T(bad==="empty"?"Your design is empty. Add text, a name or a graphic first.":"Enter how many pieces you need in each size."));const e=$(`[data-cid="${c.cid}"] [data-oi="${bad==="empty"?"edit":"qty"}"]`);if(e){e.scrollIntoView({block:"center"});e.focus()}return}}
+  keep();const d=$("#sign");$("#sg-form").hidden=false;$("#sg-done").hidden=true;d.showModal();$("#sg-mail").focus()}
+document.addEventListener("submit",e=>{if(e.target.id!=="sg-form")return;e.preventDefault();const m=$("#sg-mail");if(!m.checkValidity()){m.reportValidity();return}$("#sg-form").hidden=true;$("#sg-done").hidden=false;sentNow=1;$("#sg-ok").focus()});
+document.addEventListener("click",e=>{if(e.target.id==="sg-x"||e.target.id==="sg-ok")$("#sign").close();if(e.target.id==="sg-ok"&&sentNow){sentNow=0;cartSave([]);S.cid="";reset(blank())}});let sentNow=0;
 window.addEventListener("pt:lang",()=>{if(S.step===1)keepView();render()});
 window.addEventListener("pt:cur",()=>{price();if(S.step===3){foot();pcardPrice()}});
+/* no file window before the box about the rights is ticked */
+document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest("[data-upk]");if(l&&!upOk&&!upRight())e.preventDefault()},true);
+/* a file dropped on the page: the choice under it, or a finished design */
+["dragover","drop"].forEach(n=>document.addEventListener(n,e=>{if(S.step!==1||!e.dataTransfer||![...e.dataTransfer.types].includes("Files"))return;e.preventDefault();if(n==="dragover")return;const f=e.dataTransfer.files[0],l=e.target.closest&&e.target.closest("[data-upk]");if(S.tool!=="up"){S.tool="up";panel()}upload(f,l?l.dataset.upk:"art")}));
 let bxR;window.addEventListener("resize",()=>{clearTimeout(bxR);bxR=setTimeout(bxDraw,150)});
 window.addEventListener("pt:cimg",paintThumbs);
 window.SV2_TEST={beltSet,canBelt,setMeth,frameLimits:id=>frameLimits(areaById(id)),beltLib,waistOf,LW,addBorder,frameDrag,frameSize,frameReset,frameNote,stdFrame:id=>stdFrame(areaById(id),sp0),setCuts:c=>{const l=Object.values(c).filter(Boolean);S.aop={key:l[0],cm:26,cuts:c};return readyAop()},commit,mixLetters,legsIn,cutsOf,S:()=>S,go,bxLook,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,wornSpec,shotsOf:()=>shotsOf(it())};
