@@ -301,7 +301,7 @@ window.PT_AR=Object.assign(window.PT_AR||{},{
 "60 x 90 cm":"60 × 90 سم",
 "80 x 120 cm":"80 × 120 سم",
 "Changes you would like (optional)":"تعديلات تريدها (اختياري)",
-"Fabric colour, size or other notes (optional)":"لون القماش أو المقاس أو ملاحظات أخرى (اختياري)",
+"Colour, size or other notes (optional)":"اللون أو المقاس أو ملاحظات أخرى (اختياري)",
 "For example another colour, or your logo on the chest":"مثال: لون آخر، أو شعارك على الصدر",
 "For example 240 cm wide, in olive green":"مثال: عرض 240 سم، باللون الزيتوني",
 "It is added to your request. Your account manager replies with the price before anything is made.":"يُضاف إلى طلبك، ويرد عليك مدير حسابك بالسعر قبل بدء التصنيع.",
@@ -352,5 +352,10 @@ window.PT_AR=Object.assign(window.PT_AR||{},{
 "Clear":"مسح الكل",
 "Remove":"حذف",
 "Product number":"رقم المنتج",
-"Price on request":"السعر عند الطلب"
+"Price on request":"السعر عند الطلب",
+"Home & living":"المنزل والمعيشة",
+"Trousers & shorts":"بناطيل وشورتات",
+"Trousers, joggers, shorts and skirts.":"بناطيل وجوجر وشورتات وتنانير.",
+"Shorts":"شورتات",
+"Trousers and joggers":"بناطيل وجوجر"
 });
