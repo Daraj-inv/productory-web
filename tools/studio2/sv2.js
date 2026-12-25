@@ -103,7 +103,11 @@ function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
     if(it.v.top)C.T.top.areas.filter(a=>a.v==="front").forEach(a=>out.push(Object.assign({},a,{id:"t"+a.id,v:"top",piece:"Top"})));
     if(it.v.bottom)C.T.bottom.areas.filter(a=>a.v==="front").forEach(a=>out.push(Object.assign({},a,{id:"b"+a.id,v:"bottom",piece:"Bottom"})));
     if(it.v.back)C.T.top.areas.filter(a=>a.v==="back").forEach(a=>out.push(Object.assign({},a)))}
-  else r.areas.concat(it.t==="top"&&LONGWEAR.test(it.n||"")?C.TRIM.filter(a=>/^o[lr]$/.test(a.id)?opens(it)||/abaya/i.test(it.n)&&!CLOSED.test(it.n):a.id==="nk"?!(opens(it)||/abaya/i.test(it.n)&&!CLOSED.test(it.n)):true):[]).forEach(a=>{if(a.v==="back"&&!it.v.back)return;out.push(Object.assign({},a))});
+  else r.areas.concat(it.t==="top"&&LONGWEAR.test(it.n||"")?C.TRIM.filter(a=>/^o[lr]$/.test(a.id)?opens(it)||C.OPENT[it.id]||/abaya/i.test(it.n)&&!CLOSED.test(it.n):a.id==="nk"?!(opens(it)||C.OPENT[it.id]||/abaya/i.test(it.n)&&!CLOSED.test(it.n)):true):[]).forEach(a=>{if(a.v==="back"&&!it.v.back)return;out.push(Object.assign({},a))});
+  /* a garment worn open has a place on each front panel; under lapels and wraps there is no place across the front */
+  if(C.OPENT[it.id])out=C.PANEL.concat(out).filter(a=>a.id!=="cc").map(a=>a.id==="ff"?Object.assign(a,{l:"Both sides of the opening",h:"The design is split in two halves, one on each side"}):Object.assign({},a));
+  if(C.LAPEL.test(it.id))out=out.filter(a=>!/^t?(ff|cc)$/.test(a.id)||it.id===S.pid&&Object.values(S.design||{}).some(l=>(l||[]).some(o=>o.area===a.id)));
+  else if(!C.OPENT[it.id]&&splitB(it))out.forEach(a=>{if(/^t?(ff|cc)$/.test(a.id))a.h="Split at the zip or the buttons, half on each side"});
   /* a skirt has no legs: one print on each side of the front, nothing down the side */
   if(/short/i.test(it.n||""))out=out.filter(a=>!/^b?[lr]f$/.test(a.id));
   if(!legsIn(it))out=out.filter(a=>!/^b?[lr][of]$|^k[lr]$|^b?wl$/.test(a.id)).map(a=>/skirt/i.test(it.n||"")&&/^[lr]l$/.test(a.id)?Object.assign(a,a.id==="ll"?{l:"Left side",h:"On the front, left side"}:{l:"Right side",h:"On the front, right side"}):a);
@@ -111,7 +115,7 @@ function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
   /* wall art: the print has the size in its name */
   if(it.t==="print"){const n=it.n,q=/ (\d+) x (\d+) cm/.exec(n),m=q?[+q[1],+q[2]]:/A4/.test(n)?[21,29.7]:/A2/.test(n)?[42,59.4]:/50\s?cm/.test(n)?[50,50]:/panoramic/i.test(n)?[90,30]:/roll up/i.test(n)?[85,200]:/growth/i.test(n)?[20,120]:/name sign/i.test(n)?[40,15]:null;out.forEach(a=>{if(C.WALL[it.id])a.r=C.WALL[it.id]});if(m)out.forEach(a=>{a.cm=[m[0]*(a.r[2]-a.r[0]),m[1]*(a.r[3]-a.r[1])];a.max=m})}
   const sp=C.SPOT[it.id];if(sp)return [{id:"ff",l:sp[0],h:sp[1],v:"front",r:sp[2],cm:sp[3],ang:sp[4]||0,fx:1}].concat(r.areas.filter(a=>a.v==="back"&&it.v.back&&!(it.ar&&it.ar[a.id]===null)));
-  if(it.ar&&it.id!=="tee-w7")out=out.filter(a=>it.ar[a.id]!==null).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a);
+  if(it.ar&&it.id!=="tee-w7")out=out.filter(a=>it.ar[a.id]!==null||C.OPENT[it.id]&&a.id==="ff"||C.LAPEL.test(it.id)&&/^[lr]c$/.test(a.id)).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a);
   if(/coverall|boiler|jumpsuit|overall/i.test(it.n||"")||/^gym-burkini/.test(it.id))out=out.filter(a=>!/^(hm|bh)$/.test(a.id));
   /* a sleeve print needs a sleeve in the photo */
   const once={};out=out.filter(a=>once[a.id]?false:once[a.id]=true);
@@ -139,10 +143,30 @@ function legFrame(id,sp){const L=legsOf(sp);if(!L)return null;const x=it(),home=
   const top=len*(len>60?.2:.16),bot=len*.07,w=clamp(len*.06,2.5,6),ys=[],xe=[];for(let i=0;i<=16;i++){const y=L.y1-(bot+(len-top-bot)*i/16)*q,r=L.row(y);ys.push(y);xe.push(right?r.r:r.l)}
   const n=ys.length,my=ys.reduce((a,b)=>a+b)/n,mx=xe.reduce((a,b)=>a+b)/n;let sxy=0,syy=0;ys.forEach((y,i)=>{sxy+=(y-my)*(xe[i]-mx);syy+=(y-my)**2});const k=sxy/syy,sg=right?1:-1,off=ys.map((y,i)=>(xe[i]-(mx+k*(y-my)))*sg).sort((a,b)=>a-b)[4];
   return {x:(mx+sg*off-sg*(w/2+.6)*q)*s,y:my*s,w,h:len-top-bot,ang:-Math.atan(k)*180/Math.PI,u}}
+/* the opening of a front photo: l(y) and r(y) are the edges of the two halves, y1 the row where it ends (fractions of the photo).
+   Garments worn open have measured edges (sv2-config.js); a zip or a row of buttons keeps a strip of 2 cm free */
+const ipol=(q,y)=>{if(y<=q[0][0])return q[0][1];for(let i=1;i<q.length;i++)if(y<=q[i][0]){const a=q[i-1],b=q[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return q[q.length-1][1]};
+const splitB=x=>!!x&&!x.pcs&&x.t==="top"&&!C.LAPEL.test(x.id)&&(opens(x)||C.BTN.test(x.id));
+function openOf(sp){const x=it(),ge=sp.ge;if(!x||x.pcs||sp.at||!ge||!ge.k||!/^(front|top)$/.test(sp.side))return null;const m=ge.cx||.5,q=C.OPENT[sp.worn?sp.worn.id:x.id];
+  if(q&&C.OPENT[x.id])return {m,l:y=>ipol(q[0],y),r:y=>ipol(q[1],y),y1:1,wide:1};
+  if(!splitB(x))return null;const c=sp.worn?m:m+(C.ZIPX[x.id]||0);return {m,l:()=>c-ge.k,r:()=>c+ge.k,y1:1}}
+/* cm from the shoulder to the end of a V neck, a short zip or a placket */
+function plk(){const z=C.TOPZ[S.pid];if(!z)return 0;const h=specs[S.pid+"-top"]||specs[S.pid+"-front"];if(!h||!h.ge.k)return 0;const b=h.box||[0,0,1,1];return (b[1]+(b[3]-b[1])*z-h.ge.s)*h.h/h.w/h.ge.k+1.5}
+/* what is drawn across the opening is parted: each half moves to its own edge, row by row, and nothing stays between them */
+let osp=null;
+function part(c,a,F,sp,view,W,H,keep){const O=!/^(ls|rs|tls|trs|lk|rk)$/.test(a.id)&&a.v!=="back"&&openOf(sp);if(!O)return;const id=a.id,fx=F.x/LW,edge=/^o[lr]$/.test(id),mid=!edge&&!/^([lr][cp]|t[lr]c)$/.test(id)&&Math.abs(fx-O.m)<F.w*F.u/2/LW,PX=f=>(f-view[0])/view[2]*W,g0=edge?gapOf(sp)*sp.ge.k:0;
+  osp=osp||document.createElement("canvas");if(osp.width!==W||osp.height!==H){osp.width=W;osp.height=H}const o=osp.getContext("2d");o.clearRect(0,0,W,H);o.drawImage(c,0,0);const t=c.getContext("2d");t.save();t.setTransform(1,0,0,1,0,0);t.globalAlpha=1;t.globalCompositeOperation="source-over";t.shadowColor="transparent";t.clearRect(0,0,W,H);
+  const n=Math.max(1,Math.round(H/600)),cm=PX(O.m);for(let y=0;y<H;y+=n){const f=view[1]+(y+n/2)/H*view[3],l=O.l(f),r=O.r(f),L=PX(l),R=PX(r);
+    if(edge){const d=id==="ol"?R-PX(O.m+g0):L-PX(O.m-g0);t.drawImage(osp,0,y,W,n,d,y,W,n);continue}
+    const dl=mid?L-cm:0,dr=mid?R-cm:0,sl=mid?cm:L,sr=mid?cm:R;
+    if(sl>0)t.drawImage(osp,0,y,sl,n,dl,y,sl,n);if(sr<W)t.drawImage(osp,sr,y,W-sr,n,sr+dr,y,W-sr,n)}
+  t.restore()}
+/* a pin or a button on the opening goes to the nearest edge: how far to move it, in editor units of this photo */
+function offGap(o,a,F,Q,sp){const O=a.v!=="back"&&!isSleeve(a.id)&&openOf(sp);if(!O||/^o[lr]$/.test(a.id)||(o.acc&&o.getScaledWidth()/Q.u>F.w*.7))return 0;const p=o.getCenterPoint(),t=((F.ang||0)-(Q.ang||0))*Math.PI/180,k=F.u/Q.u,dx=(p.x-Q.x)*k,dy=(p.y-Q.y)*k,x=F.x+dx*Math.cos(t)-dy*Math.sin(t),y=(F.y+dx*Math.sin(t)+dy*Math.cos(t))/(LW*sp.h/sp.w),w=o.getScaledWidth()*k/2+.3*F.u,l=O.l(y)*LW,r=O.r(y)*LW;if(x+w<l||x-w>r)return 0;return x>=(l+r)/2?r+w-x:l-w-x}
 /* half the width, in cm, of an abaya that hangs open: the shadow in the middle of the photo */
-function gapOf(sp){const h=specs[S.pid+"-front"]||sp;if("gap" in h)return h.gap;const C=clothOf(h),ge=h.ge,cx=Math.round(ge.cx*C.w),lum=(x,y)=>{const i=(y*C.w+x)*4;return C.d[i+3]<128?0:(C.d[i]+C.d[i+1]+C.d[i+2])/3},y0=ge.s*C.h,y1=ge.y[1]*C.h,out=[];if(h.mask)return 0;
-  for(let q=.25;q<.9;q+=.04){const y=Math.round(y0+(y1-y0)*q),v=[];for(let x=0;x<C.w;x++){const l=lum(x,y);if(l)v.push(l)}v.sort((a,b)=>a-b);const m=v[v.length>>1]*.8;let a=0,b=0;while(a<40&&lum(cx-a,y)<m)a++;while(b<40&&lum(cx+b,y)<m)b++;out.push((a+b)/2)}
-  out.sort((a,b)=>a-b);return h.gap=Math.min(12,out[out.length>>1]/C.w/ge.k)}
+function gapOf(sp){const h=specs[S.pid+"-front"]||sp;if("gap" in h)return h.gap;if(C.OPENT[S.pid])return h.gap=2;const Z=clothOf(h),ge=h.ge,cx=Math.round(ge.cx*Z.w),lum=(x,y)=>{const i=(y*Z.w+x)*4;return Z.d[i+3]<128?0:(Z.d[i]+Z.d[i+1]+Z.d[i+2])/3},y0=ge.s*Z.h,y1=ge.y[1]*Z.h,out=[];if(h.mask)return 0;
+  for(let q=.25;q<.9;q+=.04){const y=Math.round(y0+(y1-y0)*q),v=[];for(let x=0;x<Z.w;x++){const l=lum(x,y);if(l)v.push(l)}v.sort((a,b)=>a-b);const m=v[v.length>>1]*.8;let a=0,b=0;while(a<40&&lum(cx-a,y)<m)a++;while(b<40&&lum(cx+b,y)<m)b++;out.push((a+b)/2)}
+  out.sort((a,b)=>a-b);return h.gap=Math.min(12,out[out.length>>1]/Z.w/ge.k)}
 /* the end of a sleeve: found along the arm, so it also fits an arm that is bent */
 function cuffOf(sp,K){const c=sp.cuffs=sp.cuffs||{};if(K in c)return c[K];const ge=sp.ge,P=ge[K],C=clothOf(sp),t=(ge[K.toLowerCase()+"a"]||0)*Math.PI/180,pts=[];if(!P||P.length<6)return c[K]=null;
   for(let y=0;y<C.h;y+=2)for(let x=0;x<C.w;x+=2)if(C.d[(y*C.w+x)*4+C.ch]>127&&inPoly(P,x/C.w,y/C.h)){const X=x/C.w*LW,Y=y/C.w*LW;pts.push([-X*Math.sin(t)+Y*Math.cos(t),X*Math.cos(t)+Y*Math.sin(t)])}
@@ -171,15 +195,16 @@ function rawFrame(a,sp){
     const nar=!ge.L&&/dress|tank|cami|slip|sleeveless/i.test((it()||{}).n||""),wd=nar?.66:.76, /* no sleeves: the armholes leave less room */lv=(nar?3:0)+Math.min(b*.48+deep*.6,Math.max(b*.56,deep+b*.2)),hood=/hood/i.test((it()||{}).n||""),tip=a.v==="back"&&ge.Q&&ge.Q.h?(Math.max(...ge.Q.h[0].filter((_,i)=>i%2))*H-s)/u+1.5:0; /* tip: where the hanging hood ends */
     switch(id){
       case"lk":case"rk":{const F=cuffOf(sp,id==="lk"?"R":"L");if(F)return F;break}
-      case"hm":case"bh":{const C=clothOf(sp),q=C.w/LW,y0=Math.min(C.h-1,Math.round((end-7*u)*q));let l=-1,r=-1;for(let x=0;x<C.w;x++)if(C.d[(y0*C.w+x)*4+C.ch]>127){if(l<0)l=x;r=x}if(l<0)break;return box((l+r)/2/q,end-7.5*u,clamp((r-l)/q/u*.9,20,110),10)}
+      case"hm":case"bh":{const up=sp.worn||id==="bh"?0:(C.HEMUP[S.pid]||0)*H,Z=clothOf(sp),q=Z.w/LW,y0=Math.min(Z.h-1,Math.round((end-up-7*u)*q));let l=-1,r=-1;for(let x=0;x<Z.w;x++)if(Z.d[(y0*Z.w+x)*4+Z.ch]>127){if(l<0)l=x;r=x}if(l<0)break;return box((l+r)/2/q,end-up-7.5*u,clamp((r-l)/q/u*.9,20,110),10)}
       case"ol":case"or":{const gp=gapOf(sp),t=deep+(gp?3:7),h=Math.max(40,(end-s)/u-t-4);return box(cx+(id==="ol"?1:-1)*(gp+4.5)*u,s+(t+h/2)*u,7,h)}
+      case"lp":case"rp":{const q=C.OPENT[S.pid],h=specs[S.pid+"-front"]||sp,g=h.ge,m=g.cx||.5,yy=[.28,.42,.56].map(c=>g.s+(g.y[1]-g.s)*c),gp=q?Math.max(...yy.map(y=>Math.max(m-ipol(q[0],y),ipol(q[1],y)-m)))/g.k:3,i=Math.max(6.5,gp+2),o=Math.max(i+9,Math.min(b*.47,24)),w=o-i;return col(b*.3+deep*.3,w,Math.min(w*2.1,avail(b*.3+deep*.3)*.6),(id==="lp"?1:-1)*(i+o)/2)}
       case"nk":return col(deep+1,22,24);
-      case"ff":{const pk=ge.Q&&ge.Q.p?(Math.min(...ge.Q.p[0].filter((_,i)=>i%2))*H-s)/u-2.5:99, /* the print stops above the front pocket */t=hood?b*.13+deep:(nar?4:0)+Math.min(b*.2+deep,Math.max(b*.36,deep+b*.06)),w=Math.min(40,b*wd),h=Math.min(w*1.32,avail(t),pk-t);return col(t,w,h)}
-      case"cc":{const h=Math.min(14,b*.27);return col(Math.max(lv,Math.min(b*.33+deep,Math.max(b*.5,deep+b*.18)))-h/2,Math.min(40,b*wd),h)}
+      case"ff":{const pk=ge.Q&&ge.Q.p?(Math.min(...ge.Q.p[0].filter((_,i)=>i%2))*H-s)/u-2.5:99, /* the print stops above the front pocket */hb=ge.Q&&ge.Q.h&&ge.Q.h[0]?(Math.max(...ge.Q.h[0].filter((_,i)=>i%2))*H-s)/u+1:0,t=Math.max(plk(),hb,hood?b*.13+deep:(nar?4:0)+Math.min(b*.2+deep,Math.max(b*.36,deep+b*.06))),w=Math.min(40,b*wd),h=Math.min(w*1.32,avail(t),pk-t);return col(t,w,h)}
+      case"cc":{const h=Math.min(14,b*.27);return col(Math.max(plk(),Math.max(lv,Math.min(b*.33+deep,Math.max(b*.5,deep+b*.18)))-h/2),Math.min(40,b*wd),h)}
       case"lc":case"rc":{const fy=a.v==="front"&&C.FLAP[sp.worn?sp.worn.id.slice(0,5):(it()||{}).id];if(fy){const w=b<45?6.5:8.5;return box(cx+(id==="lc"?1:-1)*b*.265*u,fy*H-(w/2+1.2)*u,w,w)}
         const w=hood?Math.min(14,b*.25):Math.min(13,b*.24);
-        if(b>=44&&/open.*abaya|cape abaya/i.test((it()||{}).n||""))return col(lv-4.25,8.5,8.5,(id==="lc"?1:-1)*14); /* open front: the logo stays on the cloth beside the opening */
-        return col(lv-w/2,w,w,(id==="lc"?1:-1)*b*(nar?.21:.265))}
+        if(b>=44&&C.OPENT[S.pid])return col(lv-4.25,8.5,8.5,(id==="lc"?1:-1)*14); /* open front: the logo stays on the cloth beside the opening */
+        return col(lv-w/2,w,w,(id==="lc"?1:-1)*b*(nar&&!C.LAPEL.test(S.pid)?.21:C.WIDEC.test(S.pid)?.325:.265))}
       case"bf":{const t=Math.max(tip,b*(hood?.28:.17)+deep), /* below the hanging hood */w=Math.min(40,b*wd);return col(t,w,Math.min(w*1.32,avail(t)))}
       case"bu":return col(Math.max(tip+1,b*(hood?.33:.15)+deep),Math.min(40,b*wd),Math.min(14,b*.27)); /* same size as the centre chest */
       case"bn":return col(deep?deep+3.5:-.5,b>=44?8:5,b>=44?4:2.5);
@@ -340,6 +365,8 @@ function paintOn(cv,sp,W,H,view,opt){
   if(sp.set&&(S.aop||beltOn()||hasPrint("top")||hasPrint("bottom"))){if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext("2d");g.clearRect(0,0,W,H);if(opt&&opt.bg){g.fillStyle=opt.bg;g.fillRect(0,0,W,H)}
     sp.set.forEach(([q,[k,x,y]],i)=>{const v=[(view[0]-x)/k,(view[1]-y)/k,view[2]/k,view[3]/k],o=Object.assign(look(q.side),{w:W,h:H,view:v});o.layer=hasPrint(q.side)?layer(q,v,W,H):null;const r=SVK.draw(q,o);g.save();if(i){g.shadowColor="rgba(0,0,0,.28)";g.shadowBlur=W*.012;g.shadowOffsetY=W*.004}g.drawImage(r,0,0);g.restore();belt(g,q,v,W,H)});return}
   const o=Object.assign(look(sp.side),opt||{},{w:W,h:H,view});if(sp.worn&&sp.worn.tint&&!canRecolour(it()))o.col=sp.worn.tint;else if(sp.worn&&!canRecolour(it())&&!C.OWNCOL.test(sp.worn.id)){const v=it().v,h=(v[sp.side]||v.front)[5];if(h&&Math.min(...h.match(/\w\w/g).map(q=>parseInt(q,16)))<200)o.col=h}o.layer=hasPrint(sp.side)?layer(sp,view,W,H):null;const r=SVK.draw(sp,o);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext("2d");g.clearRect(0,0,W,H);if(opt&&opt.bg){g.fillStyle=opt.bg;g.fillRect(0,0,W,H)}if(sp.worn&&(view[0]<-.001||view[0]+view[2]>1.001))sides(g,sp.img,view,W,H);g.drawImage(r,0,0);
+  /* the pattern is on the garment, not on what is seen inside the opening */
+  const O=S.aop&&openOf(sp);if(O&&O.wide){const PX=f=>(f-view[0])/view[2]*W,PY=f=>(f-view[1])/view[3]*H,q=SVK.draw(sp,Object.assign({},o,{aop:null,layer:null}));g.save();g.beginPath();for(let i=0;i<=60;i++)g[i?"lineTo":"moveTo"](PX(O.l(i/60)),PY(i/60));for(let i=60;i>=0;i--)g.lineTo(PX(O.r(i/60)),PY(i/60));g.clip();g.drawImage(q,0,0);g.restore()}
   if(sp.low&&SVK.ok()){const l=sp.low;o.layer=hasPrint(l.side)?layer(l,view,W,H):null;o.only=1;if(S.aop){const q=aopLook(sp.side,1);if(q)o.aop=q;else delete o.aop}g.drawImage(SVK.draw(l,o),0,0)}belt(g,sp,view,W,H)}
 /* ---------- a wide belt, added on top of the product: plain, with a pattern, or with an embroidered border ---------- */
 const BELT=/burkini|dress|abaya|kaftan|caftan|jalabiya|takchita|daraa|djellaba|gandoura|tunic|modest (maxi|long|two|tiered|shirt|tennis)|two piece modest|maxi|midi|gown|swim skirt set|inner dress/i,NOBELT=/belt|wrap|corset|trench|shayla$|hijab$|turban|trunks|kurta|egyptian|cut out|baby|tennis|socks|with hood|prayer|mosaic|long pleated burkini|scrub|lab coat|tie waist|hoodie|long T-shirt|housekeeping|spa |nurse|men's|patient|school|sweater|closed butterfly|cape|^shirt dress|modest shirt maxi|shirt midi|kimono/i;
@@ -428,14 +455,15 @@ function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp|
   const home=specs[S.pid+"-"+sp.side]||sp,by={};(sp.at&&x.pcs?allObjs():live[sp.side]||[]).forEach(o=>{(by[o.area]=by[o.area]||[]).push(o)});
   const extra=[];areaList().forEach(a=>{if(!by[a.id])return;const os=by[a.id].filter(o=>!o.acc),ac=by[a.id].filter(o=>o.acc);const Q=frame(a,specs[S.pid+"-"+a.v]||home);(sp.at?usedAt(a,sp,home):[frame(a,sp)]).forEach(F=>{const rad=F.ang*Math.PI/180;
     t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const base=()=>{t.setTransform(sx,0,0,sy,tx,ty);if(F.m)t.transform(...F.m);t.translate(F.x,F.y);t.rotate(rad)};
-    if(ac.length)extra.push([ac,base,F,Q]);if(!os.length)return;
-    if(isEmb(S.meth[a.id]||defMeth(a.id,os))&&!moving()){const E=embArt(a,os,Q,sx*F.u);if(E){t.save();base();t.scale(F.u,F.u);t.imageSmoothingQuality="high";t.drawImage(E.cv,-F.w/2,-F.h/2,F.w,F.h);t.restore();methodFx(t,a,os,F,base,sx*F.u,Q,1);g.drawImage(ltmp,0,0);return}}
+    if(ac.length)extra.push([ac,base,F,Q,a]);if(!os.length)return;
+    if(isEmb(S.meth[a.id]||defMeth(a.id,os))&&!moving()){const E=embArt(a,os,Q,sx*F.u);if(E){t.save();base();t.scale(F.u,F.u);t.imageSmoothingQuality="high";t.drawImage(E.cv,-F.w/2,-F.h/2,F.w,F.h);t.restore();methodFx(t,a,os,F,base,sx*F.u,Q,1);part(ltmp,a,F,sp,view,W,H);g.drawImage(ltmp,0,0);return}}
     t.save();base();t.scale(F.u,F.u);t.beginPath();t.rect(-F.w/2,-F.h/2,F.w,F.h);t.clip();
     base();t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);
     os.forEach(o=>{const c=o.clipPath;o.clipPath=null;o.render(t);o.clipPath=c});t.restore();
-    methodFx(t,a,os,F,base,sx*F.u,Q);g.drawImage(ltmp,0,0)})});
+    methodFx(t,a,os,F,base,sx*F.u,Q);part(ltmp,a,F,sp,view,W,H);g.drawImage(ltmp,0,0)})});
   /* accessories are sewn on last, above every print */
-  extra.forEach(([ac,base,F,Q])=>{t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);t.save();base();t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);t.imageSmoothingQuality="high";ac.forEach(o=>o.render(t));t.restore();
+  extra.forEach(([ac,base,F,Q,a])=>{t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const rows=ac.filter(o=>o.acc&&o.getScaledWidth()/Q.u>F.w*.7||/^o[lr]$/.test(a.id)),draw=(o,d)=>{t.save();base();if(d){t.setTransform(sx,0,0,sy,tx+d*sx,ty);if(F.m)t.transform(...F.m);t.translate(F.x,F.y);t.rotate(F.ang*Math.PI/180)}t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);t.imageSmoothingQuality="high";o.render(t);t.restore()};
+    if(rows.length){rows.forEach(o=>draw(o,0));part(ltmp,a,F,sp,view,W,H)}ac.forEach(o=>{if(!rows.includes(o))draw(o,offGap(o,a,F,Q,sp))});
     const p=sx*F.u;g.save();g.shadowColor="rgba(0,0,0,.42)";g.shadowBlur=.22*p;g.shadowOffsetX=.05*p;g.shadowOffsetY=.12*p;g.drawImage(ltmp,0,0);g.restore()});
   return lay}
 
@@ -633,7 +661,7 @@ const TOOLS=[["des","Designs"],["pat","All-over"],["text","Text"],["names","Name
 const accOk=x=>rules(x).meth.includes("embroidery")&&!/^(towel|bedding|apron)$/.test(x.t);
 const toolsOf=x=>TOOLS.filter(([k])=>k==="emb"?rules(x).meth.includes("embroidery"):k==="acc"?accOk(x):k==="belt"?canBelt(x):k==="mat"?matsFor(x,C.MAT[rules(x).mat]||[]).length>0:k==="col"?canRecolour(x):true);
 function rDesign(){document.body.dataset.toolFirst=1;const x=it(),vs=viewsOf(x),al=areaList();
-  if(!areaById(S.area)){const op=/jacket|coat|blazer|bomber|windbreaker|cardigan|full zip|zip hoodie|(?<!t-)\bshirt\b|waistcoat|gilet/i.test(x.n)&&al.find(a=>/^t?lc$/.test(a.id));S.area=(op||al[0]||{}).id}if(!vs.find(q=>q[0]===S.view))S.view=vs[0][0];
+  if(!areaById(S.area)){const op=al.find(a=>a.id==="lp")||(splitB(x)||C.LAPEL.test(x.id)||C.TOPZ[x.id]>=.2||/jacket|coat|blazer|bomber|windbreaker|cardigan|full zip|zip hoodie|(?<!t-)\bshirt\b|waistcoat|gilet/i.test(x.n))&&al.find(a=>/^t?lc$/.test(a.id));S.area=(op||al[0]||{}).id}if(!vs.find(q=>q[0]===S.view))S.view=vs[0][0];
   if(!S.mat){const m=matsFor(x,C.MAT[rules(x).mat]||[]);if(m[0])S.mat=(m.find(q=>q.ph&&q.ph===x.k)||m[0]).id}
   $("#sv-v1").innerHTML=`<div class="ds">
    <nav class="ds-rail" aria-label="${esc(T("Design tools"))}">${toolsOf(it()).map(([k,l])=>`<button type="button" data-tool="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>${esc(T(l))}</button>`).join("")}</nav>
@@ -780,7 +808,7 @@ function frameSize(w,h){const a=frameArea();if(!a)return;const q=frameStart(a),L
   if(!fits(a,F,q))F=q.F;frameTo(a,q,F);guides();commit();side();if(want[0]-F.w>.6||want[1]-F.h>.6||(w||0)>L.w||(h||0)>L.h)toast(T("This is the largest frame that fits here."))}
 function frameReset(){const a=frameArea();if(!a)return;frameTo(a,frameStart(a),stdFrame(a,sp0));setMeth(a.id,methAt(a.id));guides();commit();side()}
 function frameNote(){const a=frameArea();if(!a)return "";const F=frame(a,sp0),o=under(a,F,sp0),x=it(),cx=(sp0.ge.cx||.5)*LW;
-  const m=a.v!=="back"&&sp0.ge.b&&!isSleeve(a.id)&&opens(x)&&Math.abs(F.x-cx)<F.w*F.u/2-.3*F.u?"The print crosses the front opening. We will check it with you.":o.pocket>.04?"The print crosses the pocket. We will check it with you.":!isSleeve(a.id)&&o.sleeve>.08||o.hood>.08&&S.fr&&S.fr[a.id]||o.band>.05?"The print crosses a seam. We will check it with you.":C.LIM[methAt(a.id)]&&(F.w>41||F.h>54)?"This is a very large print. It can change the final price.":"";return m?esc(T(m)):""}
+  const m=a.v!=="back"&&sp0.ge.b&&!isSleeve(a.id)&&!/^(hm|o[lr])$/.test(a.id)&&openOf(sp0)&&Math.abs(F.x-cx)<F.w*F.u/2-.3*F.u?"The design is split at the opening: half on each side.":o.pocket>.04?"The print crosses the pocket. We will check it with you.":!isSleeve(a.id)&&o.sleeve>.08||o.hood>.08&&S.fr&&S.fr[a.id]||o.band>.05?"The print crosses a seam. We will check it with you.":C.LIM[methAt(a.id)]&&(F.w>41||F.h>54)?"This is a very large print. It can change the final price.":"";return m?esc(T(m)):""}
 function frameNums(){const a=frameArea();if(!a)return;const F=frame(a,sp0),w=$("#sv-fw"),h=$("#sv-fh"),n=$("#sv-fn"),b=$("#sv-f0");if(w)w.value=Math.round(F.w*10)/10;if(h)h.value=Math.round(F.h*10)/10;if(n){n.innerHTML=frameNote();n.hidden=!n.innerHTML}if(b)b.disabled=!(S.fr&&S.fr[a.id]);const e=$("#sv-fm");if(e)e.innerHTML=frameMore()}
 function frameBox(){const a=frameArea();if(!a)return "";const F=frame(a,sp0),L=frameLimits(a),n=frameNote(),v=x=>Math.round(x*10)/10,inp=(id,l,x,mn,mx)=>`<label class="sv-lab" for="${id}">${esc(T(l))}<input id="${id}" type="number" inputmode="decimal" min="${v(mn)}" max="${v(mx)}" step="0.5" value="${v(x)}"></label>`;
   return `<div class="ds-frm"><h3>${esc(T("Print frame"))}</h3><p class="sm">${esc(T("Drag the frame to move it. Pull a corner or a side to make it bigger or smaller."))}</p><div class="fr-n">${inp("sv-fw","Width (cm)",F.w,L.mw,L.w)}${inp("sv-fh","Height (cm)",F.h,L.mh,L.h)}</div>
@@ -906,7 +934,7 @@ function embPanel(p,x){const strips=areaList().filter(a=>/^[tb]?(ol|or|lk|rk|hm|
 async function embLetters(){const e=$("#sv-el");if(!e)return;const tx=embTx.trim();await Promise.all(ELET.map(l=>fontReady(l[1])));if(!e.isConnected||tx!==embTx.trim())return;e.innerHTML=ELET.map((l,i)=>[l,i,tx||(/^(Amiri|Reem Kufi|Cairo)$/.test(l[1])?"ليلى":"Laila")]).map(([l,i,t])=>`<button type="button" data-elt="${i}"><img alt="" src="${letterPic(l,t)}"><small>${esc(T(l[0]))}</small></button>`).join("")}
 const embPlace=()=>{const a=areaById(S.area);if(!a||a.full){const n=areaList().find(q=>!q.full);if(n)S.area=n.id}};
 async function toEmb(st){embPlace();const id=S.area,a=areaById(id),vw=isSleeve(id)?id:a.v;if(curView!==vw&&sideOf(curView)!==a.v){await openView(vw);S.area=id}if(!isEmb(S.meth[id]))setMeth(id,"embroidery");S.emb=S.emb||{};if(!artIn(id).filter(o=>!o.acc).length)S.emb[id]=st?{st}:{};else if(embOf(id).col)S.emb[id]=Object.assign(embOf(id),{col:""})}
-async function addMotif(k){const m=MOT.by[k];if(/^yoke/.test(k)&&areaById("nk")&&!artIn("nk").length)S.area="nk";await toEmb(m[3]);const o=await new Promise(r=>fabric.Image.fromURL(MOT.svg(k),r));await place(o,"gfx",.95,{mk:k,srcW:4096});if(/^yoke/.test(k)&&S.area==="nk"&&artIn("nk").length===1){const F=frame(areaById("nk"),sp0);o.top=F.y-F.h*F.u/2+o.getScaledHeight()/2;o.setCoords();commit();redraw()}}
+async function addMotif(k){const m=MOT.by[k];if(/^yoke/.test(k)){if(areaById("nk")&&!artIn("nk").length)S.area="nk";else if(C.OPENT[S.pid]&&areaById("ff"))S.area="ff"}await toEmb(m[3]);const o=await new Promise(r=>fabric.Image.fromURL(MOT.svg(k),r));await place(o,"gfx",.95,{mk:k,srcW:4096});if(/^yoke/.test(k)&&S.area==="nk"&&artIn("nk").length===1){const F=frame(areaById("nk"),sp0);o.top=F.y-F.h*F.u/2+o.getScaledHeight()/2;o.setCoords();commit();redraw()}}
 async function addLetter(i){const t=embTx.trim();if(!t){$("#sv-etxt").focus();toast(T("Type a name first"));return}const l=ELET[i];await fontReady(l[1]);await toEmb();const o=new fabric.IText(t,Object.assign({fontFamily:l[1],fontSize:80,fontWeight:String(l[3]),fill:l[2],textAlign:"center"},l[4]?{stroke:l[4],strokeWidth:9,paintFirst:"stroke",strokeLineJoin:"round"}:{}));await place(o,"text",.85)}
 
 /* ---------- accessories ---------- */
@@ -993,7 +1021,7 @@ const upRight=()=>{if(upOk)return true;toast(T("Please tick the box to confirm y
 let upN=0;const keepUp=async q=>{const id="u"+Date.now()+"_"+(++upN);await UP.put(id,q.src);return id};
 const upObj=q=>new Promise(a=>fabric.Image.fromURL(q.src,a));
 /* the big print area of a side */
-const bigArea=v=>{const l=areaList().filter(a=>a.v===v&&!/^b?wl$/.test(a.id));return l.find(a=>/^t?(ff|bf)$/.test(a.id))||l.find(a=>/^b?lf$/.test(a.id))||l.slice().sort((a,b)=>(b.r[2]-b.r[0])*(b.r[3]-b.r[1])-(a.r[2]-a.r[0])*(a.r[3]-a.r[1]))[0]};
+const bigArea=v=>{const l=areaList().filter(a=>a.v===v&&!/^b?wl$/.test(a.id));return l.find(a=>a.id==="lp")||l.find(a=>/^t?(ff|bf)$/.test(a.id))||l.find(a=>/^b?lf$/.test(a.id))||l.slice().sort((a,b)=>(b.r[2]-b.r[0])*(b.r[3]-b.r[1])-(a.r[2]-a.r[0])*(a.r[3]-a.r[1]))[0]};
 async function upload(file,k){if(!file||upBusy||!upRight())return;k=k||"logo";const pid=S.pid;upBusy=k;panel();let l=null;
   try{l=await UPL.read(file,k==="ref"?"":k==="logo"?"all":"edge")}catch(e){}
   upBusy="";if(S.pid!==pid||S.step!==1)return;if(!l||!l.length){panel();toast(T(/\.(psd|eps|cdr|tiff?|heic)$/i.test(file.name)?"We cannot open this kind of file here. Save it as PNG or PDF, then try again.":"We cannot open this file. Use PDF, PNG, JPG, WebP or SVG."));return}
@@ -1005,7 +1033,7 @@ async function upload(file,k){if(!file||upBusy||!upRight())return;k=k||"logo";co
 async function upCut(i){const q=refs()[i],src=q&&await UP.get(q.id);if(!src)return;const c=await UPL.crop(src,T);if(!c||S.step!==1)return;const a=bigArea(sideOf(curView));if(a)S.area=a.id;await place(await upObj(c),"image",.9,{up:await keepUp(c),srcW:c.w,pv:1});panel()}
 /* one clean picture for the box */
 async function prep(file,rm,then){let l=null;try{l=await UPL.read(file,rm?"all":"")}catch(e){}if(!l||!l.length){toast(T("We cannot open this file. Use PDF, PNG, JPG, WebP or SVG."));return}then(await keepUp(l[0]),l[0].src,l[0].w)}
-async function applyTpl(i){for(const [aid,txt,o] of TPL[i].f){if(!areaById(aid))continue;S.area=aid;await fontReady(o.fontFamily);const q=tsty;tsty=0;await openView(areaById(aid).v);S.area=aid;await addText(txt,Object.assign({fill:"#1C1B1A"},o));tsty=q}
+async function applyTpl(i){for(const [a0,txt,o] of TPL[i].f){const aid=/^(ff|cc)$/.test(a0)&&(C.OPENT[S.pid]||C.LAPEL.test(S.pid)||splitB(it()))?(["lp","lc","tlc"].find(k=>areaById(k)&&!artIn(k).length)||a0):a0;if(!areaById(aid))continue;S.area=aid;await fontReady(o.fontFamily);const q=tsty;tsty=0;await openView(areaById(aid).v);S.area=aid;await addText(txt,Object.assign({fill:"#1C1B1A"},o));tsty=q}
   await openView("front");toast(T("Layout added. Press any text to edit it."))}
 
 /* ---------- right panel: only what matters for the thing you selected ---------- */
@@ -1052,7 +1080,9 @@ function helpPick(){const h=$("#sv-help"),q=h.dataset.q,d=h.dataset.d;if(!q||!d)
 /* ---------- step 3: preview ---------- */
 /* what kind of garment this is, to choose the worn photos that really show it */
 function kindOf(x){const n=(x.n+" "+P[x.id].sub).toLowerCase();return x.wk||""}
-function shotsOf(x){const out=[];const own=WORN.filter(w=>w.p.includes(x.id)),lk=!own.length&&C.LIKE[x.id];(lk?WORN.filter(w=>w.p.includes(lk)):own).forEach(w=>out.push({id:"w-"+w.id,l:w.l,w,lk:!!lk}));
+/* photos on people: w.p = products of exactly this cut, w.q = products of a very similar cut */
+function wornOf(id){let l=WORN.filter(w=>w.p.includes(id)),lk=false;if(!l.length){l=WORN.filter(w=>w.q&&w.q.includes(id));if(!l.length&&C.LIKE[id])l=WORN.filter(w=>w.p.includes(C.LIKE[id]));lk=!!l.length}return l.map(w=>({w,lk}))}
+function shotsOf(x){const out=[];wornOf(x.id).forEach(({w,lk})=>out.push({id:"w-"+w.id,l:w.l,w,lk}));
   viewsOf(x).forEach(([k,l])=>{if(!isSleeve(k))out.push({id:k,l,view:k})});
   const us=usedAreas(1);sleeves().forEach(a=>{if(us.includes(a.id)||cutKey(a.id.slice(-2))&&(a.id.endsWith("ls")||cutKey("rs")!==cutKey("ls")))out.push({id:"z-"+a.id,l:a.id.endsWith("ls")?"Left sleeve":"Right sleeve",view:a.v,zoom:a.id})});
   const m=us.find(i=>!isSleeve(i))||(S.aop&&(areaList()[0]||{}).id);if(m)out.push({id:"z-"+m,l:"Close-up",view:areaById(m).v,zoom:m,close:1});return out}
@@ -1415,6 +1445,6 @@ document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest
 ["dragover","drop"].forEach(n=>document.addEventListener(n,e=>{if(S.step!==1||!e.dataTransfer||![...e.dataTransfer.types].includes("Files"))return;e.preventDefault();if(n==="dragover")return;const f=e.dataTransfer.files[0],l=e.target.closest&&e.target.closest("[data-upk]");if(S.tool!=="up"){S.tool="up";panel()}upload(f,l?l.dataset.upk:"art")}));
 let bxR;window.addEventListener("resize",()=>{clearTimeout(bxR);bxR=setTimeout(bxDraw,150)});
 window.addEventListener("pt:cimg",paintThumbs);
-window.SV2_TEST={beltSet,canBelt,setMeth,frameLimits:id=>frameLimits(areaById(id)),beltLib,waistOf,LW,addBorder,frameDrag,frameSize,frameReset,frameNote,stdFrame:id=>stdFrame(areaById(id),sp0),setCuts:c=>{const l=Object.values(c).filter(Boolean);S.aop={key:l[0],cm:26,cuts:c};return readyAop()},commit,mixLetters,legsIn,cutsOf,S:()=>S,go,bxLook,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,wornSpec,shotsOf:()=>shotsOf(it())};
+window.SV2_TEST={openOf,opens,splitB,plk,beltSet,canBelt,setMeth,frameLimits:id=>frameLimits(areaById(id)),beltLib,waistOf,LW,addBorder,frameDrag,frameSize,frameReset,frameNote,stdFrame:id=>stdFrame(areaById(id),sp0),setCuts:c=>{const l=Object.values(c).filter(Boolean);S.aop={key:l[0],cm:26,cuts:c};return readyAop()},commit,mixLetters,legsIn,cutsOf,S:()=>S,go,bxLook,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,wornSpec,shotsOf:()=>shotsOf(it())};
 render();
 })();
