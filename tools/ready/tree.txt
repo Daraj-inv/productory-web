@@ -868,7 +868,17 @@ Candles | شموع | Y:candle
 Diffusers | معطرات أعواد | Y:diffuser
 Incense and burners | بخور ومباخر | Y:incense
 Room sprays | معطر جو | N
-# Handcrafted and Luxury Decor | ديكور فاخر وشغل يدوي
+# Modern Luxury Design | تصميمات فاخرة حديثة
+## Luxury furniture | أثاث فاخر | marble, burl walnut, lacquer, leather, bronze
+Luxury seating | كنب ومقاعد فاخرة | N
+Luxury tables | ترابيزات فاخرة | N
+Luxury storage and beds | وحدات تخزين وأسرّة فاخرة | N
+## Luxury lighting and objects | إضاءة وقطع فنية | alabaster, blown glass, bronze, stone
+Luxury lighting | إضاءة فاخرة | N
+Luxury table and dining | أدوات سفرة فاخرة | N
+Luxury objects | قطع ديكور فاخرة | N
+Luxury personal pieces | قطع جلدية وشخصية فاخرة | N
+# Handcrafted and Classic Pieces | شغل يدوي وقطع كلاسيك
 ## Metal, wood and inlay | نحاس وخشب وتطعيم | brass, copper, walnut, mother-of-pearl
 Brass and copper pieces | قطع نحاس | N
 Mother-of-pearl and wood inlay | تطعيم صدف وخشب | N
@@ -882,7 +892,6 @@ Fine porcelain and ceramics | بورسلين وسيراميك فاخر | N
 Classic gilded furniture | أثاث كلاسيك مذهّب | N
 Clocks and mirrors | ساعات ومرايات | N
 Crystal and brass chandeliers | نجف كريستال ونحاس | N
-Designer statement pieces | قطع مميزة بتصميم حديث | N
 ## Vintage | فينتدج | wood, brass, glass
 Vintage furniture | أثاث فينتدج | N
 Vintage decor and lighting | ديكور وإضاءة فينتدج | N

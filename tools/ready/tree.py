@@ -17,7 +17,8 @@ GROUPS=[
  ("home-textiles","Home Textiles","Bedding, towels, blankets and curtains.","مفارش أسرّة ومناشف وبطاطين وستائر.","rp:49"),
  ("rugs","Carpets and Rugs","Handmade and machine-made, for homes, hotels and mosques.","يدوي وميكانيكي للبيوت والفنادق والمساجد.","rp:53"),
  ("decor","Home Decor and Scents","Vases, wall art, candles and diffusers.","مزهريات ولوحات وشموع ومعطرات.","rp:69"),
- ("luxury","Handcrafted and Luxury Decor","New pieces in classic and modern style, made by skilled craftsmen.","قطع جديدة بطراز كلاسيكي وحديث من صنع حرفيين مهرة.","rp:69"),
+ ("modern-luxury","Modern Luxury Design","Sculptural furniture, lighting and objects in marble, burl, lacquer and bronze.","أثاث وإضاءة وقطع فنية حديثة من الرخام والخشب النادر واللاكيه والبرونز.","rp:69"),
+ ("luxury","Handcrafted and Classic Pieces","New pieces in classic style, made by skilled craftsmen.","قطع جديدة بطراز كلاسيكي من صنع حرفيين مهرة.","rp:69"),
  ("cleaning","Cleaning and Household","Detergents, cleaners and wipes.","منظفات ومساحيق ومناديل مبللة.","rp:71")]),
 ("fashion","Fashion & uniforms","الأزياء والزي الموحد",[
  ("clothing","Clothing","From T-shirts to coats and evening dresses.","من التيشيرتات إلى المعاطف وفساتين السهرة.","rp:4"),
