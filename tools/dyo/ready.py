@@ -9,13 +9,14 @@ SRC=sys.argv[1];W,H=660,880
 def rows():
     for l in open('tools/dyo/ready.txt',encoding='utf-8'):
         if l.strip() and l[0]!='#': yield [x.strip() for x in l.split('|')]
-def even(im):
-    """a bluish backdrop becomes the neutral grey of the others; only its tint moves, so no edge can break"""
+def even(im,to=0):
+    """a bluish backdrop becomes the neutral grey of the others; only its tint moves, so no edge can break. to = lightness for a backdrop that is also darker than the others"""
     L=cv2.cvtColor(np.asarray(im).astype(np.float32)/255,cv2.COLOR_RGB2LAB);h,w=L.shape[:2]
     e=np.concatenate([L[:h*3//4,:w//6].reshape(-1,3),L[:h*3//4,-w//6:].reshape(-1,3)]);t=np.median(e,0)[1:]
     if np.hypot(*t)<1.5: return im
     k=np.exp(-((L[...,1]-t[0])**2+(L[...,2]-t[1])**2)/(2*3.2**2))*np.clip((L[...,0]-48)/12,0,1);k=cv2.GaussianBlur(k,(0,0),1)
     L[...,1]-=k*t[0];L[...,2]-=k*t[1]
+    if to: L[...,0]*=1+k*(to/np.median(e[:,0])-1)
     return Image.fromarray((np.clip(cv2.cvtColor(L,cv2.COLOR_LAB2RGB),0,1)*255).astype(np.uint8))
 def mark(im):
     f=ImageFont.truetype('/tmp/w/jk.ttf',19) if os.path.exists('/tmp/w/jk.ttf') else ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',18)
@@ -35,7 +36,9 @@ for code,grp,name,vis,kind in rows():
             A=np.asarray(im).copy();h,w=A.shape[:2];x,y=int(w*.85),int(h*.895);S=A[y:,x:].astype(np.float32);g=np.linspace(0,1,w-x)[None,:,None]
             l=cv2.GaussianBlur(A[y:,x-8:x].astype(np.float32).mean(1,keepdims=True),(1,31),0);t=A[y-6:y,x:].astype(np.float32).mean(0,keepdims=True)
             A[y:,x:]=np.clip(l+(t-t[:,:1])*1.0+np.random.default_rng(1).normal(0,.8,S.shape),0,255);im=Image.fromarray(A).crop((round(w*.02),round(h*.02),round(w*.98),round(h*.98)))
-        if int(re.match(r'\d+',code)[0])<48: im=even(im)
+        if code=='17' and k:   # small marks on the radio that look like a maker's name
+            A=np.asarray(im).copy();x0=535-(w-round(h*.75))//2 if c>1 else 535;R=A[712:732,x0-14:x0+34];l=R[:,:3].mean(1,keepdims=True);r=R[:,-3:].mean(1,keepdims=True);g=np.linspace(0,1,R.shape[1])[None,:,None];A[712:732,x0-14:x0+34]=l+(r-l)*g;im=Image.fromarray(A)
+        if int(re.match(r'\d+',code)[0])<48: im=even(im,89 if code=='17' and not k else 0)
         im=mark(im.resize((W,H),Image.LANCZOS));o=f'img/in/{code}{"b" if k else ""}.webp';im.save(o,quality=70,method=6);n+=1
         P['in-1' if vis=='home' and not k else 'in-3' if vis=='team' else 'in-2'].append(o)
     out.append([code,grp,name,vis,kind,n])

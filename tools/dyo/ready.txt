@@ -16,12 +16,15 @@
 14 | Men | T-shirt | team | c
 15 | Men | T-shirt | team | c
 16 | Men | Hoodie | pub | c
+17 | Men | Hoodie | pub | c
 18 | Men | Rugby shirt | team | c
+19 | Men | Knitted sweater | pub | c
 20 | Men | Knitted polo | home | c
 21 | Men | Knitted polo | team | c
 22 | Men | Knitted polo | team | c
 23 | Men | Polo shirt | team | c
 24 | Men | Polo shirt | team | c
+25 | Men | Polo shirt | team | c
 26 | Men | Polo shirt | team | c
 27 | Men | Polo shirt | team | c
 28 | Men | Polo shirt | pub | c
