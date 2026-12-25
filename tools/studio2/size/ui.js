@@ -4,7 +4,7 @@
 let R=null,D=null,P=null,O={};
 const $=(s,r=R)=>r.querySelector(s),$$=(s,r=R)=>[...r.querySelectorAll(s)];
 let S={reg:"eu",view:"find",grp:"adult",sex:"m",h:180,w:84,th:168,tw:57,age:8,kh:129,kw:27,bm:6,bl:67,bw:7.6,hu:"cm",wu:"kg",shape:{chest:0,waist:0,hip:0},wear:0,grow:false,tape:{},tapeOpen:false,guide:false,pick:null,len:null,cu:"cm",
- hem:1,heel:false,team:500,build:0,teamQ:null,tk:"staff",from:6,to:11};
+ part:"",hem:1,heel:false,team:100,build:0,teamQ:null,tk:"staff",from:6,to:11};
 const RG=[["eu","Europe"],["us","America"],["uk","UK"]];
 const isAr=()=>!!(window.PT_lang&&PT_lang()==="ar");
 const T=s=>isAr()?(AR[s]||(window.SVF_MISS=window.SVF_MISS||new Set()).add(s)&&s):s;
@@ -52,24 +52,89 @@ function personPhoto(){
  return stand(S.grp)}
 const pic=(k,alt,cls="")=>k?`<img class="${cls}" src="${src(k+"_c")}" data-fk="${k}_c" alt="${alt||""}">`:`<span class="miss ${cls}">${T("Photo coming")}</span>`;
 
-/* ---------- the stage: one full photo, the next one fades in over it ---------- */
-const LINE={m:[32,43,54],w:[33,44,54],a:[34,45,55]};
-/* the result photo follows the size the client is looking at: tight, normal or loose */
-const fitNow=()=>{const w=word(sits(g(),S.pick==null?adv().best:S.pick,body())[g().key||"chest"]);return /oose/.test(w)?1:/ight/.test(w)?-1:0};
-function stage(){const el=$("#fig"),fit=P.tops&&S.grp==="adult"?S.view==="wear"?S.wear:S.view==="result"?fitNow():null:null,k=fit===null||(S.view==="result"&&!fit)?personPhoto():wearPic(fit),cur=el.dataset.k;
- /* the photo on screen stays until the next one has arrived */
- if(cur!==String(k)){el.dataset.k=k;const put=()=>{if(el.dataset.k!==String(k))return;$$("img,.miss",el).slice(0,-1).forEach(x=>x.remove());const o=$("img,.miss",el);
-  if(k){const im=new Image();im.alt="";im.src=src(k);im.className=o?"in":"";el.append(im);if(o)setTimeout(()=>o.remove(),260)}
-  else{if(o)o.remove();el.insertAdjacentHTML("beforeend",`<span class="miss">${T("Photo coming")}</span>`)}};
-  if(!k||got[k])put();else photo(k).then(put).catch(()=>{})}
- $("#chip").innerHTML=S.view==="result"?`<b class="r">${T("Size")} ${nb(chosen())}</b>`:S.view==="find"||S.view==="shape"||S.view==="wear"?`<b class="r so">${T("Size")} ${nb(best())}</b>`:"";
- $("#lines").className=P.ph==="a"?"":"zoomed";const ln=$("#lines"),L=S.view==="chart"&&mode()==="adult"&&(P.ph==="a"?LINE.a:LINE[who()]);
- ln.innerHTML=L?BP().map((q,i)=>`<i style="top:${L[{chest:0,waist:1,hip:2}[q]]}%" class="${P.ph==="a"?"n":""}"><span>${i+1}. ${T(SH[q][0])}</span></i>`).join(""):"";
- $("#cap").innerHTML=cap()}
+/* ---------- the stage: a live picture. One photo is drawn row by row, so the person can stand taller or shorter against
+   the ruler, the camera can move closer, and the T-shirt can get wider and longer with the size. The person's own body
+   never changes with the weight: the picture must not judge anybody. Heads are always inside the picture. ---------- */
+const CMAX=()=>S.grp==="child"?172:212,ROOF=.05;
+const now={},goal={};let kNow=null,kOld=null,mixK=1,raf=0,cvx=null,wide=0,high=0,dpr=1;
+const imgs={};const pict=k=>imgs[k]||(imgs[k]=new Promise((ok,no)=>photo(k).then(()=>{const i=new Image();i.onload=()=>{imgs[k].i=calmWall(i,k);ok(i)};i.onerror=no;i.src=got[k]}).catch(e=>{delete imgs[k];no(e)})));
+/* the plain wall above the head is made smooth, so it can stretch without lines */
+function calmWall(i,k){const c=document.createElement("canvas"),t=document.createElement("canvas"),y=Math.floor((GEO[k]||[0])[0]*i.height)-4;c.width=i.width;c.height=i.height;const x=c.getContext("2d");x.drawImage(i,0,0);
+ if(y>12){t.width=10;t.height=3;const z=t.getContext("2d");z.imageSmoothingQuality="high";z.drawImage(i,0,0,i.width,y,0,0,10,3);x.imageSmoothingQuality="high";x.drawImage(t,.5,.5,9,2,0,0,i.width,y)}return c}
+const lerp=(P,x)=>{let i=0;while(i<P.length-2&&P[i+1][0]<x)i++;const [a,b]=[P[i],P[i+1]],t=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*t*t*(3-2*t)};
+const isFit=k=>/_fit_/.test(k||"");
+/* where a height of the photo lands in the scene, and back */
+function maps(k,q){const [top,sole,,hem]=GEO[k]||[.05,.95,.5,0],hd=q.head==null?top:q.head,z=(sole-hd)/(sole-top),L=isFit(k)&&hem?q.gl:0,m=.45;
+ return {z,cx:(GEO[k]||[0,0,.5])[2],
+  src:y=>{if(isFit(k))return !L||y<m?y:y<hem+L?m+(y-m)*(hem-m)/(hem+L-m):hem+(y-hem-L)*(1-hem)/(1-hem-L);return y<hd?y*top/hd:y<sole?top+(y-hd)/z:y},
+  dst:v=>{if(isFit(k))return !L||v<m?v:v<hem?m+(v-m)*(hem+L-m)/(hem-m):hem+L+(v-hem)*(1-hem-L)/(1-hem);return v<top?v*hd/top:v<sole?hd+(v-top)*z:v}}}
+/* how wide a row of the photo is drawn: the chosen shape, and the room of the garment */
+function widths(k,q){const hem=(GEO[k]||[0,0,0,0])[3];if(isFit(k))return v=>lerp([[.27,1],[.42,1+q.gw],[hem-.02,1+q.gw],[Math.min(.99,hem+.07),1]],v);
+ return v=>lerp([[.17,1],[.25,1+q.c],[.34,1+q.c],[.41,1+q.w],[.45,1+q.w],[.52,1+q.p],[.62,1+q.p],[.8,1]],v)*lerp(q.kind==="a"?[[.2,1],[.34,1+q.gw],[.9,1+q.gw],[.97,1]]:q.kind==="b"?[[.5,1],[.58,1+q.gw],[.88,1+q.gw],[.96,1]]:[[0,1],[1,1]],v)}
+function paint(k,q,alpha,fine){const im=imgs[k]&&imgs[k].i;if(!im)return;const c=cvx,W=wide*dpr,H=high*dpr,IW=im.width,IH=im.height,M=maps(k,q),kw=widths(k,q),n=q.y1-q.y0,px=H/(n*IH),step=fine?1:2;
+ const half=W/2/px/IW,A=.155,B=.27,E=Math.min(.5,Math.max(half,B)),mx=W/2,at=u=>u*IW*px;c.globalAlpha=alpha;
+ for(let y=0;y<H;y+=step){const v=M.src(q.y0+(y+step/2)/H*n),v2=M.src(q.y0+(y+step/2+step)/H*n),sh=Math.max(.5,(v2-v)*IH),sy=Math.max(0,Math.min(IH-sh,v*IH-sh/2)),K=(v<(GEO[k]||[0])[0]?1:M.z)*kw(v),a=at(A*K),b=at(B),e=Math.max(b,W/2);
+  for(const d of [-1,1]){const L=(u0,u1,x0,x1)=>{const s0=Math.min(d*u0,d*u1),s1=Math.max(d*u0,d*u1),t0=Math.min(d*x0,d*x1),t1=Math.max(d*x0,d*x1);c.drawImage(im,(M.cx+s0)*IW,sy,(s1-s0)*IW,sh,mx+t0,y,t1-t0,step)};
+   if(e>b)L(B-.004,E-.006,b-1,e+1);L(A-.006,B,a-3,b+1)}
+  c.drawImage(im,(M.cx-A)*IW,sy,2*A*IW,sh,mx-a,y,2*a,step)}
+ c.globalAlpha=1}
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function fit2(){const f=$("#fig"),w=f.clientWidth,h=f.clientHeight;if(!w||!h)return false;const d=Math.min(2,window.devicePixelRatio||1);if(w!==wide||h!==high||d!==dpr){wide=w;high=h;dpr=d;const c=$("#cv");c.width=w*d;c.height=h*d}return true}
+function frame(){raf=0;if(!D.open||S.view==="team"||!fit2())return;let run=false;const jump=calm()||now.y1==null;
+ for(const p in goal){if(typeof goal[p]!=="number"||typeof now[p]!=="number"){now[p]=goal[p];continue}const d=goal[p]-now[p];if(jump||Math.abs(d)<.0006)now[p]=goal[p];else{now[p]+=d*.24;run=true}}
+ if(mixK<1){mixK=jump?1:Math.min(1,mixK+.12);run=run||mixK<1}
+ if(mixK<1&&kOld)paint(kOld,now,1,false);if(kNow)paint(kNow,now,mixK<1?mixK:1,!run);marks();
+ $("#fig").dataset.live=run?"1":"0";if(run)raf=requestAnimationFrame(frame)}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+/* ruler, measuring lines */
+const LINE={m:[.27,.385,.49],w:[.3,.4,.505],a:[.31,.42,.53]};
+const yp=v=>(v-now.y0)/(now.y1-now.y0)*100;
+const ruled=()=>!!kNow&&!isFit(kNow)&&S.grp!=="baby"&&(S.view==="find"||S.view==="result"&&mode()==="kid");
+function rulerHtml(){const max=CMAX(),cm=S.hu==="cm";let h="";if(cm)for(let c=0;c<=max;c+=5)h+=`<i data-c="${c}" class="${c%20?c%10?"s":"m":""}">${c%20?"":nb(c)}</i>`;else for(let i=0;i*2.54<=max;i+=3)h+=`<i data-c="${i*2.54}" class="${i%12?i%6?"s":"m":""}">${i%12?"":nb(i/12+"′")}</i>`;return h}
+const tall=()=>HW()[0],yOf=c=>{const s=GEO[kNow][1];return s-c*(s-ROOF)/CMAX()};
+function marks(){const R1=$("#rul"),on=ruled();R1.hidden=!on;
+ if(on){const id=S.hu+CMAX();if(R1.dataset.id!==id){R1.dataset.id=id;$("#tk").innerHTML=rulerHtml()}
+  $$("#tk i").forEach(e=>{e.style.top=yp(yOf(+e.dataset.c))+"%";e.classList.toggle("nr",Math.abs(+e.dataset.c-tall())<CMAX()/28)});const m=$("#mk");m.style.top=yp(now.head)+"%";$("#mk b").innerHTML=nb(hTxt(tall()));
+  const bd=$("#bd"),K=S.view==="result"&&KIDS[S.pick==null?kid().i:S.pick];bd.hidden=!K;if(K){bd.style.top=yp(yOf(K[2]))+"%";bd.style.height=yp(yOf(K[1]))-yp(yOf(K[2]))+"%"}}
+ $$("#lines i").forEach(e=>{const M=maps(kNow,now),v=+e.dataset.y,h=.082*(isFit(kNow)?1.24:1)*M.z*widths(kNow,now)(v)*1560/1200*high/(now.y1-now.y0);e.style.top=yp(M.dst(v))+"%";e.style.left=wide/2-h+"px";e.style.width=2*h+"px"})}
+const room=()=>{const i=S.pick==null?adv().best:S.pick,b=body(),k=g();if(k.key){const r=tab(k.sex)[k.key][i];return Math.round(r[1]-b[k.key])}return Math.round(girth(k,i)-b.chest)};
+/* abaya: how far the chosen length ends from the floor */
+const hemGap=()=>{const i=S.len==null?abayaLen(S.h,S.hem,S.heel).i:S.len;return Math.round(.845*S.h+4+(S.heel?5:0)-ALEN[i]*2.54)};
+const cmTxt=c=>S.hu==="cm"?c+" cm":(Math.round(c/2.54*2)/2)+" in";
+const lineList=()=>{const ad=S.grp==="adult",b=ad?body():null,Y=isFit(kNow)?[.44]:LINE[P.ph==="a"?"a":who()],ix={chest:0,waist:1,hip:2};if(!ad&&S.view!=="chart"||S.grp==="baby"||S.grp==="child")return [];
+ if(S.view==="chart"&&mode()==="adult")return BP().map((q,i)=>[Y[ix[q]],`${i+1}. ${T(SH[q][0])}`,1]);
+ if(S.view==="shape")return BP().map(q=>[Y[ix[q]],`${T(SH[q][0])} ${nb("≈ "+cmTxt(Math.round(b[q])))}`,q===S.part]);
+ if(S.view==="result"){const q=g().key||"chest";const L=[[isFit(kNow)?.44:Y[ix[q]],nb((room()>0?"+":"−")+cmTxt(Math.abs(room()))),1]];
+  if(P.ab){const [a,z]=GEO[kNow],d=hemGap();L.push([Math.max(.6,Math.min(z,z-d*(z-a)/S.h)),F(d>1?"Ends {0} above the floor":d<-1?"{0} longer than the floor":"Ends at the floor",nb(cmTxt(Math.abs(d)))),1])}return L}return []};
+/* the picture for this screen: which photo, how tall, how close */
+/* every step still shows, but each one adds a little less */
+const soft=(x,max)=>max*(1-Math.exp(-x/4.5));
+function stage(){const v=S.view,ad=S.grp==="adult",phone=innerWidth<980,k0=P.tops&&ad&&(v==="wear"||v==="result")&&mode()==="adult";let p=0,pick=0;
+ if(ad&&mode()==="adult"){const i=v==="result"&&S.pick!=null?S.pick:adv().best;p=sits(g(),i,body())[g().key||"chest"]}
+ if(v==="wear")p=[-1,0,1][S.wear+1];pick=p<-.55?-1:p<=.55?0:1;
+ const k=k0?wearPic(pick):personPhoto(),G0=GEO[k]||[.05,.95],cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const measured=S.grp!=="baby"&&(v==="find"||v==="result"&&mode()==="kid");
+ Object.assign(goal,{y0:0,y1:v==="shape"?({chest:.56,waist:.63,hip:.72}[S.part]||.76):v==="chart"&&ad?.76:v==="result"&&!k0&&ad&&P.ph!=="a"&&phone?.8:1,
+  head:isFit(k)?G0[0]:measured?G0[1]-HW()[0]*(G0[1]-ROOF)/CMAX():S.grp==="baby"?G0[0]+.14*(1-cl((S.bl-46)/50,0,1)):G0[0],
+  c:ad&&v==="shape"?S.shape.chest*.07:0,w:ad&&v==="shape"?S.shape.waist*.08:0,p:ad&&v==="shape"?S.shape.hip*.08:0,
+  gw:k0?(v!=="result"||pick<0?0:pick?soft(p-1,.17):p*.03):ad&&mode()==="adult"&&(v==="result"||v==="wear")&&(P.ab||P.ph==="a"||bot())?(p<0?-soft(-p,.06):soft(p,.15)):0,
+  gl:v!=="result"||!k0?0:pick<0?-soft(-p-1,.1):pick?soft(p-1,.065):p*.012,kind:bot()?"b":P.ph==="a"||P.ab?"a":""});
+ const f=$("#fig");$("#tiles").hidden=true;$("#cv").hidden=false;
+ const show=()=>{if(f.dataset.k!==String(k))return;$("#nop").hidden=true;if(kNow!==k){kOld=kNow;mixK=kOld?0:1;kNow=k;if(!kOld||isFit(kOld)!==isFit(k))for(const q in goal)now[q]=goal[q]}lines();kick()};
+ if(f.dataset.k!==String(k)){f.dataset.k=k;if(!k){$("#nop").hidden=false}else if(imgs[k]&&imgs[k].i)show();else pict(k).then(show).catch(()=>{})}else if(kNow===k)show();
+ $("#chip").innerHTML=v==="result"?`<b class="r">${T("Size")} ${nb(chosen())}</b>`:v==="find"||v==="shape"||v==="wear"?`<b class="r">${T("Size")} ${nb(best())}</b>`:"";$("#cap").innerHTML=cap()}
+function lines(){$("#lines").innerHTML=kNow?lineList().map(([y,t,on])=>`<i data-y="${y}" class="${on?"":"q"}"><span>${t}</span></i>`).join(""):""}
 /* the cards carry photos only when tight, normal and loose really look different (STUDIO 10) */
 const wearPh=()=>P.tops&&S.grp==="adult"&&HAVE.has(who()+"_fit_1");
 const wearPic=v=>first(who()+"_fit_"+(v+2),who());
-function cap(){return S.view==="chart"&&mode()==="adult"?T(bot()?"Measure around these two lines.":"Measure around these three lines."):""}
+function cap(){const v=S.view,m=mode();
+ if(v==="chart")return m==="adult"?T(bot()?"Measure around these two lines.":"Measure around these three lines."):"";
+ if(v==="find"&&S.grp!=="baby")return nb(wTxt(HW()[1]));
+ if(v==="find")return `${nb(hTxt(S.bl))} · ${nb(wTxt(S.bw))}`;
+ if(v==="wear")return T(WEAR[S.wear+1][0]);
+ if(v==="result"&&m==="adult"&&S.grp==="adult"){const q=g().key||"chest",i=S.pick==null?adv().best:S.pick,r=room(),w={chest:["{0} of room at the chest","{0} too small at the chest"],waist:["{0} of room at the waist","{0} too small at the waist"],hip:["{0} of room at the hips","{0} too small at the hips"]}[q];return `<b>${T(word(sits(g(),i,body())[q]))}</b> · ${F(w[r<0?1:0],nb(cmTxt(Math.abs(r))))}`}
+ if(v==="result"&&m==="kid"){const i=S.pick==null?kid().i:S.pick;return F("Made for {0} to {1}.",nb(hTxt(KIDS[i][1])),nb(hTxt(KIDS[i][2]))).replace(/\.$/,"")}
+ return ""}
 
 /* a number with its word, right in both languages */
 const yrN=n=>isAr()?n===2?"سنتان":n+(n<11?" سنوات":" سنة"):n+" years";
@@ -150,20 +215,30 @@ const teamL=()=>school()?KIDS.map(k=>k[0]):sizes();
 const foldTo=(q,n)=>q.slice(0,n).map((v,i)=>i===n-1?v+total(q.slice(n)):v);
 const teamN=()=>S.teamQ||(school()?schoolSplit(S.team,S.from,S.to,S.grow):foldTo(split(S.team,S.build),sizes().length));
 const ages=(id,l,v,lo,hi)=>`<label for="${id}">${T(l)}<select id="${id}">${Array.from({length:hi-lo+1},(_,i)=>`<option ${lo+i===v?"selected":""}>${lo+i}</option>`).join("")}</select></label>`;
-function vTeam(){const q=teamN(),mx=Math.max(...q,1),sc=school(),L=teamL();return `<h1>${T("How many of each size?")}</h1><p class="lead">${T("Tell us how many people. We suggest the split, and you change any number.")}</p>
- ${!(P.adult&&P.kid)?"":`<div class="tk">${seg("tk",[["staff",T("Staff or adults")],["school",T("School, by age")]],S.tk)}</div>`}
- <div class="duo"><div class="fld"><div class="fh"><label for="team">${T("Pieces in total")}</label></div><div class="tq"><input id="team" type="number" inputmode="numeric" min="1" max="100000" value="${S.team}"><div class="quick">${[50,100,250,500].map(n=>`<button type="button" data-team="${n}" aria-pressed="${S.team===n}">${nb(n)}</button>`).join("")}</div></div></div>
- <div class="fld">${sc?`<div class="fh"><b>${T("How old are the children?")}</b></div><div class="ages">${ages("from","From",S.from,2,15)}${ages("to","To",S.to,S.from,15)}</div>`:`<div class="fh"><b>${T("What is the group like?")}</b></div>${seg("build",[[-1,T("Smaller")],[0,T("Mixed")],[1,T("Larger")]],S.build)}`}</div></div>
- ${sc?`<label class="chk"><input type="checkbox" id="grow" ${S.grow?"checked":""}> ${T("Leave room to grow")}</label>`:""}
+const BUILD=[[-1,"Mostly small sizes"],[0,"A normal mix"],[1,"Mostly large sizes"]];
+const topTwo=q=>q.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,2).map(x=>x[1]).sort((a,b)=>a-b);
+function vTeam(){const q=teamN(),mx=Math.max(...q,1),sc=school(),L=teamL(),d=total(q)-S.team;return `<h1>${T(sc?"Order for a school":"Order for a team")}</h1><p class="lead">${T("Answer two questions. We suggest how many pieces of each size, and you can change any number.")}</p>
+ ${!(P.adult&&P.kid)?"":`<div class="tk">${seg("tk",[["staff",T("Adults, a team or staff")],["school",T("Children, a school")]],S.tk)}</div>`}
+ <h2><i class="no">1</i>${T(sc?"How many children?":"How many people?")}</h2><div class="tq"><input id="team" type="number" inputmode="numeric" min="1" max="100000" value="${S.team}" aria-label="${T(sc?"How many children?":"How many people?")}"><div class="quick">${[50,100,250,500].map(n=>`<button type="button" data-team="${n}" aria-pressed="${S.team===n}">${nb(n)}</button>`).join("")}</div></div>
+ <h2><i class="no">2</i>${T(sc?"How old are the children?":"What size do most of them wear?")}</h2>${sc?`<div class="ages">${ages("from","From",S.from,2,15)}${ages("to","To",S.to,S.from,15)}</div><label class="chk"><input type="checkbox" id="grow" ${S.grow?"checked":""}> ${T("Leave room to grow")}</label>`
+ :`<div class="opts three txt mixs">${BUILD.map(([k,l])=>{const t=topTwo(foldTo(split(1000,k),sizes().length));return `<button type="button" data-set="build" data-v="${k}" aria-pressed="${S.build===k}"><b>${T(l)}</b><small>${F("Most wear {0} or {1}",nb(SIZES[t[0]]),nb(SIZES[t[1]]))}</small>${k?"":`<small>${T("Not sure? Choose this")}</small>`}</button>`}).join("")}</div>`}
+ <h2><i class="no">3</i>${T("Pieces of each size")}</h2>
  <div class="bars">${L.map((s,i)=>`<div class="br"><b>${nb(s)}</b><i><u style="width:${(q[i]/mx*100).toFixed(1)}%"></u></i><button type="button" data-tq="${i}" data-d="-1" aria-label="${T("Fewer")} ${s}">−</button><input id="tq-${i}" type="number" inputmode="numeric" min="0" value="${q[i]}" aria-label="${T("Pieces in size")} ${s}"><button type="button" data-tq="${i}" data-d="1" aria-label="${T("More")} ${s}">+</button></div>`).join("")}</div>
- <p class="sum">${T("Total")}: <b>${nb(total(q))}</b> ${S.teamQ?`<button type="button" class="link" data-act="resplit">${T("Go back to our suggestion")}</button>`:""}</p>
+ <p class="sum">${T("Total")}: <b>${nb(total(q))}</b> ${d?`<span class="df">${F(d>0?"{0} more than the number of people":"{0} fewer than the number of people",nb(Math.abs(d)))}</span>`:""}${S.teamQ?`<button type="button" class="link" data-act="resplit">${T("Go back to our suggestion")}</button>`:""}</p>
  <p class="note">${T(sc?"We count the same number of children in every age, at the usual height for that age. If you have a class list with heights, use that instead.":P.top===9?"Our suggestion follows how groups usually order. Add the sizes 4XL to 6XL yourself, so every employee is covered. If you have a staff list with sizes, use that instead.":"Our suggestion follows how groups usually order. If you have a staff list with sizes, use that instead.")}</p>`}
-function teamStage(){const L=school()?["b_age_09","g_age_09"]:P.sex==="w"?["w_fit_2","a_build_2","w_build_2","w_fit_3"]:P.sex==="m"?["m_polo","m_fit_2","m_build_2","m_fit_3"]:["m_polo","w_fit_2","m_fit_2","a_build_2"];const el=$("#fig");el.dataset.k="team";el.innerHTML=`<div class="row n${L.length}">${L.map(k=>`<img src="${src(k)}" data-fk="${k}" alt="">`).join("")}</div>`;$("#chip").innerHTML=$("#lines").innerHTML="";$("#cap").innerHTML=F("{0} pieces, split by size",nb(total(teamN())))}
+/* ten people, each one stands for a tenth of the order. The sizes on them follow the numbers. */
+const CROWD={m:["m_fit_2","m_polo","m_build_3","m_long","m_fit_1"],w:["w_fit_2","w_wear_2","w_build_3","w_fit_1","w_fit_3"],kid:["03","06","06","09","12"]};
+function teamStage(){const q=teamN(),t=total(q),n=Math.min(10,t),x=q.map(v=>v/Math.max(t,1)*n),f=x.map(Math.floor);x.map((v,i)=>[v-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,n-total(f)).forEach(z=>f[z[1]]++);
+ const sc=school(),L=teamL(),H=[];f.forEach((c,i)=>{for(let j=0;j<c;j++)H.push(i)});
+ const key=(i,j)=>sc?i>4?(j%2?"tg":"tb")+(i>5?"_age_17":"_age_14"):(j%2?"g":"b")+"_age_"+CROWD.kid[i]:P.sex?CROWD[P.sex][j%5]:CROWD[j%2?"w":"m"][(j>>1)%5];
+ const el=$("#fig");el.dataset.k="team";el.dataset.live="0";kNow=kOld=null;$("#cv").hidden=$("#nop").hidden=true;$("#rul").hidden=true;const B=$("#tiles");B.hidden=false;B.className="n"+n;
+ B.innerHTML=H.map((i,j)=>`<span><img src="${src(key(i,j)+"_c")}" data-fk="${key(i,j)}_c" alt=""><b>${nb(L[i])}</b></span>`).join("");
+ $("#chip").innerHTML=$("#lines").innerHTML="";$("#cap").innerHTML=t>10?F("Each photo stands for about {0} pieces",nb(Math.round(t/10))):F("{0} pieces, split by size",nb(t))}
 /* ---------- frame ---------- */
 const REGN={eu:"EU number",us:"US number",uk:"UK number"};
 const teamName=()=>!P.adult?"School order":P.kid?"Team or school":"Team order";
 const VIEWS={who:vWho,find:vFind,shape:vShape,wear:vWear,result:vResult,chart:vChart,team:vTeam};
-function draw(){setReg(S.reg);const W=$(".sa");W.lang=isAr()?"ar":"en";W.dir=isAr()?"rtl":"ltr";W.dataset.v=S.view;
+function draw(){setReg(S.reg);const W=$(".sa");W.lang=isAr()?"ar":"en";W.dir=isAr()?"rtl":"ltr";W.dataset.v=S.view;W.toggleAttribute("data-ab",!!P.ab);
  $("#ttl").textContent=O.name||"";$("#x").setAttribute("aria-label",T("Close window"));
  const flow=isFlow(),K=KEY(),at=K.indexOf(S.view);
  $("#tabs").innerHTML=[["find","Find my size"],...(P.team?[["team",teamName()]]:[]),["chart","Size chart"]].map(([k,l])=>`<button type="button" data-go="${k==="find"?KEY()[0]:k}" ${(k==="find"?flow:S.view===k)?'aria-current="page"':""}>${T(l)}</button>`).join("");
@@ -185,12 +260,12 @@ const onBtn=(e=>{const b=e.target.closest("button");if(!b)return;const d=b.datas
  if(d.set){let v=d.v;if(["wear","build","hem"].includes(d.set))v=+v;if(d.set==="grow")v=v==="true";if(d.set==="grp"&&v!==S.grp)S.wear=0;
   if(d.set==="sex"&&v!==S.sex){const D={m:[180,84],w:[165,64]};if(S.h===D[S.sex][0]&&S.w===D[S.sex][1])[S.h,S.w]=D[v];S.tape={}}
   S[d.set]=v;S.pick=S.len=null;if(d.set==="build"||d.set==="tk")S.teamQ=null;keepFocus(draw);return}
- if(d.shape){S.shape[d.shape]=+d.v;S.pick=null;keepFocus(draw);return}
+ if(d.shape){S.part=d.shape;S.shape[d.shape]=+d.v;S.pick=null;keepFocus(draw);return}
  if(d.pick){S.pick=+d.pick;keepFocus(draw);return}if(d.len){S.len=+d.len;keepFocus(draw);return}
  if(d.team){S.team=+d.team;S.teamQ=null;keepFocus(draw);return}
  if(d.tq){const q=teamN().slice();q[+d.tq]=Math.max(0,q[+d.tq]+(+d.d));S.teamQ=q;keepFocus(draw);return}
  if(d.act==="more"){S.more=!S.more;keepFocus(draw)}
- if(d.act==="avg"){S.shape={chest:0,waist:0,hip:0};draw()}
+ if(d.act==="avg"){S.part="";S.shape={chest:0,waist:0,hip:0};draw()}
  if(d.act==="tape"){S.tapeOpen=!S.tapeOpen;keepFocus(draw)}
  if(d.act==="resplit"){S.teamQ=null;draw()}
  if(d.act==="guide"){S.guide=!S.guide;keepFocus(draw)}
@@ -212,18 +287,18 @@ const onChange=(e=>{const t=e.target;if(t.id==="heel"){S.heel=t.checked;S.len=nu
 const MEM="pt_fit",KEEP=["h","w","th","tw","age","kh","kw","bm","bl","bw","hu","wu","shape","sex","grp"];
 try{const m=JSON.parse(localStorage.getItem(MEM)||"null");if(m)KEEP.forEach(k=>{if(m[k]!=null)S[k]=m[k]})}catch(e){}
 const remember=()=>{const m={};KEEP.forEach(k=>m[k]=S[k]);try{localStorage.setItem(MEM,JSON.stringify(m))}catch(e){}};
-function build(){D=document.createElement("dialog");D.id="sv-fit";D.setAttribute("data-noi18n","");{const c=document.createElement("style");c.textContent="#sv-fit{border:0;padding:0;margin:auto;width:min(980px,94vw);max-width:none;height:min(660px,92dvh);max-height:none;background:#fff;border-radius:16px;overflow:hidden;overscroll-behavior:contain}#sv-fit>div{height:100%}#sv-fit::backdrop{background:rgba(28,27,26,.55)}@media(max-width:979px){#sv-fit{margin:0;width:100vw;height:100dvh;border-radius:0;overflow:auto}#sv-fit>div{height:auto}}";document.head.appendChild(c)}
+function build(){D=document.createElement("dialog");D.id="sv-fit";D.setAttribute("data-noi18n","");{const c=document.createElement("style");c.textContent="#sv-fit{border:0;padding:0;margin:auto;width:min(1120px,95vw);max-width:none;height:min(760px,94dvh);max-height:none;background:#fff;border-radius:16px;overflow:hidden;overscroll-behavior:contain}#sv-fit>div{height:100%}#sv-fit::backdrop{background:rgba(28,27,26,.55)}@media(max-width:979px){#sv-fit{margin:0;width:100vw;height:100dvh;border-radius:0;overflow:auto}#sv-fit>div{height:auto}}";document.head.appendChild(c)}
  D.addEventListener("click",e=>{if(e.target===D)close()});
  document.body.appendChild(D);const h=document.createElement("div");D.appendChild(h);R=h.attachShadow({mode:"open"});
  R.innerHTML=`<style>${CSS_TEXT}</style><div class="sa"><header><b class="logo">Productory</b><b id="ttl"></b><button type="button" id="x">×</button></header>
- <main id="sheet"><section id="stage"><div class="fr"><div id="fig"></div><div id="lines"></div><p id="chip" aria-live="polite"></p></div><p id="cap" aria-live="polite"></p></section>
+ <main id="sheet"><section id="stage"><div class="fr"><div id="fig"><canvas id="cv"></canvas><div id="tiles" hidden></div><span class="miss" id="nop" hidden></span></div><div id="rul" aria-hidden="true" hidden><span id="bd" hidden></span><div id="tk"></div><div id="mk"><b></b></div></div><div id="lines" aria-hidden="true"></div><p id="chip" aria-live="polite"></p></div><p id="cap" aria-live="polite"></p></section>
  <section id="right"><div id="tabs"></div><div id="prog" aria-hidden="true"></div><div id="pan"></div><div id="nav"></div></section></main></div>`;
- R.addEventListener("click",onClick);R.addEventListener("input",onInput);R.addEventListener("change",onChange);
+ cvx=$("#cv").getContext("2d");new ResizeObserver(()=>{if(D.open)kick()}).observe($("#stage"));R.addEventListener("click",onClick);R.addEventListener("input",onInput);R.addEventListener("change",onChange);
  D.addEventListener("close",()=>{remember();document.documentElement.style.overflow="";if(O.closed)O.closed()});
  window.addEventListener("pt:lang",()=>{if(D.open)draw()})}
 /* p = the product's profile, o = {name, view, reg, use(result), closed()} */
 function open(p,o){P=p;O=o;if(!D)build();if(!P.grp.includes(S.grp))S.grp=P.grp[0];S.reg=o.reg||S.reg;S.pick=S.len=S.teamQ=null;S.wear=0;S.guide=S.tapeOpen=S.more=false;
  if(P.sex==="w"&&S.h===180&&S.w===84){S.h=165;S.w=64}
- if(S.last&&S.last!==P.id)S.tape={};S.last=P.id;S.tk="staff";$("#fig").innerHTML="";delete $("#fig").dataset.k;
+ if(S.last&&S.last!==P.id)S.tape={};S.last=P.id;S.tk="staff";S.part="";$("#nop").textContent=T("Photo coming");delete $("#fig").dataset.k;kNow=kOld=null;for(const q in now)delete now[q];
  document.documentElement.style.overflow="hidden";if(!D.open)D.showModal();go(o.view==="team"||o.view==="chart"?o.view:KEY()[0]);
  const h=$("#pan h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
