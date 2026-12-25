@@ -28,6 +28,7 @@ def say(en,a):
 # types: slugs, products, covers
 P=[];at={};words={};cats=[];place={};slugs=set();bykind={}
 for c in sorted(CATS,key=lambda c:[x[1] for g in tree.GROUPS for x in g[3]].index(c['n'])):
+    if not any(t['p'] for x in c['subs'] for t in x['types']): continue      # a category without photos stays hidden
     cid,_,d,da,cover,gid=meta[c['n']];say(c['n'].replace(' and ',' & '),c['ar']);say(d,da);C=dict(id=cid,n=c['n'].replace(' and ',' & '),d=d,g=gid,subs=[]);cats.append(C);taken=set()
     for s in c['subs']:
         T=[]

@@ -58,6 +58,9 @@ Kitchen cabinets | مطابخ | Y:kitchen cabinet;@bm80
 Coat stands and entrance units | علّاقات ووحدات مدخل | N
 Mirrors | مرايات | Y:floor mirror;@S98;@fr98;@A38
 Room dividers | فواصل غرف | N
+Serving trolleys and bar carts | عربيات تقديم | N
+Laptop and bed tables | ترابيزات لابتوب وسرير | N
+Bean bags | بين باج | N
 ## Office: desks and tables | مكاتب وطاولات | wood, metal, melamine, glass
 Executive desks | مكاتب مديرين | Y:executive desk
 Staff and writing desks | مكاتب موظفين | Y:writing desk;@R49;@fr49
@@ -75,6 +78,7 @@ Visitor chairs | كراسي زوار | Y:visitor chair
 Meeting room chairs | كراسي اجتماعات | @fr55;@fr53
 Waiting area seats | كراسي انتظار | N
 Office sofas | كنب مكاتب | @fr62;@S62
+Gaming chairs | كراسي جيمنج | N
 ## Office: drawers and storage | أدراج وتخزين مكاتب | wood, steel
 Under-desk drawer units | وحدات أدراج تحت المكتب | @fr58
 Filing cabinets | خزائن ملفات بأدراج | Y:filing cabinet
@@ -105,6 +109,9 @@ Banquet sets | أطقم قاعات | Y:banquet table set
 Service trolleys and luggage racks | عربات خدمة وحوامل حقائب | Y:trolley!hotel_furniture;luggage rack
 Minibar cabinets | وحدات ميني بار | Y:minibar cabinet
 Spa beds | أسرّة سبا | Y:spa treatment bed
+Auditorium and theatre seats | كراسي مسارح وقاعات | N
+Salon and barber chairs | كراسي صالونات وحلاقة | N
+Mosque furniture | أثاث مساجد | N
 ## Kids and school | أطفال ومدارس | wood, metal, plastic
 Cribs and nursery | أسرّة مواليد | Y:crib!kids_furniture;nursery;@fr84;@fr88
 Kids beds | أسرّة أطفال | Y:low bed;bunk bed!kids_furniture;@fr82;@fr42
@@ -144,6 +151,8 @@ Trays | صواني تقديم | Y:gold trays;decorative tray
 Platters and boards | أطباق وألواح تقديم | Y:platter;serving board
 Serving bowls | أطباق سلطة | Y:gold bowls
 Buffet and chafing dishes | سخانات بوفيه | N
+Cake stands | ستاندات كيك | N
+Ramadan and occasion tableware | أطقم رمضان والمناسبات | N
 ## Cups and drinks | أكواب ومشروبات | ceramic, glass, steel
 Cup and saucer sets | فناجين بأطباق | Y:cup and saucer
 Coffee and espresso cups | فناجين قهوة | Y:espresso cups!tableware;@cg:x_espresso_cups
@@ -151,6 +160,7 @@ Tea glasses | أكواب شاي | Y:tea glasses
 Water and juice glasses | أكواب ماء وعصير | Y:crystal glass set
 Jugs and carafes | دوارق | Y:carafe
 Teapots and thermos flasks | أباريق شاي وترامس | N
+Manual coffee makers | أدوات تحضير القهوة | N
 ## Cutlery | ملاعق وشوك | stainless steel, gold plated
 Cutlery sets | أطقم ملاعق وشوك | Y:gold cutlery set
 Serving cutlery | أدوات غرف | N
@@ -187,6 +197,8 @@ Coffee and spice grinders | مطاحن | N
 Microwaves | ميكروويف | N
 Electric ovens and hot plates | أفران كهربائية ومواقد | N
 Rice cookers | قدور أرز كهربائية | N
+Grills and waffle makers | شوايات وصانعات وافل | N
+Water filters and purifiers | فلاتر مياه | N
 ## Large appliances | أجهزة كبيرة | steel, enamel
 Gas cookers | بوتاجازات | @I44
 Built-in ovens and hobs | أفران ومواقد مدمجة | @I45
@@ -214,6 +226,10 @@ Insect killers | صواعق حشرات | N
 Hair dryers | مجففات شعر | @el36
 Hair straighteners | أجهزة فرد الشعر | N
 Shavers and trimmers | ماكينات حلاقة | N
+## TV, sound and sewing | تلفزيونات وصوت وخياطة | plastic, metal
+Televisions | تلفزيونات | N
+Speakers and headphones | سماعات | N
+Sewing machines | ماكينات خياطة | N
 ## Hotel appliances | أجهزة فنادق | steel, plastic
 Kettle tray sets | أطقم غلاية للغرف | Y:hotel kettle
 Minibar fridges | ثلاجات ميني بار | @I51;@el51
@@ -279,6 +295,7 @@ Light shelving | رفوف خفيفة | Y:five-shelf metal;@fr95
 Lockers and cabinets | خزائن معدنية ولوكرات | Y:lockers;steel cabinet;@mp12
 Tool cabinets | خزائن عدة | Y:tool cabinet
 Clothing rails and stands | حوامل ملابس وعرض | Y:display rail;@mp10;@mp13
+Safes and cash boxes | خزن وصناديق نقود | N
 ## Stainless steel kitchenware | أدوات مطبخ ستانلس | stainless steel
 Pots and pans | قدور ومقالي | Y:steel pot set;steel frying pan;gold handles;@M1
 Trays and bowls | صواني وسلطانيات | Y:gold trays;gold bowls;@mp3;@mp7
@@ -294,6 +311,11 @@ Welded assemblies | تجميعات لحام | @in12
 Steel frames | هياكل حديد | @in11;@N82
 Wire mesh and fencing | سلك وأسوار | N
 Tanks and vessels | خزانات ستانلس | @in13;@in14
+## Garden, gates and tools | حدائق وبوابات وعدد | steel, wrought iron
+Gates and wrought iron | بوابات وحديد مشغول | N
+Barbecues and fire pits | شوايات فحم ومواقد | N
+Mailboxes and signs | صناديق بريد ولوحات | N
+Hand tools | عدد يدوية | N
 # Plastics | البلاستيك
 ## Home storage | تخزين منزلي | PP, PE
 Storage boxes | علب تخزين | Y:pastel storage boxes;@mp23
@@ -315,6 +337,7 @@ Buckets with lids | دلاء بأغطية | Y:buckets with lids
 Drums | براميل | Y:blue drum
 Water tanks | خزانات مياه | Y:water tank;@mp56
 Food trays | صواني طعام | Y:meal tray
+Jerrycans and canisters | جراكن | N
 ## Plastic packaging | عبوات بلاستيك | PET, HDPE, PP
 PET bottles | زجاجات PET | @mp36
 Plastic jars | برطمانات بلاستيك | @mp37
@@ -357,6 +380,8 @@ Downlights | سبوت لايت | Y:downlights
 Track lights | تراك لايت | Y:track lights
 LED strips and profiles | شريط ليد وبروفايل | Y:led profile;@el5
 Emergency and exit lights | كشافات طوارئ | N
+Industrial and high-bay lights | كشافات مصانع ومخازن | N
+Office and linear lights | إضاءة مكاتب خطية | N
 ## Outdoor lighting | إضاءة خارجية | aluminium, solar
 Garden lights | إضاءة حدائق | Y:spike light;bollard
 Outdoor wall lights | إضاءة حائط خارجية | Y:outdoor wall light
@@ -378,6 +403,10 @@ Distribution boards | لوحات توزيع | Y:distribution board
 Enclosures and control panels | لوحات تحكم | @I27;@el27;@in16
 Intercoms | إنتركم | @I30
 Solar panels and inverters | طاقة شمسية | N
+Cable trays | حوامل كابلات | N
+UPS and voltage stabilisers | يو بي إس ومثبتات جهد | N
+Car chargers | شواحن سيارات كهربائية | N
+Cameras and alarms | كاميرات وإنذار | N
 # Building Materials | مواد البناء
 ## Tiles | سيراميك وبورسلين | ceramic, porcelain, mosaic
 Wall tiles | سيراميك حوائط | Y:glossy wall tile;3d wave tile;@rp:118
@@ -385,6 +414,7 @@ Floor tiles | سيراميك أرضيات | Y:concrete-look
 Porcelain slabs | بورسلين | Y:porcelain
 Mosaic | موزاييك | Y:mosaic!tiles_ceramics;mosaic!marble_granite
 Terrazzo and cement tiles | تيرازو وبلاط أسمنتي | Y:terrazzo!tiles_ceramics
+Pavers and kerbs | إنترلوك وبلدورات | N
 ## Marble and granite | رخام وجرانيت | marble, granite, onyx
 Marble slabs | ألواح رخام | Y:slabs;onyx wall;@rp:119;@bm9;@N2
 Granite | جرانيت | Y:blue granite;leathered granite;@bm9
@@ -400,6 +430,7 @@ Showers | دش وكبائن استحمام | Y:shower!sanitaryware
 Vanities | وحدات حمام | Y:vanity!sanitaryware;@N26
 Taps and mixers | خلاطات | N
 Bathroom accessories | إكسسوارات حمام | Y:bathroom fittings;gold accessories
+Kitchen sinks | أحواض مطبخ | N
 ## Doors and windows | أبواب وشبابيك | wood, steel, uPVC, glass
 Wooden doors | أبواب خشب | Y:walnut door;barn door
 Security doors | أبواب مصفحة | Y:security door
@@ -413,6 +444,9 @@ Wall panels | ألواح حوائط | Y:slat panel;wall panel!flooring_panels;wo
 Ceilings | أسقف | Y:slat ceiling
 Gypsum boards | ألواح جبس | @N87
 Cornices and columns | كرانيش وأعمدة | @N65;@N67
+Wallpaper and murals | ورق حائط | N
+MDF, plywood and veneer boards | ألواح خشب وأبلكاش وقشرة | N
+Artificial grass | نجيل صناعي | N
 ## Glass | زجاج | tempered, laminated, fluted
 Safety glass | زجاج أمان | @N30;@bm31
 Double glazing | زجاج مزدوج | @N32;@bm32
@@ -425,6 +459,11 @@ Waterproofing | عزل مياه | Y:waterproofing
 Thermal insulation | عزل حراري | @N86;@bm86
 Sealants and glue | سيليكون ولواصق | N
 Cement and plaster | أسمنت وجبس | N
+## Structure and outdoor | هيكل وخارجي | clay, concrete, steel, glass
+Bricks and blocks | طوب وبلوك | N
+Roof tiles and sheets | قرميد وألواح أسقف | N
+Pool tiles and equipment | مستلزمات حمامات سباحة | N
+Lifts and escalators | مصاعد وسلالم كهربائية | N
 ## Prefab units | مباني جاهزة | steel, sandwich panel
 Cabins and offices | كبائن ومكاتب | @N78;@bm78
 Modular buildings | مباني جاهزة | @N76;@N77
@@ -436,12 +475,20 @@ Food processing machines | ماكينات أغذية | @in18
 Packaging machines | ماكينات تعبئة | @in19
 Conveyors | سيور | @in15
 Mixers and tanks | خلاطات وخزانات | @in21;@in13
+Printing and textile machines | ماكينات طباعة ونسيج | N
+Air compressors | كمبروسرات هواء | N
+Trolleys and pallet trucks | تروليات وترانس باليت | N
+Scales and weighing | موازين | N
+## Shops and kitchens | محلات ومطابخ | stainless steel, glass
+Commercial fridges and displays | تلاجات عرض | N
+Commercial kitchen equipment | معدات مطابخ تجارية | N
 ## Water, air and power | مياه وهواء وطاقة | steel, cast iron
 Pumps | مضخات | @in22
 Generators | مولدات | @in23
 Water treatment | معالجة مياه | @in20
 Ducting | مجاري تكييف | @in17
 Irrigation | ري | @in24
+Solar water heaters | سخانات شمسية | N
 # Clothing | الملابس
 ## T-shirts | تيشيرتات | cotton
 Printed T-shirts | تيشيرتات مطبوعة | Y:kairo oversized;gold brushstroke!tshirt;astronaut;line-art portrait!tshirt;desert dunes;sunset arch;red heart;chrome wave fitted;mandala;S:T-shirts/Crew neck T-shirts:heavyweight
@@ -519,6 +566,10 @@ Modest dresses | فساتين محتشمة | S:Dresses/Modest dresses;S:Kaftans 
 ## Suits | بدل | wool blend
 Men's suits and waistcoats | بدل وفيستات رجالية | Y:two-piece suit;waiter waistcoat, men;S:Corporate wear:men's waistcoat;S:Corporate wear:men's blazer
 Women's suits | بدل نسائية | Y:trouser suit;skirt suit;S:Corporate wear:women's blazer
+## Jumpsuits and sets | جمبسوت وأطقم | crepe, linen, knit
+Jumpsuits | جمبسوت | N
+Matching sets | أطقم قطعتين | N
+Maternity wear | ملابس حوامل | N
 ## Pyjamas and nightwear | بيجامات وملابس نوم | cotton, satin, waffle
 Pyjama sets | بيجامات | Y:pyjamas with piping;S:Pyjamas & nightwear/Pyjama sets
 Loungewear sets | أطقم منزلية | Y:lounge set!pyjama_set;S:Pyjamas & nightwear/Lounge sets
@@ -527,6 +578,8 @@ Robes | أرواب | Y:waffle robe;terry robe;S:Pyjamas & nightwear:robe
 Kids pyjamas | بيجامات أطفال | Y:kids printed pyjamas;kids space pyjamas;S:Pyjamas & nightwear/Kids pyjamas
 ## Underwear | ملابس داخلية | cotton
 Underwear | ملابس داخلية | Y:boxer
+Undershirts and thermals | فانلات وملابس حرارية | N
+Women's basics | ملابس داخلية نسائية | N
 # Kids and Baby | الأطفال والمواليد
 ## Baby clothes | ملابس مواليد | cotton, muslin
 Bodysuits | بودي | Y:bodysuit;S:Baby wear:bodysuit;S:T-shirts:envelope
@@ -560,6 +613,7 @@ Kids swimwear | ملابس سباحة أطفال | S:Swimwear:kids;S:Swimwear:gi
 ## Kids accessories | إكسسوارات أطفال | cotton, wool
 Kids caps and beanies | كابات وآيس كاب أطفال | Y:fox cap;bear beanie;S:Caps/Kids caps
 Kids shoes | أحذية أطفال | Y:kids hook-and-loop;kids mint clog
+Baby shoes | أحذية مواليد | N
 # Modest and Gulf Wear | الملابس المحتشمة والخليجية
 ## Abayas | عبايات | crêpe, chiffon, satin
 Embroidered abayas | عبايات مطرزة | Y:embroidered abaya
@@ -589,6 +643,8 @@ Gulf thobes | أثواب خليجية | S:Thobes & men's wear/Gulf thobes
 Galabeyas and djellabas | جلاليب مصرية ومغربية | Y:galabeya;levant embroidered thobe;S:Thobes & men's wear/Djellabas and galabeyas
 Bishts | بشوت | N
 Shemagh and ghutra | شماغ وغترة | N
+Prayer caps | طواقي صلاة | N
+Ihram sets | ملابس إحرام | N
 # Sportswear and Swimwear | الرياضة والسباحة
 ## Gym tops | ملابس جيم علوية | stretch polyester, nylon
 Sports bras and crop tops | صدريات وتوبات رياضية | Y:sports bra;S:Gym & yoga wear:sports bra;S:Gym & yoga wear:cropped gym
@@ -618,9 +674,14 @@ Swim hijabs and turbans | حجاب وتربون سباحة | Y:swim hijab!hijab;
 Swimsuits | مايوهات قطعة واحدة | S:Swimwear/Swimsuits
 Two-piece swimwear | مايوهات قطعتين | S:Swimwear/Bikinis
 Men's swim shorts | شورتات سباحة رجالية | Y:swim shorts;S:Swimwear/Men's swimwear
+Swim caps and goggles | بونيهات ونظارات سباحة | N
 ## Gym equipment | أدوات جيم | rubber, cork
 Mats, bands and blocks | سجاد وأحزمة ومكعبات | Y:foam roller;pilates mat;resistance band;yoga block;skipping rope
 Gym bags and gloves | شنط وقفازات جيم | @rp:21;Y:gym gloves!gym_accessories
+Weights and dumbbells | أوزان ودمبلز | N
+Sports balls | كور رياضية | N
+Rackets | مضارب | N
+Boxing and martial arts | ملاكمة وفنون قتالية | N
 # Uniforms and Workwear | الزي الموحد وملابس العمل
 ## Hotel uniforms | زي الفنادق | polyester-cotton
 Front desk and concierge | استقبال وكونسيرج | Y:front desk uniform;bellboy;reception blazer;supervisor blazer
@@ -656,6 +717,8 @@ Shopping bags | شنط تسوق | Y:shopping bag!tote;drawstring bag;non-woven b
 ## Handbags | شنط يد | leather
 Top-handle and tote handbags | شنط يد وتوت | Y:top-handle handbag;leather tote
 Crossbody and sling bags | شنط كروس | Y:crossbody bag;sling bag;S:Bags:waist belt
+Clutches and evening bags | كلاتش وشنط سهرة | N
+Straw and beach bags | شنط قش وبحر | N
 ## Work bags | شنط عمل | canvas, leather
 Laptop bags and sleeves | شنط وجرابات لابتوب | Y:laptop bag;S:Bags:laptop
 Briefcases and messenger bags | شنط مستندات وكروس عمل | S:Bags:messenger;S:Bags:briefcase;S:Bags:document
@@ -665,15 +728,19 @@ Weekenders and duffels | شنط سفر ودافل | Y:weekender;gym duffel;canva
 Shoe, garment and belt bags | شنط أحذية وملابس وخصر | S:Bags/Travel and sport bags:-lunch
 Lunch and cooler bags | شنط أكل وحافظات برودة | S:Bags:lunch
 Luggage | شنط سفر بعجل | N
+Travel organisers | منظمات سفر | N
+Mother and baby bags | شنط أم وطفل | N
 ## Pouches | بوش وشنط صغيرة | cotton
 Pouches and wash bags | شنط مكياج وعناية | Y:wash bag;cosmetic pouch;drawstring laundry
 # Shoes | الأحذية
 ## Sneakers | أحذية رياضية | leather, canvas, knit
-Leather and court sneakers | سنيكرز جلد | Y:leather sneaker;court sneaker;hook-and-loop
+Leather and court sneakers | سنيكرز جلد | Y:leather sneaker;court sneaker
 Canvas shoes | أحذية قماش | Y:canvas low-top;canvas high-top;slip-on canvas
 Running shoes and trainers | أحذية جري وتدريب | Y:running shoe;retro trainer
-## Formal and women's shoes | أحذية رسمية ونسائية | leather, suede
-Loafers and oxfords | لوفر وأكسفورد | Y:loafer;oxford shoe;service shoes
+## Men's classic shoes | أحذية رجالي كلاسيك | leather, suede
+Oxfords and derby shoes | أكسفورد وديربي | Y:oxford shoe;service shoes
+Loafers | لوفر | Y:loafer
+## Women's shoes | أحذية حريمي | leather, suede
 Flats and mules | باليرينا وميول | Y:ballet;mule
 Heels | كعب | Y:block heel
 ## Boots | أحذية برقبة | leather, suede
@@ -682,7 +749,10 @@ Safety boots | أحذية سلامة | Y:safety work boots
 ## Sandals and slides | صنادل وشباشب | leather, rubber
 Leather sandals | صنادل جلد | Y:leather sandal;leather strap sandal;two-strap sandal
 Slides and flip-flops | شباشب خارجية | Y:slide!sandals;flip-flop
-Sport and kids sandals | صنادل رياضية وأطفال | Y:sport sandal;kids mint clog
+Sport sandals | صنادل رياضية | Y:sport sandal
+## Kids shoes | أحذية أطفال | leather, rubber
+Kids sneakers | سنيكرز أطفال | Y:hook-and-loop
+Kids clogs | كلوج أطفال | Y:kids mint clog
 ## Slippers and clogs | شباشب منزلية وكلوج | cotton, felt, rubber
 Hotel slippers | شباشب فنادق | Y:crest embroidered slippers;hotel slippers;closed-toe slipper
 House slippers | شباشب منزلية | Y:felt clog;closed-toe slipper
@@ -716,6 +786,12 @@ Tablet, earbuds and grips | تابلت وسماعات ومقابض | Y:folio;ear
 ## Leather goods | منتجات جلدية | leather
 Belts | أحزمة | N
 Wallets and card holders | محافظ وحوافظ كروت | N
+## Jewellery, watches and eyewear | مجوهرات وساعات ونظارات | silver, gold plated, acetate
+Jewellery | مجوهرات وإكسسوار | N
+Watches | ساعات يد | N
+Sunglasses | نظارات شمس | N
+Hair accessories | إكسسوارات شعر | N
+Umbrellas | شماسي مطر | N
 # Home Textiles | المفروشات
 ## Bed linen | مفارش أسرّة | cotton, sateen, percale, jacquard
 Bed sets | أطقم سرير | Y:bed set;S:Bedding:sheet set
@@ -723,6 +799,7 @@ Sheets | ملايات | Y:sheet!bed_linen;S:Bedding:fitted sheet;S:Bedding:flat 
 Duvet covers | أغطية لحاف | Y:duvet cover;S:Bedding:duvet cover
 Pillowcases | أكياس مخدات | S:Bedding:pillowcase
 Bedspreads and quilts | مفارش سرير | Y:bedspread;quilt!bed_linen;@E22
+Kids bed sets | مفارش أطفال | N
 ## Duvets, pillows and toppers | ألحفة ومخدات | cotton, microfibre
 Duvets | ألحفة | Y:quilted duvet;S:Bedding:comforter
 Pillows | مخدات | Y:pillow!duvet_pillow;S:Bedding:pillow:-pillowcase
@@ -743,17 +820,32 @@ Bath mats | دواسات حمام | Y:bath mat
 Tablecloths and runners | مفارش سفرة | Y:tablecloth;table runner
 Kitchen towels and mitts | مناشف وقفازات مطبخ | Y:kitchen towels;oven mitt;S:Towels/Beach and kitchen towels
 Placemats | مفارش أطباق | Y:placemats
+Cloth napkins | فوط سفرة قماش | N
 ## Living | معيشة | linen, velvet, wool
 Curtains | ستائر | D:curtains
 Cushions | وسائد | Y:cushion!cushions_throws;S:Cushions, curtains & table linen/Cushions and curtains
 Throws and poufs | أغطية كنب وبفات | Y:throw!cushions_throws;@R21
+Sofa and chair covers | أغطية كنب وكراسي | N
 # Carpets and Rugs | السجاد والموكيت
-## Rugs and carpet | سجاد وموكيت | wool, polypropylene, cotton, jute
-Woven rugs | سجاد منسوج | Y:rug
-Handmade and kilim rugs | كليم ويدوي | N
+## Handmade carpets | سجاد يدوي | wool, silk, cotton
+Hand-knotted wool rugs | سجاد صوف عقدة يدوي | N
+Hand-knotted silk rugs | سجاد حرير عقدة يدوي | N
+Handmade and kilim rugs | كليم ونسيج يدوي | N
+Hand-tufted rugs | سجاد تافتينج يدوي | N
+Berber and shaggy rugs | سجاد بربري وشاجي | N
+Tapestries and wall hangings | جوبلان ومعلقات نسيج | N
+## Machine-made carpets and rugs | سجاد ميكانيكي وموكيت | wool, polypropylene, polyester
+Woven rugs | سجاد منسوج مودرن | Y:rug
 Machine-made carpets | سجاد ميكانيكي | N
-Prayer rugs | سجاجيد صلاة | N
+Hallway runners | مشايات وسلالم | N
 Hotel and office carpet | موكيت فنادق ومكاتب | N
+Carpet tiles | بلاط موكيت | N
+## Prayer and mosque | صلاة ومساجد | wool, velvet
+Prayer rugs | سجاجيد صلاة | N
+Mosque carpet | سجاد مساجد | N
+## Natural, outdoor and kids | طبيعي وخارجي وأطفال | jute, cotton, polypropylene
+Jute and natural rugs | سجاد جوت وخامات طبيعية | N
+Outdoor rugs | سجاد خارجي | N
 Kids and bathroom rugs | سجاد أطفال وحمام | N
 # Home Decor and Scents | الديكور والروائح
 ## Decor | ديكور | ceramic, marble, wood, metal
@@ -763,6 +855,9 @@ Trays and objects | صواني وتحف | Y:decorative tray
 Baskets | سلات | Y:woven storage;@hk32
 Photo frames | إطارات صور | @hk29
 Artificial plants | نباتات صناعية | @S103;@fr103
+Lanterns and candle holders | فوانيس وشمعدانات | N
+Metal and wood wall decor | ديكور حائط معدن وخشب | N
+Sculptures and table objects | مجسمات وقطع طاولة | N
 ## Wall art | لوحات | canvas, paper, wood, acrylic
 Canvas | كانفاس | Y:canvas!wall_art
 Framed prints and posters | لوحات وبوسترات | Y:framed!wall_art;oak frame;portrait print;@A22;@L29
@@ -773,6 +868,24 @@ Candles | شموع | Y:candle
 Diffusers | معطرات أعواد | Y:diffuser
 Incense and burners | بخور ومباخر | Y:incense
 Room sprays | معطر جو | N
+# Handcrafted and Luxury Decor | ديكور فاخر وشغل يدوي
+## Metal, wood and inlay | نحاس وخشب وتطعيم | brass, copper, walnut, mother-of-pearl
+Brass and copper pieces | قطع نحاس | N
+Mother-of-pearl and wood inlay | تطعيم صدف وخشب | N
+Carved wood and mashrabiya | خشب محفور ومشربية | N
+Silver-plated tableware | أدوات سفرة مطلية فضة | N
+## Stone, glass and porcelain | حجر وزجاج وبورسلين | alabaster, marble, blown glass, porcelain
+Alabaster and stone pieces | ألاباستر وقطع حجرية | N
+Blown glass and crystal | زجاج منفوخ وكريستال | N
+Fine porcelain and ceramics | بورسلين وسيراميك فاخر | N
+## Classic furniture and lighting | أثاث وإضاءة كلاسيك | gilded wood, marquetry, bronze, crystal
+Classic gilded furniture | أثاث كلاسيك مذهّب | N
+Clocks and mirrors | ساعات ومرايات | N
+Crystal and brass chandeliers | نجف كريستال ونحاس | N
+Designer statement pieces | قطع مميزة بتصميم حديث | N
+## Vintage | فينتدج | wood, brass, glass
+Vintage furniture | أثاث فينتدج | N
+Vintage decor and lighting | ديكور وإضاءة فينتدج | N
 # Cleaning and Household | النظافة والمنزل
 ## Cleaning liquids | منظفات | liquid, gel, tablets
 Laundry | غسيل ملابس | Y:laundry detergent;softener;@rp:71
@@ -781,6 +894,8 @@ Floor and surface cleaners | أرضيات وأسطح | Y:floor cleaner;@L36
 Glass and bathroom cleaners | زجاج وحمامات | Y:glass cleaner;bathroom cleaner
 Refills | عبوات إعادة ملء | Y:refill pouch
 Disinfectants and bleach | مطهرات وكلور | N
+Air fresheners and insect sprays | معطرات جو ومبيدات حشرات | N
+Car care products | منتجات عناية بالسيارات | N
 ## Cleaning tools | أدوات نظافة | microfibre, plastic, cotton
 Mops and buckets | مماسح ودلاء | N
 Brooms and brushes | مكانس يدوية وفرش | N
@@ -798,14 +913,19 @@ Hand and body care | عناية باليدين والجسم | D:body_care
 Soap | صابون | D:soap
 Sun care | واقي شمس | N
 Bath salts and scrubs | أملاح ومقشرات | N
+Face masks | ماسكات وجه | N
+Hair removal | إزالة الشعر | N
 ## Hair and men | شعر ورجالي | liquid, wax, oil
 Hair care | عناية بالشعر | Y:shampoo;hair spray
 Men's grooming | عناية رجالية | Y:hair wax;beard;aftershave
+Hair colour | صبغات شعر | N
 ## Makeup | مكياج | powder, liquid
 Face | مكياج الوجه | Y:blush compact;compact powder;highlighter;foundation;concealer
 Eyes | مكياج العيون | Y:palette;mascara;eyeliner
 Lips and nails | الشفاه والأظافر | Y:lipstick;gloss;nail polish
 Brushes and sets | فرش وأطقم | Y:brush set;makeup set
+Beauty tools | أدوات تجميل | N
+Lashes and nail accessories | رموش وإكسسوارات أظافر | N
 ## Fragrance | عطور | spray, oil
 Perfumes | عطور | Y:perfume!fragrance
 Oud, oils and bakhoor | عود وبخور | Y:oil roller;roll-on;bakhoor gift
@@ -813,6 +933,7 @@ Oud, oils and bakhoor | عود وبخور | Y:oil roller;roll-on;bakhoor gift
 Oral care | عناية بالأسنان | N
 Baby care | عناية بالمواليد | N
 Cotton and sanitary products | قطن ومنتجات صحية | N
+Baby diapers and wipes | حفاضات ومناديل أطفال | N
 # Health and Medical | المستلزمات الطبية
 ## Clinic consumables | مستهلكات عيادات | nitrile, non-woven, cotton
 Gloves, masks and gowns | قفازات وكمامات | Y:nitrile;surgical gloves;surgical masks;caps!medical_disposables;aprons!medical_disposables;isolation gown;surgical gown;@H8;@H62;@rp:79
@@ -832,6 +953,10 @@ Mobility | كراسي متحركة ومشّايات | Y:wheelchair;walker;crutch
 Dental | عيادات أسنان | Y:dental chair;@H33;@H34;@H35
 ## Supports | دعامات | neoprene, elastic
 Braces and belts | دعامات وأحزمة | Y:brace;wrist support;lumbar;collar!orthopaedic;sling!orthopaedic;insoles
+## Home health | صحة منزلية | plastic, gel
+Vitamins and supplements | فيتامينات ومكملات | N
+Home health devices | أجهزة قياس منزلية | N
+Hot and cold packs | كمادات ساخنة وباردة | N
 # Food and Drinks | الأغذية والمشروبات
 ## Dates and dried fruit | تمور وفواكه مجففة | bulk, retail, gift
 Dates | تمور | D:dates
@@ -850,14 +975,22 @@ Canned food | معلبات | N
 Pickles and olives | مخللات وزيتون | N
 Flour and sugar | دقيق وسكر | N
 Date syrup and vinegar | دبس وخل | N
+Halawa and tahini | حلاوة وطحينة | N
+Cooking oils and ghee | زيوت طهي | N
+Breakfast cereals | حبوب إفطار | N
+Noodles and ready meals | نودلز ووجبات جاهزة | N
+Baby food | أغذية أطفال | N
 ## Frozen and chilled | مجمد ومبرد | frozen, chilled
 Frozen vegetables and fruit | خضار وفاكهة مجمدة | N
 Cheese, ghee and dairy | جبن وسمنة | N
+Frozen dough and pastry | عجائن ومعجنات مجمدة | N
 ## Sweets and snacks | حلويات وسناكس | box, bar, bag
 Chocolate | شوكولاتة | Y:chocolate!chocolate_sweets
 Arabic sweets | حلويات شرقية | Y:arabic sweets
 Biscuits and wafers | بسكويت | N
 Chips and snacks | مقرمشات وسناكس | N
+Healthy snacks and bars | سناكس صحية وبروتين بار | N
+Candy and gum | حلوى ولبان | N
 ## Bottled and canned drinks | مشروبات معبأة | bottle, can
 Water, juice and soft drinks | مياه وعصائر وغازية | D:drinks
 # Hotel Supplies | مستلزمات الفنادق
@@ -872,6 +1005,8 @@ Laundry bags | أكياس غسيل | Y:laundry bag!hotel_amenities
 Notepads and door hangers | مفكرات وعلّاقات أبواب | Y:notepad and pen!hotel_amenities;door hanger
 Room folders and signs | ملفات ولافتات غرف | N
 Minibar snacks | سناكس ميني بار | Y:snack pack
+Hotel signs and room numbers | لوحات وأرقام غرف | N
+Room trays, bins and accessories | صواني وسلات وإكسسوارات غرف | N
 # Packaging | التغليف
 ## Boxes | علب | corrugated, rigid board, wood
 Mailer and shipping boxes | علب شحن | D:mailer_box
@@ -882,14 +1017,20 @@ Paper shopping bags | أكياس ورق | D:paper_shopping_bag
 Stand-up pouches | أكياس قابلة للوقوف | D:standup_pouch
 Food and bakery bags | أكياس مخبوزات | D:food_bags
 Plastic bags and film rolls | أكياس ورولات بلاستيك | N
+Fabric dust bags | أكياس قماش حافظة | N
+Tissue paper and ribbons | ورق تغليف وشرائط | N
 ## Food packaging | عبوات مطاعم | paper, bagasse, plastic, foil
 Paper and cold cups | أكواب ورقية وباردة | D:cups;@G5
 Takeaway boxes and bowls | علب وأوعية طعام | Y:white boxes;burger;fries;sandwich wedge;salad container;food bowl;deli container;foil container;bagasse
 Cutlery, straws and napkins | أدوات مائدة وشفاطات ومناديل | Y:wooden cutlery;straws;printed napkins;@G16;@G21
+Moulded pulp and egg trays | عبوات لب الورق وكراتين بيض | N
 ## Bottles and jars | زجاجات وبرطمانات | glass, PET, aluminium
 Cosmetic bottles and tubes | عبوات تجميل | D:cosmetic_bottles
 Glass jars | برطمانات زجاج | D:glass_jars
 Food bottles and tins | زجاجات وعلب معدنية للأغذية | N
+Perfume bottles and caps | زجاجات عطور وأغطية | N
+Metal tins | علب صفيح | N
+Aerosol cans | عبوات سبراي | N
 ## Labels and tags | ليبل وتاجات | paper, satin, foil
 Stickers and roll labels | ملصقات ورولات ليبل | D:labels_stickers
 Hang tags | بطاقات معلّقة | D:hang_tags
@@ -901,6 +1042,8 @@ Tape, film and protection | كراتين ولاصق وحماية | D:shipping_pa
 Gift sets | أطقم هدايا | D:corporate_gift_set
 Awards and trophies | دروع وجوائز | Y:award box
 Event giveaways | توزيعات | N
+Keychains | ميداليات مفاتيح | N
+Lanyards, badges and pins | حبال تعريف وبادجات ودبابيس | N
 ## Stationery | أدوات مكتبية | paper, leather, metal
 Notebooks and planners | دفاتر وأجندات | Y:notebooks;planner;notepad and pen!notebooks
 Pens | أقلام | Y:metal pens
@@ -929,6 +1072,9 @@ Linen | كتان | D:linen
 Knits | أقمشة تريكو | D:knits
 Luxury and upholstery | أقمشة فاخرة وتنجيد | Y:jacquard!cotton_fabric;crêpe;velvet!cotton_fabric;upholstery fabric;@Q21;@Q17;@Q26
 Technical fabrics | أقمشة فنية ومقاومة للمياه | @Q31;@Q32;@Q33;@Q34;@Q35;@Q36;@Q37;@Q45
+Printed fabrics | أقمشة مطبوعة | N
+Leather and faux leather | جلد طبيعي وصناعي | N
+Lace and embroidered fabrics | دانتيل وأقمشة مطرزة | N
 ## Trims | إكسسوارات خياطة | metal, polyester
 Zips and buttons | سحّابات وأزرار | Y:zips;buttons
 Threads, ribbons and elastic | خيوط وشرائط ومطاط | Y:thread;ribbons;elastic;drawcords;webbing;lace;@Q41
