@@ -138,3 +138,69 @@ window.addEventListener("load",function(){setTimeout(function(){if(want==="en"&&
 /* the Back button follows the last choice */
 window.addEventListener("pageshow",function(e){if(e.persisted&&!OTHER){var s=saved()||"en";if(s!==want)setLang(s)}});
 })();
+
+/* ---------- Back ----------
+   Every inner page gets a Back button in its header. It returns to the page the visitor came from, at the
+   place where they left it. The pages visited are kept for this tab, because the preview hides the previous
+   address (document.referrer is always empty there) and a page opened straight from a link has none.
+   A page with its own steps sets window.PT_BACK (Studio); PT_leave() goes to the page before this one. */
+(function(){
+if(window.PT_leave)return;
+var root=document.documentElement,KEY="pt-trail",RET="pt-return",nav=window.navigation,PARENT={"ready-type.html":"ready-products.html","hub-app.html":"hub.html"};
+var file=function(p){return p.split("/").pop()||"index.html"},here=file(location.pathname)+location.search;
+function get(){try{return JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){return []}}
+function put(t){try{sessionStorage.setItem(KEY,JSON.stringify(t.slice(-40)))}catch(e){}}
+function returning(){try{var r=sessionStorage.getItem(RET);sessionStorage.removeItem(RET);if(r===here)return true}catch(e){}
+  var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];return !!n&&n.type==="back_forward"}
+function arrive(back){var t=get(),i=-1;if(back)for(i=t.length-1;i>=0&&t[i].u!==here;i--);
+  if(i>=0){t=t.slice(0,i+1);put(t);return t[i].y}
+  if(!t.length||t[t.length-1].u!==here)t.push({u:here,h:location.hash,y:0});put(t);return 0}
+var y=arrive(returning());
+window.addEventListener("pagehide",function(){var t=get(),e=t[t.length-1];if(e&&e.u===here){e.y=Math.round(scrollY);e.h=location.hash;if(nav&&nav.currentEntry)e.k=nav.currentEntry.key;put(t)}});
+window.addEventListener("pageshow",function(e){if(e.persisted)arrive(true)});
+/* back at the same place: pages that draw themselves reach their height a little later */
+if(y>0){var stop=false,to=function(){if(!stop&&Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:"instant"})};
+  ["wheel","touchstart","pointerdown","keydown"].forEach(function(n){window.addEventListener(n,function(){stop=true},{once:true,passive:true})});
+  document.addEventListener("DOMContentLoaded",function(){setTimeout(to,0)});
+  window.addEventListener("load",function(){[0,250,800].forEach(function(d){setTimeout(to,d)})})}
+function leave(){
+  var t=get(),p=t[t.length-2],link=p?p.u+(p.h||""):/^blog-/.test(here)?"blog.html":PARENT[file(location.pathname)]||"index.html";
+  var go=function(){if(p)try{sessionStorage.setItem(RET,p.u)}catch(e){}location.href=link};
+  /* the browser's own way when it leads to the same page, so its Back and Forward buttons stay in step */
+  if(p&&p.k&&nav&&nav.traverseTo&&nav.entries().some(function(n){return n.key===p.k&&n.index<nav.currentEntry.index})){
+    var gone=false;window.addEventListener("pagehide",function(){gone=true},{once:true});
+    var r=nav.traverseTo(p.k);r.committed.catch(function(){});r.finished.catch(function(){});setTimeout(function(){if(!gone)go()},1500);return}
+  go()}
+function back(){
+  if(window.PT_BACK)return window.PT_BACK();
+  /* pages that move by address (Design Your Own: #c=…) step back inside the page first */
+  if(/=/.test(location.hash)){var l=nav&&nav.entries?nav.entries():null,k=l&&nav.currentEntry?nav.currentEntry.index-1:-1;
+    if(l?k>=0&&l[k].sameDocument:history.length>1)return history.back()}
+  leave()}
+window.PT_leave=leave;
+
+document.addEventListener("DOMContentLoaded",function(){
+  var bar=document.querySelector("header .nav")||document.querySelector("header");if(!bar||here.split("?")[0]==="index.html")return;
+  var b=document.createElement("button");b.type="button";b.className="pt-back";b.title="Back";b.setAttribute("aria-label","Back");
+  b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  b.addEventListener("click",back);
+  var own=bar.querySelector("#sv-back");own?own.after(b):bar.prepend(b);if(own)return;
+  /* room for it: beside the header where the window has a margin; else, only if the header is full, the logo keeps its mark and drops its name */
+  var logo=bar.querySelector(".logo"),fit=function(){bar.classList.remove("pt-out","pt-tight");if(!logo)return;
+    var q=bar.getBoundingClientRect(),W=root.clientWidth,rtl=getComputedStyle(bar).direction==="rtl",m=b.getBoundingClientRect(),cs=getComputedStyle(bar),pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0;
+    if((rtl?W-m.right:m.left)>=60)bar.classList.add("pt-out");
+    var over=[].some.call(bar.children,function(c){var x=c.getBoundingClientRect(),p=getComputedStyle(c).position;return x.width&&p!=="absolute"&&p!=="fixed"&&(rtl?x.left<Math.max(0,q.left+pl)-1:x.right>Math.min(W,q.right-pr)+1)});
+    if(over)bar.classList.add("pt-tight")};
+  fit();window.addEventListener("resize",fit);window.addEventListener("pt:lang",fit);window.addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)});
+var css=document.createElement("style");css.textContent=".pt-out .pt-back{margin-inline-start:-52px}.pt-tight .logo>span:not(.mark){display:none}header .wrap.nav.pt-tight{gap:8px!important}.pt-back{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;margin:0;border:1px solid #D9D6EA;border-radius:50%;background:#fff;color:#141238;cursor:pointer}.pt-back:hover{border-color:#5A2BE8;color:#5A2BE8}.pt-back:focus-visible{outline:3px solid #5A2BE8;outline-offset:2px}[dir=rtl] .pt-back svg{transform:scaleX(-1)}@media(max-width:979px){#sv-back:not([hidden])~.pt-back{display:none}}";
+document.head.appendChild(css);
+
+/* the browser's Back closes an open window (a form, a large photo) first, and keeps the page */
+var P=window.HTMLDialogElement&&HTMLDialogElement.prototype;
+if(P&&P.showModal&&nav&&nav.addEventListener){var show=P.showModal,left=0;
+  nav.addEventListener("navigate",function(e){if(e.navigationType!=="traverse")left=Date.now()});
+  P.showModal=function(){show.call(this);if(document.body.classList.contains("sv")||history.state&&history.state.ptDialog)return;
+    var d=this;history.pushState({ptDialog:1},"");
+    d.addEventListener("close",function(){var at=Date.now();setTimeout(function(){if(history.state&&history.state.ptDialog&&!document.querySelector("dialog[open]")&&left<at)history.back()},60)},{once:true})};
+  window.addEventListener("popstate",function(e){if(!(history.state&&history.state.ptDialog)){var d=document.querySelector("dialog[open]");if(d&&!document.body.classList.contains("sv")){e.stopImmediatePropagation();d.close()}}},true)}
+})();

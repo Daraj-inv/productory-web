@@ -19,8 +19,16 @@ function arrived(k,uri){
   document.querySelectorAll('img[src^="'+GIF+'"]').forEach(fill);
 }
 function line(l){var t=l.indexOf("\t");if(t>0)try{arrived(l.slice(0,t),l.slice(t+1).trim())}catch(e){}}
-function read(url){return fetch(url,{priority:"low"}).then(function(r){
-  if(!r.ok)throw new Error(url+" "+r.status);
+/* The preview's server lets the browser keep nothing, so each visit used to download every photo again.
+   A photo file is kept here after its first download. Its size (and version, where the server gives one) is
+   checked on the next visit, so a changed file is always fetched again. */
+var STORE="pt-photos",sig=function(r){return (r.headers.get("etag")||r.headers.get("last-modified")||"")+"|"+(r.headers.get("content-length")||"")};
+function kept(url){return Promise.resolve().then(function(){return caches.open(STORE)}).then(function(c){return c.match(url)}).then(function(k){
+  if(!k)return null;return fetch(url,{method:"HEAD"}).then(function(h){return h.ok&&/\d/.test(sig(h))&&sig(h)===k.headers.get("x-sig")?k:null})}).catch(function(){return null})}
+function keep(url,r){try{if(/\d/.test(sig(r)))var c=r.clone(),s=sig(r);else return;
+  caches.open(STORE).then(function(st){return st.put(url,new Response(c.body,{headers:{"content-type":"text/plain","x-sig":s}}))}).catch(function(){})}catch(e){}}
+function read(url){return kept(url).then(function(k){if(k)return k;return fetch(url,{priority:"low"}).then(function(r){
+  if(!r.ok)throw new Error(url+" "+r.status);keep(url,r);return r})}).then(function(r){
   if(!r.body||!r.body.getReader)return r.text().then(function(t){t.split("\n").forEach(line)});
   var rd=r.body.getReader(),dec=new TextDecoder(),buf=[];
   function next(){return rd.read().then(function(x){
