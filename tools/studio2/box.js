@@ -21,7 +21,7 @@ const K={
  "poly-mailer":{pid:B+"pk-16",faces:[{q:[190,55,808,55,808,943,190,943],w:30,h:43,logo:[.14,.26,.86,.76]}]},
  "garment-bag":{pid:"bags-catalogue-bags-24",faces:[{q:[343,50,655,50,655,940,343,940],w:60,h:150,logo:[.56,.2,.93,.32]}]},
  "drawstring":{pid:"bags-catalogue-bags-29",only:[290,112,350,70,470,82,600,64,690,68,704,130,742,250,758,420,772,600,792,800,810,945,150,945,168,760,184,480,200,300,240,200],faces:[{q:[170,60,795,60,805,940,155,940],w:25,h:35,logo:[.2,.42,.8,.86]}]},
- "header-card":{pid:B+"pk-24",view:[245,535,415,415],wipe:[[200,500,172,130],[200,700,60,260],[600,660,100,300]],only:[347,692,395,645,488,645,535,692,535,930,524,943,360,943,347,930],cut:[[428,618,452,618,456,672,446,686,434,686,424,672]],faces:[{q:[347,645,535,645,535,943,347,943],w:6,h:9.5,logo:[.1,.3,.9,.9]}]},
+ "hang-tag":{pid:B+"pk-24",view:[245,535,415,415],wipe:[[200,500,172,130],[200,700,60,260],[600,660,100,300]],only:[347,692,395,645,488,645,535,692,535,930,524,943,360,943,347,930],cut:[[428,618,452,618,456,672,446,686,434,686,424,672]],faces:[{q:[347,645,535,645,535,943,347,943],w:6,h:9.5,logo:[.1,.3,.9,.9]}]},
  "polybag":{src:"img/studio/pack-polybag.webp",view:[190,110,650,780],col:0,faces:[{q:[440,430,726,430,726,770,440,770],w:18,h:21,logo:[.04,.04,.96,.96]}]},
  "bottle-box":{pid:B+"pk-09",faces:[{q:[324,68,548,91,548,941,321,918],w:9,h:34,logo:[.12,.3,.88,.78]},{q:[548,91,675,65,672,896,548,941],w:6,h:34}]},
  "bubble-mailer":{pid:B+"pk-17",faces:[{q:[57,165,943,165,943,827,57,827],w:32,h:24,logo:[.16,.32,.84,.88]}]},
@@ -29,6 +29,14 @@ const K={
  "zip-bag":{pid:"packaging-produ-pk-22",col:0,faces:[{q:[289,58,740,84,750,908,243,921],w:45,h:70,logo:[.2,.34,.8,.76]}]},
  "art-box":{pid:L+"pl-30",faces:[{q:[275,108,809,75,800,880,275,943],w:50,h:70,logo:[.14,.28,.86,.72]},{q:[190,92,275,110,275,943,196,893],w:8,h:70}]},
  "crate":{pid:L+"pl-39",col:0,faces:[{q:[195,81,704,62,704,941,201,909],w:50,h:78,logo:[.16,.28,.84,.72]}]},
+ "white-carton":{img:"img/studio/pack-white-carton.webp",col:0,white:1,faces:[{q:[72,298,942,298,935,825,75,825],w:45,h:28,logo:[.2,.16,.8,.84]}]},
+ "shoe-box":{pid:L+"pl-43",faces:[{q:[68,472,806,520,802,730,76,674],w:33,h:10,logo:[.12,.1,.88,.9]},{q:[266,268,944,308,810,416,56,366],w:33,h:20},{q:[56,366,810,416,808,520,62,470],w:33,h:4},{q:[810,416,944,308,940,410,808,520],w:20,h:4},{q:[806,520,934,416,934,614,802,730],w:20,h:10}]},
+ "perfume-box":{pid:L+"pl-37",faces:[{q:[406,114,754,94,744,910,408,944],w:8,h:18,logo:[.1,.2,.9,.8]},{q:[246,76,406,114,408,944,250,868],w:8,h:18}]},
+ "display-box":{pid:B+"pk-10",faces:[{q:[372,56,876,76,866,514,368,468],w:24,h:20,logo:[.1,.14,.9,.86]},{q:[126,712,674,776,670,944,128,880],w:24,h:7,logo:[.12,.36,.88,.92]}]},
+ "flat-box":{pid:L+"pl-44",faces:[{q:[56,152,884,180,874,858,66,782],w:20,h:17,logo:[.14,.2,.86,.8]},{q:[884,180,938,180,934,816,874,858],w:3,h:17},{q:[100,142,938,180,884,180,56,152],w:20,h:3}]},
+ "cube-box":{pid:"packaging-produ-pk-24",faces:[{q:[60,184,666,240,666,934,70,840],w:11,h:11,logo:[.14,.52,.86,.92]},{q:[666,240,942,112,932,772,666,934],w:11,h:11},{q:[370,62,942,112,666,240,60,184],w:11,h:11}]},
+ /* a clear bag around the product itself: the shine and the creases come from a photo of a real bag */
+ "clear-bag":{img:"img/studio/pack-film.webp",col:0,bag:1,faces:[]},
  "tissue":{src:"img/studio/pack-tissue.webp",view:[190,150,620,700],disc:[500,500,79],faces:[{q:[256,207,743,207,743,795,257,795],w:27,h:33}]}};
 const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 /* square to four corners (projective) */
@@ -51,9 +59,23 @@ function art(g,d,x,y,w,h){const im=d.art,t=(d.text||"").trim(),l=(d.line||"").tr
   let IW=0,IH=0;if(im){const k=Math.min(w/im.width,ih/im.height);IW=im.width*k;IH=im.height*k}
   const g1=im&&(t||ls)?h*.05:0,g2=ls&&t?ts*.28:0,tot=IH+g1+ts+g2+ls;let Y=y+(h-tot)/2;
   if(im){g.drawImage(im,cx-IW/2,Y,IW,IH);Y+=IH+g1}if(t){g.font=F(ts);g.fillText(t,cx,Y+ts/2);Y+=ts+g2}if(ls){g.font=F(ls);g.fillText(l,cx,Y+ls/2)}g.restore()}
+/* the clear bag, made to the size of what is in it (d.inside: a picture without background). Empty when we have no flat picture of the product */
+function bag(g,d,W,H,bg){const n=d.inside,a=n?n.width/n.height:.74,M=Math.min(W,H)*.07;
+  /* a rim all around, and a closed strip above the product */
+  const rim=.07,strip=.13;let h=H-2*M,w=0;const inW=()=>h*(1-strip-rim)*a;w=inW()/(1-2*rim);if(w>W-2*M){w=W-2*M;h=w*(1-2*rim)/a/(1-strip-rim)}
+  const x=(W-w)/2,y=(H-h)/2,R=Math.min(w,h)*.018,box=()=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,R):g.rect(x,y,w,h)};
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.globalAlpha=1;g.clearRect(0,0,W,H);if(bg){g.fillStyle=bg;g.fillRect(0,0,W,H)}
+  g.save();g.shadowColor="rgba(28,40,48,.28)";g.shadowBlur=W*.03;g.shadowOffsetY=W*.012;g.fillStyle="#E3EAEE";box();g.fill();g.restore();
+  g.save();box();g.clip();
+  if(n){const iw=w*(1-2*rim),ih=iw/a,ix=x+w*rim,iy=y+h*strip+(h*(1-strip-rim)-ih)/2;g.save();g.shadowColor="rgba(28,40,48,.3)";g.shadowBlur=W*.02;g.shadowOffsetY=W*.006;g.drawImage(n,ix,iy,iw,ih);g.restore()}
+  g.fillStyle="rgba(226,234,240,.16)";g.fillRect(x,y,w,h);g.globalAlpha=n?.8:1;g.drawImage(d.photo,x,y,w,h);g.globalAlpha=1;
+  /* the closed strip and the welded edges */
+  const t=y+h*.075;g.fillStyle="rgba(255,255,255,.3)";g.fillRect(x,y,w,h*.075);[[0,"rgba(110,130,145,.45)"],[h*.006,"rgba(255,255,255,.9)"],[h*.016,"rgba(110,130,145,.35)"]].forEach(([k,c])=>{g.fillStyle=c;g.fillRect(x,t+k,w,Math.max(1,h*.003))});
+  g.strokeStyle="rgba(95,115,130,.55)";g.lineWidth=Math.max(1,W*.003);box();g.stroke();g.restore();
+  if(n)art(g,d,x+w*.33,y+h*.83,w*.34,h*.11);else art(g,d,x+w*.18,y+h*.36,w*.64,h*.34)}
 /* d: {photo,pack,col,pat:{img,ar}|null,size (share of the front),art,text,line,fg,font}. The whole pack centred in the canvas */
 let ly=null;
-function draw(cv,d,bg){const k=K[d.pack];if(!k||!d.photo)return;const im=d.photo,v=k.view||[20,20,960,960],W=cv.width,H=cv.height,z=Math.min(W/v[2],H/v[3])*(k.src?1:.94),X=(W-v[2]*z)/2-v[0]*z,Y=(H-v[3]*z)/2-v[1]*z,g=cv.getContext("2d");
+function draw(cv,d,bg){const k=K[d.pack];if(!k||!d.photo)return;if(k.bag)return bag(cv.getContext("2d"),d,cv.width,cv.height,bg);const im=d.photo,v=k.view||[20,20,960,960],W=cv.width,H=cv.height,z=Math.min(W/v[2],H/v[3])*(k.src?1:.94),X=(W-v[2]*z)/2-v[0]*z,Y=(H-v[3]*z)/2-v[1]*z,g=cv.getContext("2d");
   const N=Math.round(1000*z);ly=ly||mk(1,1);if(ly.width!==N){ly.width=ly.height=N}const t=ly.getContext("2d");t.globalCompositeOperation="source-over";t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,N,N);const s=z;
   const px=Math.min(60,1100*z/Math.max(k.faces[0].w,k.faces[0].h)/1),tileW=k.faces[0].w*(d.size||.5);
   const tiles=(c,w,h)=>{const q=c.getContext("2d"),p=mk(tileW*px,tileW*px*(d.pat.ar||1));p.getContext("2d").drawImage(d.pat.img,0,0,p.width,p.height);q.fillStyle=q.createPattern(p,"repeat");q.fillRect(0,0,w,h)};

@@ -47,6 +47,8 @@ def place(m,k,it,sub,back):
 def white(im,m):
     """grey or beige cloth to white, so any colour can go on it"""
     e=cv2.erode(m,np.ones((9,9)));c=np.array([np.percentile(im[...,i][e>0],88)for i in range(3)]);o=np.clip(im*(246/c),0,255);a=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.2)[...,None];return (im*(1-a)+o*a).astype(np.uint8)
+# sleeves seen from the side: the middle is the crease that runs down from the shoulder seam; width in cm; outline up to the back armhole
+FIX={'19_21': (0.62, 11.5, None), '19_27': (0.5965, 13, None), '19_28': (0.557, 13, [0.575, 0.27, 0.55, 0.265, 0.525, 0.268, 0.502, 0.288, 0.493, 0.304, 0.499, 0.367, 0.498, 0.405, 0.556, 0.4035, 0.574, 0.412, 0.589, 0.4, 0.595, 0.377, 0.606, 0.336, 0.613, 0.3, 0.6, 0.281]), '19_26': (0.562, 7, [0.575, 0.292, 0.532, 0.31, 0.519, 0.352, 0.518, 0.395, 0.54, 0.39, 0.574, 0.385, 0.588, 0.398, 0.596, 0.37, 0.608, 0.336, 0.602, 0.312, 0.588, 0.298]), '19_41': (0.572, 10, [0.59, 0.253, 0.555, 0.267, 0.532, 0.308, 0.529, 0.372, 0.5366, 0.443, 0.519, 0.483, 0.507, 0.514, 0.495, 0.546, 0.545, 0.558, 0.562, 0.53, 0.579, 0.5, 0.593, 0.46, 0.602, 0.42, 0.61, 0.38, 0.627, 0.34, 0.622, 0.285, 0.61, 0.262]), '19_37': (0.565, None, None), '19_43': (0.562, None, None)}
 def left(n):
     """a photo of the left side: the place of the sleeve and leg prints is set by hand (pk19.py)"""
     k=n[:5];im=base(n)[0];M=cv2.imread(f'/tmp/w2/m/{n}.png');m,b=(M[...,0]>0).astype(np.uint8),(M[...,1]>0).astype(np.uint8);b=b if b.any()else None
@@ -64,6 +66,10 @@ def left(n):
         x0,y0,x1,y1=LEG[z];sa['lo']=[round((x0+x1)/2/W,4),round((y0+y1)/2/H,4),round(-float(np.degrees(np.arctan2(x1-x0,y1-y0))),1),round((y1-y0)/u,1)]
         if z not in AR:ge.update(cx=round((x0+x1)/2/W,4),s=round(y0/H,4))
     if z in CAPS:x,y,a=CAPS[z];sa['sd']=[round(x/W,4),round(y/H,4),a];ge.update(cx=round(x/W,4),s=.12)
+    if k in FIX:
+        x,c,R=FIX[k];sa['ls'][0]=ge['cx']=x
+        if c:sa['ls'][4]=c
+        if R:ge['R']=R
     w.update(sa=sa,ge=ge,box=box(m));L=[('',webp(im,Q)),(':m',webp(soft(m,im),62))]
     if b is not None:w['bx']=box(b);L.append((':b',webp(soft(b,im),62)))
     return w,L
