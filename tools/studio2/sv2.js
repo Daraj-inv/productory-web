@@ -141,7 +141,7 @@ function legsOf(sp){if("legs" in sp)return sp.legs;const C=clothOf(sp),w=C.w,h=C
 /* real length of trousers from the waist to the hem, in cm */
 function legLen(x,L){const n=x.n+" "+(x.g||""),k=/baby/i.test(n)?.42:/kids|girls|boys/i.test(n)?.7:1,r=(L.y1-L.y0)/L.wide;return k*(/biker/i.test(n)?45:r>1.75?/capri|cropped/i.test(n)?78:100:r>1.2?70:/bikini|swimsuit|tankini/i.test(n)?22:42)}
 /* a legging lying flat is narrower than on the leg: the cloth stretches, and the print with it */
-const NARROW=9.6,STRETCH=1.2;
+const NARROW=11.2,STRETCH=1.35;
 function legFrame(id,sp){const L=legsOf(sp);if(!L)return null;const x=it(),home=specs[S.pid+"-"+(x.v.bottom?"bottom":"front")]||sp,HL=home===sp?L:legsOf(home)||L,len=legLen(x,HL),own=!sp.worn||!sp.worn.ge.k,u=own?(L.y1-L.y0)*LW/L.w/len:sp.ge.k*LW,s=LW/L.w,q=u/s,right=id[0]==="l"; /* the left leg is on the right of the picture */
   if(id==="wl"){const y0=len*.1,y1=len*.03,h=len-y0-y1,yc=L.y0+(y0+h/2)*q;let l=1e9,r=0;for(let y=L.y0;y<=L.y1;y+=4){const a=L.row(y);l=Math.min(l,a.l);r=Math.max(r,a.r)}return {x:(l+r)/2*s,y:yc*s,w:(r-l)/q*.98,h,ang:0,u}}
   if(id[1]==="f"){const top=len*.14,bot=len*.05,h=len-top-bot,m=r=>right?(r.ir+r.r)/2:(r.l+r.il)/2,a=L.row(L.y1-(bot+h*.92)*q),b=L.row(L.y1-(bot+h*.08)*q),ax=m(a),bx=m(b);let w=0;for(let i=0;i<=12;i++){const r=L.row(L.y1-(bot+h*i/12)*q);w=Math.max(w,(right?r.r-r.ir:r.il-r.l)/q)}
@@ -150,9 +150,9 @@ function legFrame(id,sp){const L=legsOf(sp);if(!L)return null;const x=it(),home=
     return {x:(ax+bx)/2*s,y:yc*s,w:clamp(Math.min(wd(a),wd(L.row(yc)))*.96,4,26),h,ang:-Math.atan2(bx-ax,h*.8*q)*180/Math.PI,u}}
   const top=len*(len>60?.2:.16),bot=len*.07,ys=[],xe=[],ws=[];for(let i=0;i<=16;i++){const y=L.y1-(bot+(len-top-bot)*i/16)*q,r=L.row(y);ys.push(y);xe.push(right?r.r:r.l);ws.push((right?r.r-r.ir:r.il-r.l)/q)}
   /* wide enough to read from the side: three quarters of a wide leg, nearly all of a narrow one. No longer than the side photo can show */
-  const lw=ws.sort((a,b)=>a-b)[5],w=clamp(lw*.76,Math.min(9.5,lw*.95),12),sd=(window.SVW||[]).find(e=>e.sa&&e.sa.lo&&e.p.concat(e.q||[]).includes(x.id)),h=Math.min(len-top-bot,sd?sd.sa.lo[3]/(w<NARROW?STRETCH:1):1e3);
+  const lw=ws.sort((a,b)=>a-b)[5],w=clamp(lw*.92,Math.min(10.4,lw*1.15),13),sd=(window.SVW||[]).find(e=>e.sa&&e.sa.lo&&e.p.concat(e.q||[]).includes(x.id)),h=Math.min(len-top-bot,sd?sd.sa.lo[3]/(w<NARROW?STRETCH:1):1e3);
   const n=ys.length,my=ys.reduce((a,b)=>a+b)/n,mx=xe.reduce((a,b)=>a+b)/n;let sxy=0,syy=0;ys.forEach((y,i)=>{sxy+=(y-my)*(xe[i]-mx);syy+=(y-my)**2});const k=sxy/syy,sg=right?1:-1,off=ys.map((y,i)=>(xe[i]-(mx+k*(y-my)))*sg).sort((a,b)=>a-b)[4];
-  return {x:(mx+sg*off-sg*(w/2+.6)*q)*s,y:my*s,w,h,ang:-Math.atan(k)*180/Math.PI,u}}
+  return {x:(mx+sg*off-sg*(w/2+Math.min(.6,(lw-w)/2))*q)*s,y:my*s,w,h,ang:-Math.atan(k)*180/Math.PI,u}}
 /* the opening of a front photo: l(y) and r(y) are the edges of the two halves, y1 the row where it ends (fractions of the photo).
    Garments worn open have measured edges (sv2-config.js); a zip or a row of buttons keeps a strip of 2 cm free */
 const ipol=(q,y)=>{if(y<=q[0][0])return q[0][1];for(let i=1;i<q.length;i++)if(y<=q[i][0]){const a=q[i-1],b=q[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return q[q.length-1][1]};
