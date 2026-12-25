@@ -55,22 +55,23 @@ for m in {p[5] for p in P if p[5]}: say(m,materials.AR[m])
 use={m for c in cats for s in c['subs'] if 'm' in s for t in s['t'] for m in t['i']}
 for i,p in enumerate(P):
     if i not in use: p[5]=''
-# photos: one file per group of neighbouring subcategories (about 60 photos); a photo lives in one file
+# photos: one file per group of neighbouring subcategories (about 80 photos); a photo lives in one file
 packs=[];home={}
 for c in cats:
     for s in c['subs']:
         ph=[p for p in dict.fromkeys('img/'+P[i][0]+'.webp' for t in s['t'] for i in t['i']) if p not in home]
-        if not packs or len(packs[-1])+len(ph)>62 and len(packs[-1])>20: packs.append([])
+        if not packs or len(packs[-1])+len(ph)>90 and len(packs[-1])>30: packs.append([])
         packs[-1]+=ph
         for p in ph: home[p]=len(packs)
         s['k']=sorted({home['img/'+P[i][0]+'.webp'] for t in s['t'] for i in t['i']})
 # covers: small photos of the type cards, one file per few categories
 os.makedirs('img/rc',exist_ok=True)
+made=set()
 def cover(p):
     o='img/rc/'+key(p).replace('/','-')+'.webp'
-    if not os.path.exists(o):
-        im=Image.open(path(p)).convert('RGB');w,h=im.size;cw=min(w,int(h*.8));ch=min(h,int(w*1.25));x=(w-cw)//2;y=int((h-ch)*.32)
-        im.crop((x,y,x+cw,y+ch)).resize((400,500),Image.LANCZOS).save(o,quality=72,method=6)
+    if o not in made:
+        made.add(o);im=Image.open(path(p)).convert('RGB');w,h=im.size;cw=min(w,int(h*.8));ch=min(h,int(w*1.25));x=(w-cw)//2;y=int((h-ch)*.32)
+        im.crop((x,y,x+cw,y+ch)).resize((400,500),Image.LANCZOS).save(o,quality=62,method=6)
     return o
 top=[];rc=[]
 for c in cats:
@@ -79,7 +80,7 @@ for c in cats:
     for s in c['subs']:
         for t in s['t']: o=cover(t['p']);t['p']=o[7:-5];l.append(o)
     l=list(dict.fromkeys(l))
-    if not rc or len(rc[-1])+len(l)>70: rc.append([])
+    if not rc or len(rc[-1])+len(l)>110: rc.append([])
     rc[-1]+=[p for p in l if p not in rc[-1]];c['k']=len(rc)
 kind=lambda L:[bykind[n] for n in L]
 tcover={t['s']:'img/rc/'+t['p']+'.webp' for c in cats for s in c['subs'] for t in s['t']};tcat={t['s']:c['k'] for c in cats for s in c['subs'] for t in s['t']}

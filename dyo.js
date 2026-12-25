@@ -1,81 +1,149 @@
-/* Design Your Own: categories first, then types, then the blank products. Products come from the Studio's own list
+/* Design Your Own: categories first, then types, then the products, each shown with a finished design. Products come from the Studio's own list
    (sv2-data.js), so both always show the same. Address: design-your-own.html#c=Clothing&s=Dresses */
 (function(){
 var S=window.SV2,$=function(s){return document.querySelector(s)},T=function(s){return window.PT?PT(s):s},isAr=function(){return !!(window.PT_lang&&PT_lang()==="ar")};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-/* photo of a category or type: a worn / in-use photo (img/dy) or a product photo. Without one, its first product is shown.
-   After a change: python3 tools/photos/dyo_covers.py && python3 tools/photos/build.py dyo */
-var COVER={
-"Clothing":"wm_12","Modest & Gulf wear":"wg_04","Sport & fitness":"wu_13","Uniforms & workwear":"wu_01","Bags, caps & accessories":"hd_05","Home textiles":"hm_01","Wall art & decor":"ob_08",
-"Beauty & personal care":"img/rp/76.webp","Food & beverage":"ob_13","Hotel supplies":"img/rp/78.webp","Corporate gifts & giveaways":"ob_02","Phone & tech accessories":"ob_07","Packaging & printing":"ob_12"};
-var COVERS={
-"T-shirts & polos":"wm_01","Shirts & blouses":"ww_18","Sweatshirts & hoodies":"ww_12","Jackets & coats":"wm_18","Dresses":"ww_23","Sleepwear & loungewear":"ww_25","Kids & baby wear":"wk_16","Socks":"bg_08",
-"Abayas":"wg_27","Kaftans & modest wear":"wg_12","Gulf & traditional wear":"wg_22","Hijabs & scarves":"wg_19",
-"Yoga, gym & fitness":"wu_23","Sportswear":"wu_22","Swimwear & burkinis":"wg_18","Fitness accessories":"img/rf/gym2.webp",
-"Hotel":"wu_16","Restaurant & kitchen":"wu_03","Corporate & airline":"wu_19","Healthcare":"wu_05","School":"wk_24","Security, retail & service":"wu_09","Workwear & safety":"wu_07",
-"Caps & hats":"hd_01","Bags":"bg_02","Bedding & pillows":"hm_03","Towels & bathrobes":"hm_07","Cushions & curtains":"hm_02","Table & kitchen linen":"hm_09","Blankets & throws":"hm_05","Baby bedding":"img/rf/E36.webp",
-"Skin, hair & body care":"img/rf/C48.webp","Fragrance":"img/rf/C4.webp","Men's grooming":"img/rf/C45.webp","Makeup":"img/rf/C24.webp",
-"Dates & dried fruits":"img/rf/O23.webp","Coffee & tea":"ob_13","Honey, spreads & spices":"img/rp/88.webp","Snacks & sweets":"img/rf/O13.webp","Drinks":"img/rf/O27.webp",
-"Guest amenities":"img/rp/78.webp","Room items":"img/rf/A17.webp","Welcome & gift food packs":"img/rf/O8.webp",
-"Gift sets & tech gifts":"img/rp/106.webp","Drinkware":"ob_01","Notebooks & stationery":"ob_05","Signs & displays":"ob_10",
-"Boxes":"ob_11","Luxury boxes":"img/rp/91.webp","Pouches & mailers":"img/rf/K18.webp","Paper bags":"ob_12","Bottles, jars & tubes":"img/rp/98.webp","Labels & stickers":"img/rp/100.webp","Food service":"ob_14","Shipping & protective":"img/rf/G32.webp","Printing":"img/rf/G33.webp"};
-/* end of covers */
-var cover=function(id){return PTP.src(id.indexOf("img/")===0?id:"img/dy/"+id+".webp")};
+/* shelves: tools/dyo/tree.js */
+/* The shelves of this page. [name, group, line, types]; a type is [name, "Studio shelf|another one", words in the product name].
+   The first type whose words fit takes the product; a type without words takes what is left of its Studio shelf.
+   A new Studio product therefore finds its place by itself. */
+var GROUPS=[["wear","Clothing"],["modest","Modest & Gulf wear"],["sport","Sport & swim"],["work","Uniforms"],["bags","Bags & accessories"],["home","Home"],["beauty","Beauty, food & hotel"],["gifts","Gifts & tech"],["pack","Packaging & print"]];
+var A="T-shirts & polos",B="Shirts & blouses",H="Sweatshirts & hoodies",J="Jackets & coats",N="Jeans & denim",R="Dresses",L="Sleepwear & loungewear",Y="Kids & baby wear",M="Kaftans & modest wear",U="Gulf & traditional wear",C="Hijabs & scarves",G="Yoga, gym & fitness",P="Sportswear",W="Swimwear & burkinis",K="Caps & hats",E="Bedding & pillows",T1="Towels & bathrobes",X="Phone cases & tech accessories",S1="Notebooks & stationery",D1="Drinkware",G1="Gift sets & tech gifts",V="Event giveaways",O="Bottles, jars & tubes",F1="Food service",I="Printing",Z="Corporate & airline";
+var TREE=[
+["T-shirts","wear","Crew neck, oversized, long sleeve and tank tops.",[["Oversized T-shirts",A,/oversized|boxy|longline/i],["Long sleeve T-shirts",A,/long sleeve(?!.*polo)|3\/4|raglan|henley|modest long/i],["V-neck and open neck T-shirts",A,/v-neck|scoop|boat/i],["Tank tops",A,/tank/i],["Crew neck T-shirts",A]]],
+["Polo shirts","wear","Short and long sleeve piqué polos.",[["Polo shirts",A,/polo/i]]],
+["Shirts","wear","Formal, casual, linen and denim shirts.",[["Kids shirts",B,/^kids/i],["Linen shirts",B,/linen|cuban|mandarin|grandad/i],["Formal shirts",B,/formal|cuff|oxford|tuxedo|spread|classic fitted|short sleeve fitted/i],["Casual shirts",B,/^(denim|over|work|flannel|short sleeve|western|oversized|wrap|cropped|sleeveless|safari|modest|chambray|tunic|peplum)/i]]],
+["Blouses","wear","Satin, ruffle and puff sleeve blouses.",[["Blouses",B,/blouse/i]]],
+["Hoodies","wear","Pullover, zip, oversized and cropped hoodies.",[["Kids hoodies",H,/kids.*hoodie/i],["Zip hoodies",H,/zip hoodie/i],["Oversized hoodies",H,/(oversized|heavyweight|boyfriend).*hoodie/i],["Pullover hoodies",H,/hoodie/i]]],
+["Sweatshirts","wear","Crewneck, quarter zip and half zip.",[["Zip sweatshirts",H,/quarter zip|half zip/i],["Crewneck sweatshirts",H]]],
+["Jackets","wear","Bomber, varsity, puffer, windbreaker and softshell.",[["Bomber and varsity jackets",J,/bomber|varsity|coach/i],["Puffer jackets and vests",J,/puffer/i],["Windbreakers",J,/windbreaker/i],["Softshell and fleece jackets",J,/softshell|fleece/i],["Denim jackets",J+"|"+N,/denim.*jacket/i]]],
+["Coats","wear","Overcoats, trench coats and blazers.",[["Coats and blazers",J,/coat$|overcoat|blazer/i]]],
+["Jeans & denim","wear","Jeans, denim skirts, shorts and shirts.",[["Jeans",N,/jeans/i],["Denim skirts, shorts and shirts",N]]],
+["Dresses","wear","From T-shirt dresses to evening gowns.",[["Evening and party dresses",R,/evening|gown|cocktail|bridesmaid|party|corset/i],["Modest dresses",R,/modest/i],["T-shirt and sweatshirt dresses",R,/t-shirt|hoodie|sweat|polo|tank dress|sporty|tennis/i],["Maxi dresses",R,/maxi/i],["Mini dresses",R,/mini|babydoll|skater|girls/i],["Midi dresses",R,/midi|tea|wrap|slip|shirt dress|pinafore/i],["Casual dresses",R]]],
+["Pyjamas & nightwear","wear","Pyjama sets, nightgowns, robes and lounge sets.",[["Kids pyjamas",L,/kids/i],["Nightgowns and robes",L,/nightgown|robe/i],["Lounge sets",L,/lounge|jersey|hooded|fleece/i],["Pyjama sets",L]]],
+["Baby wear","wear","Bodysuits, sleepsuits, sets and accessories.",[["Bodysuits and sleepsuits",Y,/bodysuit|sleepsuit|romper/i],["Baby sets and accessories",Y,/baby|swaddle/i]]],
+["Kids wear","wear","Dresses, sets and leggings.",[["Girls dresses",Y,/dress/i],["Kids sets and bottoms",Y]]],
+["Socks & slippers","wear","Ankle, crew, sport and winter socks.",[["Kids socks","Socks",/kids|baby|school/i],["Women's socks","Socks",/^women/i],["Sport and grip socks","Socks",/sport|grip|hiking|compression|tube|toe/i],["Slippers","Footwear"],["Everyday socks","Socks"]]],
 
-/* photos of the blank products: the T-shirts are files, the rest arrives per category (ci-*.js, shared with the Studio) */
-var asked={};
-function photos(cn){var f=S.ci[cn];if(!f||asked[cn])return;asked[cn]=1;var s=document.createElement("script");s.src=f;s.async=true;s.onload=paint;s.onerror=function(){asked[cn]=0};document.head.appendChild(s)}
-function pic(p){return p.tee?"img/ts/"+p.tee+"-s.webp":(window.PT_CIMG||{})[p.k||p.sub+"|"+p.n]||""}
-function paint(){document.querySelectorAll("#pick img[data-id]").forEach(function(im){var u=pic(ALL[im.dataset.id]);if(u&&im.getAttribute("src")!==u)im.src=u})}
-var ALL={},LIST=[];S.cats.forEach(function(c){c.subs.forEach(function(s){s.items.forEach(function(p){var o={id:p.id,n:p.n,g:p.g,k:p.k,tee:p.tee,sub:s.n,cat:c.n};ALL[p.id]=o;LIST.push(o)})})});
+["Abayas","modest","Open, closed, belted, butterfly and embroidered.",[["Closed abayas","Abayas",/closed|kaftan|pleated|plisse/i],["Belted and wrap abayas","Abayas",/belted|wrap|trench|blazer/i],["Butterfly and kimono abayas","Abayas",/butterfly|kimono|cape|oversized|wide/i],["Inner dresses and shaylas","Abayas|"+U,/inner dress|shayla/i],["Open abayas","Abayas"]]],
+["Kaftans & jalabiyas","modest","Moroccan kaftans, takchitas, jalabiyas and tunics.",[["Moroccan kaftans and takchitas",M,/moroccan|takchita|ramadan/i],["Prayer dresses",M+"|"+U,/prayer/i],["Modest sets and tunics",M,/set|tunic|sarouel|maxi/i],["Girls abayas",U,/girls abaya/i],["Kaftans and jalabiyas",M]]],
+["Thobes & men's wear","modest","Gulf thobes, kanduras, djellabas and galabeyas.",[["Gulf thobes",U,/thobe|kandura|dishdasha/i],["Djellabas and galabeyas",U]]],
+["Hijabs & scarves","modest","Everyday, instant and sports hijabs, caps and scarves.",[["Under caps",C,/under cap/i],["Instant hijabs",C,/instant|amira|khimar|turban|sports|niqab|prayer|volumizing/i],["Scarves and wraps",C+"|"+K,/scarf|pashmina|^classic$/i],["Everyday hijabs",C]]],
+
+["Gym & yoga wear","sport","Leggings, tops, shorts and training layers.",[["Leggings and yoga pants",G,/legging|pants|tights|jogger/i],["Gym shorts",G,/short(s)?$/i],["Gym jackets and hoodies",G,/jacket|hoodie|zip/i],["Gym tops",G]]],
+["Team sportswear","sport","Football, basketball, tennis, running and cycling.",[["Football",P,/football|goalkeeper/i],["Basketball, volleyball and handball",P,/basketball|volleyball|handball/i],["Tennis and padel",P,/tennis|padel/i],["Tracksuits and joggers",P,/track|jogger/i],["Running, cycling and training",P]]],
+["Swimwear","sport","Swimsuits, bikinis, swim shorts and rash guards.",[["Bikinis",W,/bikini(?!.*burkini)|tankini|2 piece swimsuit/i],["Men's swimwear",W,/^men's/i],["Swimsuits",W,/swimsuit|halter|rash guard|swim dress$|kids swim/i]]],
+["Burkinis","sport","Printed, belted, sport and girls burkinis.",[["Swim hijabs and turbans",W,/^swim (hijab|turban)/i],["Printed burkinis",W,/marble|colour block|botanical|gradient|mosaic|piping/i],["Skirt and belted burkinis",W,/skirt|belt|wrap|dress|pleated|ruffle|kaftan|tunic|asymmetric/i],["Classic and sport burkinis",W]]],
+["Fitness accessories","sport","Yoga mats, bands, rollers and headbands.",[["Mats and training gear","Fitness accessories"]]],
+
+["Hotel uniforms","work","Reception, housekeeping, spa and concierge.",[["Reception and concierge","Hotel",/reception|waistcoat|bellboy|supervisor|spa/i],["Housekeeping","Hotel"]]],
+["Restaurant & kitchen uniforms","work","Chef jackets, aprons, hats and waiters.",[["Chef wear","Restaurant & kitchen",/chef/i],["Aprons","Restaurant & kitchen",/apron/i],["Waiters","Restaurant & kitchen"]]],
+["Corporate wear","work","Suits, blazers, shirts, ties and scarves.",[["Suits and blazers",Z,/suit|blazer|waistcoat|skirt set/i],["Work shirts",Z,/shirt|fitted/i],["Ties and scarves",Z]]],
+["Medical uniforms","work","Scrubs, lab coats and patient gowns.",[["Scrubs","Healthcare",/scrub/i],["Lab coats, gowns and caps","Healthcare"]]],
+["School uniforms","work","Shirts, blazers, vests and pinafores.",[["School uniforms","School"]]],
+["Security & service uniforms","work","Security, drivers, shops and cleaning teams.",[["Security","Security, retail & service",/security/i],["Drivers, shops and cleaning","Security, retail & service"]]],
+["Workwear & safety","work","Coveralls, work jackets and hi-vis.",[["Hi-vis and safety","Workwear & safety",/hi vis|safety/i],["Coveralls and workwear","Workwear & safety"]]],
+
+["Caps","bags","Baseball, snapback, trucker, sport and kids caps.",[["Kids caps",K,/kids|toddler/i],["Snapback, trucker and camp caps",K,/snapback|trucker|five panel|rope|foldable/i],["Sport caps",K,/perforated|golf|sports|tennis|visor|fishing/i],["Baseball caps",K,/baseball|dad cap/i]]],
+["Hats & beanies","bags","Beanies, bucket hats, sun hats and berets.",[["Beanies and winter hats",K,/beanie|trapper|gaiter/i],["Bucket and sun hats",K,/bucket|sun hat|straw|desert/i],["Berets, fedoras and flat caps",K]]],
+["Bags","bags","Totes, handbags, laptop, sport and gift bags.",[["Tote bags","Bags",/tote/i],["Handbags","Bags",/clutch|hobo|women|handle|sling/i],["Laptop and work bags","Bags",/messenger|briefcase|laptop|document|conference|pencil/i],["Travel and sport bags","Bags",/duffel|weekender|shoe|garment|gym|lunch|belt/i],["Cosmetic pouches","Bags",/(cosmetic|zip).*pouch$/i],["Shopping and gift bags","Bags"]]],
+
+["Bedding","home","Sheets, duvet covers, pillows and protectors.",[["Pillows and pillowcases",E,/pillow/i],["Duvets and duvet covers",E,/duvet/i],["Sheets and bedding sets",E,/sheet|set$/i],["Protectors, toppers and skirts",E],["Baby bedding","Baby bedding"]]],
+["Towels","home","Bath, hand, beach and kitchen towels.",[["Beach and kitchen towels",T1,/beach|kitchen/i],["Bath towels",T1,/towel|mat/i]]],
+["Bathrobes","home","Waffle and terry robes.",[["Bathrobes",T1,/robe/i]]],
+["Blankets & throws","home","Fleece, sherpa, knit, quilt and travel blankets.",[["Fleece and sherpa blankets","Blankets & throws",/fleece|sherpa|raschel|hoodie|heated|weighted/i],["Knit and woven throws","Blankets & throws",/knit|throw|wool|waffle|muslin/i],["Quilts, travel and picnic","Blankets & throws"]]],
+["Cushions, curtains & table linen","home","Cushion covers, curtains and napkins.",[["Cushions and curtains","Cushions & curtains"],["Table linen","Table & kitchen linen"]]],
+["Wall art","home","Canvas, posters, framed prints and wall decor.",[["Canvas",    "Wall art & prints",/canvas/i],["Posters and framed prints","Wall art & prints",/poster|gallery|acrylic|aluminium|birch/i],["Tapestries, stickers and signs","Wall art & prints"]]],
+
+["Skincare, haircare & grooming","beauty","Soap, wax, beard oil and masks.",[["Skin and hair care","Skin, hair & body care"],["Men's grooming","Men's grooming"]]],
+["Perfume & oud","beauty","Perfume, oud oil, bakhoor and mists.",[["Perfume and oud","Fragrance"]]],
+["Makeup","beauty","Lips, eyes, face and nails.",[["Lips","Makeup",/lip/i],["Eyes","Makeup",/eye|mascara/i],["Face, nails and brushes","Makeup"]]],
+["Food & drinks","beauty","Coffee, tea, sweets, honey, spices and drinks.",[["Coffee and tea","Coffee & tea"],["Sweets, dates and nuts","Snacks & sweets|Dates & dried fruits"],["Honey, spreads and spices","Honey, spreads & spices"],["Water, juice and soft drinks","Drinks"]]],
+["Hotel supplies","beauty","Guest amenities, room items and welcome packs.",[["Shampoo, lotion and soap","Guest amenities",/bottle|soap/i],["Guest kits","Guest amenities"],["Room items","Room items"],["Welcome packs","Welcome & gift food packs"]]],
+
+["Mugs","gifts","Ceramic, enamel and colour change mugs.",[["Mugs",D1,/mug|^ceramic$/i]]],
+["Bottles, tumblers & glasses","gifts","Water bottles, travel tumblers and glass cups.",[["Water bottles",D1,/bottle/i],["Tumblers",D1,/tumbler/i],["Glasses",D1]]],
+["Notebooks & stationery","gifts","Notebooks, pens, calendars and desk items.",[["Notebooks and diaries",S1,/notebook|diary|planner|a5 hard/i],["Pens",S1,/pen( |$)/i],["Calendars",S1,/calendar/i],["Desk items and covers",S1]]],
+["Corporate gifts","gifts","Gift sets, tech gifts and leather items.",[["Tech gifts",G1,/power|usb|wireless|speaker|cable/i],["Gift sets and boxes",G1]]],
+["Event giveaways","gifts","Badges, keychains, umbrellas, lanyards and banners.",[["Giveaways",V],["Lanyards and banners","Ties, gloves & lanyards|Signs & displays"]]],
+["Phone cases","gifts","iPhone, Samsung, Google, Oppo and Huawei.",[["iPhone cases",X,/iphone/i],["Samsung, Google, Oppo and Huawei cases",X,/galaxy|pixel|oppo|huawei/i],["Cases by style",X,/magsafe|slim matte|silicone|pocket|tough|wallet|crossbody/i]]],
+["Tech accessories","gifts","Earbuds, tablet, laptop and charging.",[["Tech accessories",X]]],
+
+["Boxes","pack","Shipping, mailer, retail and food boxes.",[["Food boxes","Boxes",/pizza|cake|gable/i],["Shipping and mailer boxes","Boxes",/shipping|mailer/i],["Retail boxes","Boxes"]]],
+["Luxury boxes","pack","Rigid, magnetic, drawer and jewellery boxes.",[["Jewellery, watch and perfume boxes","Luxury boxes",/jewel|watch|perfume/i],["Wood, leather and acrylic boxes","Luxury boxes",/wooden|leather|acrylic/i],["Rigid gift boxes","Luxury boxes"]]],
+["Bags & pouches","pack","Paper bags, stand up pouches and mailers.",[["Paper bags","Paper bags"],["Mailers","Pouches & mailers",/mailer|courier/i],["Pouches and sachets","Pouches & mailers"]]],
+["Bottles, jars & tubes","pack","Glass and plastic bottles, pumps, jars and tubes.",[["Jars and tins",O,/jar|tin/i],["Tubes and samples",O,/tube|sachet/i],["Pumps, sprays and droppers",O,/pump|spray|dropper|roll on/i],["Bottles",O]]],
+["Cups & food packaging","pack","Cups, bowls, burger boxes and napkins.",[["Cups",F1,/cup/i],["Food boxes and bowls",F1,/bowl|box|fries|wedge|salad|deli|foil|plate/i],["Napkins, paper and cutlery",F1]]],
+["Labels & stickers","pack","Roll labels, hang tags, woven labels and seals.",[["Labels and stickers","Labels & stickers"]]],
+["Printed material","pack","Cards, flyers, menus, folders and posters.",[["Cards and vouchers",I,/card|voucher/i],["Flyers, menus and folders",I]]],
+["Shipping supplies","pack","Tape, bulk bags and crates.",[["Shipping supplies","Shipping & protective"]]]
+];
+var PACK={"T-shirts":1,"Polo shirts":1,"Shirts":1,"Blouses":1,"Hoodies":1,"Sweatshirts":1,"Jackets":1,"Coats":1,"Jeans & denim":1,"Dresses":2,"Pyjamas & nightwear":2,"Baby wear":2,"Kids wear":2,"Socks & slippers":2,"Abayas":2,"Kaftans & jalabiyas":2,"Thobes & men's wear":3,"Hijabs & scarves":3,"Gym & yoga wear":3,"Team sportswear":3,"Swimwear":3,"Burkinis":3,"Fitness accessories":3,"Hotel uniforms":3,"Restaurant & kitchen uniforms":3,"Corporate wear":3,"Medical uniforms":4,"School uniforms":4,"Security & service uniforms":4,"Workwear & safety":4,"Caps":4,"Hats & beanies":4,"Bags":4,"Bedding":4,"Towels":4,"Bathrobes":4,"Blankets & throws":4,"Cushions, curtains & table linen":4,"Wall art":4,"Skincare, haircare & grooming":5,"Perfume & oud":5,"Makeup":5,"Food & drinks":5,"Hotel supplies":5,"Mugs":5,"Bottles, tumblers & glasses":5,"Notebooks & stationery":5,"Corporate gifts":5,"Event giveaways":5,"Phone cases":5,"Tech accessories":5,"Boxes":5,"Luxury boxes":5,"Bags & pouches":6,"Bottles, jars & tubes":6,"Cups & food packaging":6,"Labels & stickers":6,"Printed material":6,"Shipping supplies":6};
+var COVER={"T-shirts":"tee-m4","Polo shirts":"tee-m8","Shirts":"e-commerce-appa-shirts-m16","Blouses":"e-commerce-appa-shirts-w14","Hoodies":"apparel-photogr-k1","Sweatshirts":"apparel-photogr-u4","Jackets":"apparel-photogr-jackets-m1","Coats":"apparel-photogr-jackets-m9","Jeans & denim":"denim-mens-straight","Dresses":"blank-dress-pro-dr-28","Pyjamas & nightwear":"sportswear-prod-pajamas-k1","Baby wear":"moroccan-modest-b1","Kids wear":"moroccan-modest-k4","Socks & slippers":"socks-collectio-12","Abayas":"abaya-product-c-ab-06","Kaftans & jalabiyas":"moroccan-modest-mr2","Thobes & men's wear":"white-dress-cat-38","Hijabs & scarves":"hijab-e-commerc-24","Gym & yoga wear":"sportswear-prod-w1","Team sportswear":"sportswear-prod-m4","Swimwear":"sportswear-prod-w9","Burkinis":"modest-swimwear-bk-08","Fitness accessories":"fitness-accesso-fa-05","Hotel uniforms":"uniform-catalog-h3","Restaurant & kitchen uniforms":"uniform-catalog-r1","Corporate wear":"uniform-catalog-wt2","Medical uniforms":"uniform-catalog-hc1","School uniforms":"uniform-catalog-s1","Security & service uniforms":"uniform-catalog-ww1","Workwear & safety":"uniform-catalog-cn4","Caps":"headwear-catalo-16","Hats & beanies":"headwear-catalo-27","Bags":"bags-catalogue-bags-15","Bedding":"bedding-product-08","Towels":"new-plain-beach-towel","Bathrobes":"luxury-home-tex-h7-29","Blankets & throws":"bedding-product-24","Cushions, curtains & table linen":"bedding-product-13","Wall art":"productory-wall-03","Skincare, haircare & grooming":"productory-pack-beauty-48","Perfume & oud":"productory-pack-beauty-41","Makeup":"productory-pack-beauty-24","Food & drinks":"packaging-mocku-fb-21","Hotel supplies":"hotel-amenities-20","Mugs":"blank-product-c-pr-01","Bottles, tumblers & glasses":"blank-product-c-pr-06","Notebooks & stationery":"blank-product-c-pr-09","Corporate gifts":"productory-blan-39","Event giveaways":"packaging-comme-pk-45","Phone cases":"new-slim-matte-case","Tech accessories":"productory-mobi-mobile-28","Boxes":"blank-packaging-pk-02","Luxury boxes":"luxury-packagin-pl-42","Bags & pouches":"blank-packaging-pk-11","Bottles, jars & tubes":"productory-pack-beauty-07","Cups & food packaging":"packaging-produ-pk-03","Labels & stickers":"blank-packaging-pk-23","Printed material":"packaging-comme-pk-33","Shipping supplies":"blank-packaging-pk-29"};
+/* end of shelves */
+
+/* every card shows a finished design (img/dc, made by tools/dyo/build.py); the blank product appears only in the Studio */
+var pic=function(id){return PTP.src("img/dc/"+id+".webp")},pack=function(c){PTP.load("photos/dc-"+PACK[c.n]+".txt").catch(function(){})};
+var CATS=TREE.map(function(c){return {n:c[0],g:c[1],d:c[2],subs:c[3].map(function(t){return {n:t[0],from:t[1].split("|"),re:t[2],items:[]}})}});
+var ALL={},LIST=[];
+function shelf(n,from){for(var words=1;words>=0;words--)for(var i=0;i<CATS.length;i++)for(var k=0;k<CATS[i].subs.length;k++){var t=CATS[i].subs[k];
+  if(!!t.re===!!words&&t.from.indexOf(from)>=0&&(!words||t.re.test(n)))return [CATS[i],t]}return null}
+S.cats.forEach(function(c){c.subs.forEach(function(s){s.items.forEach(function(p){var x=shelf(p.n,s.n);if(!x)return;var o={id:p.id,n:p.n,g:p.g,sub:x[1],cat:x[0],old:s.n};ALL[p.id]=o;x[1].items.push(o)})})});
+CATS.forEach(function(c){c.subs=c.subs.filter(function(t){return t.items.length});c.subs.forEach(function(t){LIST=LIST.concat(t.items)})});CATS=CATS.filter(function(c){return c.subs.length});
 
 /* where we are */
-var cat=null,sub=null,g="All",q="";
-function read(){var h=new URLSearchParams(location.hash.slice(1));cat=S.cats.filter(function(c){return c.n===h.get("c")})[0]||null;
-  sub=cat?cat.subs.filter(function(s){return s.n===h.get("s")})[0]||(cat.subs.length===1?cat.subs[0]:null):null;g="All";q="";$("#q").value=""}
+var cat=null,sub=null,grp="",g="All",q="";
+/* addresses made before the shelves were split: a Studio shelf opens the category that took most of it, a Studio category its group */
+function old(c,s){var n={},L=LIST.filter(function(p){return p.old===s});L.forEach(function(p){n[p.cat.n]=(n[p.cat.n]||0)+1});var b=Object.keys(n).sort(function(x,y){return n[y]-n[x]})[0];if(b){cat=CATS.filter(function(x){return x.n===b})[0];return}
+  var o=S.cats.filter(function(x){return x.n===c})[0];if(o){var p=LIST.filter(function(p){return o.subs.some(function(t){return t.n===p.old})})[0];grp=p?p.cat.g:""}}
+function read(){var h=new URLSearchParams(location.hash.slice(1)),c=h.get("c"),s=h.get("s");sub=null;grp="";cat=CATS.filter(function(x){return x.n===c})[0]||null;
+  if(cat)sub=cat.subs.filter(function(t){return t.n===s})[0]||null;if(c&&!cat||cat&&s&&!sub){var keep=cat;cat=null;old(c,s);cat=cat||keep}
+  if(cat&&!sub&&cat.subs.length===1)sub=cat.subs[0];g="All";q="";$("#q").value=""}
 var link=function(c,s){return "#c="+encodeURIComponent(c)+(s?"&s="+encodeURIComponent(s):"")};
 /* Arabic counting takes a different form for 1, 2, 3-10 and 11+ */
 var count=function(n){if(!isAr())return n+(n===1?" product":" products");var r=n%100;return n===1?"منتج واحد":n===2?"منتجان":r>=3&&r<=10?n+" منتجات":r>=11?n+" منتجًا":n+" منتج"};
 var size=function(c){return c.subs.reduce(function(a,s){return a+s.items.length},0)};
 
-function tile(href,name,n,im,small){return '<a class="ptile" href="'+href+'">'+im+'<span class="tx"><b>'+esc(T(name))+'</b><small>'+count(n)+'</small>'+(small?'<span class="in">'+esc(small)+'</span>':'')+'</span></a>'}
+function tile(href,name,n,id,small){return '<a class="ptile" href="'+href+'"><img src="'+pic(id)+'" alt="" width="360" height="450"><span class="tx"><b>'+esc(T(name))+'</b><small>'+count(n)+'</small>'+(small?'<span class="in">'+esc(small)+'</span>':'')+'</span></a>'}
 function cards(l){return '<div class="dgrid">'+l.map(function(p){var many=p.g&&l.some(function(x){return x.g!==p.g});
-  return '<a class="dcard" href="studio.html?p='+encodeURIComponent(p.id)+'"><span class="ph"><img data-id="'+esc(p.id)+'" src="'+(pic(p)||BLANK)+'" alt="" width="360" height="360"></span><span class="tx">'+(many?'<small>'+esc(T(p.g))+'</small>':'')+'<b>'+esc(T(p.n))+'</b><span class="btn btn-ghost">'+esc(T("Design this"))+'</span></span></a>'}).join("")+'</div>'}
-var BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  return '<a class="dcard" href="studio.html?p='+encodeURIComponent(p.id)+'"><span class="ph"><img src="'+pic(p.id)+'" alt="" width="360" height="450"></span><span class="tx">'+(many?'<small>'+esc(T(p.g))+'</small>':'')+'<b>'+esc(T(p.n))+'</b><span class="btn btn-ghost">'+esc(T("Design this"))+'</span></span></a>'}).join("")+'</div>'}
 
 /* search: English names, and the Arabic ones once Arabic is on */
 var fold=function(s){return String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[’']/g,"")};
 var stem=function(w){w=w.replace(/^ال(?=.{3})/,"");return w.length>4?w.replace(/(ات|ين|ies|es|s)$/,""):w.length>3?w.replace(/(s|ه)$/,""):w};
 function found(){var w=fold(q).split(/[\s\-]+/).filter(Boolean).map(stem);
-  return LIST.filter(function(p){var h=fold(p.n+" "+p.sub+" "+p.cat+" "+p.g+" "+(isAr()?T(p.n)+" "+T(p.sub)+" "+T(p.g):""));return w.every(function(x){return h.indexOf(x)>=0})})}
+  return LIST.filter(function(p){var h=fold(p.n+" "+p.sub.n+" "+p.cat.n+" "+p.old+" "+p.g+" "+(isAr()?T(p.n)+" "+T(p.sub.n)+" "+T(p.cat.n)+" "+T(p.g):""));return w.every(function(x){return h.indexOf(x)>=0})})}
 
 function draw(){
-  var H="",crumb="",title,cats=S.cats;
+  var H="",crumb="",title;
   if(q){var l=found();title=l.length?T("Search results"):T("No product found");
     H='<div class="ptop"><div><h2>'+title+'</h2><p>'+(l.length?count(l.length):esc(T("Try another word, or tell us what you need and we will find it.")))+'</p></div><button type="button" class="btn btn-ghost" data-all>'+esc(T("All categories"))+'</button></div>'+(l.length?cards(l.slice(0,120)):'');
-    l.slice(0,120).forEach(function(p){if(!p.tee)photos(p.cat)})}
+    l.slice(0,120).forEach(function(p){pack(p.cat)})}
   else if(!cat){
-    H='<div class="ptop"><div><h2>'+esc(T("Choose a category"))+'</h2></div></div><div class="ptiles">'+cats.map(function(c){return tile(link(c.n),c.n,size(c),'<img src="'+cover(COVER[c.n]||"")+'" alt="" width="560" height="700">',c.subs.length>1?c.subs.slice(0,3).map(function(s){return T(s.n)}).join(isAr()?"، ":", "):"")}).join("")+'</div>'}
+    PTP.load("photos/dyo.txt").catch(function(){});
+    H='<div class="ptop"><div><h2>'+esc(T("Choose a category"))+'</h2></div></div><nav class="pchips" aria-label="'+esc(T("All categories"))+'">'+GROUPS.map(function(x){return '<button type="button" class="chip" data-grp="'+x[0]+'">'+esc(T(x[1]))+'</button>'}).join("")+'</nav>'+
+      GROUPS.map(function(x){return '<section class="pgroup" id="g-'+x[0]+'"><h3>'+esc(T(x[1]))+'</h3><div class="ptiles">'+CATS.filter(function(c){return c.g===x[0]}).map(function(c){return tile(link(c.n),c.n,size(c),COVER[c.n],T(c.d))}).join("")+'</div></section>'}).join("")}
   else{
-    photos(cat.n);
+    pack(cat);
     crumb='<nav class="pcrumb" aria-label="'+esc(T("You are here"))+'"><a href="#">'+esc(T("All categories"))+'</a><span>/</span>'+(sub&&cat.subs.length>1?'<a href="'+link(cat.n)+'">'+esc(T(cat.n))+'</a><span>/</span><b>'+esc(T(sub.n))+'</b>':'<b>'+esc(T(cat.n))+'</b>')+'</nav>';
-    if(!sub)H=crumb+'<div class="ptop"><div><h2>'+esc(T(cat.n))+'</h2><p>'+count(size(cat))+'</p></div></div><div class="ptiles">'+cat.subs.map(function(s){var f=ALL[s.items[0].id];
-        return tile(link(cat.n,s.n),s.n,s.items.length,COVERS[s.n]?'<img src="'+cover(COVERS[s.n])+'" alt="" width="560" height="700">':'<img data-id="'+esc(f.id)+'" src="'+(pic(f)||BLANK)+'" alt="" width="560" height="700">')}).join("")+'</div>';
-    else{var a=sub.items.map(function(p){return ALL[p.id]}),gs=["Men","Women","Kids","Unisex"].filter(function(x){return a.some(function(p){return p.g===x})});
+    if(!sub)H=crumb+'<div class="ptop"><div><h2>'+esc(T(cat.n))+'</h2><p>'+count(size(cat))+'</p></div></div><div class="ptiles">'+cat.subs.map(function(s){return tile(link(cat.n,s.n),s.n,s.items.length,s.items[0].id)}).join("")+'</div>';
+    else{var a=sub.items,gs=["Men","Women","Kids","Unisex"].filter(function(x){return a.some(function(p){return p.g===x})});
       var chips=cat.subs.length>1?'<nav class="pchips" aria-label="'+esc(T(cat.n))+'">'+cat.subs.map(function(s){return '<a class="chip'+(s===sub?' on" aria-current="page':'')+'" href="'+link(cat.n,s.n)+'">'+esc(T(s.n))+'</a>'}).join("")+'</nav>':'';
       var l2=a.filter(function(p){return g==="All"||p.g===g});
       H=crumb+'<div class="ptop"><div><h2>'+esc(T(sub.n))+'</h2><p>'+count(l2.length)+'</p></div>'+(gs.length>1?'<div class="gfil" role="group" aria-label="'+esc(T("Who it is for"))+'">'+["All"].concat(gs).map(function(x){return '<button type="button" data-g="'+x+'" aria-pressed="'+(x===g)+'">'+esc(T(x))+'</button>'}).join("")+'</div>':'')+'</div>'+chips+cards(l2)}}
   $("#pick").innerHTML=H;
   var on=$(".pchips .on"),row=$(".pchips");if(on&&row.scrollWidth>row.clientWidth){var a=on.getBoundingClientRect(),b=row.getBoundingClientRect();row.scrollLeft+=a.left+a.width/2-b.left-b.width/2}}
 
+var jump=function(id,how){var x=document.getElementById("g-"+id);if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-90,behavior:how==="smooth"&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"instant"})};
 /* the hash moves the page: land at the top of the products, with working Back */
 var pos={},here=location.hash;
 function go(){pos[here]=scrollY;here=location.hash;read();draw();
   var back=popped;popped=false;
-  var y=back&&pos[here]!=null?pos[here]:cat?$("#products").getBoundingClientRect().top+scrollY-74:0;scrollTo({top:y,behavior:"instant"})}
+  var y=back&&pos[here]!=null?pos[here]:cat?$("#products").getBoundingClientRect().top+scrollY-74:0;scrollTo({top:y,behavior:"instant"});if(grp&&!back)jump(grp)}
 var popped=false,clicked=false;
 document.addEventListener("click",function(e){var a=e.target.closest("#pick a[href^='#']");
   if(a){clicked=true;if(a.getAttribute("href")==="#"){e.preventDefault();clicked=false;history.pushState(null,"",location.pathname+location.search);go()}return}
+  var j=e.target.closest("#pick [data-grp]");if(j){jump(j.dataset.grp,"smooth");return}
   var b=e.target.closest("#pick [data-g]");if(b){g=b.dataset.g;draw();return}
   if(e.target.closest("#pick [data-all]")){q="";$("#q").value="";if(location.hash)history.pushState(null,"",location.pathname+location.search);go()}});
 window.addEventListener("popstate",function(){if(!clicked){popped=true;if(location.hash===here){popped=false;return}go();done=true}clicked=false});
@@ -84,5 +152,5 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";
 var t;$("#q").addEventListener("input",function(e){clearTimeout(t);t=setTimeout(function(){q=e.target.value.trim();draw()},180)});
 $("#q").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(t);q=e.target.value.trim();draw();$("#products").scrollIntoView({block:"start"})}});
 window.addEventListener("pt:lang",draw);
-read();draw();if(cat)addEventListener("load",function(){scrollTo({top:$("#products").getBoundingClientRect().top+scrollY-74,behavior:"instant"})});
+read();draw();if(cat)addEventListener("load",function(){scrollTo({top:$("#products").getBoundingClientRect().top+scrollY-74,behavior:"instant"})});else if(grp)addEventListener("load",function(){jump(grp)});
 })();

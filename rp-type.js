@@ -16,7 +16,8 @@
   var mat=S.m&&S.m.indexOf(U.get("m"))>=0?U.get("m"):"",who="";
   var WHO=["Men","Women","Kids","Baby","Unisex"].filter(function(g){return list.some(function(r){return r.g===g})});
 
-  $("#crumb").innerHTML='<a href="ready-products.html">Ready Catalogue</a> / <a href="ready-products.html?c='+C.id+'">'+esc(C.n)+'</a> / <a href="ready-type.html?s='+S.id+'">'+esc(S.n)+'</a>';
+  /* bdi: each step is translated by itself */
+  $("#crumb").innerHTML='<bdi><a href="ready-products.html">Ready Catalogue</a></bdi> / <bdi><a href="ready-products.html?c='+C.id+'">'+esc(C.n)+'</a></bdi>'+(one?'':' / <bdi><a href="ready-products.html?c='+C.id+'&amp;s='+S.id+'">'+esc(S.n)+'</a></bdi>');
   $("#tlead").textContent="Add the ones you like to your request, and we put your brand on them.";
   $("#sibs").innerHTML=C.subs.length>1&&(!now||one)?C.subs.map(function(s){return '<a class="chip'+(s===S?' on" aria-current="page':'')+'" href="ready-type.html?s='+s.id+'">'+esc(s.n)+'</a>'}).join(""):"";
 

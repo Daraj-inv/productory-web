@@ -168,6 +168,6 @@ const fs=require("fs"),A={};for(const f of ["studio-ar.js","ar.js"]){delete wind
         if (en,a) in seen: continue
         seen[en,a]=1
         w={'Men':'M','Women':'W','Kids':'K','Unisex':'U'}.get(who[0][x['id']],'')
-        Image.open(f+'.jpg').convert('RGB').save(f'img/rd/{x["id"]}.webp',quality=80,method=6)
+        Image.open(f+'.jpg').convert('RGB').save(f'img/rd/{x["id"]}.webp',quality=66,method=6)
         out.append([x['id'],en+(', '+a if a else ''),ar+('، ' if b.startswith('لون') else ' ')+b if b else ar,w,x['cat'],x['type']])
     json.dump(out,open(os.path.join(HERE,'drawn.json'),'w'),ensure_ascii=False,indent=0);print(len(out),'products; designs without a name:',sorted(bad))

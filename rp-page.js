@@ -33,7 +33,7 @@
       return '<article class="stile"><a href="'+go(s)+'"><figure>'+img(t.p)+'</figure><h2>'+esc(s.n)+'</h2></a><span class="n">'+many(s.q)+'</span>'+(s.t.length>1?'<ul>'+s.t.slice(0,5).map(function(t){return '<li><a href="ready-type.html?t='+t.s+'">'+esc(t.n)+'</a></li>'}).join("")+(s.t.length>5?'<li><a href="'+go(s)+'">See all kinds</a></li>':'')+'</ul>':'')+'</article>'};
     var N=sub||cat,all_="ready-type.html?s="+(sub?sub.id:"");
     document.title=N.n+": finished products | Productory";
-    $("#catview").innerHTML='<section class="chero"><div class="wrap"><p class="crumb"><a href="ready-products.html">Ready Catalogue</a> / '+(sub?'<a href="ready-products.html?c='+cat.id+'">'+esc(cat.n)+'</a> / ':'')+'<span>'+esc(N.n)+'</span></p><h1>'+esc(N.n)+'</h1>'+(sub?'':'<p class="lead">'+esc(cat.d)+'</p>')+'<p class="cnt"><b>'+many(N.q)+'</b></p>'+
+    $("#catview").innerHTML='<section class="chero"><div class="wrap"><p class="crumb"><bdi><a href="ready-products.html">Ready Catalogue</a></bdi> / '+(sub?'<bdi><a href="ready-products.html?c='+cat.id+'">'+esc(cat.n)+'</a></bdi> / ':'')+'<bdi>'+esc(N.n)+'</bdi></p><h1>'+esc(N.n)+'</h1>'+(sub?'':'<p class="lead">'+esc(cat.d)+'</p>')+'<p class="cnt"><b>'+many(N.q)+'</b></p>'+
         (sub?'<nav class="subs" aria-label="Subcategories">'+cat.subs.map(function(s){return '<a class="chip'+(s===sub?' on" aria-current="page':'')+'" href="'+go(s)+'">'+esc(s.n)+'</a>'}).join("")+'</nav>':'')+'</div></section>'+
       '<section class="csec"><div class="wrap">'+(sub?
         '<div class="chead"><div><h2>Choose a kind</h2></div><a class="btn btn-ghost" href="'+all_+'">See all products</a></div>'+
@@ -41,6 +41,8 @@
         '<div class="grid kinds">'+sub.t.map(function(t){return card(t)}).join("")+'</div>'
         :'<div class="sgrid">'+cat.subs.map(stile).join("")+'</div>')+'</div></section>';
     PTP.load("photos/rc-"+cat.k+".txt").catch(function(){});
+    /* on phones the open subcategory may sit outside its row */
+    document.querySelectorAll(".subs .on").forEach(function(c){var b=c.parentNode;if(b.scrollWidth>b.clientWidth){var x=c.getBoundingClientRect(),y=b.getBoundingClientRect();b.scrollLeft+=x.left+x.width/2-y.left-y.width/2}});
     return;
   }
 

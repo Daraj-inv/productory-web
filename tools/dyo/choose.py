@@ -1,6 +1,6 @@
 """Hand choices for the cards of Design Your Own. PHOTO: product id -> another finished photo ("rf/N4").
 DRAW: product id -> {} (draw it, the finished photo does not fit) or its own recipe (p, g, a, c, cm, shot; none = the product as it is)."""
-PHOTO={"abaya-product-c-ab-14":"rf/X25","hotel-amenities-03":"rf/A1","hotel-amenities-06":"rf/A6","hotel-amenities-07":"rf/A7","hotel-amenities-15":"rf/A15",
+PHOTO={"uniform-catalog-ww5":"rf/W10","abaya-product-c-ab-14":"rf/X25","hotel-amenities-03":"rf/A1","hotel-amenities-06":"rf/A6","hotel-amenities-07":"rf/A7","hotel-amenities-15":"rf/A15",
 "hotel-amenities-16":"rf/G44","productory-pack-beauty-19":"rf/C19","productory-pack-beauty-38":"rf/C11","packaging-produ-pk-20":"rf/L20","productory-pack-beauty-17":"rf/C46","packaging-mocku-fb-06":"rf/O7"}
 none=dict(none=1)
 DRAW={**{i:none for i in "gym-burkini-marble gym-burkini-blocks gym-burkini-botanical gym-burkini-gradient gym-burkini-mosaic modest-swimwear-bk-04 modest-swimwear-bk-16 modest-swimwear-bk-02 productory-blan-33".split()},
