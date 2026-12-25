@@ -70,8 +70,9 @@ function schoolSplit(n,from,to,grow){const f=KIDS.map(()=>0),N=to-from+1;for(let
 /* abaya: the number is the length in inches, shoulder to hem */
 const ALEN=[50,52,54,56,58,60,62];
 function abayaLen(h,hem,heel){const cm=.845*h+4-[0,2,8][hem]+(heel?5:0);const i=ALEN.reduce((b,x,k)=>Math.abs(x*2.54-cm)<Math.abs(ALEN[b]*2.54-cm)?k:b,0);return {i,n:ALEN[i],cm:ALEN[i]*2.54}}
-/* team split: average of four published group-order guides (share per 100) */
+/* a small or large group = the same split moved by one size.
+   team split: average of four published group-order guides (share per 100) */
 const MIX=[1,13,23,27,21,10,5,0,0,0];
-function split(n,build){let m=MIX.slice();if(build){m=m.map((v,i)=>.5*v+.5*(MIX[i-build]||0))}
+function split(n,build){let m=MIX.slice();if(build){m=m.map((v,i)=>MIX[i-build]||0)}
  const t=m.reduce((a,b)=>a+b),x=m.map(v=>v/t*n),f=x.map(Math.floor);let left=n-f.reduce((a,b)=>a+b,0);
  x.map((v,i)=>[v-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(q=>f[q[1]]++);return f}
