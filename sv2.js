@@ -221,7 +221,46 @@ function packIds(x,cat,sub){const n=x.n.toLowerCase(),m=n+" "+sub.toLowerCase(),
 /* colours for white templates */
 const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Charcoal","#4A4B50"],["Heather grey","#B6B8BD"],["Navy","#26345E"],["Royal blue","#2F57B8"],["Sky blue","#A9C8E8"],["Bottle green","#2F5240"],["Olive","#6B7550"],["Sage","#B9C4A8"],["Sand","#D9CBB0"],["Camel","#B58A5A"],["Burgundy","#7A2433"],["Red","#C8322F"],["Coral","#E8674F"],["Blush","#E9C3C0"],["Mustard","#D7A532"]];
 const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];
-return {TRIM,T,M,LIM,FLAP,MPHOTO,WALL,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
+/* no model photo of its own yet: the model photo of a product with nearly the same cut, and we say so. Remove a line when the real photo comes (photo prompts STUDIO 13 to 17) */
+const LIKE={};Object.entries({"tee-m1":"tee-m6 tee-m11 tee-m12",
+"tee-m3":"tee-m10 tee-u4 sportswear-prod-m3",
+"tee-m4":"tee-u7",
+"tee-w1":"tee-w12",
+"e-commerce-appa-shirts-m1":"e-commerce-appa-shirts-m8 e-commerce-appa-shirts-m12 e-commerce-appa-shirts-m13 e-commerce-appa-shirts-m16 e-commerce-appa-shirts-m15 e-commerce-appa-shirts-u2",
+"e-commerce-appa-shirts-w1":"e-commerce-appa-shirts-w12",
+"apparel-photogr-m5":"apparel-photogr-u4 gym-quarter-zip-run",
+"apparel-photogr-m1":"gym-gym-hoodie",
+"apparel-photogr-m4":"apparel-photogr-u3",
+"apparel-photogr-jackets-m6":"apparel-photogr-jackets-m4 apparel-photogr-jackets-u3 gym-running-jacket",
+"sportswear-prod-u3":"gym-gym-tshirt",
+"tee-m7":"gym-gym-tank",
+"tee-m8":"sportswear-prod-t1 uniform-catalog-hk6",
+"new-crew-football":"sportswear-prod-m4 sportswear-prod-j4 sportswear-prod-j5 sportswear-prod-j6 sportswear-prod-j8",
+"new-mesh-basketball":"sportswear-prod-m5",
+"new-long-sport-top":"gym-split-hem-gym-top gym-modest-gym-top",
+"sportswear-prod-pajamas-m1":"sportswear-prod-pajamas-m4",
+"sportswear-prod-pajamas-w1":"sportswear-prod-pajamas-w2",
+"new-straight-open-abaya":"abaya-product-c-ab-02",
+"white-dress-cat-28":"abaya-product-c-ab-09 abaya-product-c-ab-10 white-dress-cat-34",
+"abaya-product-c-ab-01":"white-dress-cat-29",
+"modest-fashion-w14":"modest-fashion-w13 moroccan-modest-mr5 white-dress-cat-33",
+"new-prayer-hood":"modest-fashion-w17",
+"blank-dress-pro-dr-35":"abaya-product-c-ab-13",
+"modest-fashion-m1b":"modest-fashion-m1c modest-fashion-m1e modest-fashion-m1f",
+"modest-fashion-m1a":"modest-fashion-m1d white-dress-cat-38",
+"modest-fashion-m2":"moroccan-modest-mr11",
+"uniform-catalog-h5":"uniform-catalog-hk2 uniform-catalog-hk4",
+"uniform-catalog-r6":"uniform-catalog-hk7",
+"uniform-catalog-r5":"uniform-catalog-hk8 uniform-catalog-r8 uniform-catalog-rt2",
+"uniform-catalog-hc1":"uniform-catalog-hc2",
+"uniform-catalog-cn4":"uniform-catalog-ww6",
+"new-coverall-buttoned":"uniform-catalog-ww3 uniform-catalog-cl2",
+"new-zip-work-jacket":"uniform-catalog-ww4",
+"uniform-catalog-x1":"uniform-catalog-ww1",
+"e-commerce-appa-shirts-u3":"uniform-catalog-av2",
+"new-women-34-shirt":"e-commerce-appa-shirts-w3",
+"sportswear-prod-b7":"sportswear-prod-b1 sportswear-prod-b2-2 modest-swimwear-bk-02 sportswear-prod-b6 sportswear-prod-b15 sportswear-prod-b20"}).forEach(([from,l])=>l.split(" ").forEach(id=>{LIKE[id]=from}));
+return {LIKE,TRIM,T,M,LIM,FLAP,MPHOTO,WALL,MAT,SZ,PKD,packIds,FRAGILE,PCS,COL,LABELS};
 })();
 
 /* Productory mockup renderer: puts a colour, an all-over pattern and the client's artwork on a photo of a garment.
@@ -815,7 +854,11 @@ function cuffOf(sp,K){const c=sp.cuffs=sp.cuffs||{};if(K in c)return c[K];const 
   return c[K]={x:m*Math.cos(t)-d*Math.sin(t),y:m*Math.sin(t)+d*Math.cos(t),w,h,ang:t*180/Math.PI,u}}
 /* one cm on the photo of a pair of trousers, shorts or a skirt */
 function lowUnit(sp){const x=it(),b=sp.box||[0,0,1,1],H=LW*sp.h/sp.w,L=legsOf(sp),r=(b[3]-b[1])*H/((b[2]-b[0])*LW);return (b[3]-b[1])*H/(L?legLen(x,L):(/kids|girls|boys/i.test(x.n+" "+(x.g||""))?.7:1)*(r>1.4?88:42))}
-function stdFrame(a,sp){
+/* a cropped or scooped back: the neck print goes down and the hem print goes up until they lie on the cloth */
+function stdFrame(a,sp){const F=rawFrame(a,sp),d=/^t?bn$/.test(a.id)?1:/^t?bl$/.test(a.id)?-1:0;if(!d||!sp.img)return F;const m=sp.seat=sp.seat||{},k=S.pid+a.id;if(!(k in m)){const C=clothOf(sp),q=C.w/LW,on=dy=>{let n=0;for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=Math.round((F.x+i/8*F.w*F.u)*q),y=Math.round((F.y+dy+j/8*F.h*F.u)*q);if(x>=0&&y>=0&&x<C.w&&y<C.h&&C.d[(y*C.w+x)*4+C.ch]>127)n++}return n/81};
+    let best=0,v=on(0);for(let c=.5;v<.97&&c<=44;c+=.5){const t=on(d*c*F.u);if(t>v+.001){v=t;best=c}}m[k]=best?d*(best+.8)*F.u:0}
+  F.y+=m[k];return F}
+function rawFrame(a,sp){
   /* the back of a leg: seen from behind the left leg is on the left of the picture; the print starts below the pocket */
   if(!it().pcs){if(/^k[lr]$/.test(a.id)){const F=legFrame(a.id==="kl"?"rl":"ll",sp);if(F){const d=6*F.u,t=(F.ang||0)*Math.PI/180;return Object.assign(F,{x:F.x-Math.sin(t)*d,y:F.y+Math.cos(t)*d})}}if(/^b?([lr][lof]|wl)$/.test(a.id)){const F=legFrame(a.id.slice(-2),sp);if(F)return F}}const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-z]{2}$)/,"");
   if(ge.k&&ge.b){const u=ge.k*LW,b=ge.b,s=ge.s*H,cx=ge.cx*LW,end=ge.y[1]*H,deep=ge.d||0;
@@ -1700,14 +1743,14 @@ function helpPick(){const h=$("#sv-help"),q=h.dataset.q,d=h.dataset.d;if(!q||!d)
 /* ---------- step 3: preview ---------- */
 /* what kind of garment this is, to choose the worn photos that really show it */
 function kindOf(x){const n=(x.n+" "+P[x.id].sub).toLowerCase();return x.wk||""}
-function shotsOf(x){const out=[];WORN.filter(w=>w.p.includes(x.id)).forEach(w=>out.push({id:"w-"+w.id,l:w.l,w}));
+function shotsOf(x){const out=[];const own=WORN.filter(w=>w.p.includes(x.id)),lk=!own.length&&C.LIKE[x.id];(lk?WORN.filter(w=>w.p.includes(lk)):own).forEach(w=>out.push({id:"w-"+w.id,l:w.l,w,lk:!!lk}));
   viewsOf(x).forEach(([k,l])=>{if(!isSleeve(k))out.push({id:k,l,view:k})});
   const us=usedAreas(1);sleeves().forEach(a=>{if(us.includes(a.id)||cutKey(a.id.slice(-2))&&(a.id.endsWith("ls")||cutKey("rs")!==cutKey("ls")))out.push({id:"z-"+a.id,l:a.id.endsWith("ls")?"Left sleeve":"Right sleeve",view:a.v,zoom:a.id})});
   const m=us.find(i=>!isSleeve(i))||(S.aop&&(areaList()[0]||{}).id);if(m)out.push({id:"z-"+m,l:"Close-up",view:areaById(m).v,zoom:m,close:1});return out}
 let shot=null,shotSp=null,shotView=null,pz=1,pc_=null;
-async function rPreview(){const x=it(),v=$("#sv-v2"),sh=shotsOf(x);if(!sh.find(s=>s.id===S.shot))S.shot=sh[0].id;
+async function rPreview(){const x=it(),v=$("#sv-v2"),sh=shotsOf(x);/* open on a side that has the design */const on=new Set(usedAreas(1).map(a=>(areaById(a)||{}).v)),sd=s=>s.w?/back/i.test(s.l)?"back":"front":s.view,ok=s=>!s.zoom&&(!on.size||S.aop||on.has(sd(s))||s.w&&!/back/i.test(s.l)&&(on.has("top")||on.has("bottom")));if(!sh.find(s=>s.id===S.shot&&(ok(s)||rPreview.k===S.cid+S.pid)))S.shot=(sh.find(ok)||sh[0]).id;rPreview.k=S.cid+S.pid;
   v.innerHTML=`<div class="pv"><div class="pv-t" role="group" aria-label="${esc(T("Views"))}">${sh.map(s=>`<button type="button" data-shot="${s.id}" class="${S.shot===s.id?"on":""}"><canvas width="248" height="196"></canvas><b>${esc(T(s.l))}</b></button>`).join("")}</div>
-   <div class="pv-b" id="pv-b"><canvas id="pv-c" role="img" aria-label="${esc(T("Your product with your design"))}"></canvas><span class="ds-load" id="pv-load"></span><div class="ds-v ds-z" dir="ltr"><button type="button" data-pz="-1" aria-label="${esc(T("Zoom out"))}">−</button><button type="button" data-pz="1" aria-label="${esc(T("Zoom in"))}">+</button></div></div>
+   <div class="pv-b" id="pv-b"><span class="pv-k" id="pv-k" hidden>${esc(T("The model wears a very similar cut"))}</span><canvas id="pv-c" role="img" aria-label="${esc(T("Your product with your design"))}"></canvas><span class="ds-load" id="pv-load"></span><div class="ds-v ds-z" dir="ltr"><button type="button" data-pz="-1" aria-label="${esc(T("Zoom out"))}">−</button><button type="button" data-pz="1" aria-label="${esc(T("Zoom in"))}">+</button></div></div>
    <aside class="pv-r"><canvas id="pv-z" width="720" height="720" aria-hidden="true"></canvas><h2>${esc(T(phone()?"Pinch or press + to zoom":"Move over the product to zoom"))}</h2><p class="sm">${esc(T("See the fabric, the folds and the edges of the print."))}</p><div class="ok"><b>${esc(T("What you see is what we print"))}</b><br>${esc(T("The preview uses the same design and the same size in cm. Folds and colours can differ a little on the real product."))}</div>
    <div class="end"><div class="ds-pr" id="sv-price"></div><button type="button" class="sv-btn ghost wide" data-act="back1">${esc(T("Back to design"))}</button><button type="button" class="sv-btn wide" data-act="next">${nextTo("Order")}</button></div></aside></div>`;
   price();await wake();await readyAop();const step=S.step;await openShot(S.shot);
@@ -1720,7 +1763,7 @@ function shotRect(s,q,W,H,small){if(s.zoom){const F=frame(areaById(s.zoom),q),LH
   /* on a person: always the whole photo, from the head to the end of the product; the backdrop goes on beside it */
   if(s.w){const w=W*q.h/(H*q.w);return [w>=1?.5-w/2:clamp((q.ge.cx||.5)-w/2,0,1-w),0,w,1]}
   return fitView(q,W,H,q.box,1.12)}
-async function openShot(id){const s=shotsOf(it()).find(q=>q.id===id);if(!s)return;S.shot=id;save();$$("[data-shot]").forEach(b=>b.classList.toggle("on",b.dataset.shot===id));$("#pv-load").hidden=false;const q=await shotSpec(s);if(S.step!==2||S.shot!==id||!q)return;$("#pv-load").hidden=true;shot=s;shotSp=q;pz=1;pc_=null;rShot();const F=!s.w&&!s.zoom&&areaById(usedAreas().find(i=>(areaById(i)||{}).v===s.view)||"")?null:null;{const b=s.w?q.box:0,m=s.w&&s.w.r?.5:q.h/q.w*(b[3]-b[1])>1.2?.2:.32;b&&shotView?lens(((b[0]+b[2])/2-shotView[0])/shotView[2],(b[1]+(b[3]-b[1])*m-shotView[1])/shotView[3]):lens(.5,.42)}}
+async function openShot(id){const s=shotsOf(it()).find(q=>q.id===id);if(!s)return;S.shot=id;save();$$("[data-shot]").forEach(b=>b.classList.toggle("on",b.dataset.shot===id));$("#pv-load").hidden=false;const q=await shotSpec(s);if(S.step!==2||S.shot!==id||!q)return;$("#pv-load").hidden=true;$("#pv-k").hidden=!s.lk;shot=s;shotSp=q;pz=1;pc_=null;rShot();const F=!s.w&&!s.zoom&&areaById(usedAreas().find(i=>(areaById(i)||{}).v===s.view)||"")?null:null;{const b=s.w?q.box:0,m=s.w&&s.w.r?.5:q.h/q.w*(b[3]-b[1])>1.2?.2:.32;b&&shotView?lens(((b[0]+b[2])/2-shotView[0])/shotView[2],(b[1]+(b[3]-b[1])*m-shotView[1])/shotView[3]):lens(.5,.42)}}
 function curRect(W,H){const b=shotRect(shot,shotSp,W,H);if(pz<=1.001){pc_=[b[0]+b[2]/2,b[1]+b[3]/2];return b}const w=b[2]/pz,h=b[3]/pz;pc_=[clamp(pc_[0],b[0]+w/2,b[0]+b[2]-w/2),clamp(pc_[1],b[1]+h/2,b[1]+b[3]-h/2)];return [pc_[0]-w/2,pc_[1]-h/2,w,h]}
 function rShot(){const c=$("#pv-c");if(!c||!shotSp)return;const el=$("#pv-b"),d=Math.min(2,devicePixelRatio||1),W=Math.round(el.clientWidth*d),H=Math.round(el.clientHeight*d);if(W<10)return;shotView=curRect(W,H);paintOn(c,shotSp,W,H,shotView,{bg:"#EDF1F3"})}
 let lensT=0;
