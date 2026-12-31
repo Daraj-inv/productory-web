@@ -246,7 +246,7 @@ const COL=[["White","#FFFFFF"],["Off white","#F3EEE3"],["Black","#25252A"],["Cha
 const LABELS=[["printed","Printed neck label","Printed inside the neck, nothing to scratch."],["woven","Woven label","A sewn-in label woven with your brand."],["satin","Satin label","Smooth and soft, with a premium shine."],["none","No brand label","Only the care label required by law."]];
 /* no model photo of its own yet: the model photo of a product with nearly the same cut, and we say so. Remove a line when the real photo comes (photo prompts STUDIO 13 to 17) */
 const LIKE={},/* under caps and ring shapes: the only front place that is cloth and not an opening */
-/* model photos that already show the real colour of the product */OWNCOL=/^(wf_19|ww_16|wm_17|wm_10|wu_07|wu_09|x13_(09|10|11|20|21|22|23)|x14_41|x15_(31|40|45)|x17_(14|21|23)|x18_(20|23|33)|x19_(07|08|14|15|16|17|24))/,
+/* model photos that already show the real colour of the product */OWNCOL=/^(wf_19|ww_16|wm_17|wm_10|wu_07|wu_09|x13_(09|10|11|20|21|22|23)|x14_41|x15_(31|40|45)|x17_(14|21|23)|x18_(20|23|33)|x19_(07|08|14|15|16|17|24)|x25_41|x26_(04|05|06|07|08|09|10)|x27_(04|10|12|13|30|31|34)|x28_(03|20|27|30|35))/,
 /* sets whose top ends well above the point where the legs part: cm to go up */LOWB={"uniform-catalog-hk2":7,"uniform-catalog-hk4":9,"uniform-catalog-hk11":31,"uniform-catalog-ww10":36},
 /* see-through plates: the empty middle of the cut-out is filled, so a print has something to sit on */FILL={"productory-drin-drink-18":[[.33,.372],[.683,.372],[.697,.39],[.697,.885],[.68,.91],[.345,.937],[.317,.915],[.317,.39]]},
 /* the front opening. OPENT: photos of garments worn open, the edge of the left and of the right half of the picture, [row, place] in fractions of the photo.
@@ -1536,8 +1536,8 @@ function fitView(sp,W,H,part,pad){const p=part||[0,0,1,1],A=sp.w/sp.h,pw=p[2]-p[
 const hasPrint=side=>(live[side]||[]).length>0;
 let lay=null,ltmp=null;
 /* a photo of the product in use: the main print fills the place marked in the photo (tilted with it), the corner logo keeps its distance to it */
-function usedAt(a,sp,home){if(!/(ff|lg|cn|bd)$/.test(a.id))return [];home=specs[S.pid+"-"+a.v]||home;const Q=frame(a,home),M=stdFrame(areaById(a.id.replace(/..$/,"ff"))||areaById("ff")||a,home),H=LW*sp.h/sp.w;
-  return sp.at.filter(r=>(r[6]||sp.side)===a.v).map(r=>{const p=r.map((v,i)=>v*(i%2?H:LW)),w=Math.hypot(p[2]-p[0],p[3]-p[1]),h=Math.hypot(p[4]-p[0],p[5]-p[1]),u=Math.min(w/M.w,h/M.h);
+function usedAt(a,sp,home){const AT=sp.at.some(r=>r[7]===a.id);if(!AT&&!/(ff|lg|cn|bd)$/.test(a.id))return [];home=specs[S.pid+"-"+a.v]||home;const Q=frame(a,home),M=AT?stdFrame(a,home):stdFrame(areaById(a.id.replace(/..$/,"ff"))||areaById("ff")||a,home),H=LW*sp.h/sp.w;
+  return sp.at.filter(r=>AT?r[7]===a.id:!r[7]&&(r[6]||sp.side)===a.v).map(r=>{const p=r.slice(0,6).map((v,i)=>v*(i%2?H:LW)),w=Math.hypot(p[2]-p[0],p[3]-p[1]),h=Math.hypot(p[4]-p[0],p[5]-p[1]),u=Math.min(w/M.w,h/M.h);
     return {x:w/2+(Q.x-M.x)/M.u*u,y:h/2+(Q.y-M.y)/M.u*u,w:Q.w,h:Q.h,ang:0,u,m:[(p[2]-p[0])/w,(p[3]-p[1])/w,(p[4]-p[0])/h,(p[5]-p[1])/h,p[0],p[1]]}})}
 function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp||document.createElement("canvas");if(lay.width!==W||lay.height!==H){lay.width=W;lay.height=H}if(ltmp.width!==W||ltmp.height!==H){ltmp.width=W;ltmp.height=H}
   const g=lay.getContext("2d"),t=ltmp.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
