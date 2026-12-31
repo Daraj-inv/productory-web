@@ -493,16 +493,28 @@ Solar water heaters | سخانات شمسية | N
 ## T-shirts | تيشيرتات | cotton
 Printed T-shirts | تيشيرتات مطبوعة | Y:kairo oversized;gold brushstroke!tshirt;astronaut;line-art portrait!tshirt;desert dunes;sunset arch;red heart;chrome wave fitted;mandala;S:T-shirts/Crew neck T-shirts:heavyweight
 Embroidered T-shirts | تيشيرتات مطرزة | Y:moon embroidered!tshirt;flower embroidered;palm embroidered;olive branch
-Oversized T-shirts | تيشيرتات أوفر سايز | Y:oversized t-shirt;boxy t-shirt;longline t-shirt;kairo oversized
+Oversized T-shirts | تيشيرتات أوفر سايز | Y:oversized t-shirt!tshirt;boxy t-shirt;kairo oversized
+Long T-shirts | تيشيرتات طويلة | Y:longline t-shirt;modest long t-shirt;t-shirt dress;S:Dresses:t-shirt dress:-polo:-skater
 V-neck and Henley T-shirts | تيشيرتات في نك وهينلي | S:T-shirts:neck t-shirt;S:T-shirts:henley
 All-over print T-shirts | تيشيرتات مطبوعة بالكامل | Y:all-over t-shirt;striped boat-neck
 Raglan and ringer T-shirts | تيشيرتات راجلان ورينجر | Y:ringer;raglan t-shirt;printed pocket t-shirt
-Long sleeve T-shirts | تيشيرتات بكم طويل | Y:long sleeve with!tshirt;mock neck;3/4 sleeve;modest long t-shirt;S:T-shirts:long sleeve
-Tank tops | فانلات | Y:tank top!tshirt
-## Polo shirts | بولو | cotton
+Long sleeve T-shirts | تيشيرتات بكم طويل | Y:long sleeve with!tshirt;mock neck;3/4 sleeve;S:T-shirts:long sleeve
+Sleeveless T-shirts | تيشيرتات بدون أكمام | Y:tank top!tshirt
+Sport T-shirts | تيشيرتات رياضية | Y:coral training top;performance t-shirt;S:Gym & yoga wear/Gym tops:gym t-shirt;S:Team sportswear:running t-shirt
+Kids T-shirts | تيشيرتات أطفال | D:kids_tshirt;S:Team sportswear:kids training
+## Polo shirts | تيشيرتات بولو | cotton | T-shirts
 Classic polos | بولو كلاسيك | Y:navy piqué polo;forest green crest polo;navy tipped fitted;kids navy crest
 Long sleeve and knitted polos | بولو كم طويل وتريكو | Y:long sleeve polo!polo;knitted polo
 Staff polos | بولو للموظفين | Y:staff polo;S:Hotel uniforms:polo
+Long polos | بولو طويل | S:Dresses/T-shirt and sweatshirt dresses:polo;S:Dresses:polo
+## Sweatshirts | سويت شيرتات | cotton, fleece | T-shirts
+Crewneck sweatshirts | سويت شيرت برقبة دائرية | Y:varsity letter;oversized sweatshirt;rainbow sweatshirt;S:Sweatshirts/Crewneck sweatshirts
+Half-zip and sherpa | نصف سوستة وشيربا | Y:half-zip;S:Sweatshirts/Zip sweatshirts
+Long sweatshirts | سويت شيرتات طويلة | Y:sweatshirt dress;S:Dresses:sweatshirt dress
+## Pullovers and knitwear | بلوفرات وتريكو | knit, wool | T-shirts
+Jumpers and turtlenecks | بلوفرات وهاي كول | Y:jumper;fine-knit;turtleneck
+Cardigans | كارديجان | Y:cardigan
+Knitted vests and polos | فيستات وبولو تريكو | Y:knitted vest;knitted polo
 ## Shirts | قمصان | cotton, linen, denim
 Formal shirts | قمصان رسمية | Y:poplin shirt;oxford shirt;formal shirt;mandarin collar;S:Shirts/Formal shirts
 Printed shirts | قمصان مطبوعة | Y:camp-collar shirt;resort shirt;constellation print shirt;S:Shirts/Linen shirts;S:Shirts/Casual shirts:short sleeve;S:Shirts/Casual shirts:cropped;S:Shirts/Casual shirts:sleeveless
@@ -510,6 +522,8 @@ Denim and check shirts | قمصان جينز وكاروهات | Y:denim shirt!sh
 Linen shirts | قمصان كتان | Y:linen shirt;S:Shirts/Linen shirts
 Overshirts and utility shirts | أوفر شيرت وقمصان عملية | Y:overshirt;S:Shirts/Casual shirts:safari
 Women's tunics and fitted shirts | قمصان نسائية وتونيك | S:Shirts/Casual shirts:wrap;S:Shirts/Casual shirts:peplum;S:Shirts/Casual shirts:tunic;S:Shirts/Casual shirts:modest;S:Shirts/Formal shirts:fitted
+Work and uniform shirts | قمصان عمل وزي موحد | Y:white shirt with company logo;blue corporate shirt;khaki work shirt;pilot shirt;security shirt;S:Corporate wear/Work shirts;S:Security & service uniforms:security shirt
+Kids shirts | قمصان أطفال | S:Shirts/Kids shirts
 ## Blouses | بلوزات | cotton, satin
 Embroidered blouses | بلوزات مطرزة | Y:blouse!shirt
 Printed blouses | بلوزات مطبوعة | S:Blouses
@@ -518,15 +532,8 @@ Printed hoodies | هوديز مطبوعة | Y:knot hoodie;heavyweight hoodie;chr
 Embossed and gradient hoodies | هوديز بارز ومتدرج | Y:embossed hoodie;gradient hoodie
 Oversized hoodies | هوديز أوفر سايز | S:Hoodies/Oversized hoodies;Y:heavyweight hoodie
 Zip hoodies | هوديز بسوستة | Y:zip hoodie;S:Hoodies/Zip hoodies;S:Hoodies/Kids hoodies
+Long hoodies | هوديز طويلة | S:Hoodies:hoodie dress;S:Dresses:hoodie dress
 Kids hoodies | هوديز أطفال | Y:lion hoodie;S:Hoodies/Kids hoodies
-## Sweatshirts | سويت شيرتات | cotton, fleece
-Crewneck sweatshirts | سويت شيرت برقبة دائرية | Y:varsity letter;oversized sweatshirt;rainbow sweatshirt;S:Sweatshirts/Crewneck sweatshirts
-Half-zip and sherpa | نصف سوستة وشيربا | Y:half-zip;S:Sweatshirts/Zip sweatshirts
-Sweatshirt and hoodie dresses | فساتين سويت شيرت وهودي | Y:sweatshirt dress;S:Hoodies:hoodie dress;S:Dresses:hoodie dress;S:Dresses:sweater dress
-## Knitwear | ملابس تريكو | knit, wool
-Jumpers and turtlenecks | بلوفرات وهاي كول | Y:jumper;fine-knit;turtleneck
-Cardigans | كارديجان | Y:cardigan
-Knitted vests and polos | فيستات وبولو تريكو | Y:knitted vest;knitted polo
 ## Jackets | جاكيتات | denim, nylon, fleece
 Denim jackets | جاكيتات جينز | Y:denim jacket;S:Jackets/Denim jackets
 Bomber jackets | جاكيتات بومبر | Y:bomber;S:Jackets/Bomber and varsity jackets
@@ -545,29 +552,29 @@ Tailored trousers | بناطيل كلاسيك | Y:tailored trousers;formal trous
 Cargo and work trousers | بناطيل كارجو وعمل | @U12;Y:work trousers;S:Security & service uniforms:trousers
 Joggers | جوجر | Y:joggers;tie-dye joggers;kids star jogger;S:Gym & yoga wear:joggers
 Wide and flared trousers | بناطيل واسعة | Y:flared yoga;S:Gym & yoga wear:flared;S:Gym & yoga wear:wide leg;S:Kaftans & jalabiyas:sarouel
-## Jeans and denim | جينز | denim
+## Jeans | جينز | denim
 Straight and slim jeans | جينز مستقيم وضيق | Y:blue jeans;S:Jeans & denim/Jeans:straight;S:Jeans & denim/Jeans:slim;S:Jeans & denim/Jeans:black jeans;S:Jeans & denim/Jeans:white jeans
 Wide and relaxed jeans | جينز واسع | S:Jeans & denim/Jeans:wide;S:Jeans & denim/Jeans:relaxed;S:Jeans & denim/Jeans:kids
-Denim jackets and shirts | جاكيتات وقمصان جينز | Y:denim jacket;denim shirt!shirt;S:Jackets/Denim jackets;S:Jeans & denim:denim shirt;S:Shirts:denim shirt
-Denim skirts, shorts and dungarees | تنانير وشورتات وسالوبيت جينز | Y:denim dungarees;S:Jeans & denim:skirt;S:Jeans & denim:shorts
 ## Shorts | شورتات | cotton, twill
-Casual shorts | شورتات كاجوال | Y:twill shorts;S:Jeans & denim:shorts
+Casual shorts | شورتات كاجوال | Y:twill shorts
+Denim shorts | شورتات جينز | S:Jeans & denim:shorts
 Swim and sport shorts | شورتات سباحة ورياضة | Y:wave shorts;swim shorts;training shorts;S:Gym & yoga wear/Gym shorts;S:Swimwear/Men's swimwear
 ## Skirts | تنانير | satin, cotton
 Skirts | تنانير | @rp:12;S:Jeans & denim:skirt;S:Team sportswear:skirt
 ## Dresses | فساتين | satin, jersey, linen
-Mini dresses | فساتين قصيرة | Y:mini!dress;puff-sleeve!dress;wrap mini!dress;@D40;S:Dresses/Mini dresses:-girls
-Midi dresses | فساتين ميدي | Y:midi;@rp:11;@D14;@D9;S:Dresses/Midi dresses
+Mini dresses | فساتين قصيرة | Y:mini!dress;puff-sleeve!dress;wrap mini!dress;@D40;S:Dresses/Mini dresses:-girls;S:Dresses:skater
+Midi dresses | فساتين ميدي | Y:midi;@rp:11;@D14;S:Dresses/Midi dresses
 Maxi dresses | فساتين طويلة | Y:satin maxi;boho maxi;halter maxi;beach maxi;S:Dresses/Maxi dresses
 Evening dresses | فساتين سهرة | Y:gown!dress;bridesmaid;satin party dress;satin maxi;S:Dresses/Evening and party dresses
-Casual dresses | فساتين كاجوال | Y:shirt dress;linen dress;S:Dresses/Casual dresses
-T-shirt and polo dresses | فساتين تيشيرت وبولو | Y:t-shirt dress;S:Dresses/T-shirt and sweatshirt dresses
+Casual dresses | فساتين كاجوال | Y:shirt dress;linen dress;S:Dresses/Casual dresses;S:Dresses:sweater dress;S:Dresses:tank dress
+Girls dresses | فساتين بنات | S:Kids wear/Girls dresses;S:Dresses:girls
 Modest dresses | فساتين محتشمة | S:Dresses/Modest dresses;S:Kaftans & jalabiyas:maxi dress
 ## Suits | بدل | wool blend
 Men's suits and waistcoats | بدل وفيستات رجالية | Y:two-piece suit;waiter waistcoat, men;S:Corporate wear:men's waistcoat;S:Corporate wear:men's blazer
 Women's suits | بدل نسائية | Y:trouser suit;skirt suit;S:Corporate wear:women's blazer
 ## Jumpsuits and sets | جمبسوت وأطقم | crepe, linen, knit
 Jumpsuits | جمبسوت | N
+Dungarees | سالوبيت | Y:denim dungarees
 Matching sets | أطقم قطعتين | N
 Maternity wear | ملابس حوامل | N
 ## Pyjamas and nightwear | بيجامات وملابس نوم | cotton, satin, waffle
@@ -586,7 +593,7 @@ Shapewear | مشدّات | N
 Maternity and nursing underwear | ملابس داخلية للحمل والرضاعة | N
 Tights and stockings | كولونات وجوارب طويلة | N
 Men's underwear | ملابس داخلية رجالية | Y:boxer
-Undershirts and thermals | فانلات وملابس حرارية | N
+Undershirts and thermals | ملابس داخلية علوية وحرارية | N
 Women's basics | ملابس أساسية نسائية | N
 # Kids and Baby | الأطفال والمواليد
 ## Baby clothes | ملابس مواليد | cotton, muslin
@@ -656,7 +663,7 @@ Ihram sets | ملابس إحرام | N
 # Sportswear and Swimwear | الرياضة والسباحة
 ## Gym tops | ملابس جيم علوية | stretch polyester, nylon
 Sports bras and crop tops | صدريات وتوبات رياضية | Y:sports bra;S:Gym & yoga wear:sports bra;S:Gym & yoga wear:cropped gym
-Training T-shirts and tanks | تيشيرتات وفانلات تدريب | Y:coral training top;performance t-shirt;gym tank;S:Gym & yoga wear/Gym tops:gym t-shirt;S:Gym & yoga wear:tank
+Training T-shirts and tanks | تيشيرتات تدريب وتوبات رياضية | Y:coral training top;performance t-shirt;gym tank;S:Gym & yoga wear/Gym tops:gym t-shirt;S:Gym & yoga wear:tank
 Compression tops | ملابس ضاغطة | Y:compression top;S:Gym & yoga wear:long sleeve compression
 Modest gym tops | توبات رياضية محتشمة | Y:modest training top;S:Gym & yoga wear:modest
 Gym jackets and hoodies | جاكيتات وهوديز رياضية | Y:running jacket;fitted zip jacket;S:Gym & yoga wear/Gym jackets and hoodies
@@ -672,17 +679,17 @@ Football kits | أطقم كرة قدم | Y:football kit;S:Team sportswear/Footba
 Basketball, volleyball and handball | سلة وطائرة ويد | Y:basketball kit;S:Team sportswear/Basketball, volleyball and handball
 Tennis and padel | تنس وبادل | Y:tennis dress;S:Team sportswear/Tennis and padel
 Running and cycling | جري ودراجات | S:Team sportswear/Running, cycling and training;Y:running jacket
-## Burkinis | بوركيني | nylon, elastane
-Classic and sport burkinis | بوركيني كلاسيك ورياضي | Y:two-piece burkini;sport burkini;sage loose burkini;S:Burkinis/Classic and sport burkinis
-Printed burkinis | بوركيني مطبوع | Y:marble print burkini;navy floral burkini;ombré burkini;coral border;blue bloom relaxed;S:Burkinis:colour block
-Skirt and belted burkinis | بوركيني بتنورة وحزام | Y:palm skirt burkini;swim dress;olive belted burkini;wrap burkini;asymmetric burkini;S:Burkinis/Skirt and belted burkinis
-Girls burkinis | بوركيني بنات | Y:girls yellow burkini
-Swim hijabs and turbans | حجاب وتربون سباحة | Y:swim hijab!hijab;S:Burkinis:swim turban
 ## Swimwear | ملابس سباحة | nylon, elastane
 Swimsuits | مايوهات قطعة واحدة | S:Swimwear/Swimsuits
 Two-piece swimwear | مايوهات قطعتين | S:Swimwear/Bikinis
 Men's swim shorts | شورتات سباحة رجالية | Y:swim shorts;S:Swimwear/Men's swimwear
 Swim caps and goggles | بونيهات ونظارات سباحة | N
+## Burkinis | بوركيني | nylon, elastane | Swimwear
+Classic and sport burkinis | بوركيني كلاسيك ورياضي | Y:two-piece burkini;sport burkini;sage loose burkini;S:Burkinis/Classic and sport burkinis
+Printed burkinis | بوركيني مطبوع | Y:marble print burkini;navy floral burkini;ombré burkini;coral border;blue bloom relaxed;S:Burkinis:colour block
+Skirt and belted burkinis | بوركيني بتنورة وحزام | Y:palm skirt burkini;swim dress;olive belted burkini;wrap burkini;asymmetric burkini;S:Burkinis/Skirt and belted burkinis
+Girls burkinis | بوركيني بنات | Y:girls yellow burkini
+Swim hijabs and turbans | حجاب وتربون سباحة | Y:swim hijab!hijab;S:Burkinis:swim turban
 ## Gym equipment | أدوات جيم | rubber, cork
 Mats, bands and blocks | سجاد وأحزمة ومكعبات | Y:foam roller;pilates mat;resistance band;yoga block;skipping rope
 Gym bags and gloves | شنط وقفازات جيم | @rp:21;Y:gym gloves!gym_accessories

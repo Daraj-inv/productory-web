@@ -6,6 +6,7 @@ var A=window.PT_AR=window.PT_AR||{},D=window.RP_DATA;
 
 /* fixed text on both pages */
 var T={
+"Shirts":"قمصان","Bomber jackets":"جاكيتات بومبر","Denim jackets":"جاكيتات جينز",
 "<a href=\"index.html\">Home</a> / Ready Catalogue":"<a href=\"index.html\">الرئيسية</a> / كتالوج المنتجات الجاهزة",
 "Ready <span class=\"grad\">Catalogue</span>":"كتالوج <span class=\"grad\">المنتجات الجاهزة</span>",
 "Finished, beautifully made products from our partner factories in Egypt. <b>Pick what you like, add your brand, and order in volume.</b>":"منتجات جاهزة ومتقنة الصنع من مصانعنا الشريكة في مصر. <b>اختر ما يعجبك، وأضف علامتك، واطلب بالكميات التي تحتاجها.</b>",
