@@ -6,6 +6,14 @@ H={'blank-dress-pro-dr-29-front':([.405,.05,.405,.1,.42,.2,.425,.26,.41,.33,.395
 'blank-dress-pro-dr-29-back':([.41,.05,.41,.1,.42,.2,.428,.25,.41,.33,.392,.4],None,.06,.4,.35,.65),
 'modest-fashion-k3-front':([.413,.21,.414,.3,.416,.38,.4,.5,.392,.56],None,.24,.55,.337,.66),
 'modest-fashion-k3-back':([.41,.21,.41,.3,.414,.38,.4,.5,.386,.58],[.578,.21,.578,.3,.584,.42,.606,.5,.624,.58],.24,.565,.328,.668),
+'dress-product-c-dr-04-front':([.375,.085,.36,.2,.342,.34,.318,.5,.305,.64],None,.075,.69,.225,.772),'dress-product-c-dr-04-back':([.375,.085,.36,.2,.342,.34,.318,.5,.305,.64],None,.075,.69,.225,.772),'dress-product-c-dr-13-front':([.385,.09,.38,.2,.368,.35,.355,.53],None,.08,.545,.29,.705),'dress-product-c-dr-13-back':([.385,.09,.38,.2,.368,.35,.355,.53],None,.08,.545,.29,.705),
+'x14_07f':([.409,.2,.402,.3,.391,.385],[.6,.2,.604,.3,.613,.385],.2,.385,.326,.68),
+'ww_21b':([.385,.205,.397,.26,.404,.315],[.622,.205,.612,.26,.605,.315],.205,.318,.33,.678),
+'new-prayer-hood-front':([.41,.215,.43,.3,.425,.42,.417,.53],[.6,.215,.58,.3,.586,.42,.592,.53],.215,.532,.375,.628),
+'new-prayer-hood-back':([.411,.215,.429,.3,.423,.42,.414,.535],[.6,.215,.58,.3,.586,.42,.592,.535],.215,.54,.369,.626),
+'moroccan-modest-mr3-back':([.423,.08,.429,.2,.409,.35,.394,.475],None,.08,.48,.324,.673),
+'new-belted-abaya-back':([.391,.07,.406,.2,.394,.35,.377,.45],None,.07,.455,.344,.658),
+'ww_22f':([.398,.21,.41,.26,.414,.312],[.62,.21,.609,.26,.605,.312],.21,.312,0.339,0.676),'ww_22b':([.398,.21,.41,.26,.414,.312],[.62,.21,.609,.26,.605,.312],.21,.312,0.343,0.672),'ww_24f':([.398,.21,.41,.26,.414,.312],[.62,.21,.609,.26,.605,.312],.21,.312,0.335,0.676),'ww_24b':([.398,.21,.41,.26,.414,.312],[.62,.21,.609,.26,.605,.312],.21,.312,0.335,0.67),
 'uniform-catalog-hc1-back':([.424,.06,.412,.13,.406,.2,.402,.256],None,.05,.256,.312,.688),
 'x27_43f':([.347,.44,.374,.55,.38,.6,.34,.69],[.674,.44,.65,.55,.647,.6,.683,.69],.46,.67,.26,.77),
 'x27_42f':([.347,.44,.374,.55,.38,.6,.34,.69],[.674,.44,.65,.55,.647,.6,.683,.69],.46,.67,.26,.77),
@@ -26,10 +34,16 @@ def put(ge,h,A):
 def rw(f,n,fn):
     t=open(R+f).read();i=t.index(n)+len(n);o,e=json.JSONDecoder().raw_decode(t[i:]);fn(o);open(R+f,'w').write(t[:i]+json.dumps(o,separators=(',',':'),ensure_ascii=False)+t[i+e:])
 rw('sv2-geo.js','window.SVG2=',lambda G:[put(G['v'][k]['ge'],h,1) for k,h in H.items() if k in G['v']])
-rw('sv2-worn.js','window.SVW=',lambda W:[(w['ge'].update(s=.455,y=[.455,.69],cx=.51,k=.0104,b=26) or w.pop('r',0) if w['id'] in BABY else 0,put(w['ge'],H[w['id']],.7443 if w['id'] not in BABY else .668)) for w in W if w['id'] in H])
+rw('sv2-worn.js','window.SVW=',lambda W:[(w['ge'].update(s=.455,y=[.455,.69],cx=.51,k=.0104,b=26) or w.pop('r',0) if w['id'] in BABY else 0,put(w['ge'],H[w['id']],.7443 if w['id'] not in BABY and w['id'][:3]!='x14' else .668)) for w in W if w['id'] in H])
 # the swim trunks of the man in x27_24f: own entry, the design goes on the shorts, not on the shirt
 def trunks(W):
     if any(w['id']=='x27_24s' for w in W):return
     b=next(w for w in W if w['id']=='x27_24f');b['p'].remove('sportswear-prod-m2')
     n=dict(b,id='x27_24s',p=['sportswear-prod-m2'],ge={},hd=.05,r=[[.405,.515,.655,.515,.405,.655]]);W.append(n)
 rw('sv2-worn.js','window.SVW=',trunks)
+def bare(W):
+    for w in W:
+        if w['id'] in('x14_20f','x14_10f'):
+            for k in 'L R la lc lw ll ra rc rw rl'.split():w['ge'].pop(k,0)
+            w['ge']['s']=.2183
+rw('sv2-worn.js','window.SVW=',bare)
