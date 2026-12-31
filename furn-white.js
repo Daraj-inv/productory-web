@@ -1,5 +1,5 @@
 /* Furniture on white photos: gives the fabric and the wood a new colour in the browser, the same way as the approved pictures.
-   FW.load(base) -> data; FW.piece(name) -> Promise; FW.paint(canvas, piece, {fabric:"#1F2D4A", wood:"walnut"|"oak", bg:"#EFEEEC"|null})
+   FW.load(base) -> data; FW.piece(name) -> Promise (one file for each piece, tools/furn-white/pack.py); FW.paint(canvas, piece, {fabric:"#1F2D4A", wood:"walnut"|"oak", bg:"#EFEEEC"|null})
    bg:null = see-through picture, floor shadow kept as soft black. wood "oak" = the photo's own wood. fabric takes any colour; "#F6F6F4" is close to the white of the photo. */
 (function(){
   var B="",D=null,C={};
@@ -10,7 +10,7 @@
   function px(u){return new Promise(function(ok,no){var i=new Image();i.crossOrigin="anonymous";i.onload=function(){var c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;var x=c.getContext("2d",{willReadFrequently:true,colorSpace:"srgb"});x.drawImage(i,0,0);ok(x.getImageData(0,0,c.width,c.height).data)};i.onerror=no;i.src=u})}
   function load(base){B=base||"";return fetch(B+"furniture.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){return D=d})}
   function piece(n){var d=D.pieces[n],f=["mask","wood","oak"].concat(d.parts.indexOf("fabric")<0?[]:["fabric"]);
-    return C[n]||(C[n]=Promise.all(f.map(function(k){return px(B+n+"-"+k+".webp")})).then(function(a){var p={n:n,w:d.w,h:d.h,oakScale:d.oakScale};f.forEach(function(k,i){p[k]=a[i]});return p}).catch(function(e){delete C[n];throw e}))}
+    return C[n]||(C[n]=fetch(B+n+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(q){return Promise.all(f.map(function(k){return px(q[k])}))}).then(function(a){var p={n:n,w:d.w,h:d.h,oakScale:d.oakScale};f.forEach(function(k,i){p[k]=a[i]});return p}).catch(function(e){delete C[n];throw e}))}
   function paint(cv,p,o){
     var N=p.w*p.h,im=new ImageData(p.w,p.h),out=im.data,M=p.mask,WM=p.wood,FM=p.fabric,OK=p.oak,i,j,k;
     var fc=p.fabric?hex(o.fabric||"#F6F6F4"):null,dark=fc?1-Math.pow(lum(fc),.45):0,FA=new Float32Array(256),FB=new Float32Array(256),WA=new Float32Array(256),WB=new Float32Array(256);

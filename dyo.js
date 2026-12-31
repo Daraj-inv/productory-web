@@ -129,8 +129,8 @@ if(MODE)document.body.classList.add("picking");
 function modeBar(){if(!MODE)return;var e=$("#mode");if(!e){e=document.createElement("div");e.id="mode";e.className="wrap";$(".dfind").insertAdjacentElement("beforebegin",e)}
   e.innerHTML='<div class="mode"><div><h1>'+esc(T(MODE.add?"Choose the next product":"Choose a product"))+'</h1><p>'+esc(T(MODE.add?"It is added to the same order. The products you finished are kept.":"Press a product and it opens in the Studio, ready to design."))+(MODE.add?' <b>'+esc(T("In your order now:"))+' '+count(MODE.add)+'</b>':'')+'</p></div>'+(MODE.add||MODE.last?'<a class="btn btn-ghost" href="studio.html?back=1'+(MODE.add?"&order=1":"")+'">'+esc(T(MODE.add?"Back to my order":"Continue my last design"))+'</a>':'')+'</div>'}
 /* furniture has its own page: colours of fabric and wood, nothing is printed on it */
-function FTILE(){return '<a class="ptile" href="design-furniture.html"><img src="img/furniture-card.webp" alt="" width="720" height="900"><span class="tx"><b>'+esc(T("Furniture"))+'</b><small>'+count(3)+'</small><span class="in">'+esc(T("A sofa, a chair and a table in your own fabric and wood colours."))+'</span></span></a>'}
-var FURNQ=/furnit|sofa|couch|chair|table$|coffee table|اثاث|كنب|كرسي|كراسي|فوتيه|طاول|ترابيز|انتريه|موبيليا/;
+function FTILE(){return '<a class="ptile" href="design-furniture.html"><img src="img/furniture-card.webp" alt="" width="720" height="900"><span class="tx"><b>'+esc(T("Furniture"))+'</b><small>'+count(19)+'</small><span class="in">'+esc(T("Sofas, chairs, tables and cabinets in your own fabric and wood colours."))+'</span></span></a>'}
+var FURNQ=/furnit|sofa|couch|chair|table$|pouf|bench|stool|headboard|console|desk$|nightstand|drawers|sideboard|cabinet|tv unit|بوف|مكتب|كونسول|كومود|خزان|دولاب|بوفيه|اثاث|كنب|كرسي|كراسي|فوتيه|طاول|ترابيز|انتريه|موبيليا/;
 function draw(){modeBar();
   var H="",crumb="",title;
   if(q){var l=found();title=l.length||FURNQ.test(fold(q))?T("Search results"):T("No product found");

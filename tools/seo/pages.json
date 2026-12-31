@@ -302,6 +302,22 @@
  "type": "page",
  "hide": true
 },
+"design-furniture.html": {
+ "short": [
+  "Furniture in your own colours",
+  "أثاث بالألوان التي تختارها"
+ ],
+ "title": [
+  "Furniture in Your Own Fabric and Wood Colours | Productory",
+  "أثاث بألوان القماش والخشب التي تختارها | Productory"
+ ],
+ "description": [
+  "Choose from 19 pieces, sofas, chairs, tables and cabinets, change the fabric and wood colours, and see your piece at once.",
+  "اختر من 19 قطعة من الكنب والكراسي والطاولات والخزائن، وغيّر لون القماش والخشب، وشاهد القطعة فورًا."
+ ],
+ "type": "page",
+ "image": "img/furniture-card.webp"
+},
 "design-your-own.html": {
  "short": [
   "Design Your Own",

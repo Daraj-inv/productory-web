@@ -25,6 +25,142 @@
     "wood"
    ],
    "oakScale": 1.1949541252352025
+  },
+  "sofa2": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "fabric",
+    "wood"
+   ],
+   "oakScale": 0.4563497186821443
+  },
+  "corner": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "fabric",
+    "wood"
+   ],
+   "oakScale": 0.4673089342832882
+  },
+  "armchair": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "fabric",
+    "wood"
+   ],
+   "oakScale": 1.1308229338496938
+  },
+  "lounge": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "fabric",
+    "wood"
+   ],
+   "oakScale": 0.37477275399195636
+  },
+  "pouf": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "fabric",
+    "wood"
+   ],
+   "oakScale": 0.393011273150693
+  },
+  "bench": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "fabric",
+    "wood"
+   ],
+   "oakScale": 0.48647034780198006
+  },
+  "stool": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "fabric",
+    "wood"
+   ],
+   "oakScale": 0.5355007676374021
+  },
+  "headboard": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "fabric",
+    "wood"
+   ],
+   "oakScale": 0.8069063234868783
+  },
+  "coffee": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "wood"
+   ],
+   "oakScale": 1.2938939947585264
+  },
+  "side": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "wood"
+   ],
+   "oakScale": 0.9202798029623547
+  },
+  "nightstand": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "wood"
+   ],
+   "oakScale": 0.8029485742251078
+  },
+  "sideboard": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "wood"
+   ],
+   "oakScale": 1.4785871574083964
+  },
+  "tv": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "wood"
+   ],
+   "oakScale": 1.1467075409988559
+  },
+  "drawers": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "wood"
+   ],
+   "oakScale": 1.5705778182347614
+  },
+  "desk": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "wood"
+   ],
+   "oakScale": 1.3788178054889042
+  },
+  "console": {
+   "w": 1200,
+   "h": 896,
+   "parts": [
+    "wood"
+   ],
+   "oakScale": 0.6564994089608247
   }
  },
  "woods": {

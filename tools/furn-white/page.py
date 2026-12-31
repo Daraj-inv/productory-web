@@ -9,14 +9,14 @@ css = tray + '''
 .fw h1{font-size:clamp(30px,3.6vw,46px);font-weight:800}
 .fw .lead{color:var(--muted);font-size:17px;margin-top:8px;max-width:62ch}
 .fwg{display:grid;grid-template-columns:minmax(0,7fr) minmax(320px,4fr);gap:clamp(20px,3vw,44px);margin-top:24px;align-items:start}
-.fws{position:sticky;top:92px}
+.fws{min-width:0;position:sticky;top:92px}
 .fwp{position:relative;border-radius:22px;overflow:hidden;background:#EDF1F3}
 .fwp canvas{display:block;width:100%;height:auto;aspect-ratio:1200/896}
 .fwp .wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--muted);background:#EDF1F3}
 .fwp .wait[hidden]{display:none}
-.fwt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fwt button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:6px 6px 10px;cursor:pointer;font-weight:700;font-size:15px}
-.fwt canvas{display:block;width:100%;height:auto;border-radius:11px;margin-bottom:8px;background:#EDF1F3}
+.fwt{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;margin-top:22px}
+.fwt button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:6px 6px 10px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.3}
+.fwt img{display:block;width:100%;height:auto;border-radius:11px;margin-bottom:8px;background:#EDF1F3}
 .fwt .on{border-color:var(--purple);box-shadow:0 0 0 1.5px var(--purple)}
 .fwc h2{font-size:20px;font-weight:800;margin:0 0 4px}
 .fwc section{padding:0 0 26px}
@@ -31,17 +31,17 @@ css = tray + '''
 .fwn{background:var(--mist);border-radius:16px;padding:14px 16px;font-size:15px;margin-bottom:18px}
 .fwa{display:grid;gap:10px}
 .fwa .btn{width:100%}
-@media (max-width:980px){.fwg{grid-template-columns:minmax(0,1fr);gap:20px}.fws{position:sticky;top:66px;z-index:5;background:#fff;padding-bottom:10px}.fwt{gap:8px;margin-top:8px}.fwt button{font-size:14px;padding:4px 4px 7px}.fwt canvas{height:64px;width:auto;margin-inline:auto;margin-bottom:4px}.fwp{border-radius:16px}.fwp canvas{max-height:38vh;width:auto;max-width:100%;margin-inline:auto}}
+@media (max-width:980px){.fwg{grid-template-columns:minmax(0,1fr);gap:20px}.fws{position:sticky;top:66px;z-index:5;background:#fff;padding-bottom:10px}.fwt{display:flex;overflow-x:auto;gap:8px;margin-top:8px;padding:2px 2px 6px}.fwt button{flex:0 0 104px;font-size:13px;padding:4px 4px 7px}.fwt img{margin-bottom:4px}.fwp{border-radius:16px}.fwp canvas{max-height:38vh;width:auto;max-width:100%;margin-inline:auto}}
 '''
 main = '''<main>
 <section class="fw"><div class="wrap">
   <p class="crumb"><bdi><a href="index.html">Home</a></bdi> / <bdi><a href="design-your-own.html">Design Your Own</a></bdi> / <bdi>Furniture</bdi></p>
   <h1>Furniture in your own colours</h1>
   <p class="lead">Choose a piece, then change the fabric and the wood. The picture changes at once.</p>
+  <div class="fwt" id="fw-t" role="group" aria-label="Choose a piece"></div>
   <div class="fwg">
     <div class="fws">
       <div class="fwp"><canvas id="fw" width="1200" height="896" role="img" aria-label="Your piece in the colours you chose"></canvas><div class="wait" id="fw-w" role="status">Loading the picture</div></div>
-      <div class="fwt" id="fw-t" role="group" aria-label="Choose a piece"></div>
     </div>
     <div class="fwc">
       <section id="fw-f"><h2>Fabric colour</h2><p class="fwnw" id="fw-fn"></p><div class="fwo" id="fw-fo"></div></section>
@@ -54,7 +54,7 @@ main = '''<main>
 </main>
 '''
 s = re.sub(r'<title>.*?</title>', '<title>Furniture in your own colours | Productory</title>', s, count=1)
-s = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Choose a sofa, a chair or a table and see it in your own fabric and wood colours.', s, count=1)
+s = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Choose a sofa, a chair, a table or a cabinet and see it in your own fabric and wood colours.', s, count=1)
 s = s.replace(' data-pack="photos/dyo.txt"', '')
 s = s.replace('</style>', css + '</style>', 1)
 s = re.sub(r'<main>.*?</main>\n', lambda m: main, s, count=1, flags=re.S)
