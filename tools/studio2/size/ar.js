@@ -72,4 +72,6 @@ const AR={"Europe":"أوروبا","America":"أمريكا","UK":"بريطاني�
 "{0} too small at the waist":"أصغر بـ {0} عند الخصر",
 "{0} of room at the hips":"مساحة {0} عند الأرداف",
 "{0} too small at the hips":"أصغر بـ {0} عند الأرداف",
-"Ends {0} above the floor":"ينتهي فوق الأرض بـ {0}","{0} longer than the floor":"أطول من الأرض بـ {0}","Ends at the floor":"ينتهي عند الأرض"};
+"Ends {0} above the floor":"ينتهي فوق الأرض بـ {0}","{0} longer than the floor":"أطول من الأرض بـ {0}","Ends at the floor":"ينتهي عند الأرض",
+"Your chest":"محيط صدرك","T-shirt width":"عرض التيشيرت","T-shirt length":"طول التيشيرت","Shoulder":"الكتف","Sleeve":"الكم",
+"The T-shirt is measured flat, after washing. We confirm the numbers on your first sample.":"التيشيرت مقاس وهو مفرود بعد الغسيل. نؤكد الأرقام على أول عينة لك."};

@@ -23,9 +23,9 @@ function profile(x){const n=x.n.toLowerCase(),wear=x.sub==="Kids & baby wear";
  /* men's and unisex T-shirts, polos and hoodies are worn by everybody, so we ask who it is for */
  const sex=women?"w":uni||base||!men?null:"m";
  return {id:x.id,grp:["adult"].concat(TEENS.test(x.sub)&&!/bra\b/.test(n)?["teen"]:[],fam?["child"]:[],WITHBABY.includes(x.id)?["baby"]:[]),sex,cut,uni:!women&&!men,
-  gar:ab?"abaya":bot?"bot_"+cut:modest&&!/burkini|swim/.test(n)?(cut==="w"?"abaya":"loose_m"):"tee_"+cut,tee:x.sub==="T-shirts & polos",stiff:!base&&!modest&&!STRETCH.test(x.sub),
+  gar:ab?"abaya":bot?"bot_"+cut:modest&&!/burkini|swim/.test(n)?(cut==="w"?"abaya":"loose_m"):x.id==="tee-m1"?"tee_reg":"tee_"+cut,tee:x.sub==="T-shirts & polos",stiff:!base&&!modest&&!STRETCH.test(x.sub),
   top:main?9:6,adult:true,kid:fam,baby:WITHBABY.includes(x.id),ab,ph:modest&&cut==="w"?"a":"",tops:!modest&&!bot&&x.t==="top",team:!ab}}
 /* the number printed next to the letter. Men's trousers in America and the UK carry the waist in inches. */
-const numOf=(p,reg,i)=>p.gar==="bot_m"&&reg!=="eu"?TABLE[reg].m.waist[i].map(c=>Math.round(c/2.54)).join("–"):NUM[reg][p.cut][i];
+const numOf=(p,reg,i)=>G[p.gar].own?G[p.gar].own.body_chest[i].map(c=>Math.round(reg==="eu"?c/2:c/2.54)).join("–"):p.gar==="bot_m"&&reg!=="eu"?TABLE[reg].m.waist[i].map(c=>Math.round(c/2.54)).join("–"):NUM[reg][p.cut][i];
 /* the sizes a client can order, by group */
 function lists(p){return [p.adult&&["adult",SIZES.slice(0,p.top+1)],p.kid&&["kid",KIDS.map(k=>kidKey(k[0]))],p.baby&&["baby",BABY.map(k=>babyKey(k[0]))]].filter(Boolean)}

@@ -19,6 +19,8 @@ const mid=r=>(r[0]+r[1])/2;
 /* sample garments: body middle + ease. A factory's real chart replaces these numbers. */
 const G={
  tee_m:{sex:"m",ease:10,hem:0,t:{chest:10,waist:22,hip:14},top:9,len:[67,70,72,74,76,78,80,82,84,86]},
+ /* the regular round neck T-shirt has its own approved chart (tee-reg.json) */
+ tee_reg:{sex:"m",own:TEE_REG,ease:0,hem:0,t:{chest:10,waist:21,hip:13},top:9,len:TEE_REG.length},
  tee_w:{sex:"w",ease:8,hem:4,t:{chest:8,waist:24,hip:4},top:9,len:[60,62,64,66,68,70,72,74,76,78]},
  abaya:{sex:"w",ease:28,hem:20,t:{chest:28,waist:44,hip:40},top:9,len:[]},
  /* long loose men's wear: thobe, jalabiya, djellaba */
@@ -26,7 +28,9 @@ const G={
  /* trousers, shorts and skirts: chosen by the waist (men) or the hips (women), not by the chest */
  bot_m:{sex:"m",key:"waist",ease:0,hem:0,t:{chest:0,waist:0,hip:0},top:6,len:[]},
  bot_w:{sex:"w",key:"hip",ease:0,hem:0,t:{chest:0,waist:0,hip:0},top:6,len:[]}};
-const girth=(g,i)=>mid(tab(g.sex)[g.key||"chest"][i])+g.ease;
+/* a product with its own chart: where a chest sits on it. 2 = the middle of the third size, 2.5 = the border with the next one */
+const ownAt=(g,c)=>{const B=g.own.body_chest,n=B.length-1;let i=B.findIndex(b=>c<b[1]);if(i<0)i=n;const [a,b]=B[i];return i-.5+(c-a)/(b-a)};
+const girth=(g,i)=>g.own?g.own.chest[i]*2:mid(tab(g.sex)[g.key||"chest"][i])+g.ease;
 /* first estimate of the body from height and weight: girth grows with the square root of weight / height (stomach faster).
    Averages: first estimates, to be tuned on a public body survey before launch. */
 const AVG={m:{r:48.7,chest:[106,.45],waist:[94,.64],hip:[102,.42]},w:{r:41.6,chest:[95,.45],waist:[86,.59],hip:[102,.42]}};
@@ -35,7 +39,7 @@ function estimate(a){const s=a.sex==="w"?"w":"m",A=AVG[s],r=a.w/(a.h/100)/A.r,o=
  for(const k of ["chest","waist","hip"]){const m=a.tape&&+a.tape[k];o[k]=m>40&&m<200?m:A[k][0]*Math.pow(r,A[k][1])+(a.shape[k]||0)*SHAPE[k]}return o}
 /* how a size sits: 0 = as designed, -1 = one size closer, +1 = one size looser */
 function sits(g,i,b){if(g.key){const t=tab(g.sex),w=(mid(t.waist[i])-b.waist)/8,h=((t.hip?mid(t.hip[i]):mid(t.waist[i])+14)-b.hip)/8;return {chest:g.key==="hip"?h:w,waist:w,hip:h}}
- const c=girth(g,i);return {chest:(c-b.chest-g.t.chest)/8,waist:(c+g.hem/2-b.waist-g.t.waist-(REG==="us"&&g.sex==="w"?4:0))/8,hip:(c+g.hem-b.hip-g.t.hip-(REG==="us"&&g.sex==="w"?2:0))/8}}
+ const c=girth(g,i);return {chest:g.own?i-ownAt(g,b.chest):(c-b.chest-g.t.chest)/8,waist:(c+g.hem/2-b.waist-g.t.waist-(REG==="us"&&g.sex==="w"?4:0))/8,hip:(c+g.hem-b.hip-g.t.hip-(REG==="us"&&g.sex==="w"?2:0))/8}}
 /* tight = one size smaller, loose = one size bigger. A piece that does not stretch (stiff) never goes below its real room at the chest. */
 const LIM={waist:-1,hip:-1};
 function advise(g,b,wear){const want=wear,LIMIT={waist:LIM.waist+Math.min(want,0),hip:LIM.hip+Math.min(want,0)},M=g.top,all=SIZES.slice(0,M+1).map((s,i)=>({i,p:sits(g,i,b)}));

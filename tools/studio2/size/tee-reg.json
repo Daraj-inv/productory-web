@@ -1,0 +1,11 @@
+{
+ "note": "Regular round neck T-shirt (tee-m1 only). Approved by Mohamed as a DRAFT on 31 Dec 2026, changes again after a washed sample is measured. Same numbers as sizes/regular-t-shirt/source/data.json. Edit here, then run tools/studio2/build.py. Garment in cm, laid flat, after washing. body_chest = the body each size is for.",
+ "sizes":      ["XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL"],
+ "chest":      [44,47,52,56,61,66,71,76,81,86],
+ "length":     [68.5,71,74,76.5,79,81.5,84,86,88,90],
+ "shoulder":   [41,43.5,46,48.5,51,53.5,55.5,57.5,59.5,61.5],
+ "sleeve":     [18.5,19.5,20.5,21.5,22.5,23.5,24.5,25,25.5,26],
+ "opening":    [16,17,18,19,20,21.5,22.5,23.5,24.5,25.5],
+ "neck":       [17,17.5,18,18.5,19,19.5,20,20.5,21,21.5],
+ "body_chest": [[78,86],[86,92],[92,98],[98,106],[106,114],[114,124],[124,134],[134,144],[144,154],[154,164]]
+}

@@ -1,6 +1,7 @@
 /* Productory size advisor, built from tools/studio2/size */
 window.SVF=(function(){
 "use strict";
+const TEE_REG={"note":"Regular round neck T-shirt (tee-m1 only). Approved by Mohamed as a DRAFT on 31 Dec 2026, changes again after a washed sample is measured. Same numbers as sizes/regular-t-shirt/source/data.json. Edit here, then run tools/studio2/build.py. Garment in cm, laid flat, after washing. body_chest = the body each size is for.","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL"],"chest":[44,47,52,56,61,66,71,76,81,86],"length":[68.5,71,74,76.5,79,81.5,84,86,88,90],"shoulder":[41,43.5,46,48.5,51,53.5,55.5,57.5,59.5,61.5],"sleeve":[18.5,19.5,20.5,21.5,22.5,23.5,24.5,25,25.5,26],"opening":[16,17,18,19,20,21.5,22.5,23.5,24.5,25.5],"neck":[17,17.5,18,18.5,19,19.5,20,20.5,21,21.5],"body_chest":[[78,86],[86,92],[92,98],[98,106],[106,114],[114,124],[124,134],[134,144],[144,154],[154,164]]};
 /* ---------- size logic: no page code here, so it can be tested alone (test.js) ---------- */
 const SIZES=["XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL"];
 /* a product has its own range: top = index of its last size (6 = 3XL, 9 = 6XL). 4XL to 6XL continue the steps of 3XL. */
@@ -22,6 +23,8 @@ const mid=r=>(r[0]+r[1])/2;
 /* sample garments: body middle + ease. A factory's real chart replaces these numbers. */
 const G={
  tee_m:{sex:"m",ease:10,hem:0,t:{chest:10,waist:22,hip:14},top:9,len:[67,70,72,74,76,78,80,82,84,86]},
+ /* the regular round neck T-shirt has its own approved chart (tee-reg.json) */
+ tee_reg:{sex:"m",own:TEE_REG,ease:0,hem:0,t:{chest:10,waist:21,hip:13},top:9,len:TEE_REG.length},
  tee_w:{sex:"w",ease:8,hem:4,t:{chest:8,waist:24,hip:4},top:9,len:[60,62,64,66,68,70,72,74,76,78]},
  abaya:{sex:"w",ease:28,hem:20,t:{chest:28,waist:44,hip:40},top:9,len:[]},
  /* long loose men's wear: thobe, jalabiya, djellaba */
@@ -29,7 +32,9 @@ const G={
  /* trousers, shorts and skirts: chosen by the waist (men) or the hips (women), not by the chest */
  bot_m:{sex:"m",key:"waist",ease:0,hem:0,t:{chest:0,waist:0,hip:0},top:6,len:[]},
  bot_w:{sex:"w",key:"hip",ease:0,hem:0,t:{chest:0,waist:0,hip:0},top:6,len:[]}};
-const girth=(g,i)=>mid(tab(g.sex)[g.key||"chest"][i])+g.ease;
+/* a product with its own chart: where a chest sits on it. 2 = the middle of the third size, 2.5 = the border with the next one */
+const ownAt=(g,c)=>{const B=g.own.body_chest,n=B.length-1;let i=B.findIndex(b=>c<b[1]);if(i<0)i=n;const [a,b]=B[i];return i-.5+(c-a)/(b-a)};
+const girth=(g,i)=>g.own?g.own.chest[i]*2:mid(tab(g.sex)[g.key||"chest"][i])+g.ease;
 /* first estimate of the body from height and weight: girth grows with the square root of weight / height (stomach faster).
    Averages: first estimates, to be tuned on a public body survey before launch. */
 const AVG={m:{r:48.7,chest:[106,.45],waist:[94,.64],hip:[102,.42]},w:{r:41.6,chest:[95,.45],waist:[86,.59],hip:[102,.42]}};
@@ -38,7 +43,7 @@ function estimate(a){const s=a.sex==="w"?"w":"m",A=AVG[s],r=a.w/(a.h/100)/A.r,o=
  for(const k of ["chest","waist","hip"]){const m=a.tape&&+a.tape[k];o[k]=m>40&&m<200?m:A[k][0]*Math.pow(r,A[k][1])+(a.shape[k]||0)*SHAPE[k]}return o}
 /* how a size sits: 0 = as designed, -1 = one size closer, +1 = one size looser */
 function sits(g,i,b){if(g.key){const t=tab(g.sex),w=(mid(t.waist[i])-b.waist)/8,h=((t.hip?mid(t.hip[i]):mid(t.waist[i])+14)-b.hip)/8;return {chest:g.key==="hip"?h:w,waist:w,hip:h}}
- const c=girth(g,i);return {chest:(c-b.chest-g.t.chest)/8,waist:(c+g.hem/2-b.waist-g.t.waist-(REG==="us"&&g.sex==="w"?4:0))/8,hip:(c+g.hem-b.hip-g.t.hip-(REG==="us"&&g.sex==="w"?2:0))/8}}
+ const c=girth(g,i);return {chest:g.own?i-ownAt(g,b.chest):(c-b.chest-g.t.chest)/8,waist:(c+g.hem/2-b.waist-g.t.waist-(REG==="us"&&g.sex==="w"?4:0))/8,hip:(c+g.hem-b.hip-g.t.hip-(REG==="us"&&g.sex==="w"?2:0))/8}}
 /* tight = one size smaller, loose = one size bigger. A piece that does not stretch (stiff) never goes below its real room at the chest. */
 const LIM={waist:-1,hip:-1};
 function advise(g,b,wear){const want=wear,LIMIT={waist:LIM.waist+Math.min(want,0),hip:LIM.hip+Math.min(want,0)},M=g.top,all=SIZES.slice(0,M+1).map((s,i)=>({i,p:sits(g,i,b)}));
@@ -159,7 +164,9 @@ const AR={"Europe":"أوروبا","America":"أمريكا","UK":"بريطاني�
 "{0} too small at the waist":"أصغر بـ {0} عند الخصر",
 "{0} of room at the hips":"مساحة {0} عند الأرداف",
 "{0} too small at the hips":"أصغر بـ {0} عند الأرداف",
-"Ends {0} above the floor":"ينتهي فوق الأرض بـ {0}","{0} longer than the floor":"أطول من الأرض بـ {0}","Ends at the floor":"ينتهي عند الأرض"};
+"Ends {0} above the floor":"ينتهي فوق الأرض بـ {0}","{0} longer than the floor":"أطول من الأرض بـ {0}","Ends at the floor":"ينتهي عند الأرض",
+"Your chest":"محيط صدرك","T-shirt width":"عرض التيشيرت","T-shirt length":"طول التيشيرت","Shoulder":"الكتف","Sleeve":"الكم",
+"The T-shirt is measured flat, after washing. We confirm the numbers on your first sample.":"التيشيرت مقاس وهو مفرود بعد الغسيل. نؤكد الأرقام على أول عينة لك."};
 
 /* ---------- what the advisor needs to know about a product ----------
    grp: who can wear it. sex: fixed by the product, or null = we ask. cut: whose size table it follows.
@@ -186,10 +193,10 @@ function profile(x){const n=x.n.toLowerCase(),wear=x.sub==="Kids & baby wear";
  /* men's and unisex T-shirts, polos and hoodies are worn by everybody, so we ask who it is for */
  const sex=women?"w":uni||base||!men?null:"m";
  return {id:x.id,grp:["adult"].concat(TEENS.test(x.sub)&&!/bra\b/.test(n)?["teen"]:[],fam?["child"]:[],WITHBABY.includes(x.id)?["baby"]:[]),sex,cut,uni:!women&&!men,
-  gar:ab?"abaya":bot?"bot_"+cut:modest&&!/burkini|swim/.test(n)?(cut==="w"?"abaya":"loose_m"):"tee_"+cut,tee:x.sub==="T-shirts & polos",stiff:!base&&!modest&&!STRETCH.test(x.sub),
+  gar:ab?"abaya":bot?"bot_"+cut:modest&&!/burkini|swim/.test(n)?(cut==="w"?"abaya":"loose_m"):x.id==="tee-m1"?"tee_reg":"tee_"+cut,tee:x.sub==="T-shirts & polos",stiff:!base&&!modest&&!STRETCH.test(x.sub),
   top:main?9:6,adult:true,kid:fam,baby:WITHBABY.includes(x.id),ab,ph:modest&&cut==="w"?"a":"",tops:!modest&&!bot&&x.t==="top",team:!ab}}
 /* the number printed next to the letter. Men's trousers in America and the UK carry the waist in inches. */
-const numOf=(p,reg,i)=>p.gar==="bot_m"&&reg!=="eu"?TABLE[reg].m.waist[i].map(c=>Math.round(c/2.54)).join("–"):NUM[reg][p.cut][i];
+const numOf=(p,reg,i)=>G[p.gar].own?G[p.gar].own.body_chest[i].map(c=>Math.round(reg==="eu"?c/2:c/2.54)).join("–"):p.gar==="bot_m"&&reg!=="eu"?TABLE[reg].m.waist[i].map(c=>Math.round(c/2.54)).join("–"):NUM[reg][p.cut][i];
 /* the sizes a client can order, by group */
 function lists(p){return [p.adult&&["adult",SIZES.slice(0,p.top+1)],p.kid&&["kid",KIDS.map(k=>kidKey(k[0]))],p.baby&&["baby",BABY.map(k=>babyKey(k[0]))]].filter(Boolean)}
 
@@ -341,7 +348,7 @@ const best=()=>{const m=mode();return m==="baby"?BABY[baby().i][0]:m==="kid"?KID
 const unitN=()=>{const m=mode();return m==="baby"?isAr()&&baby().i<5?"أشهر":T("months"):m==="kid"?T("years"):S.grp==="teen"?T("adult size"):""};
 const est=()=>{const K=KEY(),last=K.length-2===K.indexOf(S.view);return `<div class="est"><span><b>${T(S.grp==="adult"?"Your size so far":"Size so far")}</b><small>${T(last?"It changes with your answers":"The next steps make it more exact")}</small></span><strong id="est">${nb(best())} <small>${unitN()}</small></strong></div>`};
 /* where the person stands on the size row, as a position between sizes */
-function youAt(a,b){if(a.why==="up")return a.best;const k=g(),q=k.key||"chest",t=b[q]+k.t[q]+S.wear*8;const m=k.top;let i=0;while(i<m-1&&girth(k,i+1)<t)i++;return Math.max(-.3,Math.min(m+.3,i+(t-girth(k,i))/(girth(k,i+1)-girth(k,i))))}
+function youAt(a,b){if(a.why==="up")return a.best;const k=g();if(k.own)return Math.max(-.3,Math.min(k.top+.3,ownAt(k,b.chest)+S.wear));const q=k.key||"chest",t=b[q]+k.t[q]+S.wear*8;const m=k.top;let i=0;while(i<m-1&&girth(k,i+1)<t)i++;return Math.max(-.3,Math.min(m+.3,i+(t-girth(k,i))/(girth(k,i+1)-girth(k,i))))}
 function vWho(){const gs=P.grp,L=S.grp==="child"||S.grp==="teen"?["Boy","Girl"]:["Man","Woman"];
  return `<h1>${T("Who is it for?")}</h1><p class="lead">${T("Each group has its own sizes, so we ask this first.")}</p>
  <div class="opts who n${gs.length}"${gs.length<2?" hidden":""}>${gs.map(k=>`<button type="button" data-set="grp" data-v="${k}" aria-pressed="${S.grp===k}">${pic(stand(k,P.sex||(k==="teen"?"w":"m")))}<b>${T(GRP[k][0])}</b><small>${T(GRP[k][1])}</small></button>`).join("")}</div>
@@ -384,7 +391,7 @@ function vResult(){
  const b=body(),a=adv(),i=S.pick==null?a.best:S.pick,B=nb(SIZES[a.best]),C=a.second!=null?nb(SIZES[a.second]):"",ab=P.ab,L=ab?abayaLen(S.h,S.hem,S.heel):null,li=ab?(S.len==null?L.i:S.len):0;
  const lo=a.second!=null&&a.second<a.best;
  const why=a.why==="big"?F("{0} is our largest standard size and may feel tight. Ask our team about a larger size.",B):a.why==="small"?F(P.kid?"{0} is our smallest adult size and may feel loose. Look at the kids sizes too.":"{0} is our smallest size and may feel loose.",B):a.why==="up"?F({hip:"{0} fits your hips. We went up to {1} to leave room for {2}.",waist:"{0} fits your stomach. We went up to {1} to leave room for {2}."}[G[P.gar].key]||"{0} fits your chest. We went up to {1} to leave room for {2}.",C,B,partN(a.part)):a.why==="between"?F(lo?"You are between {0} and {1}. {0} sits closer, {1} hangs looser.":"You are between {1} and {0}. {1} sits closer, {0} hangs looser.",C,B):F("{0} is a clear match for you.",B);
- const other=RG.filter(x=>x[0]!==S.reg).map(([k,l])=>inReg(k,()=>F({eu:"in Europe {0}",us:"in America {0}",uk:"in the UK {0}"}[k],nb(SIZES[advise(g(),b,bot()?0:S.wear).best])))).join(isAr()?"، ":", ");
+ const other=RG.filter(x=>x[0]!==S.reg).map(([k,l])=>inReg(k,()=>F({eu:"in Europe {0}",us:"in America {0}",uk:"in the UK {0}"}[k],nb(SIZES[advise(g().own?Object.assign({},G.tee_m,{top:P.top}):g(),b,bot()?0:S.wear).best])))).join(isAr()?"، ":", ");
  const p=sits(g(),i,b),pw=word(p[g().key||"chest"]);
  return `<p class="over">${T(a.why==="between"?"Best size, between two":"Best size")}</p><p class="big">${ab?`${nb(L.n)} <span>${T("length")}</span> `:""}${B}${ab?` <span>${T("width")}</span>`:""}</p><p class="why">${why}</p>${cut()==="m"&&who()==="w"?`<p class="note">${T("This product is cut to men’s sizes, so the letter can be smaller than your usual size.")}</p>`:""}
  <h2>${T("Compare another size")}</h2>${ab?`<p class="sl">${T("Length")}</p><div class="pills">${ALEN.map((x,j)=>`<button type="button" data-len="${j}" aria-pressed="${li===j}">${nb(x)}${j===L.i?`<small>${T("Best")}</small>`:""}</button>`).join("")}</div><p class="sl">${T("Width")}</p>`:""}
@@ -397,11 +404,12 @@ function vChart(){const cm=S.cu==="cm",c=v=>cm?Math.round(v):(Math.round(v/2.54*
  let h,rows,best;
  const M=mode(),kgs=x=>nb(cm?Math.round(x*10)/10+" kg":lb(x)+" lb");if(M==="kid"){best=kid().i;h=["Size, years","Height","Weight up to"];rows=KIDS.map((k,i)=>[nb(k[0]),r([k[1],k[2]]),kgs(kidMax(i))])}
  else if(M==="baby"){best=baby().i;h=["Size, months","European number","Length up to","Weight up to"];rows=BABY.map(k=>[nb(k[0]),nb(k[1]),nb(c(k[1])),kgs(k[2])])}
- else{const s=cut(),k=g(),B=tab(s),bp=BP().filter(q=>B[q]);best=adv().best;h=["Size",REGN[S.reg],...bp.map(q=>SH[q][0])];rows=sizes().map((x,i)=>[nb(x),nb(numOf(P,S.reg,i)),...bp.map(q=>r(B[q][i]))]);
-  if(tee()){h.push("Garment width","Garment length");rows.forEach((q,i)=>q.push(nb(c(girth(k,i)/2)),nb(c(k.len[i]))))}}
+ else{const s=cut(),k=g(),B=tab(s),bp=k.own?["chest"]:BP().filter(q=>B[q]);best=adv().best;h=["Size",REGN[S.reg],...bp.map(q=>SH[q][0])];rows=sizes().map((x,i)=>[nb(x),nb(numOf(P,S.reg,i)),...bp.map(q=>r(k.own?k.own.body_chest[i]:B[q][i]))]);
+  if(k.own){const d=v=>nb(cm?v:c(v));h[2]="Your chest";h.push("T-shirt width","T-shirt length","Shoulder","Sleeve");rows.forEach((q,i)=>q.push(...["chest","length","shoulder","sleeve"].map(m=>d(k.own[m][i]))))}
+  else if(tee()){h.push("Garment width","Garment length");rows.forEach((q,i)=>q.push(nb(c(girth(k,i)/2)),nb(c(k.len[i]))))}}
  return `<h1>${T("Size chart")}</h1><div class="crow">${P.grp.length<2?"":`<div class="gs">${seg("grp",P.grp.map(k=>[k,T(GRP[k][0])]),S.grp)}</div>`}${M!=="adult"?"":`<div class="rs">${seg("reg",RG.map(([k,l])=>[k,T(l)]),S.reg)}</div>`}${seg("cu",[["cm","cm"],["in",T("inches")]],S.cu)}</div>
  <div class="tw" tabindex="0" role="region" aria-label="${T("Size chart")}"><table><thead><tr>${h.map(x=>`<th scope="col">${T(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((q,i)=>`<tr class="${i===best?"on":""}">${q.map((x,j)=>j?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join("")}</tr>`).join("")}</tbody></table></div>
- <p class="note"><span class="dot"></span>${T("The marked row matches the answers you gave.")}</p>${tee()&&M==="adult"?`<p class="note l">${T("Garment measurements are standard samples. The factory’s own chart comes with your offer.")}</p>`:""}${P.uni&&M==="adult"?`<p class="note l">${T("Unisex pieces follow men’s sizes.")}</p>`:""}
+ <p class="note"><span class="dot"></span>${T("The marked row matches the answers you gave.")}</p>${tee()&&M==="adult"?`<p class="note l">${T(g().own?"The T-shirt is measured flat, after washing. We confirm the numbers on your first sample.":"Garment measurements are standard samples. The factory’s own chart comes with your offer.")}</p>`:""}${P.uni&&M==="adult"?`<p class="note l">${T("Unisex pieces follow men’s sizes.")}</p>`:""}
  ${P.ab?`<h2>${T("Abaya length")}</h2><p class="note l">${T("The number is the length from the shoulder to the hem, in inches.")}</p><div class="lens">${ALEN.map((x,j)=>`<span class="${j===abayaLen(S.h,S.hem,S.heel).i?"on":""}"><b>${nb(x)}</b>${nb(Math.round(x*2.54)+" cm")}</span>`).join("")}</div>`:""}
  ${M!=="adult"?guide():`<h2>${T("How to measure")}</h2><dl>${bot()?"":`<div><dt>${T("Chest")}</dt><dd>${T("Around the fullest part, tape level, arms down.")}</dd></div>`}<div><dt>${T("Stomach")}</dt><dd>${T("Around your natural waist. Do not pull the tape tight.")}</dd></div><div><dt>${T("Hips")}</dt><dd>${T("Around the widest part, feet together.")}</dd></div></dl>`}`}
 const total=q=>q.reduce((a,b)=>a+b,0);
