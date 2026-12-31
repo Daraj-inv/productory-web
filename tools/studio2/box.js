@@ -128,5 +128,5 @@ function draw(cv,d,bg){const k=K[d.shot||d.pack];if(!k||!d.photo)return;if(k.bd)
   g.globalCompositeOperation="source-over";
   if(d.fin&&d.fin!=="matte"&&k.only){g.save();g.translate(X,Y);poly(g,k.only,z);g.clip("evenodd");const f=k.faces[0].q,l=g.createLinearGradient(f[0]*z,f[1]*z,f[4]*z,f[5]*z),A=d.fin==="gold"?[[0,"rgba(255,246,205,.55)"],[.28,"rgba(150,105,20,.22)"],[.48,"rgba(255,250,220,.62)"],[.7,"rgba(150,105,20,.24)"],[1,"rgba(255,240,190,.45)"]]:[[0,"rgba(255,255,255,.5)"],[.36,"rgba(255,255,255,.3)"],[.37,"rgba(255,255,255,0)"],[.8,"rgba(255,255,255,0)"],[1,"rgba(255,255,255,.28)"]];A.forEach(q=>l.addColorStop(q[0],q[1]));g.fillStyle=l;g.fillRect(0,0,N,N);g.restore()}
   if(k.disc){const [cx,cy,r]=k.disc,x=X+cx*z,y=Y+cy*z,R=r*z;g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=5*z;g.shadowOffsetY=2*z;g.fillStyle=d.col;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.restore();g.save();g.beginPath();g.arc(x,y,R,0,7);g.clip();art(g,d,x-R*.72,y-R*.6,R*1.44,R*1.2);const l=g.createLinearGradient(x-R,y-R,x+R,y+R);l.addColorStop(0,"rgba(255,255,255,.16)");l.addColorStop(.5,"rgba(255,255,255,0)");l.addColorStop(1,"rgba(0,0,0,.08)");g.fillStyle=l;g.fillRect(x-R,y-R,2*R,2*R);g.restore()}}
-return {K,draw};
+return {K,draw,warp,poly,lum};
 })();
