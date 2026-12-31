@@ -894,9 +894,9 @@
 "Choose from all the products": "اختر من كل المنتجات",
 "Press a design to continue it.": "اضغط على أي تصميم لتكمله.",
 "No designs yet. Every design you start is kept here by itself.": "لا توجد تصميمات بعد. كل تصميم تبدأه يُحفظ هنا تلقائيًا.",
-"On every sticker": "على كل ملصق",
+"On every sticker": "كل ملصق",
 "The design repeats on all the stickers": "يتكرر التصميم على كل الملصقات",
-"One picture on the whole sheet": "صورة واحدة على الورقة كلها",
+"One picture on the whole sheet": "الورقة كلها بصورة واحدة",
 "The cut lines of the stickers run through it": "تمر خطوط قص الملصقات فوق الصورة",
 "Turn it around": "لُفّ التيشيرت",
 "Turn the T-shirt": "لُفّ التيشيرت",
@@ -1493,5 +1493,8 @@
 "Front of the bib": "مقدمة المريلة الصغيرة",
 "Below the neck opening": "تحت فتحة الرقبة",
 "On one panel": "على جزء واحد من المظلة",
-"Near the edge, where a logo sits": "قرب الحافة، مكان الشعار المعتاد"
+"Near the edge, where a logo sits": "قرب الحافة، مكان الشعار المعتاد",
+"Soft paper around the product, inside any bag or box.": "ورق ناعم حول المنتج، داخل أي كيس أو علبة.",
+"Rolled inside a strong round tube with a small window.": "ملفوف داخل أسطوانة قوية فيها نافذة صغيرة.",
+"Make it a print instead": "اجعله طباعة بدلاً من التطريز"
 }
