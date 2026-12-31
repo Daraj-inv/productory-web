@@ -59,6 +59,7 @@ html = f'''<!doctype html>
 <script src="sv2-geo.js"></script>
 <script src="sv2-worn.js"></script>
 <script src="sv-blobs.js"></script>
+<script src="sv-packs.js"></script>
 <script src="sv-designs.js"></script>
 <script src="sv2-fit.js"></script>
 <script src="sv2.js"></script>
