@@ -103,7 +103,9 @@ function draw(cv,d,bg){const k=K[d.shot||d.pack];if(!k||!d.photo)return;if(k.bd)
   const paper=k.disc?"#FFFFFF":d.col,fd=f=>f.ln?Object.assign({},d,{art:null,text:d.line,line:"",tall:1}):f.tall?Object.assign({},d,{tall:1,line:""}):d;
   if(k.col!==0){t.fillStyle=paper;t.fillRect(0,0,N,N);
     if(d.pat){tiles(ly,N,N);k.faces.forEach(f=>{const c=mk(f.w*px,f.h*px);tiles(c,c.width,c.height);warp(t,c,f,s)})}}
-  k.faces.forEach(f=>{if(!f.logo)return;const c=mk(f.w*px,f.h*px),q=c.getContext("2d"),r=f.logo,x=r[0]*c.width,y=r[1]*c.height,w=(r[2]-r[0])*c.width,h=(r[3]-r[1])*c.height;
+  /* the client's own finished design: it covers the front, or stands whole on it */
+  if(d.own)k.faces.forEach((f,i)=>{if(i&&!d.own.all||f.ln)return;const c=mk(f.w*px,f.h*px),q=c.getContext("2d"),im=d.own.img,W=c.width,H=c.height,z=Math[d.own.fit==="fit"?"min":"max"](W/im.width,H/im.height);q.imageSmoothingQuality="high";q.drawImage(im,(W-im.width*z)/2,(H-im.height*z)/2,im.width*z,im.height*z);warp(t,c,f,s)});
+  else k.faces.forEach(f=>{if(!f.logo)return;const c=mk(f.w*px,f.h*px),q=c.getContext("2d"),r=f.logo,x=r[0]*c.width,y=r[1]*c.height,w=(r[2]-r[0])*c.width,h=(r[3]-r[1])*c.height;
     if(d.pat&&(d.art||d.text)&&r[3]-r[1]>.2){/* a plain panel keeps the name readable on a pattern */
       const o=mk(c.width,c.height);art(o.getContext("2d"),fd(f),x,y,w,h);const m=o.getContext("2d").getImageData(0,0,o.width,o.height).data;let a=o.width,b=o.height,e=0,n=0;for(let j=0;j<o.height;j+=2)for(let i=0;i<o.width;i+=2)if(m[(j*o.width+i)*4+3]>20){a=Math.min(a,i);e=Math.max(e,i);b=Math.min(b,j);n=Math.max(n,j)}
       if(e>a){const p=c.width*.05;q.fillStyle=d.col;q.fillRect(a-p,b-p,e-a+2*p,n-b+2*p)}}
