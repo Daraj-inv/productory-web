@@ -35,11 +35,12 @@ def rw(f,n,fn):
     t=open(R+f).read();i=t.index(n)+len(n);o,e=json.JSONDecoder().raw_decode(t[i:]);fn(o);open(R+f,'w').write(t[:i]+json.dumps(o,separators=(',',':'),ensure_ascii=False)+t[i+e:])
 rw('sv2-geo.js','window.SVG2=',lambda G:[put(G['v'][k]['ge'],h,1) for k,h in H.items() if k in G['v']])
 rw('sv2-worn.js','window.SVW=',lambda W:[(w['ge'].update(s=.455,y=[.455,.69],cx=.51,k=.0104,b=26) or w.pop('r',0) if w['id'] in BABY else 0,put(w['ge'],H[w['id']],.7443 if w['id'] not in BABY and w['id'][:3]!='x14' else .668)) for w in W if w['id'] in H])
-# the swim trunks of the man in x27_24f: own entry, the design goes on the shorts, not on the shirt
+# swim trunks: shown on the men in training shorts, not on the rash guard photo
 def trunks(W):
-    if any(w['id']=='x27_24s' for w in W):return
-    b=next(w for w in W if w['id']=='x27_24f');b['p'].remove('sportswear-prod-m2')
-    n=dict(b,id='x27_24s',p=['sportswear-prod-m2'],ge={},hd=.05,r=[[.405,.515,.655,.515,.405,.655]]);W.append(n)
+    W[:]=[w for w in W if w['id']!='x27_24s']
+    for w in W:
+        if w['id']=='x27_24f' and 'sportswear-prod-m2' in w['p']:w['p'].remove('sportswear-prod-m2')
+        if w['id'] in('x13_13f','x19_11f') and 'sportswear-prod-m2' not in w['p']:w['p'].append('sportswear-prod-m2')
 rw('sv2-worn.js','window.SVW=',trunks)
 def bare(W):
     for w in W:
@@ -47,3 +48,14 @@ def bare(W):
             for k in 'L R la lc lw ll ra rc rw rl'.split():w['ge'].pop(k,0)
             w['ge']['s']=.2183
 rw('sv2-worn.js','window.SVW=',bare)
+# the swim trunks were filed as a top: they are shorts
+def trunk2(D):
+    for c in D['cats']:
+        for u in c['subs']:
+            for x in u['items']:
+                if x['id']=='sportswear-prod-m2':x['t']='bottom'
+                if x['id']=='headwear-catalo-31':x['n']='Bandana'
+                if x['id']=='headwear-catalo-32':x['n']='Sports headband'
+rw('sv2-data.js','window.SV2=',trunk2)
+rw('sv2-geo.js','window.SVG2=',lambda G:[G['v'][k].update(ge={'lg':1}) for k in('sportswear-prod-m2-front','sportswear-prod-m2-back')])
+rw('sv2-geo.js','window.SVG2=',lambda G:[G['v'][k+'-front'].get('ge',{}).pop('r',0) for k in('uniform-catalog-hk7','uniform-catalog-hk8','uniform-catalog-r5','uniform-catalog-r6','uniform-catalog-r8','uniform-catalog-rt2')])

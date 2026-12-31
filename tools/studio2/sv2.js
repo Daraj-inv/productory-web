@@ -106,7 +106,7 @@ const LONGWEAR=/abaya|kaftan|caftan|jalabiya|galabeya|galabia|thobe|kandura|dish
 const legsIn=it=>{const g=gv(it.id,it.v.bottom?"bottom":"front");return !!(g&&g.ge&&g.ge.lg)};
 /* products opened flat, piece by piece (tools/studio2/flat.py): pcs = [view, name, width cm, height cm, kind] */
 const pcsOf=it=>(it.pcs||[]).filter(p=>p[4]!=="look"),manyPcs=it=>pcsOf(it).length>1;
-const pcsAreas=it=>pcsOf(it).reduce((o,[v,l,w,h,k,own])=>o.concat(C.PCS[k](w,h,own).map(a=>Object.assign(a,{id:(v==="front"?"":v)+a.id,v,cm:[(a.r[2]-a.r[0])*w,(a.r[3]-a.r[1])*h],max:[w,h],piece:manyPcs(it)?l:""}))),[]);
+const pcsAreas=it=>pcsOf(it).reduce((o,[v,l,w,h,k,own])=>o.concat(C.PCS[k](w,h,own).map(a=>Object.assign(a,{id:(v==="front"?"":v)+a.id,v,cm:[(a.r[2]-a.r[0])*w,(a.r[3]-a.r[1])*h],max:[w,h],piece:manyPcs(it)?l:""})).map(a=>{const q=C.SPOT[it.id];return q&&(v==="front"||it.id==="blank-product-c-pr-08")&&/ff$/.test(a.id)?Object.assign(a,{r:q[2],l:q[0],h:q[1],cm:[(q[2][2]-q[2][0])*w,(q[2][3]-q[2][1])*h],fx:1}):a})),[]);
 const areaName=a=>a?T(a.l)+(a.piece?" · "+T(a.piece):""):"";
 function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
   if(isSet(it)){
@@ -124,6 +124,8 @@ function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
   if(/sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau/i.test(it.n||""))out=out.filter(a=>!/^[tb]?[lr]s$/.test(a.id));
   /* wall art: the print has the size in its name */
   if(it.t==="print"){const n=it.n,q=/ (\d+) x (\d+) cm/.exec(n),m=q?[+q[1],+q[2]]:/A4/.test(n)?[21,29.7]:/A2/.test(n)?[42,59.4]:/50\s?cm/.test(n)?[50,50]:/panoramic/i.test(n)?[90,30]:/roll up/i.test(n)?[85,200]:/growth/i.test(n)?[20,120]:/name sign/i.test(n)?[40,15]:null;out.forEach(a=>{if(C.WALL[it.id])a.r=C.WALL[it.id]});if(m)out.forEach(a=>{a.cm=[m[0]*(a.r[2]-a.r[0]),m[1]*(a.r[3]-a.r[1])];a.max=m})}
+  /* aprons: the bib first, and the whole apron; a waist apron has no bib */
+  if(it.t==="apron"){const bib=/bib|barista/i.test(it.n);return (bib?out:[Object.assign({},out[0],{l:"Front",h:"In the middle of the apron",r:[.2,.22,.8,.62],cm:[36,24]})]).concat({id:"wa",l:"Whole apron",h:"One design from top to hem",v:"front",r:bib?[.14,.15,.86,.96]:[.08,.12,.92,.96],cm:[60,bib?75:55]})}
   /* what is not a garment: the printed part, its name and its real size come from one table (print-parts.js) */
   const qp=SVP.of(it),bx=it.v.front;if(qp&&qp.m&&!qp.keep){const K=SVP.KIND[qp.k]||{},W=qp.h*(bx[2]-bx[0])/(bx[3]-bx[1]),m=qp.m;return [{id:"ff",l:qp.l||K.l,h:qp.t||K.t,v:"front",r:m.slice(0,4).map(n=>n/100),cm:[(m[2]-m[0])/100*W,(m[3]-m[1])/100*qp.h],ang:m[4]||0,fx:1}].concat(r.areas.filter(a=>a.v==="back"&&it.v.back))}
   const sp=C.SPOT[it.id];if(sp)return [{id:"ff",l:sp[0],h:sp[1],v:"front",r:sp[2],cm:sp[3],ang:sp[4]||0,fx:1}].concat(r.areas.filter(a=>a.v==="back"&&it.v.back&&!(it.ar&&it.ar[a.id]===null)));
@@ -231,7 +233,7 @@ function rawFrame(a,sp){
   if(/^t?x[fb]$/.test(a.id)&&!sp.at){const h=specs[S.pid+"-"+a.v]||sp,P=panelOf(a,h),M=h===sp?P:panelOf(a,sp);if(P&&M){const Y=LW*sp.h/sp.w,hu=h.ge.k*LW,u=sp.ge.k*LW,cw=(P[2]-P[0])*LW/hu,ch=(P[3]-P[1])*LW*h.h/h.w/hu,z=(M[3]-M[1])*Y/ch,k=h===sp?hu:sp.ge.b?clamp(z,u*.85,u*1.15):Math.min(z,(M[2]-M[0])*LW/cw*1.1);return {x:(M[0]+M[2])/2*LW,y:M[1]*Y+ch*k/2,w:cw,h:ch,ang:0,u:k}}}
   /* the back of a leg: seen from behind the left leg is on the left of the picture; the print starts below the pocket */
   if(!it().pcs){if(/^k[lr]$/.test(a.id)){const F=legFrame(a.id==="kl"?"rl":"ll",sp);if(F){const d=6*F.u,t=(F.ang||0)*Math.PI/180;return Object.assign(F,{x:F.x-Math.sin(t)*d,y:F.y+Math.cos(t)*d})}}if(/^b?([lr][lof]|wl)$/.test(a.id)){const F=legFrame(a.id.slice(-2),sp);if(F)return F}}const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-z]{2}$)/,"");
-  if(ge.k&&ge.b){const u=ge.k*LW,b=ge.b,s=ge.s*H,cx=ge.cx*LW,end=ge.y[1]*H,deep=ge.d||0;
+  if(ge.k&&ge.b&&!a.fx){const u=ge.k*LW,b=ge.b,s=ge.s*H,cx=ge.cx*LW,end=ge.y[1]*H,deep=ge.d||0;
     const box=(x,y,w,h,ang)=>({x,y,w,h,ang:ang||0,u});
     const avail=t=>Math.max(8,Math.min((end-s)/u,ge.ln||999)-t-(ge.ln?9:6));
     const col=(t,w,h,dx)=>box(cx+(dx||0)*u,s+(t+h/2)*u,w,h);
@@ -444,7 +446,7 @@ const flip=im=>{if(!im)return im;const c=document.createElement("canvas"),w=c.wi
 const flipBox=b=>[1-b[2],b[1],1-b[0],b[3]],flipPts=p=>p&&p.map((v,i)=>i%2?v:+(1-v).toFixed(4));
 function mirrored(w){const g=w.ge,o=Object.assign({},w,{id:w.id+"r",rt:1,l:"Right side",box:flipBox(w.box),sa:{},ge:Object.assign({},g,{cx:1-g.cx})});if(w.bx)o.bx=flipBox(w.bx);if(g.R){o.ge.L=flipPts(g.R);o.ge.la=-g.ra;delete o.ge.R;delete o.ge.ra}if(g.Q)o.ge.Q={};if(g.Q)Object.keys(g.Q).forEach(k=>{o.ge.Q[k]=g.Q[k].map(flipPts)});
   Object.keys(w.sa).forEach(k=>{const q=w.sa[k].slice();q[0]=1-q[0];q[2]=-q[2];o.sa[k]=q});return o}
-async function wornSpec(w){const x=it();/* a set worn by the model, on a product that has one picture only */if(w.side==="top"&&!x.v.top&&!x.pcs)w=Object.assign({},w,{side:"front"});const id="w:"+w.id+x.id;if(specs[id])return specs[id];const src=w.rt?w.id.slice(0,-1):w.id,at=(k,o,n)=>PACK.get(w.f,src+k,o,n).then(img).then(q=>w.rt?flip(q):q);const [im,mk,mb]=await Promise.all([at("",w.o,w.n),at(":m",w.mo,w.mn),w.bn?at(":b",w.bo,w.bn):null]);if(!im||!mk)return null;
+async function wornSpec(w){const x=it();/* a set worn by the model, on a product that has one picture only */if(w.side==="top"&&!x.v.top&&!x.pcs)w=Object.assign({},w,{side:"front"});const id="w:"+w.id+x.id;if(specs[id])return specs[id];const src=w.ph||(w.rt?w.id.slice(0,-1):w.id),at=(k,o,n)=>PACK.get(w.f,src+k,o,n).then(img).then(q=>w.rt?flip(q):q);const [im,mk,mb]=await Promise.all([at("",w.o,w.n),at(":m",w.mo,w.mn),w.bn?at(":b",w.bo,w.bn):null]);if(!im||!mk)return null;
   const g=w.ge.k?Object.assign({},w.ge):Object.assign(flatGe(x,w.side,im,w.box),w.ge),pg=(gv(x.id,w.side)||{}).ge||{};if(w.ge.k&&pg.b)["b","p","ln","lw","ll","rw","rl"].forEach(k=>{if(pg[k]&&(g[k]||k==="p"||k==="ln"))g[k]=pg[k]}); /* print areas keep the size, in cm, that they have on the product */
   const q={key:id,img:im,mask:mk,w:im.naturalWidth,h:im.naturalHeight,flat:false,ge:w.ge.k?evenArms(longFix(x,g,1)):g,box:w.box,side:w.side,worn:w};{const h=specs[x.id+"-"+w.side];if(h)q.pa=h.w/h.h}q.ge=capArms(q,pg);if(w.sa){q.sa=w.sa;q.rt=w.rt;await Promise.all([...new Set(areaList().filter(a=>onSide(a,q)).map(a=>a.v))].map(v=>spec(v)))}if(w.r){q.at=w.r;await spec(w.side);if(x.pcs)await Promise.all(pcsOf(x).map(p=>spec(p[0])));const a=areaById("ff");if(a)q.ge.k=usedAt(a,q,specs[x.id+"-"+w.side]||q)[0].u/LW}
   if(mb)q.low=Object.assign({},q,{key:id+":b",mask:mb,ge:{k:g.k,cx:g.cx,s:w.bx[1]},box:w.bx,side:w.side==="top"?"bottom":"-",low:null,lower:1});return specs[id]=q}
@@ -597,7 +599,7 @@ function fitView(sp,W,H,part,pad){const p=part||[0,0,1,1],A=sp.w/sp.h,pw=p[2]-p[
 const hasPrint=side=>(live[side]||[]).length>0;
 let lay=null,ltmp=null;
 /* a photo of the product in use: the main print fills the place marked in the photo (tilted with it), the corner logo keeps its distance to it */
-function usedAt(a,sp,home){const AT=sp.at.some(r=>r[7]===a.id);if(!AT&&!/(ff|lg|cn|bd|x[fb])$/.test(a.id))return [];home=specs[S.pid+"-"+a.v]||home;const Q=frame(a,home),M=AT?stdFrame(a,home):stdFrame(areaById(a.id.replace(/..$/,"ff"))||areaById("ff")||a,home),H=LW*sp.h/sp.w;
+function usedAt(a,sp,home){const AT=sp.at.some(r=>r[7]===a.id);if(!AT&&!/(ff|lg|cn|bd|cc|lc|rc|x[fb])$/.test(a.id))return [];home=specs[S.pid+"-"+a.v]||home;const Q=frame(a,home),M=AT?stdFrame(a,home):stdFrame(areaById(a.id.replace(/..$/,"ff"))||areaById("ff")||a,home),H=LW*sp.h/sp.w;
   return sp.at.filter(r=>AT?r[7]===a.id:!r[7]&&(r[6]||sp.side)===a.v).map(r=>{const p=r.slice(0,6).map((v,i)=>v*(i%2?H:LW)),w=Math.hypot(p[2]-p[0],p[3]-p[1]),h=Math.hypot(p[4]-p[0],p[5]-p[1]),u=Math.min(w/M.w,h/M.h);
     return {x:w/2+(Q.x-M.x)/M.u*u,y:h/2+(Q.y-M.y)/M.u*u,w:Q.w,h:Q.h,ang:0,u,m:[(p[2]-p[0])/w,(p[3]-p[1])/w,(p[4]-p[0])/h,(p[5]-p[1])/h,p[0],p[1]]}})}
 function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp||document.createElement("canvas");if(lay.width!==W||lay.height!==H){lay.width=W;lay.height=H}if(ltmp.width!==W||ltmp.height!==H){ltmp.width=W;ltmp.height=H}
