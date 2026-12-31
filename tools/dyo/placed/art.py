@@ -125,3 +125,6 @@ def mark(W,c,x=.64,y=.25,k=.42,trim=None):
     o=ground(W,c[0])
     if trim: o+=f'<rect x="-50" y="{1000*trim[0]}" width="{W+100}" height="{1000*trim[1]}" fill="{c[-1]}"/>'
     return o+f'<circle cx="{x*W}" cy="{y*1000}" r="{88*k}" fill="none" stroke="{c[1]}" stroke-width="4"/>'+tulip(x*W,y*1000+48*k,k*.8,c[1],'none',2.4)
+# one colour over a whole object, with small emblems where they sit well: pts = (x, y, size)
+def marks(W,c,pts=()):
+    return ground(W,c[0])+''.join(f'<circle cx="{x*W}" cy="{y*1000}" r="{88*k}" fill="none" stroke="{c[1]}" stroke-width="{max(4,9*k)}"/>'+tulip(x*W,y*1000+48*k,k*.8,c[1],'none',max(2.4,5*k)) for x,y,k in pts)
