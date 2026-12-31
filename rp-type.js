@@ -39,7 +39,7 @@
     var L=list.filter(function(r){return ok(r,now,mat,who)});
     $("#cnt").textContent=L.length+(L.length===1?" product":" products");
     $("#vg").innerHTML=L.map(function(r){
-      return '<article class="var"><button type="button" class="pic" data-v="'+r.id+'" aria-label="See it larger"><img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700" loading="lazy" decoding="async"></button><h3>'+esc(r.n)+'</h3>'+cost(r)+(window.FM&&FM.has(r.k)?'<button type="button" class="fm-go" data-v="'+r.id+'"><i></i>Change the materials</button>':'')+acts(r)+'</article>'}).join("");
+      return '<article class="var"><button type="button" class="pic" data-v="'+r.id+'" aria-label="See it larger"><img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700" loading="lazy" decoding="async"></button><h3>'+esc(r.n)+'</h3>'+cost(r)+(window.FM&&FM.has(r.k)?'<button type="button" class="fm-go" data-v="'+r.id+'"><i></i><span>Change the materials</span></button>':'')+acts(r)+'</article>'}).join("");
     document.querySelectorAll("[data-f]").forEach(function(b){var f=b.dataset.f,v=b.dataset.v,on=v===(f==="t"?(now?now.s:""):f==="m"?mat:who);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
       /* a choice that would give an empty page is switched off */
       b.disabled=!on&&!!v&&!list.some(function(r){return f==="t"?ok(r,types[v],mat,who):f==="m"?ok(r,now,v,who):ok(r,now,mat,v)})});

@@ -56,6 +56,8 @@ const ptKeys=p=>p==="all"?cutsOf(it()).map(c=>c[0]):p==="sl"?["ls","rs"]:p==="lg
 const ptPic=p=>`<canvas width="150" height="150" data-pc="${p}" aria-hidden="true"></canvas>`;
 let ptHi=null;const ptRed=()=>{if(!ptHi){ptHi=document.createElement("canvas");ptHi.width=ptHi.height=64;const g=ptHi.getContext("2d");g.fillStyle="#EF6A50";g.fillRect(0,0,64,64)}return ptHi};
 const ptView=p=>{const x=it(),l=viewsOf(x).map(v=>v[0]);if(x.pcs)return l.includes(p)?p:l[0];return p==="bk"&&l.includes("back")?"back":l[0]};
+/* the part that belongs to a photo: who opens the left sleeve and presses a pattern wants it on the left sleeve */
+const ptOf=v=>{const l=PTL().map(q=>q[0]);return [v,...({front:["f","ff2"],back:["bk"],bottom:["lgs","bt"],top:["f","ff2"]}[v]||[])].find(p=>l.includes(p))||""};
 async function ptWire(){const x=it(),pid=x.id;for(const c of $$("#lb-pt canvas[data-pc]")){const p=c.dataset.pc,q=await spec(sideOf(ptView(p)));if(!q||!c.isConnected||S.pid!==pid)continue;
   const was=S.aop,keep=live,me=ptKeys(p),cuts=allCuts();me.forEach(k=>{cuts[k]="!hi"});AI["!hi"]={img:ptRed(),key:"!hi"};S.aop={key:"!hi",cm:20,cuts};live={};try{paintOn(c,q,150,150,fitView(q,150,150,q.box,1.06),{})}catch(e){}finally{S.aop=was;live=keep}}}
 const ptBox=()=>{const l=PTL();if(!l.length)return S.aop?`<div class="lb-pt" id="lb-pt"><button type="button" class="sv-link" data-lb="plain">${esc(T("Remove the pattern from the whole product"))}</button></div>`:`<div id="lb-pt"></div>`;if(!l.some(q=>q[0]===LB.part))LB.part="all";const has=ptKeys(LB.part).some(cutKey);return `<div class="lb-pt" id="lb-pt"><p class="sv-lab">${esc(T("1. Where do you want the pattern?"))}</p><div class="lb-ps">${l.map(([p,n])=>`<button type="button" data-lp="${p}" class="${LB.part===p?"on":""}" aria-pressed="${LB.part===p}">${ptPic(p)}<span>${esc(T(n))}</span></button>`).join("")}</div>${has?`<button type="button" class="sv-link" data-lb="plain">${esc(T(LB.part==="all"?"Remove the pattern from the whole product":"Make this part plain"))}</button>`:""}<p class="sv-lab">${esc(T("2. Choose the pattern"))}</p></div>`};
@@ -79,9 +81,10 @@ function libOpen(on){const was=LB.open;LB.open=on?1:0;if(on)LB.try=null;document
 const libFit=()=>requestAnimationFrame(()=>{onResize();side()});
 O_.panel1=panel;panel=function(){const w=document.body.classList.contains("lib");if(!(LIBON()&&/^(des|pat)$/.test(S.tool)))document.body.classList.remove("lib");O_.panel1();if(w!==document.body.classList.contains("lib"))libFit()};
 document.addEventListener("click",e=>{if(!LIBON()||S.step!==1)return;const t=e.target.closest("button");if(!t)return;const d=t.dataset,stop=()=>{e.stopPropagation();e.preventDefault()};
-  if(d.tool||d.tee==="tool"){const k=d.tool||d.k;LB.try=null;LB.open=/^(des|pat)$/.test(k)?1:0;return}
+  if(d.view){const p=S.tool==="pat"&&ptOf(d.view);if(p&&LB.part!==p){LB.part=p;ptDraw()}return}
+  if(d.tool||d.tee==="tool"){const k=d.tool||d.k;if(k==="pat"&&S.tool!=="pat")LB.part=sideOf(curView)==="front"&&!isSleeve(curView)?"all":ptOf(curView)||"all";LB.try=null;LB.open=/^(des|pat)$/.test(k)?1:0;return}
   if(d.lb){stop();if(d.lb==="done"){const o=LB.try;libOpen(0);if(o&&allObjs().includes(o)&&sel()!==o)fc.setActiveObject(o);side();if(phone())scrollTo(0,0)}else if(d.lb==="open")libOpen(1);else if(d.lb==="more"){LB.try=null;libFoot();toast(T("Choose the second design."))}else if(d.lb==="plain")ptSet("");return}
-  if(d.lp){stop();LB.part=d.lp;const v=ptView(d.lp);ptDraw();if(curView!==v)openView(v);return}
+  if(d.lp){stop();LB.part=d.lp;const v=viewsOf(it()).some(q=>q[0]===d.lp)?d.lp:ptView(d.lp);ptDraw();if(curView!==v)openView(v);return}
   if(d.lm==null&&d.ls==null)return;stop();query="";const q=$("#sv-dq");if(q)q.value="";if(d.lm!=null){LB.m=d.lm;LB.s=""}else LB.s=d.ls;LB.at[libQ()]=[LB.m,LB.s];if(!LB.open&&!phone()&&d.lm){libOpen(1);return}regrid();const m=$(".lb.op .lb-m");if(m)m.scrollTop=0;else if(phone()){const g=$("#sv-grid").getBoundingClientRect().top+scrollY,st=$(".ds-st");scrollTo({top:Math.max(0,g-60-(st?st.offsetHeight:0)),behavior:"instant"})}},true);
 document.addEventListener("change",e=>{if(e.target.id==="lb-a"&&LIBON()){LB.try=null;setArea(e.target.value);libFoot()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&LIBON()&&document.body.classList.contains("lib")){e.preventDefault();libOpen(0)}});

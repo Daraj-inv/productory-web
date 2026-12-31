@@ -16,7 +16,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- product index ---------- */
 /* the cut-out of this photo lost half of the garment: it comes back when a new photo arrives */
-const NOPHOTO=["abaya-product-c-ab-14"];D.cats.forEach(c=>c.subs.forEach(s=>s.items=s.items.filter(i=>!NOPHOTO.includes(i.id))));
+/* not designed here: no photo yet; the rope strap for a phone is sold ready made */
+const NOPHOTO=["abaya-product-c-ab-14","productory-mobi-mobile-31"];D.cats.forEach(c=>c.subs.forEach(s=>s.items=s.items.filter(i=>!NOPHOTO.includes(i.id))));
 const P={}; D.cats.forEach((c,ci)=>c.subs.forEach((s,si)=>s.items.forEach(it=>{P[it.id]={it,cat:c.n,sub:s.n,b:s.b,ci,si}})));
 const CIF=D.ci||{};
 function loadScript(src){return new Promise(res=>{if(document.querySelector('script[data-src="'+src+'"]'))return res();const s=document.createElement("script");s.src=src;s.dataset.src=src;s.onload=res;s.onerror=res;document.body.appendChild(s)})}
@@ -128,6 +129,8 @@ function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
   if(it.t==="apron"){const bib=/bib|barista/i.test(it.n);return (bib?out:[Object.assign({},out[0],{l:"Front",h:"In the middle of the apron",r:[.2,.22,.8,.62],cm:[36,24]})]).concat({id:"wa",l:"Whole apron",h:"One design from top to hem",v:"front",r:bib?[.14,.15,.86,.96]:[.08,.12,.92,.96],cm:[60,bib?75:55]})}
   /* what is not a garment: the printed part, its name and its real size come from one table (print-parts.js) */
   const qp=SVP.of(it),bx=it.v.front;if(qp&&qp.m&&!qp.keep){const K=SVP.KIND[qp.k]||{},W=qp.h*(bx[2]-bx[0])/(bx[3]-bx[1]),m=qp.m;return [{id:"ff",l:qp.l||K.l,h:qp.t||K.t,v:"front",r:m.slice(0,4).map(n=>n/100),cm:[(m[2]-m[0])/100*W,(m[3]-m[1])/100*qp.h],ang:m[4]||0,fx:1}].concat(r.areas.filter(a=>a.v==="back"&&it.v.back))}
+  const ce=C.CELLS[it.id];if(ce){const [m,l]=ce,b=it.v.front,c=l[m],w=(b[2]-b[0])*1000,h=(b[3]-b[1])*1000,x=(c[0]-b[0]*1000)/w,y=(c[1]-b[1]*1000)/h,q=[c[2]/w/2,c[3]/h/2];
+    return [{id:"ff",l:"On every sticker",h:"The design repeats on all the stickers",v:"front",r:[x-q[0],y-q[1],x+q[0],y+q[1]],cm:[c[2]/w*20,c[3]/w*20],fx:1},{id:"lg",l:"One picture on the whole sheet",h:"The cut lines of the stickers run through it",v:"front",r:[.01,.01,.99,.99],cm:[19.6,h/w*19.6],fx:1}]}
   const sp=C.SPOT[it.id];if(sp)return [{id:"ff",l:sp[0],h:sp[1],v:"front",r:sp[2],cm:sp[3],ang:sp[4]||0,fx:1}].concat(r.areas.filter(a=>a.v==="back"&&it.v.back&&!(it.ar&&it.ar[a.id]===null)));
   if(it.ar&&it.id!=="tee-w7")out=out.filter(a=>it.ar[a.id]!==null||C.ARMS.has(it.id)&&/^[lr]s$/.test(a.id)||C.OPENT[it.id]&&a.id==="ff"||C.LAPEL.test(it.id)&&/^[lr]c$/.test(a.id)).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a);
   if(/coverall|boiler|jumpsuit|overall/i.test(it.n||"")||/^gym-burkini/.test(it.id))out=out.filter(a=>!/^(hm|bh)$/.test(a.id));
@@ -602,6 +605,10 @@ let lay=null,ltmp=null;
 function usedAt(a,sp,home){const AT=sp.at.some(r=>r[7]===a.id);if(!AT&&!/(ff|lg|cn|bd|cc|lc|rc|x[fb])$/.test(a.id))return [];home=specs[S.pid+"-"+a.v]||home;const Q=frame(a,home),M=AT?stdFrame(a,home):stdFrame(areaById(a.id.replace(/..$/,"ff"))||areaById("ff")||a,home),H=LW*sp.h/sp.w;
   return sp.at.filter(r=>AT?r[7]===a.id:!r[7]&&(r[6]||sp.side)===a.v).map(r=>{const p=r.slice(0,6).map((v,i)=>v*(i%2?H:LW)),w=Math.hypot(p[2]-p[0],p[3]-p[1]),h=Math.hypot(p[4]-p[0],p[5]-p[1]),u=Math.min(w/M.w,h/M.h);
     return {x:w/2+(Q.x-M.x)/M.u*u,y:h/2+(Q.y-M.y)/M.u*u,w:Q.w,h:Q.h,ang:0,u,m:[(p[2]-p[0])/w,(p[3]-p[1])/w,(p[4]-p[0])/h,(p[5]-p[1])/h,p[0],p[1]]}})}
+/* a sheet of stickers: what is on the first sticker comes on every other one, whole and cut to its shape */
+let lall=null;function onAll(cv,[m,l],view,W,H){lall=lall||document.createElement("canvas");lall.width=W;lall.height=H;lall.getContext("2d").drawImage(cv,0,0);const g=cv.getContext("2d"),X=v=>(v/1000-view[0])/view[2]*W,Y=v=>(v/1000-view[1])/view[3]*H,kx=W/view[2]/1000,ky=H/view[3]/1000,M=l[m];
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);l.forEach(([x,y,w,h,k])=>{const a=w/2*kx,b=h/2*ky,cx=X(x),cy=Y(y),z=Math.min(w/M[2],h/M[3]),p={p:[0,-1,1,-.5,1,.5,0,1,-1,.5,-1,-.5],x:[-1,0,-.5,-1,.5,-1,1,0,.5,1,-.5,1],o:[-1,-.45,-.5,-1,.5,-1,1,-.45,1,.45,.5,1,-.5,1,-1,.45]}[k];
+    g.save();g.beginPath();if(k==="e")g.ellipse(cx,cy,a,b,0,0,7);else if(p)for(let i=0;i<p.length;i+=2)g[i?"lineTo":"moveTo"](cx+p[i]*a,cy+p[i+1]*b);else g.roundRect(cx-a,cy-b,a*2,b*2,k==="l"?b:b*.2);g.clip();const mw=M[2]*kx,mh=M[3]*ky;g.imageSmoothingQuality="high";g.drawImage(lall,X(M[0])-mw/2,Y(M[1])-mh/2,mw,mh,cx-mw*z/2,cy-mh*z/2,mw*z,mh*z);g.restore()})}
 function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp||document.createElement("canvas");if(lay.width!==W||lay.height!==H){lay.width=W;lay.height=H}if(ltmp.width!==W||ltmp.height!==H){ltmp.width=W;ltmp.height=H}
   const g=lay.getContext("2d"),t=ltmp.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
   const LH=LW*sp.h/sp.w,sx=W/(view[2]*LW),sy=H/(view[3]*LH),tx=-view[0]*LW*sx,ty=-view[1]*LH*sy,x=it();
@@ -615,7 +622,7 @@ function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp|
     t.save();base();t.scale(F.u,F.u);t.beginPath();t.rect(-F.w/2,-F.h/2,F.w,F.h);t.clip();
     base();t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);
     os.forEach(o=>{const c=o.clipPath;o.clipPath=null;o.render(t);o.clipPath=c});t.restore();
-    methodFx(t,a,os,F,base,sx*F.u,Q);part(ltmp,a,F,sp,view,W,H);trim(ltmp,big&&fc_,view,W,H);g.drawImage(ltmp,0,0)})});
+    methodFx(t,a,os,F,base,sx*F.u,Q);part(ltmp,a,F,sp,view,W,H);trim(ltmp,big&&fc_,view,W,H);if(a.id==="ff"&&!sp.at&&C.CELLS[x.id])onAll(ltmp,C.CELLS[x.id],view,W,H);g.drawImage(ltmp,0,0)})});
   /* accessories are sewn on last, above every print */
   extra.forEach(([ac,base,F,Q,a])=>{t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const rows=ac.filter(o=>o.acc&&o.getScaledWidth()/Q.u>F.w*.7||/^o[lr]$/.test(a.id)),draw=(o,d)=>{t.save();base();if(d){t.setTransform(sx,0,0,sy,tx+d*sx,ty);if(F.m)t.transform(...F.m);t.translate(F.x,F.y);t.rotate(F.ang*Math.PI/180)}t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);t.imageSmoothingQuality="high";o.render(t);t.restore()};
     if(rows.length){rows.forEach(o=>draw(o,0));part(ltmp,a,F,sp,view,W,H)}ac.forEach(o=>{if(!rows.includes(o))draw(o,offGap(o,a,F,Q,sp))});
