@@ -3,7 +3,7 @@
    in sv2-geo.js and the client's design, so the same print in the same cm shows on every photo. */
 (function(){
 "use strict";
-const T=s=>window.PT?PT(s):s;
+const T=s=>{s=(window.PT_AS||{})[s]||s;return window.PT?PT(s):s};
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const C=window.SVC, D=window.SV2, PR=window.PT_PRICES||{}, G=window.SVG2||{}, WORN=window.SVW||[];
@@ -263,7 +263,7 @@ function unit(q){const x=it();if(!x)return 0;const i=bi(q);let p=baseFor(x)[i];c
   Object.values(S.design).forEach(a=>(a||[]).forEach(o=>{if(o.acc)p+=((PR.acc||{})[(ACC.by[o.acc[0]]||[])[5]]||40)*(q<50?1.3:1)}));
   if(S.aop)p+=((PR.method||{})["all-over"]||130)*small;
   if(rules(x).lab&&S.lab.type!=="none")p+=(PR.label||{})["label-"+S.lab.type]||6;if(S.lab.tag)p+=(PR.hangtag||5)+(S.lab.qr?(PR.qr||1):0);
-  if(S.pack)p+=(PR.pack2||{})[S.pack]||8;return p}
+  if(S.pack)p+=(PR.pack2||{})[S.pack]||(TEE()?0:8);return p}
 const totalQty=()=>Object.values(S.sizes).reduce((a,b)=>a+(+b||0),0);
 const priceChip=()=>price();
 
@@ -681,7 +681,9 @@ const ICO={des:'<path d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.200 6-5.300-3-5.
 const ico=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 const TOOLS=[["des","Designs"],["pat","All-over"],["text","Text"],["names","Names"],["emb","Embroidery"],["acc","Accessories"],["col","Colour"],["mat","Fabric"],["belt","Belt"],["up","Upload"]];
 const accOk=x=>rules(x).meth.includes("embroidery")&&!/^(towel|bedding|apron)$/.test(x.t);
-const toolsOf=x=>TOOLS.filter(([k])=>k==="emb"?rules(x).meth.includes("embroidery"):k==="acc"?accOk(x):k==="belt"?canBelt(x):k==="mat"?matsFor(x,C.MAT[rules(x).mat]||[]).length>0:k==="col"?canRecolour(x):true);
+/* TEE: the round neck T-shirt has its own trial screen, see tee.js */
+const TEE=()=>S.pid==="tee-m1";
+const toolsOf=x=>TEE()?TTOOLS:TOOLS.filter(([k])=>k==="emb"?rules(x).meth.includes("embroidery"):k==="acc"?accOk(x):k==="belt"?canBelt(x):k==="mat"?matsFor(x,C.MAT[rules(x).mat]||[]).length>0:k==="col"?canRecolour(x):true);
 function rDesign(){document.body.dataset.toolFirst=1;const x=it(),vs=viewsOf(x),al=areaList();
   if(!areaById(S.area)){const op=al.find(a=>a.id==="lp")||(splitB(x)||C.LAPEL.test(x.id)||C.TOPZ[x.id]>=.2||/jacket|coat|blazer|bomber|windbreaker|cardigan|full zip|zip hoodie|(?<!t-)\bshirt\b|waistcoat|gilet/i.test(x.n))&&al.find(a=>/^t?lc$/.test(a.id));S.area=(op||al[0]||{}).id}if(!vs.find(q=>q[0]===S.view))S.view=vs[0][0];
   if(!S.mat){const m=matsFor(x,C.MAT[rules(x).mat]||[]);if(m[0])S.mat=(m.find(q=>q.ph&&q.ph===x.k)||m[0]).id}
@@ -699,8 +701,8 @@ async function revive(j){j=JSON.parse(JSON.stringify(j));const src=async()=>j.ac
   if(j.kind==="patch"){const im=await img(await src().catch(()=>""));if(!im)return null;const o=patchObj(im,j.width,j.height,j.pcm);o.set({left:j.left,top:j.top,scaleX:j.scaleX,scaleY:j.scaleY,angle:j.angle,originX:"center",originY:"center"});return tag(o,j)}
   if(j.type==="image"){j.src=await src().catch(()=>"");if(!j.src)return null}
   return new Promise(r=>fabric.util.enlivenObjects([j],a=>r(a[0]?tag(a[0],j):null)))}
-function tag(o,j){["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv"].forEach(k=>{if(j[k]!=null)o[k]=j[k]});o.objectCaching=false;o.setCoords();return o}
-const pack=o=>{const j=o.toObject(["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv"]);delete j.clipPath;if(j.dk||j.up||j.acc||j.mk){j.src="";if(o.kind==="patch"){j.fill="";j.type="patch"}}return j};
+function tag(o,j){["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv","nm"].forEach(k=>{if(j[k]!=null)o[k]=j[k]});o.objectCaching=false;o.setCoords();return o}
+const pack=o=>{const j=o.toObject(["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv","nm"]);delete j.clipPath;if(j.dk||j.up||j.acc||j.mk){j.src="";if(o.kind==="patch"){j.fill="";j.type="patch"}}return j};
 function keepView(){Object.keys(live).forEach(k=>{if(Array.isArray(live[k]))S.design[k]=live[k].map(pack)});save()}
 const allObjs=()=>Object.keys(live).filter(k=>Array.isArray(live[k])).reduce((a,k)=>a.concat(live[k]),[]);
 function usedAreas(all){const out=new Set();Object.values(S.design).forEach(a=>(a||[]).forEach(o=>{if(all||!o.acc)out.add(o.area)}));return [...out]}
@@ -731,7 +733,7 @@ function initCanvas(){closeCanvas();
   fc.on("mouse:down:before",e=>{fc.uniformScaling=!(e.target&&e.target.guide);frFrom=null});fc.on("object:moving",e=>{if(e.target.guide)frameDrag(e.target)});
   ["selection:created","selection:updated","selection:cleared"].forEach(n=>fc.on(n,e=>{if(swapping)return;letOn=-1;const o=fc.getActiveObject();if(o&&o.area&&o.area!==S.area){S.area=o.area;guides()}side()}));
   fc.on("text:changed",()=>{const t=$("#sv-etx"),o=fc.getActiveObject();if(t&&o)t.value=o.text});fc.on("text:editing:exited",commit);
-  fc.on("object:scaling",e=>{if(e.target.guide)return frameDrag(e.target,e.transform.corner);const o=e.target,a=areaById(o.area);if(!a||!sp0)return;const F=frame(a,sp0),side_=turned(o,F),mx=Math.min(F.w*F.u/(side_?o.height:o.width),F.h*F.u/(side_?o.width:o.height))*1.35;if(o.scaleX>mx||o.scaleY>mx){const k=mx/Math.max(o.scaleX,o.scaleY);o.scaleX*=k;o.scaleY*=k}const s=$("#sv-sz");if(s){const c=o.getScaledWidth()/F.u;s.value=c;sizeNote(c)}});
+  fc.on("object:scaling",e=>{if(e.target.guide)return frameDrag(e.target,e.transform.corner);if(TEE())return teeScale(e);const o=e.target,a=areaById(o.area);if(!a||!sp0)return;const F=frame(a,sp0),side_=turned(o,F),mx=Math.min(F.w*F.u/(side_?o.height:o.width),F.h*F.u/(side_?o.width:o.height))*1.35;if(o.scaleX>mx||o.scaleY>mx){const k=mx/Math.max(o.scaleX,o.scaleY);o.scaleX*=k;o.scaleY*=k}const s=$("#sv-sz");if(s){const c=o.getScaledWidth()/F.u;s.value=c;sizeNote(c)}});
   let pan=null,pinch=null;
   fc.on("mouse:down",e=>{if(!e.target&&zoom>1.01){const p=e.e.touches?e.e.touches[0]:e.e;pan=[p.clientX,p.clientY,cen[0],cen[1]]}});
   fc.on("mouse:move",e=>{if(!pan||pinch)return;const p=e.e.touches?e.e.touches[0]:e.e;const v=vrect(),el=fc.upperCanvasEl;cen=[pan[2]-(p.clientX-pan[0])/el.clientWidth*v[2],pan[3]-(p.clientY-pan[1])/el.clientHeight*v[3]];place0()});fc.on("mouse:up",e=>{pan=null;if(e.target&&!e.target.guide)document.body.removeAttribute("data-tool-first")});
@@ -752,9 +754,9 @@ async function openView(v){curView=v;S.view=v;save();$$(".ds-v [data-view]").for
   showObjs();place0();frameOn();side();if(hidx<0)snap()}
 function showObjs(){if(!fc)return;swapping=true;fc.discardActiveObject();fc.remove(...fc.getObjects());if(!setOnly())(live[sideOf(curView)]||[]).forEach(o=>fc.add(o));swapping=false;guides()}
 /* visible part of the photo */
-const PADV=1.1;
-const base0=()=>{const el=$("#sv-stage");return fitView(sp0,el.clientWidth,el.clientHeight,sp0.box,PADV)[2]};
-function vrect(){const el=$("#sv-stage"),W=el.clientWidth,H=el.clientHeight,b=fitView(sp0,W,H,sp0.box,PADV);if(zoom<=1.001){return b}
+const padv=()=>TEE()?1.03:1.1;
+const base0=()=>{const el=$("#sv-stage");return fitView(sp0,el.clientWidth,el.clientHeight,sp0.box,padv())[2]};
+function vrect(){const el=$("#sv-stage"),W=el.clientWidth,H=el.clientHeight,b=fitView(sp0,W,H,sp0.box,padv());if(zoom<=1.001){return b}
   const w=b[2]/zoom,h=b[3]/zoom,c=[clamp(cen[0],0,1),clamp(cen[1],0,1)];cen=c;return [c[0]-w/2,c[1]-h/2,w,h]}
 function setZoom(z){if(!sp0)return;const was=zoom;zoom=clamp(z,1,8);if(was<=1.001&&zoom>1){const o=sel(),a=areaById(S.area),H=LW*sp0.h/sp0.w;const q=o?o.getCenterPoint():a&&!S.aop&&a.v===sideOf(curView)?frame(a,sp0):{x:(sp0.ge.cx||.5)*LW,y:H*.42};cen=[q.x/LW,q.y/H]}place0()}
 function place0(){if(!fc||!sp0)return;const el=$("#sv-stage"),W=el.clientWidth,H=el.clientHeight,v=vrect(),LH=LW*sp0.h/sp0.w;if(fc.getWidth()!==W||fc.getHeight()!==H)fc.setDimensions({width:W,height:H});const k=W/(v[2]*LW);fc.setViewportTransform([k,0,0,k,-v[0]*LW*k,-v[1]*LH*k]);$("#sv-zl").textContent=Math.round(zoom*100)+"%";guides()}
@@ -841,7 +843,7 @@ function frameTxt(id){const a=areaById(id),sp=a&&specs[S.pid+"-"+a.v];if(!a||!sp
 function setArea(id){const a=areaById(id);if(!a)return;S.area=id;save();if(isSleeve(id)){if(curView!==id)return openView(id)}else if(sideOf(curView)!==a.v||isSleeve(curView))return openView(a.v);guides();frameOn();side()}
 /* the picture travels to a place and comes closer to it */
 let glideN=0;
-function near(id,m){const a=areaById(id);if(!a||!sp0||S.step!==1)return;const F=frame(a,sp0),H=LW*sp0.h/sp0.w;let c=[F.x/LW,F.y/H],z;if(m){const o=sel()||artIn(id)[0];if(o){const q=o.getCenterPoint();c=[q.x/LW,q.y/H]}z=m}else{const t=F.ang*Math.PI/180,w=(Math.abs(F.w*Math.cos(t))+Math.abs(F.h*Math.sin(t)))*F.u/LW,h=(Math.abs(F.w*Math.sin(t))+Math.abs(F.h*Math.cos(t)))*F.u/H,el=$("#sv-stage"),b=fitView(sp0,el.clientWidth,el.clientHeight,sp0.box,PADV);z=clamp(Math.min(b[2]/(w*1.9),b[3]/(h*1.7)),1,2.3);if(z<1.2){z=1}}
+function near(id,m){const a=areaById(id);if(!a||!sp0||S.step!==1)return;const F=frame(a,sp0),H=LW*sp0.h/sp0.w;let c=[F.x/LW,F.y/H],z;if(m){const o=sel()||artIn(id)[0];if(o){const q=o.getCenterPoint();c=[q.x/LW,q.y/H]}z=m}else{const t=F.ang*Math.PI/180,w=(Math.abs(F.w*Math.cos(t))+Math.abs(F.h*Math.sin(t)))*F.u/LW,h=(Math.abs(F.w*Math.sin(t))+Math.abs(F.h*Math.cos(t)))*F.u/H,el=$("#sv-stage"),b=fitView(sp0,el.clientWidth,el.clientHeight,sp0.box,padv());z=clamp(Math.min(b[2]/(w*1.9),b[3]/(h*1.7)),1,2.3);if(z<1.2){z=1}}
   const z0=zoom,c0=zoom>1.001?cen.slice():[.5,.5],n=++glideN;if(z===1&&z0<=1.001)return;const D_=matchMedia("(prefers-reduced-motion:reduce)").matches?1:420,t0=performance.now();
   const step=()=>{if(n!==glideN||!fc||S.step!==1)return;const k=Math.min(1,(performance.now()-t0)/D_),e=1-Math.pow(1-k,3);zoom=k===1?z:z0+(z-z0)*e;cen=[c0[0]+(c[0]-c0[0])*e,c0[1]+(c[1]-c0[1])*e];place0();if(k<1)requestAnimationFrame(step)};step()}
 /* put something in the chosen area */
@@ -1121,7 +1123,7 @@ async function rPreview(){const x=it(),v=$("#sv-v2"),sh=shotsOf(x);/* open on a 
   for(const s of sh){if(S.step!==step)return;const c=$(`[data-shot="${s.id}"] canvas`);const q=await shotSpec(s);if(c&&q)paintOn(c,q,248,196,shotRect(s,q,248,196,1),{bg:"#EDF1F3"})}
   wirePv()}
 const shotSpec=s=>s.w?wornSpec(s.w):spec(s.view);
-function shotRect(s,q,W,H,small){if(s.zoom){const F=frame(areaById(s.zoom),q),LH=LW*q.h/q.w,m=s.close?.8:2.3,w=Math.max(F.w,F.h*W/H*.9)*F.u*m;const cw=w/LW,ch=w*H/W/LH;return [F.x/LW-cw/2,(F.y-(s.close?F.h*F.u*.12:0))/LH-ch/2,cw,ch]}
+function shotRect(s,q,W,H,small){if(s.zoom){const F=frame(areaById(s.zoom),q),LH=LW*q.h/q.w,m=s.close?TEE()?1.7:.8:2.3,w=Math.max(F.w,F.h*W/H*.9)*F.u*m;const cw=w/LW,ch=w*H/W/LH;return [F.x/LW-cw/2,(F.y-(s.close&&!TEE()?F.h*F.u*.12:0))/LH-ch/2,cw,ch]}
   if(s.w&&s.w.r){/* in use: product (and the whole head of the person) always inside; beside a tall picture the backdrop goes on */
     const R=W*q.h/(H*q.w),lo=Math.min(q.box[1],s.w.hd==null?1:s.w.hd),hi=q.box[3],h=Math.min(1,Math.max(1/R,hi-lo+.08)),w=h*R,cx=(q.box[0]+q.box[2])/2;return [w>=1?.5-w/2:clamp(cx-w/2,0,1-w),clamp((lo+hi-h)/2,0,1-h),w,h]}
   /* on a person: always the whole photo, from the head to the end of the product; the backdrop goes on beside it */
@@ -1149,7 +1151,7 @@ function rOrderAll(){const v=$("#sv-v3"),l=subs();S.sub=clamp(S.sub,0,l.length-1
   v.innerHTML=`<div class="or"><nav class="or-t" aria-label="${esc(T("Order steps"))}">${l.map((k,i)=>`<button type="button" data-sub="${i}" class="${S.sub===i?"on":i<S.sub?"done":""}" ${S.sub===i?'aria-current="step"':""}><i data-noi18n>${i<S.sub?"✓":i+1}</i>${esc(T(SUBN[k]))}</button>`).join("")}</nav><div class="or-k"${l[S.sub]==="order"?" hidden":""}><button type="button" class="sv-btn ghost" data-act="back1">${ico("des")}${esc(T("Back to my design"))}</button><button type="button" class="sv-btn ghost del" data-act="ask">${esc(T("Delete this design"))}</button></div><div id="or-b"></div></div>`;
   ({lab:rLabels,pack:rPack,size:rSizes,order:rOrder})[l[S.sub]]();foot();const on=$(".or-t .on",v);if(on&&phone())on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-16}
 /* only the packaging that fits the product: its shape, its size and how easily it breaks (PACKS in sv2-config.js) */
-const packsFor=x=>C.packIds(x,P[x.id].cat,P[x.id].sub).map(id=>{const d=C.PKD[id];return {id,n:d[0],a:d[1]}});
+const packsFor=x=>TEE()?teePacks():C.packIds(x,P[x.id].cat,P[x.id].sub).map(id=>{const d=C.PKD[id];return {id,n:d[0],a:d[1]}});
 function rLabels(){const x=it(),r=rules(x),v=$("#or-b"),L=S.lab;
   const fab=(C.MAT[r.mat]||[]).find(m=>m.id===S.mat);
   v.innerHTML=`<div class="sv-lp">${r.lab?`<section><h2>${esc(T("Your brand label"))}</h2><div class="sv-cards">${C.LABELS.map(([k,n,a])=>`<button type="button" class="sv-card${L.type===k?" on":""}" data-lab="${k}" aria-pressed="${L.type===k}"><b>${esc(T(n))}</b><small>${esc(T(a))}</small></button>`).join("")}</div>
@@ -1208,10 +1210,10 @@ async function packInside(){const x=it(),n=x.n.toLowerCase();if(NOTBAG.test(n)||
   /* cut to the product */
   const m=g.getImageData(0,0,c.width,c.height).data;let a=c.width,b=c.height,e=0,f=0;for(let y=0;y<c.height;y+=2)for(let z=0;z<c.width;z+=2)if(m[(y*c.width+z)*4+3]>60){a=Math.min(a,z);e=Math.max(e,z);b=Math.min(b,y);f=Math.max(f,y)}
   if(e-a<20||f-b<20)return null;const o=document.createElement("canvas");o.width=e-a+2;o.height=f-b+2;o.getContext("2d").drawImage(c,-a,-b);inBag={k:key,c:o};return o}
-async function bxLook(sharp,card){const b=card?bxNone():S.box,pk=card||S.pack,k=SVX.K[pk];if(!k)return null;const inside=k.bag?await packInside().catch(()=>null):null,shot=k.bag&&!inside?C.bagShot(it(),P[S.pid].cat,P[S.pid].sub):"",ks=shot?SVX.K[shot]:k,src=ks.src||ks.img,cloth=ks.cloth?await clothNow().catch(()=>null):null;const pv=G.v[k.pid+"-look"]?"look":"front",g=src?null:G.v[k.pid+"-"+pv];
+async function bxLook(sharp,card){const b=card?bxNone():S.box,pk=card||S.pack,k=SVX.K[pk];if(!k)return null;const inside=k.bag?await packInside().catch(()=>null):null,shot=TEE()&&teeShot(pk,card)?teeShot(pk,card):k.bag&&!inside?C.bagShot(it(),P[S.pid].cat,P[S.pid].sub):"",ks=shot?SVX.K[shot]:k,src=ks.src||ks.img,cloth=ks.cloth?await clothNow().catch(()=>null):null;const pv=G.v[k.pid+"-look"]?"look":"front",g=src?null:G.v[k.pid+"-"+pv];
   const get=async key=>key?img(await (sharp?DES.full(key):DES.thumb(key)).catch(()=>"")):null;
-  const [photo,pat,art]=await Promise.all([src?img(src):g?photoOf(k.pid,pv).then(img):null,k.col===0?null:get(b.pat),b.up?UP.get(b.up).then(img):get(b.art),fontReady(b.font),fontReady("Cairo")]);
-  return photo&&{pack:pk,shot,cloth,photo,inside,col:b.col,pat:pat?{img:pat,ar:(DES.by[b.pat]||{ar:1}).ar}:null,size:b.size/100,art,text:card?"":bxText(),line:b.line,fg:b.fg,font:/[\u0600-\u06ff]/.test(bxText()+b.line)&&!/Cairo|Amiri|Reem/.test(b.font)?"Cairo":b.font}}
+  const [photo,pat,art]=await Promise.all([src?src.startsWith("tp:")?tpImg(src.slice(3)):img(src):g?photoOf(k.pid,pv).then(img):null,k.col===0?null:get(b.pat),b.up?UP.get(b.up).then(img):get(b.art),fontReady(b.font),fontReady("Cairo")]);
+  return photo&&{pack:pk,shot,cloth,photo,inside,col:b.col,pat:pat?{img:pat,ar:(DES.by[b.pat]||{ar:1}).ar}:null,size:b.size/100,art,text:card?"":bxText()||(TEE()&&$("#bx-c")&&!b.up&&!b.art?T("Your brand"):""),line:b.line,fg:b.fg,font:/[\u0600-\u06ff]/.test(bxText()+b.line)&&!/Cairo|Amiri|Reem/.test(b.font)?"Cairo":b.font}}
 /* the colour of the product now: the one that was chosen, or the middle of its own photo when its colour is fixed */
 let clNow={k:""};
 async function clothNow(){const x=it(),key=x.id+S.col+(S.aop?S.aop.key:"");if(clNow.k===key)return clNow.v;let v={col:S.col||"#FFFFFF"};
@@ -1421,7 +1423,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-nav
   if(d.bfg||d.bbg){if(d.bfg)S.box.fg=d.bfg;else{S.box.col=d.bbg;bxInk()}save();["bfg","bbg"].forEach(k=>$$("[data-"+k+"]").forEach(b=>b.classList.toggle("on",b.dataset[k]===(k==="bfg"?S.box.fg:S.box.col))));bxDraw();return}
   if(d.bxt){bxTab=d.bxt;bxShown=11;bxQ="";const q=$("#bx-q");q.value="";$$("[data-bxt]").forEach(b=>{const on=b===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});bxGrid();return}
   if(d.bxd!=null){const p=d.bxd?DES.by[d.bxd].kind==="p":bxTab==="p";if(p)S.box.pat=d.bxd;else{S.box.art=d.bxd;if(d.bxd&&S.box.up){S.box.up="";save();rPack();return}}save();$$(".bx-g [data-bxd]").forEach(b=>b.classList.toggle("on",b.dataset.bxd===d.bxd));const z=$("#bx-sz");if(z)z.hidden=!S.box.pat;bxDraw();return}
-  if(d.bx){if(d.bx==="more"){bxShown+=24;bxGrid()}else{if(d.bx==="noup")S.box.up="";else bxNew();save();rPack()}return}
+  if(d.bx){if(d.bx==="more"){bxShown+=24;bxGrid()}else{if(d.bx==="noup")S.box.up="";else bxNew();save();$("#bx-c")||!TEE()?rPack():rLabels()}return}
   if(d.qu!=null){bumpSize(d.qu,1);return}
   if(d.qd!=null){bumpSize(d.qd,-1);return}
   if(d.fit){openFit(d.fit);return}
@@ -1471,7 +1473,7 @@ document.addEventListener("change",e=>{const t=e.target;if(t.id==="sv-fw"||t.id=
   if(t.dataset.ssz){const cid=t.dataset.ssz;if(cid===S.cid){S.order.size=t.value;save()}else{const l=cart(),c=l.find(q=>q.cid===cid);if(c){c.order=Object.assign({},c.order,{size:t.value});cartSave(l)}}return}
   if(t.dataset.upf){const f=t.files[0],k=t.dataset.upf;upload(f,k);t.value="";return}
   if(t.id==="sv-rights"){upOk=t.checked?1:0;t.closest("label").classList.remove("need");return}
-  if(t.id==="bx-file"){const f=t.files[0];t.value="";if(!f)return;if(!$("#bx-ok").checked){toast(T("Please tick the box to confirm you have the right to print this artwork"));$("#bx-ok").focus();return}prep(f,true,id=>{S.box.up=id;S.box.art="";save();if($("#bx-c"))rPack()});return}
+  if(t.id==="bx-file"){const f=t.files[0];t.value="";if(!f)return;if(!$("#bx-ok").checked){toast(T("Please tick the box to confirm you have the right to print this artwork"));$("#bx-ok").focus();return}prep(f,true,id=>{S.box.up=id;S.box.art="";save();if($("#bx-c"))rPack();else if(TEE()&&S.step===3)rLabels()});return}
   if(t.id==="sv-tag"){S.lab.tag=t.checked;save();rLabels();return}
   if(t.id==="sv-qr"){S.lab.qr=t.checked;save();rLabels();return}});
 document.addEventListener("keydown",e=>{if(S.step!==1||!fc)return;if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const o=sel();
@@ -1491,6 +1493,7 @@ document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest
 ["dragover","drop"].forEach(n=>document.addEventListener(n,e=>{if(S.step!==1||!e.dataTransfer||![...e.dataTransfer.types].includes("Files"))return;e.preventDefault();if(n==="dragover")return;const f=e.dataTransfer.files[0],l=e.target.closest&&e.target.closest("[data-upk]");if(S.tool!=="up"){S.tool="up";panel()}upload(f,l?l.dataset.upk:"art")}));
 let bxR;window.addEventListener("resize",()=>{clearTimeout(bxR);bxR=setTimeout(bxDraw,150)});
 window.addEventListener("pt:cimg",paintThumbs);
-window.SV2_TEST={mirrored,openOf,opens,splitB,plk,beltSet,canBelt,setMeth,frameLimits:id=>frameLimits(areaById(id)),beltLib,waistOf,LW,addBorder,frameDrag,frameSize,frameReset,frameNote,stdFrame:id=>stdFrame(areaById(id),sp0),setCuts:c=>{const l=Object.values(c).filter(Boolean);S.aop={key:l[0],cm:26,cuts:c};return readyAop()},commit,mixLetters,legsIn,cutsOf,S:()=>S,go,bxLook,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,wornSpec,shotsOf:()=>shotsOf(it())};
+/*TEE*/
+window.SV2_TEST={tpDraw:TEE_T.tpDraw,nmDraw:TEE_T.nmDraw,nfs:TEE_T.nfs,mirrored,openOf,opens,splitB,plk,beltSet,canBelt,setMeth,frameLimits:id=>frameLimits(areaById(id)),beltLib,waistOf,LW,addBorder,frameDrag,frameSize,frameReset,frameNote,stdFrame:id=>stdFrame(areaById(id),sp0),setCuts:c=>{const l=Object.values(c).filter(Boolean);S.aop={key:l[0],cm:26,cuts:c};return readyAop()},commit,mixLetters,legsIn,cutsOf,S:()=>S,go,bxLook,pick,openView,setArea,addText,sel,fc:()=>fc,live:()=>live,frame:id=>frame(areaById(id),sp0),spec:()=>sp0,openShot,DES,setAop,reset,blank,areas:()=>areaList().map(a=>a.id),addFrame,name:v=>{nameTx=v},paintOn,wornSpec,shotsOf:()=>shotsOf(it())};
 render();
 })();

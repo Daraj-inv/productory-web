@@ -6,7 +6,7 @@ var SVK=(function(){
 const VS="attribute vec2 p;varying vec2 o;void main(){o=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
 const FS=`precision highp float;varying vec2 o;
 uniform sampler2D uP,uM,uL,uS,uD,uT,uF,uQ;
-uniform vec4 uV;uniform vec2 uPx,uO,uR,uTc,uDsp;uniform vec3 uC,uC1,uC2,uC3,uC4,uC5;uniform float uW,uMode,uK,uFlat,uAs,uFs,uFa,uHas,uOnly,uPt,uPs;uniform vec4 uA;uniform vec3 uB;
+uniform vec4 uV;uniform vec2 uPx,uO,uR,uTc,uDsp;uniform vec3 uC,uC1,uC2,uC3,uC4,uC5;uniform float uW,uMode,uK,uFlat,uAs,uFs,uFa,uHas,uOnly,uPt,uPs,uSn;uniform vec4 uA;uniform vec3 uB;
 float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
 vec3 tile(vec2 p,float a){vec2 q=vec2(p.x*cos(a)+p.y*sin(a),-p.x*sin(a)+p.y*cos(a));return texture2D(uT,q/uTc).rgb;}
 void main(){
@@ -36,6 +36,7 @@ void main(){
    t=(t*.95+.03)*sh*f*(1.-sd*.22);col=uPs>1.5?t:mix(col,t,on);}
   c=col;}
  if(uFa>0.){vec2 q=texture2D(uF,uv*vec2(1.,uAs)*uFs).rg;c*=1.-q.r*uFa;c+=q.g*uFa*.6*(1.-c);}
+ if(uSn>0.){float hl=smoothstep(.8,1.01,r);c*=1.-(1.-hl)*uSn*.34;c+=hl*hl*uSn*.3*(1.-c);}
  if(uHas>.5){vec2 q=s+dsp*.8/uV.zw;vec4 d=texture2D(uD,q);float br=smoothstep(.45,.75,uW);c=c*(1.-d.a)+d.rgb*mix(1.,clamp(sh,.4,1.02),mix(.35,.6,br))*mix(1.,f,mix(.55,1.,br));}
  c=clamp(c,0.,1.);
  if(uFlat>.5||uOnly>.5)gl_FragColor=vec4(c*m,m);else gl_FragColor=vec4(mix(ph.rgb,c,m),1.);
@@ -46,7 +47,7 @@ function init(){if(gl||bad)return !!gl;try{cv=document.createElement("canvas");g
   const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const at=gl.getAttribLocation(p,"p");gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
-  "uP uM uL uS uD uT uF uQ uV uPx uO uR uTc uDsp uC uW uMode uK uFlat uAs uFs uFa uHas uOnly uPt uPs uA uB uC1 uC2 uC3 uC4 uC5".split(" ").forEach(n=>U[n]=gl.getUniformLocation(p,n));
+  "uP uM uL uS uD uT uF uQ uV uPx uO uR uTc uDsp uC uW uMode uK uFlat uAs uFs uFa uHas uOnly uPt uPs uSn uA uB uC1 uC2 uC3 uC4 uC5".split(" ").forEach(n=>U[n]=gl.getUniformLocation(p,n));
   "uP uM uL uS uD uT uF uQ".split(" ").forEach((n,i)=>gl.uniform1i(U[n],i));
   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();gl=null;U={};TX={};stats.clear()});
  }catch(e){bad=true;gl=null;if(window.console)console.warn("mockup: no WebGL",e&&e.message)}return !!gl}
@@ -91,7 +92,7 @@ function draw(v,o){if(!init())return flat(v,o);if(!blank)blank=mk(1,1);const st=
   gl.uniform4f(U.uV,V[0],V[1],V[2],V[3]);gl.uniform2f(U.uPx,1/v.w,1/v.h);gl.uniform2f(U.uO,ge.cx==null?.5:ge.cx,ge.s==null?.1:ge.s);gl.uniform2f(U.uR,(ge.la||0)*rd,(ge.ra||0)*rd);
   gl.uniform3f(U.uC,c[0],c[1],c[2]);const pt=o.parts;gl.uniform1f(U.uPt,pt?1:0);if(pt)["s","h","p","r","d"].forEach((K,i)=>{const q=pt[K]?hex(pt[K]):c;gl.uniform3f(U["uC"+(i+1)],q[0],q[1],q[2])});gl.uniform1f(U.uW,st.white);gl.uniform1f(U.uMode,o.aop?2:pt||(o.col&&o.col.toUpperCase()!=="#FFFFFF")?1:0);gl.uniform1f(U.uK,k);gl.uniform1f(U.uFlat,v.flat?1:0);gl.uniform1f(U.uAs,v.h/v.w);
   gl.uniform2f(U.uDsp,v.bend==null?.0052:v.bend,(v.bend==null?.0052:v.bend)*v.w/v.h);
-  gl.uniform1f(U.uFs,o.fab?1/(k*o.fab.sc):1);gl.uniform1f(U.uFa,o.fab?o.fab.a:0);gl.uniform1f(U.uHas,o.layer?1:0);gl.uniform1f(U.uOnly,o.only?1:0);
+  gl.uniform1f(U.uFs,o.fab?1/(k*o.fab.sc):1);gl.uniform1f(U.uFa,o.fab?o.fab.a:0);gl.uniform1f(U.uSn,o.fab&&o.fab.sn||0);gl.uniform1f(U.uHas,o.layer?1:0);gl.uniform1f(U.uOnly,o.only?1:0);
   /* one pattern: one pass. Every further pattern first clears its own panels, then fills them */
   const run=()=>gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);gl.uniform1f(U.uPs,0);
   if(!o.aop)run();else{o.aop.list.forEach((q,i)=>{const n=q.on;tex(5,pot(q.img),{key:"t:"+q.key,rep:true,mip:true});gl.uniform2f(U.uTc,o.aop.cm,o.aop.cm*(q.ar||1));gl.uniform4f(U.uA,n.L?1:0,n.R?1:0,n.a?1:0,n.b?1:0);gl.uniform3f(U.uB,n.h?1:0,n.p?1:0,n.r?1:0);

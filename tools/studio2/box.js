@@ -49,6 +49,8 @@ const PF={bag:[{q:[330,390,670,390,670,640,330,640],w:17,h:12.5,logo:[0,0,1,1]}]
   "umbrella-sleeve":[{q:[420,865,420,300,580,300,580,865],w:26,h:7.4,logo:[.06,.1,.94,.9]}],"cap-box":[{q:[265,644,736,644,738,829,267,829],w:20,h:8,logo:[.08,.12,.92,.88]}],
   "lipstick-card":[{q:[385,221,612,221,612,271,385,271],w:6,h:1.32,logo:[0,.04,1,.96]}],"mascara-card":[{q:[308,860,308,255,402,255,402,860],w:15,h:2.33,logo:[.02,.1,.98,.9]}]};
 Object.keys(PS).forEach(k=>K[k]=Object.assign({src:"img/studio/ps-"+k+".webp",view:PV[k],shot:1,faces:PF[k]||PF.bag},PS[k],/^bag-/.test(k)?{col:0}:{}));
+/* STUDIO 24 photo 1 without its print (mailer.py): the T-shirt lies in the open box */
+K["box-tee"]={"src":"img/studio/ps-box-tee.webp","view":[40,57,960,890],"shot":1,"only":[[898,580,895,580,809,635,785,649,782,652,780,652,777,655,758,666,755,669,753,669,750,672,685,712,682,718,598,699,594,697,576,694,572,692,554,689,550,687,532,684,528,682,510,679,506,677,488,674,484,672,475,671,471,669,453,666,449,664,444,664,419,657,414,657,397,652,392,652,375,647,313,634,296,629,291,629,287,627,243,619,240,617,239,598,208,606,206,608,207,723,250,735,266,738,277,742,293,745,308,750,324,753,335,757,351,760,386,770,390,770,393,772,409,775,412,777,421,778,470,792,479,793,509,802,537,808,540,810,556,813,567,817,571,817,598,825,614,828,625,832,629,832,664,842,687,847,897,692],[999,285,989,300,981,316,961,349,961,351,887,480,883,576,893,574,999,369],[547,172,501,152,486,152,475,154,457,154,445,156,408,157,396,159,378,159,367,161,329,162,318,164,300,164,288,166,251,167,240,169,222,169,210,171,172,172,161,174,143,174,131,176,69,179,78,559,106,591,137,588,170,587,179,585,196,585,206,583,230,582,303,541,339,527,341,525,403,499,408,498,415,494,420,493,430,488,439,487,464,488,462,477,460,474,442,419,442,394,463,370,489,335,568,235,568,233,566,233,549,246,547,245]],"cloth":[[287,627,296,628,300,630,326,635,330,637,339,638,352,642,427,658,444,663,449,663,466,668,471,668,475,670,545,685,571,692,580,693,593,697,602,698,619,703,635,705,659,675,700,637,767,613,804,589,804,587,787,582,778,581,767,577,758,576,747,572,741,572,709,581,702,581,685,577,673,576,668,574,662,574,657,572,633,569,629,567,622,567,600,562,587,561,578,558,553,543,549,539,543,527,469,524,376,581,288,624]],"faces":[{"q":[113,201,541,174,539,562,117,589],"w":33,"h":28,"logo":[0.16,0.3,0.72,0.72]},{"q":[216,615,677,720,675,845,214,726],"w":33,"h":10,"logo":[0.08,0.2,0.7,0.85]}]};
 const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 /* square to four corners (projective) */
 function homo(q){const [x0,y0,x1,y1,x2,y2,x3,y3]=q,dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,d=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/d,h=(dx1*sy-sx*dy1)/d;
@@ -74,7 +76,7 @@ function art(g,d,x,y,w,h){const im=d.art,t=(d.text||"").trim(),l=(d.line||"").tr
   g.save();g.textAlign="center";g.textBaseline="middle";g.fillStyle=d.fg;const cx=x+w/2;
   if(wide&&im&&t){/* a flat strip: the logo beside the name */
     let k=h,iw=k*im.width/im.height,ts=Math.min(h*.72,h*.72*(w*.94-iw)/Math.max(1,M(t,h*.72)));const tw=M(t,ts),X=cx-(iw+h*.3+tw)/2;g.drawImage(im,X,y,iw,k);g.font=F(ts);g.fillText(t,X+iw+h*.3+tw/2,y+h/2);g.restore();return}
-  const ih=im?(t||l?h*.62:h):0;let ts=t?Math.min(h*(im?.26:.42),h*.42*w/Math.max(1,M(t,h*.42))):0;const ls=l&&!wide?Math.min(Math.max(ts*.36,h*.06),h*.1,h*.1*w*.9/Math.max(1,M(l,h*.1))):0;
+  const ih=im?(t||l?h*.62:h):0;const th=wide&&d.tall?.8:.42;let ts=t?Math.min(h*(im?.26:th),h*.42*w/Math.max(1,M(t,h*.42))):0;const ls=l&&!wide?Math.min(Math.max(ts*.36,h*.06),h*.1,h*.1*w*.9/Math.max(1,M(l,h*.1))):0;
   let IW=0,IH=0;if(im){const k=Math.min(w/im.width,ih/im.height);IW=im.width*k;IH=im.height*k}
   const g1=im&&(t||ls)?h*.05:0,g2=ls&&t?ts*.28:0,tot=IH+g1+ts+g2+ls;let Y=y+(h-tot)/2;
   if(im){g.drawImage(im,cx-IW/2,Y,IW,IH);Y+=IH+g1}if(t){g.font=F(ts);g.fillText(t,cx,Y+ts/2);Y+=ts+g2}if(ls){g.font=F(ls);g.fillText(l,cx,Y+ls/2)}g.restore()}
@@ -94,9 +96,9 @@ function bag(g,d,W,H,bg){const n=d.inside,a=n?n.width/n.height:.74,M=Math.min(W,
   if(n)art(g,d,x+w*.33,y+h*.83,w*.34,h*.11);else art(g,d,x+w*.18,y+h*.36,w*.64,h*.34)}
 /* d: {photo,pack,col,pat:{img,ar}|null,size (share of the front),art,text,line,fg,font}. The whole pack centred in the canvas */
 let ly=null;
-function draw(cv,d,bg){const k=K[d.shot||d.pack];if(!k||!d.photo)return;if(k.bd)bg=k.bd;if(d.shot&&lum(d.fg)<.5&&(d.shot==="bag-jeans"||k.cloth&&d.cloth&&!d.cloth.pat&&lum(d.cloth.col)<.4))d=Object.assign({},d,{fg:"#FFFFFF"});if(k.bag)return bag(cv.getContext("2d"),d,cv.width,cv.height,bg);const im=d.photo,v=k.view||[20,20,960,960],W=cv.width,H=cv.height,z=Math.min(W/v[2],H/v[3])*(k.src?1:.94),X=(W-v[2]*z)/2-v[0]*z,Y=(H-v[3]*z)/2-v[1]*z,g=cv.getContext("2d");
+function draw(cv,d,bg){const k=K[d.shot||d.pack];if(!k||!d.photo)return;if(k.bd)bg=k.bd;if(d.shot&&lum(d.fg)<.5&&(k.tp?k.dark||/^zip-(clear|grey)$/.test(d.shot)&&d.cloth&&!d.cloth.pat&&lum(d.cloth.col)<.4:d.shot==="bag-jeans"||k.cloth&&d.cloth&&!d.cloth.pat&&lum(d.cloth.col)<.4))d=Object.assign({},d,{fg:"#FFFFFF"});if(k.bag)return bag(cv.getContext("2d"),d,cv.width,cv.height,bg);const im=d.photo,v=k.view||[20,20,960,960],W=cv.width,H=cv.height,z=Math.min(W/v[2],H/v[3])*(k.src?1:.94),X=(W-v[2]*z)/2-v[0]*z,Y=(H-v[3]*z)/2-v[1]*z,g=cv.getContext("2d");
   const N=Math.round(1000*z);ly=ly||mk(1,1);if(ly.width!==N){ly.width=ly.height=N}const t=ly.getContext("2d");t.globalCompositeOperation="source-over";t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,N,N);const s=z;
-  const px=Math.min(60,1100*z/Math.max(k.faces[0].w,k.faces[0].h)/1),tileW=k.faces[0].w*(d.size||.5);
+  const f0=k.faces[0]||{w:30,h:30},px=Math.min(60,1100*z/Math.max(f0.w,f0.h)/1),tileW=f0.w*(d.size||.5);
   const tiles=(c,w,h)=>{const q=c.getContext("2d"),p=mk(tileW*px,tileW*px*(d.pat.ar||1));p.getContext("2d").drawImage(d.pat.img,0,0,p.width,p.height);q.fillStyle=q.createPattern(p,"repeat");q.fillRect(0,0,w,h)};
   const paper=k.disc?"#FFFFFF":d.col;
   if(k.col!==0){t.fillStyle=paper;t.fillRect(0,0,N,N);
@@ -115,10 +117,14 @@ function draw(cv,d,bg){const k=K[d.shot||d.pack];if(!k||!d.photo)return;if(k.bd)
   else{g.save();g.shadowColor="rgba(28,40,48,.22)";g.shadowBlur=26*z;g.shadowOffsetY=12*z;g.drawImage(im,X,Y,N,N);g.restore()}
   if(k.view&&!k.src){g.clearRect(0,0,W,H);if(bg){g.fillStyle=bg;g.fillRect(0,0,W,H)}g.save();g.beginPath();g.rect(X+k.view[0]*z,Y+k.view[1]*z,k.view[2]*z,k.view[3]*z);g.clip();g.drawImage(im,X,Y,N,N);g.restore();g.fillStyle=bg||"#fff";(k.wipe||[]).forEach(r=>g.fillRect(X+r[0]*z,Y+r[1]*z,r[2]*z,r[3]*z))}
   else if(k.src)g.drawImage(im,X,Y,N,N);
-  dress(g,k,d,im,X,Y,N,z);g.globalCompositeOperation="multiply";g.drawImage(ly,X,Y);
+  dress(g,k,d,im,X,Y,N,z);
+  /* the plastic or the thin paper that lies over the cloth */
+  if(k.veil&&d.cloth&&(d.cloth.pat||lum(d.cloth.col)<.97)){g.save();g.beginPath();const p=k.veil[0];for(let i=0;i<p.length;i+=2)g[i?"lineTo":"moveTo"](X+p[i]*z,Y+p[i+1]*z);g.clip();g.fillStyle=`rgba(218,224,227,${k.veil[1]})`;g.fillRect(X,Y,N,N);g.restore()}
+  g.globalCompositeOperation="multiply";g.drawImage(ly,X,Y);
   /* light ink on a dark or kraft pack: multiply would lose it, so a part of it is laid on top */
   if(k.col===0){g.globalCompositeOperation="source-over";g.globalAlpha=.82;g.drawImage(ly,X,Y);g.globalAlpha=1}
   g.globalCompositeOperation="source-over";
+  if(d.fin&&d.fin!=="matte"&&k.only){g.save();g.translate(X,Y);poly(g,k.only,z);g.clip("evenodd");const f=k.faces[0].q,l=g.createLinearGradient(f[0]*z,f[1]*z,f[4]*z,f[5]*z),A=d.fin==="gold"?[[0,"rgba(255,246,205,.55)"],[.28,"rgba(150,105,20,.22)"],[.48,"rgba(255,250,220,.62)"],[.7,"rgba(150,105,20,.24)"],[1,"rgba(255,240,190,.45)"]]:[[0,"rgba(255,255,255,.5)"],[.36,"rgba(255,255,255,.3)"],[.37,"rgba(255,255,255,0)"],[.8,"rgba(255,255,255,0)"],[1,"rgba(255,255,255,.28)"]];A.forEach(q=>l.addColorStop(q[0],q[1]));g.fillStyle=l;g.fillRect(0,0,N,N);g.restore()}
   if(k.disc){const [cx,cy,r]=k.disc,x=X+cx*z,y=Y+cy*z,R=r*z;g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=5*z;g.shadowOffsetY=2*z;g.fillStyle=d.col;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.restore();g.save();g.beginPath();g.arc(x,y,R,0,7);g.clip();art(g,d,x-R*.72,y-R*.6,R*1.44,R*1.2);const l=g.createLinearGradient(x-R,y-R,x+R,y+R);l.addColorStop(0,"rgba(255,255,255,.16)");l.addColorStop(.5,"rgba(255,255,255,0)");l.addColorStop(1,"rgba(0,0,0,.08)");g.fillStyle=l;g.fillRect(x-R,y-R,2*R,2*R);g.restore()}}
 return {K,draw};
 })();
