@@ -303,7 +303,7 @@ const PARTN={"pan-overshirt":{p:"Left half"},"pan-side-shirt":{p:"Side panel"},"
 /* sleeves added in tools/studio2/arms.py */
 const ARMS=new Set("modest-swimwear-bk-16 moroccan-modest-mr4 sportswear-prod-b3 blank-dress-pro-dr-19 blank-dress-pro-dr-12".split(" "));
 /* the photo of the folded product inside the clear bag. No photo that is honestly the same kind: the plain clear bag is shown */
-function bagShot(x,cat,sub){const n=x.n.toLowerCase(),t=x.t;
+function bagShot(x,cat,sub){if(SVX.BU[x.id])return SVX.BU[x.id];const n=x.n.toLowerCase(),t=x.t;
   if(t==="scarf")return /hijab|shawl|scarf|shayla|pashmina/.test(n)&&!/turban|amira|sports|knit|khimar|head scarf|swim|tube/.test(n)?"bag-hijab":"";
   if(t==="bottom")return /short|skirt|baby|pyjama|pajama|set\b/.test(n)?"":/jean|denim/.test(n)?/black|white/.test(n)?"bag-trousers":"bag-jeans":/legging|tights/.test(n)?"bag-leggings":/trouser|pants|jogger|chino/.test(n)?"bag-trousers":"";
   if(t!=="top")return "";
