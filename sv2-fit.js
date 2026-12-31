@@ -319,9 +319,9 @@ function stage(){const v=S.view,ad=S.grp==="adult",phone=innerWidth<980,k0=P.top
  const measured=S.grp!=="baby"&&(v==="find"||v==="result"&&mode()==="kid");
  Object.assign(goal,{y0:0,y1:v==="shape"?({chest:.56,waist:.63,hip:.72}[S.part]||.76):v==="chart"&&ad?.76:v==="result"&&!k0&&ad&&P.ph!=="a"&&phone?.8:1,
   head:isFit(k)?G0[0]:measured?G0[1]-HW()[0]*(G0[1]-ROOF)/CMAX():S.grp==="baby"?G0[0]+.14*(1-cl((S.bl-46)/50,0,1)):G0[0],
-  c:ad&&v==="shape"?S.shape.chest*.07:0,w:ad&&v==="shape"?S.shape.waist*.08:0,p:ad&&v==="shape"?S.shape.hip*.08:0,
-  gw:k0?(v!=="result"||pick<0?0:pick?soft(p-1,.17):p*.03):ad&&mode()==="adult"&&(v==="result"||v==="wear")&&(P.ab||P.ph==="a"||bot())?(p<0?-soft(-p,.06):soft(p,.15)):0,
-  gl:v!=="result"||!k0?0:pick<0?-soft(-p-1,.1):pick?soft(p-1,.065):p*.012,kind:bot()?"b":P.ph==="a"||P.ab?"a":""});
+  /* the T-shirt: the person is a real photo and is never bent */c:ad&&v==="shape"&&!g().own?S.shape.chest*.07:0,w:ad&&v==="shape"&&!g().own?S.shape.waist*.08:0,p:ad&&v==="shape"&&!g().own?S.shape.hip*.08:0,
+  gw:g().own?0:k0?(v!=="result"||pick<0?0:pick?soft(p-1,.17):p*.03):ad&&mode()==="adult"&&(v==="result"||v==="wear")&&(P.ab||P.ph==="a"||bot())?(p<0?-soft(-p,.06):soft(p,.15)):0,
+  gl:g().own||v!=="result"||!k0?0:pick<0?-soft(-p-1,.1):pick?soft(p-1,.065):p*.012,kind:bot()?"b":P.ph==="a"||P.ab?"a":""});
  const f=$("#fig");$("#tiles").hidden=true;$("#cv").hidden=false;
  const show=()=>{if(f.dataset.k!==String(k))return;$("#nop").hidden=true;if(kNow!==k){kOld=kNow;mixK=kOld?0:1;kNow=k;if(!kOld||isFit(kOld)!==isFit(k))for(const q in goal)now[q]=goal[q]}lines();kick()};
  if(f.dataset.k!==String(k)){f.dataset.k=k;if(!k){$("#nop").hidden=false}else if(imgs[k]&&imgs[k].i)show();else pict(k).then(show).catch(()=>{})}else if(kNow===k)show();

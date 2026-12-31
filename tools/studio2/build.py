@@ -27,7 +27,7 @@ html = f'''<!doctype html>
 <script src="photos.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&family=Bebas+Neue&family=Playfair+Display:wght@500;700&family=Pacifico&family=Permanent+Marker&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Lalezar&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&family=Bebas+Neue&family=Playfair+Display:wght@500;700&family=Pacifico&family=Permanent+Marker&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Lalezar&family=Aref+Ruqaa:wght@400;700&family=Rakkas&family=El+Messiri:wght@500;700&family=Lemonada:wght@500;700&display=swap">
 <style>
 {css}
 </style>
@@ -39,7 +39,7 @@ html = f'''<!doctype html>
   <a class="sv-logo" href="index.html" aria-label="Productory home">Productory</a>
   <b class="sv-hd" id="sv-hd"></b>
   <nav class="sv-steps" id="sv-steps" aria-label="Studio steps"></nav>
-  <div class="sv-tools"><button type="button" id="sv-undo" data-act="undo" hidden>Undo</button><button type="button" id="sv-redo" data-act="redo" hidden>Redo</button><button type="button" id="sv-share" data-act="share" hidden>Share it</button><button type="button" id="sv-save" data-act="keep" hidden>Save</button><button type="button" class="sv-mine" id="sv-mine">My Designs</button><button type="button" class="lang" aria-label="Switch language">العربية</button></div>
+  <div class="sv-tools"><button type="button" id="sv-undo" data-act="undo" hidden>Undo</button><button type="button" id="sv-redo" data-act="redo" hidden>Redo</button><button type="button" id="sv-share" data-act="share" hidden>Share it</button><button type="button" id="sv-save" data-act="keep" hidden>Save</button><button type="button" class="sv-new" id="sv-new">New design</button><button type="button" class="sv-mine" id="sv-mine">My Designs</button><button type="button" class="lang" aria-label="Switch language">العربية</button></div>
   <button type="button" id="sv-next" data-act="next" hidden>Preview</button>
 </header>
 <main id="sv-main">
@@ -67,13 +67,13 @@ html = f'''<!doctype html>
 '''
 open(R + 'studio.html', 'w', encoding='utf8').write(html)
 js = '\n'.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() for f in ('sv2-config.js', 'mock.js', 'box.js', 'stitch.js', 'motifs.js', 'acc.js', 'up.js', 'sv2.js'))
-js = js.replace('/*TEE*/\n', ''.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() + '\n' for f in ('tee.js', 'tee-packs.js', 'teebox.js')))
+js = js.replace('/*TEE*/\n', ''.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() + '\n' for f in ('tee-first.js', 'tee.js', 'tee-packs.js', 'teebox.js')))
 open(R + 'sv2.js', 'w', encoding='utf8').write(js)
 print('ok', len(html), len(js))
 
 import json
 a, q = (json.load(open(R + 'tools/studio2/' + f, encoding='utf8')) for f in ('ar.json', 'ar-search.json'))
-open(R + 'studio-ar.js', 'w', encoding='utf8').write('/* Arabic for the Design Studio (tools/studio2/ar.json) and Arabic search words */\nwindow.PT_AR=' + json.dumps(a, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.PT_ARQ=' + json.dumps(q, ensure_ascii=False, separators=(',', ':')) + ';\n')
+open(R + 'studio-ar.js', 'w', encoding='utf8').write('/* Arabic for the Design Studio (tools/studio2/ar.json) and Arabic search words */\nObject.assign(window.PT_AR=window.PT_AR||{},' + json.dumps(a, ensure_ascii=False, separators=(',', ':')) + ');\nwindow.PT_ARQ=' + json.dumps(q, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 # size advisor: "Find my size", team orders and size chart (tools/studio2/size)
 rd = lambda f: open(R + 'tools/studio2/size/' + f, encoding='utf8').read()

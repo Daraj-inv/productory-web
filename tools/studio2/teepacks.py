@@ -1,3 +1,4 @@
+# 31 Dec: gift-three (box with mugs) and ex-gift-box were taken out, and the tube faces moved below the rim, by hand in tee-packs.js / tee-packs.txt. Do the same after another run.
 # STUDIO 41 (packaging) and 42 (hang tags): blank photos the client designs on, and finished examples -> photos/tee-packs.txt + tee-packs.js
 # cloth = takes the colour of the T-shirt, only = takes the colour of the pack. Points are thousandths of the photo.
 import cv2,numpy as np,json,base64,glob,sys

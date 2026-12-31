@@ -100,14 +100,14 @@ function draw(cv,d,bg){const k=K[d.shot||d.pack];if(!k||!d.photo)return;if(k.bd)
   const N=Math.round(1000*z);ly=ly||mk(1,1);if(ly.width!==N){ly.width=ly.height=N}const t=ly.getContext("2d");t.globalCompositeOperation="source-over";t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,N,N);const s=z;
   const f0=k.faces[0]||{w:30,h:30},px=Math.min(60,1100*z/Math.max(f0.w,f0.h)/1),tileW=f0.w*(d.size||.5);
   const tiles=(c,w,h)=>{const q=c.getContext("2d"),p=mk(tileW*px,tileW*px*(d.pat.ar||1));p.getContext("2d").drawImage(d.pat.img,0,0,p.width,p.height);q.fillStyle=q.createPattern(p,"repeat");q.fillRect(0,0,w,h)};
-  const paper=k.disc?"#FFFFFF":d.col;
+  const paper=k.disc?"#FFFFFF":d.col,fd=f=>f.ln?Object.assign({},d,{art:null,text:d.line,line:"",tall:1}):f.tall?Object.assign({},d,{tall:1,line:""}):d;
   if(k.col!==0){t.fillStyle=paper;t.fillRect(0,0,N,N);
     if(d.pat){tiles(ly,N,N);k.faces.forEach(f=>{const c=mk(f.w*px,f.h*px);tiles(c,c.width,c.height);warp(t,c,f,s)})}}
   k.faces.forEach(f=>{if(!f.logo)return;const c=mk(f.w*px,f.h*px),q=c.getContext("2d"),r=f.logo,x=r[0]*c.width,y=r[1]*c.height,w=(r[2]-r[0])*c.width,h=(r[3]-r[1])*c.height;
     if(d.pat&&(d.art||d.text)&&r[3]-r[1]>.2){/* a plain panel keeps the name readable on a pattern */
-      const o=mk(c.width,c.height);art(o.getContext("2d"),d,x,y,w,h);const m=o.getContext("2d").getImageData(0,0,o.width,o.height).data;let a=o.width,b=o.height,e=0,n=0;for(let j=0;j<o.height;j+=2)for(let i=0;i<o.width;i+=2)if(m[(j*o.width+i)*4+3]>20){a=Math.min(a,i);e=Math.max(e,i);b=Math.min(b,j);n=Math.max(n,j)}
+      const o=mk(c.width,c.height);art(o.getContext("2d"),fd(f),x,y,w,h);const m=o.getContext("2d").getImageData(0,0,o.width,o.height).data;let a=o.width,b=o.height,e=0,n=0;for(let j=0;j<o.height;j+=2)for(let i=0;i<o.width;i+=2)if(m[(j*o.width+i)*4+3]>20){a=Math.min(a,i);e=Math.max(e,i);b=Math.min(b,j);n=Math.max(n,j)}
       if(e>a){const p=c.width*.05;q.fillStyle=d.col;q.fillRect(a-p,b-p,e-a+2*p,n-b+2*p)}}
-    art(q,d,x,y,w,h);warp(t,c,f,s)});
+    art(q,fd(f),x,y,w,h);warp(t,c,f,s)});
   t.globalCompositeOperation="destination-in";if(k.only){t.fillStyle="#000";poly(t,k.only,s);t.fill("evenodd")}
   if(k.src){if(k.col!==0&&!k.only){t.fillStyle="#000";poly(t,k.faces[0].q,s);t.fill()}}else t.drawImage(im,0,0,N,N);
   t.globalCompositeOperation="destination-out";(k.cut||[]).forEach(c=>{poly(t,c,s);t.fill()});t.globalCompositeOperation="source-over";

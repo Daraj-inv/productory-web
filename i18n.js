@@ -159,7 +159,10 @@ function returning(){try{var r=sessionStorage.getItem(RET);sessionStorage.remove
 function arrive(back){var t=get(),i=-1;if(back)for(i=t.length-1;i>=0&&t[i].u!==here;i--);
   if(i>=0){t=t.slice(0,i+1);put(t);return t[i].y}
   if(!t.length||t[t.length-1].u!==here)t.push({u:here,h:location.hash,y:0});put(t);return 0}
-var y=arrive(returning());
+/* the visitor was working in the Studio a moment ago and did not leave it (the preview was updated, or the page was loaded again): go straight back to the same place */
+var was=returning();window.PT_RET=was;
+if(!was&&here==="index.html"&&!location.hash)try{if(Date.now()-(+localStorage.getItem("pt-st-on")||0)<180000){localStorage.removeItem("pt-st-on");location.replace("studio.html?back=1")}}catch(e){}
+var y=arrive(was);
 window.addEventListener("pagehide",function(){var t=get(),e=t[t.length-1];if(e&&e.u===here){e.y=Math.round(scrollY);e.h=location.hash;if(nav&&nav.currentEntry){e.k=nav.currentEntry.key;e.id=nav.currentEntry.id}put(t)}});
 window.addEventListener("pageshow",function(e){if(e.persisted)arrive(true)});
 /* THE RULE FOR EVERY PAGE: a page opens at its top. Only Back returns to the place the visitor left, and only a link to a section (#name) opens lower.
