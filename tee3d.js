@@ -2,7 +2,7 @@
    Model (made lighter with meshoptimizer): t-shirt-configurator example by Poimandres, MIT licence, (c) 2024 Poimandres. three.js r170, MIT licence. */
 window.TEE3D=(function(){
 "use strict";
-const CM=108,Z={front:{x:.256,box:[0,.055,.5,.722],yaw:0},back:{x:.7325,box:[.5,.055,1,.722],yaw:Math.PI},left:{x:.571,box:[.386,.722,.76,.94],yaw:-Math.PI/2},right:{x:.199,box:[.01,.722,.386,.94],yaw:Math.PI/2}},KEYS=Object.keys(Z);
+const CM=108,Z={front:{x:.256,box:[0,.015,.5,.722],yaw:0},back:{x:.7475,box:[.5,.015,1,.722],yaw:Math.PI},left:{x:.571,box:[.386,.722,.76,.94],yaw:-Math.PI/2},right:{x:.199,box:[.01,.722,.386,.94],yaw:Math.PI/2}},KEYS=Object.keys(Z);
 let T,R,S,cam,G,mat,U,geo,ready,cv,raf=0,ro,last=0,dirty=true,base=2,H=1,W=1;
 const st={yaw:-.35,pitch:.04,zoom:1,ty:-.35,tp:.04,tz:1,spin:false};
 const script=s=>new Promise((a,b)=>{const e=document.createElement("script");e.src=s;e.onload=a;e.onerror=()=>b(Error(s));document.head.append(e)});
@@ -28,7 +28,7 @@ varying vec2 vPat;uniform sampler2D tr;uniform float rs;${KEYS.map((k,i)=>`unifo
 vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
 void put(sampler2D t,vec4 b,float cx,inout vec3 col,inout float ink){float w=b.z-b.x;vec2 p=vec2((vPat.x-cx)/w+.5,(vPat.y-b.y)/(b.w-b.y));vec4 c=texture2D(t,p);
  float a=c.a*step(b.x,vPat.x)*step(vPat.x,b.z)*step(0.,p.y)*step(p.y,1.)*step(0.,p.x)*step(p.x,1.);col=mix(col,lin(clamp(c.rgb/max(c.a,.004),0.,1.)),a);ink=max(ink,a);}`)
-    .replace("#include <map_fragment>",`float ink=0.;if(gl_FrontFacing){${KEYS.map((k,i)=>`put(t${i},b${i},x${i},diffuseColor.rgb,ink);`).join("")}if(rs>0.&&(vPat.y<.055||vPat.y>.94||(vPat.y>.722&&vPat.x>.76))){diffuseColor.rgb=lin(texture2D(tr,vPat*rs).rgb);ink=1.;}}else{diffuseColor.rgb*=.8;}`)
+    .replace("#include <map_fragment>",`float ink=0.;if(gl_FrontFacing){${KEYS.map((k,i)=>`put(t${i},b${i},x${i},diffuseColor.rgb,ink);`).join("")}if(rs>0.&&(vPat.y<.015||vPat.y>.94||(vPat.y>.722&&vPat.x>.76))){diffuseColor.rgb=lin(texture2D(tr,vPat*rs).rgb);ink=1.;}}else{diffuseColor.rgb*=.8;}`)
     .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.72,ink);")};
   const m=new T.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;G=new T.Group();G.add(m);S.add(G);hands();
   /* the drawing program is prepared here, not at the first look */cam.position.z=3;try{await R.compileAsync(S,cam)}catch(e){}R.setSize(64,64,false);R.render(S,cam)}

@@ -4,12 +4,14 @@ var SVC=(function(){
 const A=(id,l,h,v,r,cm)=>({id,l,h,v,r,cm});
 const TOP=[
  A("ff","Big front print","The main print across the chest and belly","front",[.30,.25,.70,.64],[30,40]),
+ A("xf","Whole front","One design from the neck to the hem, from seam to seam","front",[.24,.12,.76,.97],[50,66]),
  A("cc","Centre chest","A wide line across the chest","front",[.35,.22,.65,.34],[25,10]),
  A("lc","Left chest logo","Small logo over the heart","front",[.57,.23,.69,.32],[10,10]),
  A("rc","Right chest","Small logo on the other side","front",[.31,.23,.43,.32],[10,10]),
  A("ls","Left sleeve","On the upper left arm","front",[.83,.19,.95,.31],[8,9]),
  A("rs","Right sleeve","On the upper right arm","front",[.05,.19,.17,.31],[8,9]),
  A("bf","Big back print","The main print across the back","back",[.28,.20,.72,.62],[30,40]),
+ A("xb","Whole back","One design from the neck to the hem, from seam to seam","back",[.24,.06,.76,.97],[50,68]),
  A("bu","Upper back","A name or line across the shoulders","back",[.30,.13,.70,.22],[30,8]),
  A("bn","Back neck","A small mark under the collar","back",[.43,.06,.57,.12],[8,4]),
  A("bl","Lower back","Near the hem on the back","back",[.36,.66,.64,.76],[20,8])];
@@ -24,6 +26,7 @@ const TRIM=[
  A("bh","Back hem border","A band along the bottom edge","back",[.10,.86,.90,.96],[90,10])];
 const LONG=[
  A("ff","Big front print","The main print on the bodice","front",[.30,.14,.70,.40],[30,40]),
+ A("xf","Whole front","One design from the neck to the hem, from seam to seam","front",[.24,.12,.76,.97],[50,120]),
  A("cc","Centre chest","A wide line across the chest","front",[.35,.13,.65,.21],[25,10]),
  A("lc","Left chest logo","Small logo over the heart","front",[.56,.13,.68,.20],[10,10]),
  A("rc","Right chest","Small logo on the other side","front",[.32,.13,.44,.20],[10,10]),
@@ -31,6 +34,7 @@ const LONG=[
  A("rs","Right sleeve","On the upper right arm","front",[.07,.14,.20,.24],[8,9]),
  A("hm","Hem border","A band along the bottom edge","front",[.10,.86,.90,.96],[60,10]),
  A("bf","Big back print","The main print on the back","back",[.28,.12,.72,.40],[30,40]),
+ A("xb","Whole back","One design from the neck to the hem, from seam to seam","back",[.24,.06,.76,.97],[50,125]),
  A("bn","Back neck","A small mark under the collar","back",[.43,.03,.57,.07],[8,4]),
  A("bh","Back hem border","A band along the bottom edge","back",[.10,.86,.90,.96],[60,10])];
 const BOTTOM=[
@@ -1141,6 +1145,7 @@ function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
   const sp=C.SPOT[it.id];if(sp)return [{id:"ff",l:sp[0],h:sp[1],v:"front",r:sp[2],cm:sp[3],ang:sp[4]||0,fx:1}].concat(r.areas.filter(a=>a.v==="back"&&it.v.back&&!(it.ar&&it.ar[a.id]===null)));
   if(it.ar&&it.id!=="tee-w7")out=out.filter(a=>it.ar[a.id]!==null||C.ARMS.has(it.id)&&/^[lr]s$/.test(a.id)||C.OPENT[it.id]&&a.id==="ff"||C.LAPEL.test(it.id)&&/^[lr]c$/.test(a.id)).map(a=>it.ar[a.id]?Object.assign(a,{r:it.ar[a.id]}):a);
   if(/coverall|boiler|jumpsuit|overall/i.test(it.n||"")||/^gym-burkini/.test(it.id))out=out.filter(a=>!/^(hm|bh)$/.test(a.id));
+  out=out.filter(a=>!/^t?x[fb]$/.test(a.id)||((gv(it.id,a.v)||{}).ge||{}).b&&((gv(it.id,a.v)||{}).ge||{}).k&&!(/f$/.test(a.id)&&(C.OPENT[it.id]||C.LAPEL.test(it.id)))&&!(it.ar&&it.ar[/f$/.test(a.id)?"ff":"bf"]===null));
   /* a sleeve print needs a sleeve in the photo */
   const once={};out=out.filter(a=>once[a.id]?false:once[a.id]=true);
   return out.filter(a=>{const m=a.id.match(/^t?([lr])[sk]$/);if(!m)return true;if(it.id==="white-dress-cat-32")return false;const g=gv(it.id,a.v);return !(g&&g.ge&&g.ge.k&&!(g.ge[m[1]==="l"?"R":"L"]||[]).length)})}
@@ -1218,6 +1223,8 @@ function onCloth(F,sp,key){const m=sp.seat=sp.seat||{};if(!(key in m)){const C=c
 /* a set or an overall photographed with its trousers: the row where the legs part, or 0 */
 function partRow(sp){if("part" in sp)return sp.part;const C=clothOf(sp),b=sp.box||[0,0,1,1],cx=Math.round((sp.ge&&sp.ge.cx||.5)*C.w),y1=Math.floor(b[3]*C.h),y0=Math.floor((b[1]+(b[3]-b[1])*.35)*C.h),on=(x,y)=>C.d[(y*C.w+x)*4+C.ch]>127;let n=0,f=0;for(let y=y0;y<y1;y++){let o=0;for(let d=-6;d<=6;d++)if(!on(cx+d,y))o++;if(o>1){n++;if(!f)f=y}}return sp.part=n>(y1-y0)*.25?f/C.h:0}
 function rawFrame(a,sp){
+  /* the whole front or back: exactly the panel, also on a person */
+  if(/^t?x[fb]$/.test(a.id)&&!sp.at){const h=specs[S.pid+"-"+a.v]||sp,P=panelOf(a,h),M=h===sp?P:panelOf(a,sp);if(P&&M){const Y=LW*sp.h/sp.w,hu=h.ge.k*LW,u=sp.ge.k*LW,cw=(P[2]-P[0])*LW/hu,ch=(P[3]-P[1])*LW*h.h/h.w/hu,z=(M[3]-M[1])*Y/ch,k=h===sp?hu:sp.ge.b?clamp(z,u*.85,u*1.15):Math.min(z,(M[2]-M[0])*LW/cw*1.1);return {x:(M[0]+M[2])/2*LW,y:M[1]*Y+ch*k/2,w:cw,h:ch,ang:0,u:k}}}
   /* the back of a leg: seen from behind the left leg is on the left of the picture; the print starts below the pocket */
   if(!it().pcs){if(/^k[lr]$/.test(a.id)){const F=legFrame(a.id==="kl"?"rl":"ll",sp);if(F){const d=6*F.u,t=(F.ang||0)*Math.PI/180;return Object.assign(F,{x:F.x-Math.sin(t)*d,y:F.y+Math.cos(t)*d})}}if(/^b?([lr][lof]|wl)$/.test(a.id)){const F=legFrame(a.id.slice(-2),sp);if(F)return F}}const ge=sp.ge||{},H=LW*sp.h/sp.w,id=a.id.replace(/^t(?=[a-z]{2}$)/,"");
   if(ge.k&&ge.b){const u=ge.k*LW,b=ge.b,s=ge.s*H,cx=ge.cx*LW,end=ge.y[1]*H,deep=ge.d||0;
@@ -1249,6 +1256,41 @@ function rawFrame(a,sp){
   /* bags with handles, pairs, scarves: the print sits on the plain part found in the photo */
   if(ge.r&&!a.fx&&/^(ff|lg)$/.test(a.id)){const R=ge.r,rw=(R[2]-R[0])*LW,rh=(R[3]-R[1])*H,m=a.id==="lg"?.45:.94,k=Math.min(1,rw*m/w,rh*m/h);return {x:(R[0]+R[2])/2*LW,y:(R[1]+R[3])/2*H,w:w*k/u,h:h*k/u,ang:0,u}}
   return {x:b[0]*LW+(a.r[0]+a.r[2])/2*bw,y:b[1]*H+(a.r[1]+a.r[3])/2*bh,w:w/u,h:h/u,ang:a.ang||0,u}}
+
+/* ---------- as large as the client likes: the whole panel, from the neck to the hem and from seam to seam ----------
+   A design is never cut at its frame. Only the garment itself ends it: the seams of the sleeves, the hood, the ribs, the edge of the cloth. */
+const NOSL=/sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau|cami|slip/i;
+function freeCut(a,sp){const ge=sp&&sp.ge||{},x=it();if(!a||!x||x.pcs||a.fx||sp.at||!ge.k||/^t?(lk|rk|hm|bh|ol|or|bp|kq|kw|wb)$/.test(a.id))return null;
+  if(isSleeve(a.id)){if(sp.sa)return {};const p=ge[/ls$/.test(a.id)?"R":"L"];return p&&p.length>5?{keep:p}:null}
+  if(sp.sa)return null;const lg=/^b?(ll|rl|lf|rf|kl|kr|wl)$/.exec(a.id);
+  if(lg){const L=legsOf(sp);if(!L)return null;if(lg[1]==="wl")return {};const c=ge.cx||.5,r=/^(l[lf]|kr)$/.test(lg[1]);return {keep:r?[c,0,1,0,1,1,c,1]:[0,0,c,0,c,1,0,1]}}
+  if(!ge.b&&!sp.worn||x.t==="bottom"||a.v==="bottom")return null;
+  const Q=ge.Q||{},ok=p=>Array.isArray(p)&&p.length>5,cut=[ge.L,ge.R].filter(ok);if(!patchH()&&Q.h)cut.push(...Q.h.filter(ok));if(Q.r)cut.push(...Q.r.filter(ok));if(ge.lp&&Q.p)cut.push(...Q.p.filter(ok));
+  const A=sp.w/sp.h,cx=ge.cx||.5;/* the inside of the neck, seen from the front */
+  if(a.v!=="back"&&!Q.h){if(TSH()&&!sp.worn)cut.push(NECKIN.flat());else if(ge.d>2&&!sp.worn){const p=[],rx=Math.max(7,Math.min(10,ge.b*.17))*ge.k,ry=(ge.d-.5)*ge.k*A;for(let i=0;i<24;i++)p.push(cx+rx*Math.cos(i*Math.PI/12),ge.s+ry*Math.sin(i*Math.PI/12));cut.push(p)}}
+  /* sleeves without an outline: the panel is as wide as the chest */
+  /* nothing above the shoulder: no collar, no hood, no scarf */
+  if(ge.s>0&&!TSH())cut.push([0,-1,1,-1,1,ge.s,0,ge.s]);
+  /* a set or an overall: the design stays on the upper piece, above the legs */
+  const pr=!sp.worn&&!/^t/.test(a.id)&&!/dress|abaya|kaftan|skirt/i.test(x.n||"")?partRow(sp):0;if(pr)cut.push([0,pr,1,pr,1,1,0,1]);
+  let keep=null;if(ge.b&&!ok(ge.L)&&!ok(ge.R)&&!NOSL.test(x.n||"")){const w=ge.b*.52*ge.k;keep=[cx-w,0,cx+w,0,cx+w,1,cx-w,1]}
+  return {cut,keep}}
+function trim(c,f,view,W,H){if(!f)return;const t=c.getContext("2d"),P=p=>{t.beginPath();for(let i=0;i<p.length;i+=2)t[i?"lineTo":"moveTo"]((p[i]-view[0])/view[2]*W,(p[i+1]-view[1])/view[3]*H);t.closePath();t.fill()};t.save();t.setTransform(1,0,0,1,0,0);t.globalAlpha=1;t.shadowColor="transparent";t.fillStyle="#000";
+  if(f.run){t.globalCompositeOperation="destination-in";P(f.run)}if(f.keep){t.globalCompositeOperation="destination-in";P(f.keep)}t.globalCompositeOperation="destination-out";(f.cut||[]).forEach(P);t.restore()}
+/* the panel itself: left, top, right, bottom as parts of the photo */
+function panelOf(a,sp){const K="pan"+a.id;if(K in sp)return sp[K];const f=freeCut(a,sp);if(!f)return sp[K]=null;const Z=clothOf(sp),c=document.createElement("canvas");c.width=Z.w;c.height=Z.h;const g=c.getContext("2d",{willReadFrequently:true});g.fillRect(0,0,Z.w,Z.h);trim(c,f,[0,0,1,1],Z.w,Z.h);const d=g.getImageData(0,0,Z.w,Z.h).data,ge=sp.ge,cx=Math.round((ge.cx||.5)*Z.w),on=(x,y)=>x>=0&&x<Z.w&&Z.d[(y*Z.w+x)*4+Z.ch]>127&&d[(y*Z.w+x)*4+3]>127,R=[];
+  const y1=Math.min(Z.h-1,Math.round(sp.worn&&ge.y?Math.min(1,ge.y[1]+.02)*Z.h:Z.h-1));for(let y=0;y<=y1;y++){let m=cx,ok=on(cx,y);for(let i=1;!ok&&i<8;i++){if(on(cx+i,y)){m=cx+i;ok=1}else if(on(cx-i,y)){m=cx-i;ok=1}}if(!ok)continue;let l=m,r=m;while(on(l-1,y))l--;while(on(r+1,y))r++;R.push([y,l,r])}
+  /* pieces of a sleeve or of a scarf that are not joined to the panel get no print */
+  {const L=[],r=[],hit={};R.forEach(v=>{if(on(cx,v[0]))hit[v[0]]=v});for(let y=0;y<Z.h;y+=2){const v=hit[y]||hit[y+1];L.push([v?(v[1]-2.5)/Z.w:0,y/Z.h]);r.push([v?(v[2]+3.5)/Z.w:1,y/Z.h])}sp[K+"r"]=L.concat([[0,1],[1,1]],r.reverse()).flat()}
+  if(R.length<20)return sp[K]=null;const q=R.map(v=>v[2]-v[1]).sort((a,b)=>a-b),w=q[Math.floor(q.length*.6)],mid=R.filter(v=>v[2]-v[1]>=w*.9),m=mid.reduce((s,v)=>s+(v[1]+v[2])/2,0)/mid.length;return sp[K]=[(m-w/2)/Z.w,R[0][0]/Z.h,(m+w/2)/Z.w,(R[R.length-1][0]+1)/Z.h]}
+/* some photos show a garment longer than it is: never say more cm than the real one has */
+const realH=h=>Math.min(h,isLong(it())?140:garLen(it())*1.06);
+/* the size of the panel in cm */
+function panelCm(a){const h=specs[S.pid+"-"+a.v]||sp0,F=stdFrame(a,h),f=freeCut(a,h);if(!f)return null;if(isSleeve(a.id)){const k=/ls$/.test(a.id)?"r":"l",g=h.ge;return g[k+"w"]?[Math.max(F.w,g[k+"w"]*1.1),Math.max(F.h,g[k+"l"]||0)]:[F.w*1.4,F.h*1.6]}const b=panelOf(a,h);if(!b)return null;return [Math.max(F.w,(b[2]-b[0])*LW/F.u),Math.max(F.h,(b[3]-b[1])*LW*h.h/h.w/F.u)]}
+/* the box, around the middle of the frame, that holds everything drawn in it */
+function roomy(a,os,Q,sp){if(!freeCut(a,sp))return null;let w=Q.w/2,h=Q.h/2;const t=(Q.ang||0)*Math.PI/180;os.forEach(o=>o.getCoords(true,true).forEach(p=>{const x=p.x-Q.x,y=p.y-Q.y;w=Math.max(w,Math.abs(x*Math.cos(t)+y*Math.sin(t))/Q.u);h=Math.max(h,Math.abs(-x*Math.sin(t)+y*Math.cos(t))/Q.u)}));return {w:Math.min(500,w*2),h:Math.min(500,h*2)}}
+/* the largest width a design can get: it may cover the whole panel and more */
+function mostW(o,F){const P=panelCm(areaById(o.area));if(!P)return 0;const ar=o.getScaledWidth()/o.getScaledHeight();return turned(o,F)?Math.max(P[1],P[0]*ar)*1.25:Math.max(P[0],P[1]*ar)*1.25}
 
 /* the frame as the designer left it: S.fr[area]={dx,dy,w,h} in cm, measured from the standard place, so the product, the model and the order all agree */
 function frame(a,sp){const F=stdFrame(a,sp),c=S.fr&&S.fr[a.id];if(!c)return F;const t=(F.ang||0)*Math.PI/180;
@@ -1538,21 +1580,21 @@ function fitView(sp,W,H,part,pad){const p=part||[0,0,1,1],A=sp.w/sp.h,pw=p[2]-p[
 const hasPrint=side=>(live[side]||[]).length>0;
 let lay=null,ltmp=null;
 /* a photo of the product in use: the main print fills the place marked in the photo (tilted with it), the corner logo keeps its distance to it */
-function usedAt(a,sp,home){const AT=sp.at.some(r=>r[7]===a.id);if(!AT&&!/(ff|lg|cn|bd)$/.test(a.id))return [];home=specs[S.pid+"-"+a.v]||home;const Q=frame(a,home),M=AT?stdFrame(a,home):stdFrame(areaById(a.id.replace(/..$/,"ff"))||areaById("ff")||a,home),H=LW*sp.h/sp.w;
+function usedAt(a,sp,home){const AT=sp.at.some(r=>r[7]===a.id);if(!AT&&!/(ff|lg|cn|bd|x[fb])$/.test(a.id))return [];home=specs[S.pid+"-"+a.v]||home;const Q=frame(a,home),M=AT?stdFrame(a,home):stdFrame(areaById(a.id.replace(/..$/,"ff"))||areaById("ff")||a,home),H=LW*sp.h/sp.w;
   return sp.at.filter(r=>AT?r[7]===a.id:!r[7]&&(r[6]||sp.side)===a.v).map(r=>{const p=r.slice(0,6).map((v,i)=>v*(i%2?H:LW)),w=Math.hypot(p[2]-p[0],p[3]-p[1]),h=Math.hypot(p[4]-p[0],p[5]-p[1]),u=Math.min(w/M.w,h/M.h);
     return {x:w/2+(Q.x-M.x)/M.u*u,y:h/2+(Q.y-M.y)/M.u*u,w:Q.w,h:Q.h,ang:0,u,m:[(p[2]-p[0])/w,(p[3]-p[1])/w,(p[4]-p[0])/h,(p[5]-p[1])/h,p[0],p[1]]}})}
 function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp||document.createElement("canvas");if(lay.width!==W||lay.height!==H){lay.width=W;lay.height=H}if(ltmp.width!==W||ltmp.height!==H){ltmp.width=W;ltmp.height=H}
   const g=lay.getContext("2d"),t=ltmp.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
   const LH=LW*sp.h/sp.w,sx=W/(view[2]*LW),sy=H/(view[3]*LH),tx=-view[0]*LW*sx,ty=-view[1]*LH*sy,x=it();
   const home=specs[S.pid+"-"+sp.side]||sp,by={};(sp.at&&x.pcs||sp.sa?allObjs():live[sp.side]||[]).forEach(o=>{if(sp.sa&&!onSide(areaById(o.area),sp))return;(by[o.area]=by[o.area]||[]).push(o)});
-  const extra=[];areaList().forEach(a=>{if(!by[a.id])return;const os=by[a.id].filter(o=>!o.acc),ac=by[a.id].filter(o=>o.acc);const Q=frame(a,specs[S.pid+"-"+a.v]||home);(sp.at?usedAt(a,sp,home):[frame(a,sp)]).forEach(F=>{const rad=F.ang*Math.PI/180;
+  const extra=[];areaList().forEach(a=>{if(!by[a.id])return;const os=by[a.id].filter(o=>!o.acc),ac=by[a.id].filter(o=>o.acc);let Q=frame(a,specs[S.pid+"-"+a.v]||home);const hm=specs[S.pid+"-"+a.v]||home,fc_=sp.at?null:freeCut(a,sp),big=fc_&&os.length?roomy(a,os,Q,hm):null;if(big&&!isSleeve(a.id)&&!fc_.keep&&(sp.ge.b||sp.worn)){panelOf(a,sp);fc_.run=sp["pan"+a.id+"r"]}if(big)Q=Object.assign({},Q,big);(sp.at?usedAt(a,sp,home):[frame(a,sp)]).forEach(F=>{if(big)F=Object.assign({},F,big);const rad=F.ang*Math.PI/180;
     t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const base=()=>{t.setTransform(sx,0,0,sy,tx,ty);if(F.m)t.transform(...F.m);t.translate(F.x,F.y);t.rotate(rad)};
     if(ac.length)extra.push([ac,base,F,Q,a]);if(!os.length)return;
-    if(isEmb(S.meth[a.id]||defMeth(a.id,os))&&!moving()){const E=embArt(a,os,Q,sx*F.u);if(E){t.save();base();t.scale(F.u,F.u);t.imageSmoothingQuality="high";t.drawImage(E.cv,-F.w/2,-F.h/2,F.w,F.h);t.restore();methodFx(t,a,os,F,base,sx*F.u,Q,1);part(ltmp,a,F,sp,view,W,H);g.drawImage(ltmp,0,0);return}}
+    if(isEmb(S.meth[a.id]||defMeth(a.id,os))&&!moving()){const E=embArt(a,os,Q,sx*F.u);if(E){t.save();base();t.scale(F.u,F.u);t.imageSmoothingQuality="high";t.drawImage(E.cv,-F.w/2,-F.h/2,F.w,F.h);t.restore();methodFx(t,a,os,F,base,sx*F.u,Q,1);part(ltmp,a,F,sp,view,W,H);trim(ltmp,big&&fc_,view,W,H);g.drawImage(ltmp,0,0);return}}
     t.save();base();t.scale(F.u,F.u);t.beginPath();t.rect(-F.w/2,-F.h/2,F.w,F.h);t.clip();
     base();t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);
     os.forEach(o=>{const c=o.clipPath;o.clipPath=null;o.render(t);o.clipPath=c});t.restore();
-    methodFx(t,a,os,F,base,sx*F.u,Q);part(ltmp,a,F,sp,view,W,H);g.drawImage(ltmp,0,0)})});
+    methodFx(t,a,os,F,base,sx*F.u,Q);part(ltmp,a,F,sp,view,W,H);trim(ltmp,big&&fc_,view,W,H);g.drawImage(ltmp,0,0)})});
   /* accessories are sewn on last, above every print */
   extra.forEach(([ac,base,F,Q,a])=>{t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const rows=ac.filter(o=>o.acc&&o.getScaledWidth()/Q.u>F.w*.7||/^o[lr]$/.test(a.id)),draw=(o,d)=>{t.save();base();if(d){t.setTransform(sx,0,0,sy,tx+d*sx,ty);if(F.m)t.transform(...F.m);t.translate(F.x,F.y);t.rotate(F.ang*Math.PI/180)}t.scale(F.u/Q.u,F.u/Q.u);t.rotate(-Q.ang*Math.PI/180);t.translate(-Q.x,-Q.y);t.imageSmoothingQuality="high";o.render(t);t.restore()};
     if(rows.length){rows.forEach(o=>draw(o,0));part(ltmp,a,F,sp,view,W,H)}ac.forEach(o=>{if(!rows.includes(o))draw(o,offGap(o,a,F,Q,sp))});
@@ -1878,7 +1920,7 @@ function setFrame(a,F){const S0=stdFrame(a,sp0),t=(S0.ang||0)*Math.PI/180,x=(F.x
 /* the longest print that fits a real garment, in cm: the photos show some garments longer than they are */
 const garLen=x=>x.g==="Kids"||/^(kids|girls|boys|baby)/i.test(x.n)?45:x.t==="bottom"||isLong(x)||BELT.test(x.n)?100:70;
 const methAt=id=>S.meth[id]||defMeth(id);
-function frameLimits(a,m){const F=stdFrame(a,sp0),own=defMeth(a.id);m=m||methAt(a.id);const l=C.LIM[m];if(!l)return {w:Math.max(a.max?a.max[0]*.98:40,F.w),h:Math.max(a.max?a.max[1]*.98:53,F.h),mw:Math.min(3,F.w),mh:Math.min(3,F.h)};
+function frameLimits(a,m){const F=stdFrame(a,sp0),own=defMeth(a.id),P=panelCm(a);if(P)return {w:Math.max(P[0],F.w),h:Math.max(P[1],F.h),mw:Math.min(3,F.w),mh:Math.min(3,F.h)};m=m||methAt(a.id);const l=C.LIM[m];if(!l)return {w:Math.max(a.max?a.max[0]*.98:40,F.w),h:Math.max(a.max?a.max[1]*.98:53,F.h),mw:Math.min(3,F.w),mh:Math.min(3,F.h)};
   return {w:m===own?Math.max(l[0],F.w):l[0],h:Math.max(Math.min(l[1],garLen(it())),m===own?F.h:0),mw:Math.min(l[2],F.w),mh:Math.min(l[2],F.h)}}
 /* a new method: the frame shrinks to what the method can do, and opens again when the next one can do more */
 function setMeth(id,m){const a=areaById(id);if(!a||!sp0||a.v!==sp0.side||sp0.pid&&sp0.pid!==S.pid){S.meth[id]=m;return}
@@ -1887,7 +1929,7 @@ function setMeth(id,m){const a=areaById(id);if(!a||!sp0||a.v!==sp0.side||sp0.pid
 /* the method of this product that prints the largest, when it is larger than the one in use */
 function biggerMeth(a){const m=methAt(a.id),L=frameLimits(a),g=garLen(it()),ar=k=>C.LIM[k][0]*Math.min(g,C.LIM[k][1]),l=rules(it()).meth.filter(k=>k!==m&&C.LIM[k]&&C.LIM[k][0]>=L.w&&Math.min(g,C.LIM[k][1])>=Math.floor(L.h)&&ar(k)>L.w*L.h*1.05);return l.sort((x,y)=>C.LIM[y][0]*C.LIM[y][1]-C.LIM[x][0]*C.LIM[x][1])[0]||""}
 const limTxt=(m,L)=>C.LIM[m]?esc(T("Size with {0}: {1} to {2} cm")).replace("{0}",esc(T(C.M[m][0]))).replace("{1}",`<span data-noi18n>${ltr(String(C.LIM[m][2]))}</span>`).replace("{2}",`<span data-noi18n>${ltr(Math.min(C.LIM[m][0],L.w)+" × "+Math.min(C.LIM[m][1],Math.round(L.h)))}</span>`):"";
-function frameMore(){const a=frameArea();if(!a||!C.LIM[methAt(a.id)])return "";const F=frame(a,sp0),L=frameLimits(a),k=biggerMeth(a);return `<p class="sm">${limTxt(methAt(a.id),L)}</p>${k&&(F.w>L.w-.6||F.h>L.h-.6)?`<button type="button" class="sv-btn ghost wide" data-bigm="${k}">${esc(T("Print bigger with {0}")).replace("{0}",esc(T(C.M[k][0])))}</button>`:""}`}
+function frameMore(){const a=frameArea();if(!a||!C.LIM[methAt(a.id)]||panelCm(a))return "";const F=frame(a,sp0),L=frameLimits(a),k=biggerMeth(a);return `<p class="sm">${limTxt(methAt(a.id),L)}</p>${k&&(F.w>L.w-.6||F.h>L.h-.6)?`<button type="button" class="sv-btn ghost wide" data-bigm="${k}">${esc(T("Print bigger with {0}")).replace("{0}",esc(T(C.M[k][0])))}</button>`:""}`}
 function frameStart(a){const F=frame(a,sp0),s0=under(a,stdFrame(a,sp0),sp0),std=s0.on;return {F,mid:s0.mid&&under(a,F,sp0).mid,last:F,need:Math.min(.92,std)-.02,L:frameLimits(a),art:artIn(a.id).map(o=>({o,x:o.left-F.x,y:o.top-F.y,sx:o.scaleX,sy:o.scaleY}))}}
 /* the artwork travels with its frame, and grows or shrinks with it */
 function frameTo(a,q,F,k){setFrame(a,F);q.last=F;if(!k){const kw=F.w/q.F.w,kh=F.h/q.F.h;k=Math.min(kw,kh);
@@ -1914,7 +1956,7 @@ function frameBox(){const a=frameArea();if(!a)return "";const F=frame(a,sp0),L=f
   return `<div class="ds-frm"><h3>${esc(T("Print frame"))}</h3><p class="sm">${esc(T("Drag the frame to move it. Pull a corner or a side to make it bigger or smaller."))}</p><div class="fr-n">${inp("sv-fw","Width (cm)",F.w,L.mw,L.w)}${inp("sv-fh","Height (cm)",F.h,L.mh,L.h)}</div>
    <div class="ds-act">${sel()?`<button type="button" data-fr="on">${esc(T("Move the frame"))}</button>`:""}<button type="button" id="sv-f0" data-fr="std"${S.fr&&S.fr[a.id]?"":" disabled"}>${esc(T("Standard position"))}</button></div><div id="sv-fm">${frameMore()}</div><p class="ok low" id="sv-fn"${n?"":" hidden"}>${n}</p></div>`}
 /* one line for the order: size, and how far the frame was moved from its standard place */
-function frameTxt(id){const a=areaById(id),sp=a&&specs[S.pid+"-"+a.v];if(!a||!sp)return "";const F=frame(a,sp),c=S.fr&&S.fr[id],n=x=>Math.round(Math.abs(x)*10)/10,l=[`<span data-noi18n>${n(F.w)} × ${n(F.h)}</span> ${esc(T("cm"))}`],mv=(x,p,m)=>{if(Math.abs(x)>=.5)l.push(esc(T(x>0?p:m)).replace("{0}",n(x)))};
+function frameTxt(id){const a=areaById(id),sp=a&&specs[S.pid+"-"+a.v];if(!a||!sp)return "";let F=frame(a,sp);const zz=(live[a.v]||[]).filter(o=>o.area===id&&!o.acc),big=zz.length?roomy(a,zz,F,sp):null,pn=big&&panelCm(a);if(pn&&(big.w>F.w+.5||big.h>F.h+.5))F=Object.assign({},F,{w:Math.min(big.w,pn[0]),h:realH(Math.min(big.h,pn[1]))});if(/^t?x[fb]$/.test(id))F=Object.assign({},F,{h:realH(F.h)});const c=S.fr&&S.fr[id],n=x=>Math.round(Math.abs(x)*10)/10,l=[`<span data-noi18n>${n(F.w)} × ${n(F.h)}</span> ${esc(T("cm"))}`],mv=(x,p,m)=>{if(Math.abs(x)>=.5)l.push(esc(T(x>0?p:m)).replace("{0}",n(x)))};
   if(c){const S0=stdFrame(a,sp);mv(c.dx,"moved {0} cm to the right","moved {0} cm to the left");mv(c.dy,"moved {0} cm down","moved {0} cm up")}return l.join(document.documentElement.dir==="rtl"?"، ":", ")}
 function setArea(id){const a=areaById(id);if(!a)return;S.area=id;save();if(isSleeve(id)){if(curView!==id)return openView(id)}else if(sideOf(curView)!==a.v||isSleeve(curView))return openView(a.v);guides();frameOn();side()}
 /* the picture travels to a place and comes closer to it */
@@ -2147,7 +2189,7 @@ function placePics(r){$$("[data-pp]",r).forEach(async c=>{const a=areaById(c.dat
   g.drawImage(sp.img,-v[0]/v[2]*116,-v[1]/v[3]*116,116/v[2],116/v[3]);g.translate((F.x-v[0]*LW)*k,(F.y-v[1]*H)*k);g.rotate(F.ang*Math.PI/180);const w=Math.max(8,F.w*F.u*k),h=Math.max(8,F.h*F.u*k);g.fillStyle="rgba(201,42,15,.78)";g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.rect(-w/2,-h/2,w,h);g.fill();g.stroke()})}
 const priceBox=()=>`<div class="end"><div class="ds-pr" id="sv-price"></div><button type="button" class="sv-btn wide" data-act="next">${nextTo("Preview")}</button></div>`;
 function price(){const e=$("#sv-price");if(e)e.innerHTML=`<span>${esc(T("From"))}</span> <b data-noi18n>${esc(money(unit(BR[BR.length-1])))}</b> <span>${esc(T("per piece"))}</span>`}
-const maxW=(o,F)=>turned(o,F)?Math.min(F.h,F.w*o.width/o.height):Math.min(F.w,F.h*o.width/o.height);
+const maxW=(o,F)=>mostW(o,F)||(turned(o,F)?Math.min(F.h,F.w*o.width/o.height):Math.min(F.w,F.h*o.width/o.height));
 const cmTxt=c=>`<span data-noi18n>${Math.round(c*10)/10}</span>`;
 function sizeNote(c){const e=$("#sv-szn"),o=sel();if(!e||!o)return;const F=frame(areaById(o.area),sp0),big=c>=maxW(o,F)*.97;e.innerHTML=esc(T(big?"{0} cm wide, the largest size here.":"{0} cm wide on the real product.")).replace("{0}",cmTxt(c))}
 function qual(o){if(o.type!=="image"&&o.kind!=="patch"||o.kind==="border"||o.acc||o.mk)return "";if(o.pv)return `<div class="ok low"><b>${esc(T("Preview only"))}</b><br>${esc(T("This is a first look, cut from your photo. Our team redraws it sharp and you approve it before printing."))}</div>`;if(o.dk||o.kind==="name")return `<div class="ok"><b>${esc(T("Print quality: sharp"))}</b><br>${esc(T("Our team prepares this design at full print size."))}</div>`;
@@ -2657,8 +2699,8 @@ let teeFont,teeSty;
 /* ---------- putting things on the T-shirt ---------- */
 place=async function(o,kind,fill,x){if(!TEE())return O_.place(o,kind,fill,x);
   const a0=areaById(S.area),vw=isSleeve(S.area)?S.area:a0.v;if(!sp0||sp0.pid!==S.pid||curView!==vw){const k=S.area;await openView(vw);S.area=k}
-  const a=areaById(S.area),F=frame(a,sp0),W=F.w*F.u,H=F.h*F.u,t=F.ang*Math.PI/180,rt=o.scaleX/o.scaleY||1;Object.assign(o,x||{});o.area=a.id;o.kind=kind;o.objectCaching=false;fill=/^(ff|bf)$/.test(a.id)?Math.max(fill||0,.92):fill||.8;
-  const ow=o.width*rt,oh=o.height,k=Math.min(W*fill/ow,H*fill/oh);let z=k,dy=F.ang||!/^(ff|bf)$/.test(a.id)?0:-Math.max(0,(H-oh*k)/2)*.75,over=0;
+  const a=areaById(S.area),F=frame(a,sp0),W=F.w*F.u,H=F.h*F.u,t=F.ang*Math.PI/180,rt=o.scaleX/o.scaleY||1;Object.assign(o,x||{});o.area=a.id;o.kind=kind;o.objectCaching=false;fill=/^t?x[fb]$/.test(a.id)?.98:/^(ff|bf)$/.test(a.id)?Math.max(fill||0,.92):fill||.8;
+  const ow=o.width*rt,oh=o.height,k=Math.min(W*fill/ow,H*fill/oh);let z=k,dy=F.ang||!/^(ff|bf|t?x[fb])$/.test(a.id)?0:-Math.max(0,(H-oh*k)/2)*(/x/.test(a.id)?H>W*1.9?.8:0:.75),over=0;
   /* something is here already: use the empty part when there is real room, otherwise lie on top at the normal size */
   const oth=artIn(a.id).filter(q=>q!==o);if(oth.length&&kind!=="patch"){let u=1e9,b=-1e9;oth.forEach(q=>{const c=q.getCenterPoint(),y=-(c.x-F.x)*Math.sin(t)+(c.y-F.y)*Math.cos(t),h=(turned(q,F)?q.getScaledWidth():q.getScaledHeight())/2;u=Math.min(u,y-h);b=Math.max(b,y+h)});const up=u+H/2,dn=H/2-b,g=Math.max(up,dn);
     if(oh*k<=g*.94||g*.9/oh>=k*.6||kind==="text"&&g>H*.16){const n=Math.min(k,g*.9/oh);z=n;const gap=Math.min(g/2,oh*n/2+H*.05);dy=dn>=up?b+gap:u-gap}else{over=1;dy=0}}
@@ -2669,7 +2711,7 @@ async function teeSend(o,id,copy){const from=o.area,j=pack(o),kd=o.kind,m=S.meth
 /* pressing a place only goes there. It never moves the design */
 setArea=function(id){if(TEE()&&fc){swapping=true;fc.discardActiveObject();swapping=false;TV.mode=""}return O_.setArea(id)};
 /* wider or taller, without a jump back */
-function teeScale(e){const o=e.target,a=areaById(o.area);if(!a||!sp0)return;const F=frame(a,sp0),tn=turned(o,F),mw=(tn?F.h:F.w)*F.u*1.2/o.width,mh=(tn?F.w:F.h)*F.u*1.2/o.height,c=e.transform.corner;
+function teeScale(e){const o=e.target,a=areaById(o.area);if(!a||!sp0)return;const F=frame(a,sp0),tn=turned(o,F),mo=mostW(o,F),mw=(mo||(tn?F.h:F.w)*1.2)*F.u/o.width,mh=(mo?mo*o.getScaledHeight()/o.getScaledWidth():(tn?F.w:F.h)*1.2)*F.u/o.height,c=e.transform.corner;
   if(c[0]==="m"){o.scaleX=Math.min(o.scaleX,mw);o.scaleY=Math.min(o.scaleY,mh)}else{const k=Math.min(1,mw/o.scaleX,mh/o.scaleY);o.scaleX*=k;o.scaleY*=k}teeNums()}
 const teeCm=(o,F)=>[o.getScaledWidth()/F.u,o.getScaledHeight()/F.u];
 function teeNums(){const o=sel();if(!o)return;const F=frame(areaById(o.area),sp0),[w,h]=teeCm(o,F),s=$("#sv-sz");if(s)s.value=w;sizeNote(w);[["#t-w",w],["#t-h",h]].forEach(([q,v])=>{const e=$(q);if(e){e.value=v;$(q+"n").innerHTML=ltr(Math.round(v*10)/10)+" "+esc(T("cm"))}})}
@@ -2724,6 +2766,12 @@ embPanel=function(p,x){O_.embPanel(p,x);if(!TEE())return;const h=$("h2",p);h.ins
 const TACC=["pearls","pscat","beadf","gems","gemband","burst","seqs","seqm","lace","lacem","satin","bow","studs","coins"];
 accPanel=function(p,x){if(TEE()&&!ACC.list.some(l=>l[5]===accG&&TACC.includes(l[0])))accG="p";O_.accPanel(p,x);if(!TEE())return;$("h2",p).textContent=T("Extras (optional)");$(".sv-note",p).textContent=T("You do not need this step. These are small pieces sewn on by hand, such as pearls or crystals. Press one to add it, then drag it.");$$("[data-acc]",p).forEach(b=>{if(!TACC.includes(b.dataset.acc))b.remove()});$$("[data-ag]",p).forEach(b=>{if(!ACC.list.some(l=>l[5]===b.dataset.ag&&TACC.includes(l[0])))b.remove()})};
 
+/* the whole-panel place on the same side as this design */
+TI.full='<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5M9 9h6v6H9z"/>';
+const wholeOf=o=>{const a=areaById(o.area);if(!a||isSleeve(o.area))return null;return areaList().find(q=>/^t?x[fb]$/.test(q.id)&&q.v===a.v)||null};
+const wholeState=(o,w)=>{if(o.area!==w.id)return 0;const F=frame(w,sp0),[a,b]=teeCm(o,F),k=Math.max(a/F.w,b/F.h),m=Math.min(a/F.w,b/F.h);return m>.985?2:k>.95?1:0};
+function whole(){const o=sel(),w=o&&wholeOf(o);if(!w)return;const s=wholeState(o,w),from=o.area;if(from!==w.id){if(S.meth[from]&&!S.meth[w.id])S.meth[w.id]=S.meth[from];if((S.emb||{})[from]&&!S.emb[w.id])S.emb[w.id]=JSON.parse(JSON.stringify(S.emb[from]));o.area=w.id;S.area=w.id}
+  const F=frame(w,sp0),W=F.w*F.u,H=F.h*F.u,a=o.getScaledWidth(),b=o.getScaledHeight(),k=s===1?Math.max(W/a,H/b)*1.01:Math.min(W/a,H/b)*.98;o.set({scaleX:o.scaleX*k,scaleY:o.scaleY*k,left:F.x,top:F.y-(H>W*1.9&&s!==1?Math.max(0,H-b*k)/2*.8:0),angle:0});o.setCoords();guides();commit();redraw();side()}
 /* ---------- the side: what is selected, or everything on the T-shirt ---------- */
 placeBox=function(cur){if(!TEE())return O_.placeBox(cur);const o=sel(),grid=(on,skip)=>`<div class="pl">${areaList().filter(a=>a.id!==skip).map(a=>{const n=artIn(a.id).length;return `<button type="button" data-area="${a.id}" class="${on===a.id?"on":""}" aria-pressed="${on===a.id}"><canvas width="116" height="116" data-pp="${a.id}" aria-hidden="true"></canvas><span>${esc(areaName(a))}${n?` <i class="t-dot" title="${esc(T("Has a design"))}"></i>`:""}</span></button>`}).join("")}</div>`;
   if(!o)return S.tool==="emb"?"":`<div class="pl-b"><h3>${ico("place")}${esc(T("Choose a place, then add your design"))}</h3>${grid(cur)}</div>`;
@@ -2745,6 +2793,12 @@ side=function(){if(!TEE())return O_.side();methOpen=false;O_.side();const r=$("#
     {const z=$("#sv-sz",r),q=$("#sv-szn",r);if(z){z.insertAdjacentHTML("beforebegin",`<div class="t-sz" dir="ltr"><button type="button" data-tsz="-1" aria-label="${esc(T("Smaller"))}">−</button><span></span><button type="button" data-tsz="1" aria-label="${esc(T("Bigger"))}">+</button></div><div class="t-szl" dir="ltr"><span>${esc(T("Smaller"))}</span><span>${esc(T("Bigger"))}</span></div>`);$(".t-sz span",r).append(z);$(".t-szl",r).children[0].after(q)}}
     if(st&&!TEE()){const z=$("#sv-sz",r),a=(id,l,v,mx)=>`<label class="sv-lab" for="${id}">${esc(T(l))} <span id="${id}n" class="t-n">${ltr(Math.round(v*10)/10)} ${esc(T("cm"))}</span></label><input type="range" id="${id}" min="1" max="${Math.round(mx*10)/10}" step="0.5" value="${v}">`;z.parentNode.insertAdjacentHTML("afterend",`<div>${a("t-w","Wider or narrower",w,tn?F.h:F.w)}${a("t-h","Taller or shorter",h,tn?F.w:F.h)}<button type="button" class="sv-link" data-tee="shape">${esc(T("Back to the normal shape"))}</button></div>`)}}
   if(o&&(o.kind==="text"||o.kind==="name")){const rt=clamp(o.scaleX/o.scaleY,.5,2),z=$(".t-szl",r);if(z)z.parentNode.insertAdjacentHTML("afterend",`<details class="t-det" id="t-shp"${TV.so?" open":""}><summary>${esc(T("Change the shape"))}</summary><input type="range" dir="ltr" id="t-r" min="-1" max="1" step="0.05" value="${Math.log2(rt)}" aria-label="${esc(T("Change the shape"))}"><div class="t-szl" dir="ltr"><span>${esc(T("Narrower"))}</span><span>${esc(T("Wider"))}</span></div><button type="button" class="sv-link" data-tee="shape">${esc(T("Back to the normal shape"))}</button></details>`);const d=$("#t-shp",r);if(d)d.ontoggle=()=>{TV.so=d.open}}
+  /* the whole front or back with one press; then larger or smaller as the client likes. The print method never makes a design smaller */
+  if(o&&!o.acc){const w=wholeOf(o),z=$(".t-szl",r),m=S.meth[o.area]||defMeth(o.area,[o]),L=C.LIM[m],F=frame(areaById(o.area),sp0),P=panelCm(areaById(o.area));let h="";
+    if(w){const s=wholeState(o,w);h+=`<button type="button" class="sv-btn ghost wide t-wh" data-tee="whole">${teeIcon(TI.full)}<span>${esc(T(s===1?"Make it reach every edge":/f$/.test(w.id)?"Make it fill the whole front":"Make it fill the whole back"))}</span></button>`}
+    if(L&&P){const q=teeCm(o,F),rh=realH(P[1]),W=Math.min(q[0],turned(o,F)?rh:P[0]),H=Math.min(q[1],turned(o,F)?P[0]:rh),ok=l=>!l||W<=l[0]+.6&&H<=l[1]+.6||H<=l[0]+.6&&W<=l[1]+.6;if(!ok(L)){const k=rules(it()).meth.filter(k=>k!==m&&ok(C.LIM[k])&&!isEmb(k)&&!/patch/.test(k)).slice(0,3);
+      h+=`<div class="ok t-lim"><b>${esc(T("Your size stays as it is."))}</b><br>${esc(T("{0} prints up to {1} cm in one piece.")).replace("{0}",esc(T(C.M[m][0]))).replace("{1}",`<span data-noi18n>${ltr(L[0]+" × "+L[1])}</span>`)} ${esc(T(k.length?"These print it in one piece:":"For this size we print the fabric before sewing. Our team confirms it with you."))}${k.length?`<div class="t-lm">${k.map(q=>`<button type="button" data-tee="lim" data-k="${q}">${esc(T(C.M[q][0]))}</button>`).join("")}</div>`:""}</div>`}}
+    if(z&&h)z.parentNode.insertAdjacentHTML("afterend",`<div class="t-whb">${h}</div>`)}
   if(o){const m=S.meth[o.area]||defMeth(o.area,[o]),D0={"woven-patch":"#F4F0E6","rubber-patch":"#2A2B2E","chenille-patch":"#F2EBDD","leather-patch":"#A0703F"}[m],b=$(".ds-act",r);if(D0&&b)b.insertAdjacentHTML("beforebegin",`<div class="t-pb"><h3>${esc(T("Colour of the badge"))}</h3>${swatches("pbg",S.pbg&&S.pbg[o.area]||D0)}</div>`)}
   const f=$(".ds-frm",r);if(f){const d=document.createElement("details");d.className="t-det";d.open=!!TV.fo;d.innerHTML=`<summary>${esc(T("Print area size"))}</summary>`;f.replaceWith(d);d.append(f);d.ontoggle=()=>{TV.fo=d.open;if(!d.open&&frameOnNow()){fc.discardActiveObject();guides()}}}
   $$("#t-pl [data-area]").forEach(b=>{const on=b.dataset.area===S.area;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});if(S.tool==="meth"&&methAt_!==methArea())panel()};
@@ -2764,6 +2818,8 @@ document.addEventListener("click",e=>{if(!TEE())return;const t=e.target.closest(
     else if(k==="plain"){$("#sv-toast").classList.remove("on");S.aop=null;aopWhere="all";aopImg=null;commit();guides();panel();side();redraw()}
     else if(k==="keepaop"){TV.keepAop=S.aop&&S.aop.key;panel()}
     else if(k==="copy"||k==="move"){TV.mode=k;side();if(phone()){const b=$(".t-go");if(b)scrollTo({top:b.getBoundingClientRect().top+scrollY-Math.max(0,$(".ds-st").getBoundingClientRect().bottom)-8,behavior:"instant"})}}
+    else if(k==="whole")whole();
+    else if(k==="lim"){const o=sel();if(o){setMeth(o.area,b.dataset.k);commit();redraw();side();toast(T("Print method:")+" "+T(C.M[b.dataset.k][0]))}}
     else if(k==="nomode"){TV.mode="";side()}
     else if(k==="twin"&&o)teeSend(o,sleeves().find(a=>a.id!==o.area).id,1);
     else if(k==="other"){fc.discardActiveObject();guides();side()}
@@ -2809,8 +2865,8 @@ const autoLum=()=>lumOf(S.col)<.47;
 /* which product has a 3D model, and how its photo compares with it. A product that is not here shows no 3D button.
    ch = how wide the chest is in the photo (share of the photo), cm = the chest of the 3D piece, f / b = where the big front and back areas start on it (cm from the top of the piece),
    end = the front print stops above the pocket, sl = the middle of the sleeve print (share of the sleeve). A new product needs one line here and its model file */
-const TM3={eng:"TEE3D",js:"tee3d.js",f:13,b:8.6,sl:.68},HM3={eng:"HOODIE3D",js:"hoodie3d.js",hood:1,f:15,b:24.5,end:36.8,sl:.45,cm:50,chb:.45,cut:"regular"};
-const M3={"tee-m1":{...TM3,F:.68*TK},"tee-u1":{...TM3,F:.664},"tee-u2":{...TM3,F:.668},"apparel-photogr-m1":{...HM3,ch:.4},"apparel-photogr-u1":{...HM3,ch:.4},"apparel-photogr-m6":{...HM3,ch:.39},"apparel-photogr-m3":{...HM3,ch:.47,chb:.5,cm:57,cut:"oversized",cords:false,f:17.5,end:41.5,b:27}};
+const TM3={eng:"TEE3D",js:"tee3d.js",f:17.3,b:12.9,sl:.68,wf:[10.4,73.9],wb:[4.3,74],lf:[10.4,73.9],lb:[4.3,74]},HM3={eng:"HOODIE3D",js:"hoodie3d.js",hood:1,f:15,b:24.5,end:36.8,sl:.45,cm:50,chb:.45,cut:"regular",wf:[10.2,62.5],wb:[3,62.5],lb:[21,62.5]};
+const M3={"tee-m1":{...TM3,F:.68*TK},"tee-u1":{...TM3,F:.664},"tee-u2":{...TM3,F:.668},"apparel-photogr-m1":{...HM3,ch:.4},"apparel-photogr-u1":{...HM3,ch:.4},"apparel-photogr-m6":{...HM3,ch:.39},"apparel-photogr-m3":{...HM3,ch:.47,chb:.5,cm:57,cut:"oversized",cords:false,f:17.5,end:41.5,b:27,wf:[11.6,70.9],wb:[3.4,70.9],lb:[23,70.9]}};
 function m3(){return M3[S.pid]||null}
 const E3=()=>window[(m3()||TM3).eng];
 async function load3(){const m=m3();if(!m)throw 0;if(!E3())await loadScript(m.js);const e=E3();if(!e)throw 0;if(e.use&&m.cut)e.use(m.cut);return e}
@@ -2821,9 +2877,9 @@ const partC=k=>S.parts&&S.parts[k]?S.parts[k][0]:"";
 async function flat3d(z,w,h,px){if(/^hood/.test(z))return patt3(cutKey("h"),w,h,px,partC("h"));const M=m3(),back=z==="back",sl=z==="left"?"ls":z==="right"?"rs":"",sp=await spec(back?"back":"front"),c=document.createElement("canvas");c.width=Math.round(w*px);c.height=Math.round(h*px);const g=c.getContext("2d");if(!sp)return c;if(sl&&partC("s")){g.fillStyle=partC("s");g.fillRect(0,0,c.width,c.height)}
   const cut=cutKey(sl||(back?"bk":"f"))||cutKey(sl||(back?"bk":"fr")),im=cut&&AI[cut]&&AI[cut].img;const base=stdFrame(areaById(sl||(back?"bf":"ff")),sp),F3=k3(back?base:stdFrame(areaById("ff"),sp),back),fit=M.end&&!sl&&!back?Math.min(1,(M.end-M.f)/(base.h*F3)):1;if(im){const s=S.aop.cm*(M.F||p3(await spec("front")))*px/(im.naturalWidth||im.width),p=g.createPattern(im,"repeat");p.setTransform(new DOMMatrix().translate(c.width/2,0).scale(s));g.fillStyle=p;g.fillRect(0,0,c.width,c.height)}
   const v=back?"back":"front",top=sl?0:(base.y-base.h*base.u/2);
-  for(const a of areaList().filter(a=>a.v===v&&(sl?a.id===sl:!isSleeve(a.id)))){const os=(live[v]||[]).filter(o=>o.area===a.id);if(!os.length)continue;const F=frame(a,sp),q=document.createElement("canvas");q.width=Math.round(F.w*px);q.height=Math.round(F.h*px);const t=q.getContext("2d"),dr=l=>{t.save();t.translate(q.width/2,q.height/2);t.scale(px/F.u,px/F.u);t.rotate(-F.ang*Math.PI/180);t.translate(-F.x,-F.y);l.forEach(o=>{const k=o.clipPath;o.clipPath=null;o.render(t);o.clipPath=k});t.restore()},ac=os.filter(o=>o.acc),pr=os.filter(o=>!o.acc);
+  for(const a of areaList().filter(a=>a.v===v&&(sl?a.id===sl:!isSleeve(a.id)))){const os=(live[v]||[]).filter(o=>o.area===a.id);if(!os.length)continue;const x_=/^t?x[fb]$/.test(a.id),wh=x_&&(back?M.wb:M.wf);let F=frame(a,sp);const fy=wh?F.y-F.h*F.u/2:0,fh=F.h,rm=roomy(a,os,F,sp);if(rm)F=Object.assign({},F,rm);const lq=!wh&&(back?M.lb:M.lf),pl=lq&&panelOf(a,sp),ly=pl?lq[0]+(F.y/(LW*sp.h/sp.w)-pl[1])/(pl[3]-pl[1])*(lq[1]-lq[0]):null,F4=wh?(wh[1]-wh[0])/fh:F3*fit,q=document.createElement("canvas");q.width=Math.round(F.w*px);q.height=Math.round(F.h*px);const t=q.getContext("2d"),dr=l=>{t.save();t.translate(q.width/2,q.height/2);t.scale(px/F.u,px/F.u);t.rotate(-F.ang*Math.PI/180);t.translate(-F.x,-F.y);l.forEach(o=>{const k=o.clipPath;o.clipPath=null;o.render(t);o.clipPath=k});t.restore()},ac=os.filter(o=>o.acc),pr=os.filter(o=>!o.acc);
     const E=pr.length&&isEmb(S.meth[a.id]||defMeth(a.id,pr))?embArt(a,pr,F,px):null;if(E){t.drawImage(E.cv,0,0,q.width,q.height)}else dr(pr);if(pr.length){const k=ltmp;ltmp=q;try{t.save();methodFx(t,a,pr,F,()=>{t.setTransform(1,0,0,1,0,0);t.translate(q.width/2,q.height/2);t.scale(px/F.u,px/F.u)},px,F,E?1:0);t.restore()}finally{ltmp=k}}dr(ac);
-    g.save();if(sl){const r=-base.ang*Math.PI/180,dx=F.x-base.x,dy=F.y-base.y;g.translate(c.width/2+(dx*Math.cos(r)-dy*Math.sin(r))/F.u*px,h*px*M.sl+(dx*Math.sin(r)+dy*Math.cos(r))/F.u*px)}else{g.translate(c.width/2+(F.x-(sp.ge.cx||.5)*LW)/F.u*px*F3*fit,(F.y-top)/F.u*px*F3*fit+(back?M.b:M.f)*px);g.rotate(F.ang*Math.PI/180);g.scale(F3*fit,F3*fit)}g.imageSmoothingQuality="high";g.drawImage(q,-q.width/2,-q.height/2);g.restore()}
+    g.save();if(sl){const r=-base.ang*Math.PI/180,dx=F.x-base.x,dy=F.y-base.y;g.translate(c.width/2+(dx*Math.cos(r)-dy*Math.sin(r))/F.u*px,h*px*M.sl+(dx*Math.sin(r)+dy*Math.cos(r))/F.u*px)}else{if(wh)g.translate(c.width/2,(wh[0]+(F.y-fy)/F.u*F4)*px);else g.translate(c.width/2+(F.x-(sp.ge.cx||.5)*LW)/F.u*px*F4,ly!=null?ly*px:(F.y-top)/F.u*px*F4+(back?M.b:M.f)*px);g.rotate(F.ang*Math.PI/180);g.scale(F4,F4)}g.imageSmoothingQuality="high";g.drawImage(q,-q.width/2,-q.height/2);g.restore()}
   return c}
 /* the collar and the hems of a full pattern: one repeat of it */
 function restArt(){const k=cutKey("r"),im=k&&AI[k]&&AI[k].img;if(!im)return {};const c=document.createElement("canvas"),w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,s=Math.min(1,512/w);c.width=Math.round(w*s);c.height=Math.round(h*s);const g=c.getContext("2d");g.fillStyle=S.col;g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return {rest:c,restCm:S.aop.cm*p3(specs[S.pid]||sp0)}}
@@ -2840,7 +2896,7 @@ async function tee3d(){let d=$("#t-d3");if(!d){d=document.createElement("dialog"
   try{await wake();await readyAop();await Promise.all(aopKeys().map(k=>DES.full(k).then(img).then(f=>{if(f)AI[k]={img:f,key:k}}).catch(()=>{})));
     const E=await load3();
     const Z=E.Z,px=26,art={};for(const k of Object.keys(Z)){if(k==="pocket")continue;const b=Z[k].box,w=(b[2]-b[0])*E.CM,h=(b[3]-b[1])*E.CM;art[k]=await flat3d(k,w,h,/left|right/.test(k)?34:px)}
-    if(!d.open)return;await E.start($(".t-d3s"),{label:T(hd?"Your hoodie in 3D":"Your T-shirt in 3D"),col:S.col,art,...restArt(),...(hd?{pocketGoesOn:!!S.aop,cords:M.cords,rib:partC("r")||S.col,cord:partC("d")||S.col,lining:partC("h")||S.col}:{}),sheen:(FS[S.mat]||[0,0,0])[2],view:sideOf(curView)==="back"?"back":isSleeve(curView)?curView==="ls"?"left":"right":"front"});note.hidden=true;$("#t-d3f").hidden=true}
+    if(!d.open)return;await E.start($(".t-d3s"),{label:T(hd?"Your hoodie in 3D":"Your T-shirt in 3D"),col:S.col,art,...restArt(),...(hd?{pocketGoesOn:!!S.aop||(live.front||[]).some(o=>o.area==="xf"),cords:M.cords,rib:partC("r")||S.col,cord:partC("d")||S.col,lining:partC("h")||S.col}:{}),sheen:(FS[S.mat]||[0,0,0])[2],view:sideOf(curView)==="back"?"back":isSleeve(curView)?curView==="ls"?"left":"right":"front"});note.hidden=true;$("#t-d3f").hidden=true}
   catch(x){console.warn("3D",x&&x.message||x);note.textContent=T("The 3D view could not open on this device. The photo view shows the same design.")}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-t3]");if(!b)return;const k=b.dataset.t3;if(k==="x")$("#t-d3").close();else if(E3()){E3().act(k);const s=$('[data-t3="spin"]');if(s)s.classList.toggle("on",!!E3().spinning())}});
 const TEE_T={nmDraw,nfs};

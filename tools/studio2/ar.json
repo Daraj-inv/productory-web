@@ -1445,5 +1445,15 @@
 "Your hoodie in 3D": "الهودي ثلاثي الأبعاد",
 "Loading the 3D hoodie…": "جارٍ تحميل الهودي ثلاثي الأبعاد…",
 "Turn the hoodie": "لُفّ الهودي",
-"Drag the hoodie to turn it. Your own colour and designs are on it.": "اسحب الهودي لتدويره. عليه لونك وتصميماتك."
+"Drag the hoodie to turn it. Your own colour and designs are on it.": "اسحب الهودي لتدويره. عليه لونك وتصميماتك.",
+"Whole front": "الأمام كله",
+"Whole back": "الظهر كله",
+"One design from the neck to the hem, from seam to seam": "تصميم واحد من الرقبة إلى الحافة السفلية، ومن الجنب إلى الجنب",
+"Make it fill the whole front": "املأ الأمام كله",
+"Make it fill the whole back": "املأ الظهر كله",
+"Make it reach every edge": "مُدّه حتى كل الحواف",
+"Your size stays as it is.": "المقاس الذي اخترته يبقى كما هو.",
+"{0} prints up to {1} cm in one piece.": "{0}: أقصى مقاس للقطعة الواحدة {1} سم.",
+"These print it in one piece:": "هذه الطرق تطبعه قطعة واحدة:",
+"For this size we print the fabric before sewing. Our team confirms it with you.": "لهذا المقاس نطبع القماش قبل الخياطة، ويؤكد فريقنا ذلك معك."
 }

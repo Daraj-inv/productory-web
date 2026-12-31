@@ -4,12 +4,14 @@ var SVC=(function(){
 const A=(id,l,h,v,r,cm)=>({id,l,h,v,r,cm});
 const TOP=[
  A("ff","Big front print","The main print across the chest and belly","front",[.30,.25,.70,.64],[30,40]),
+ A("xf","Whole front","One design from the neck to the hem, from seam to seam","front",[.24,.12,.76,.97],[50,66]),
  A("cc","Centre chest","A wide line across the chest","front",[.35,.22,.65,.34],[25,10]),
  A("lc","Left chest logo","Small logo over the heart","front",[.57,.23,.69,.32],[10,10]),
  A("rc","Right chest","Small logo on the other side","front",[.31,.23,.43,.32],[10,10]),
  A("ls","Left sleeve","On the upper left arm","front",[.83,.19,.95,.31],[8,9]),
  A("rs","Right sleeve","On the upper right arm","front",[.05,.19,.17,.31],[8,9]),
  A("bf","Big back print","The main print across the back","back",[.28,.20,.72,.62],[30,40]),
+ A("xb","Whole back","One design from the neck to the hem, from seam to seam","back",[.24,.06,.76,.97],[50,68]),
  A("bu","Upper back","A name or line across the shoulders","back",[.30,.13,.70,.22],[30,8]),
  A("bn","Back neck","A small mark under the collar","back",[.43,.06,.57,.12],[8,4]),
  A("bl","Lower back","Near the hem on the back","back",[.36,.66,.64,.76],[20,8])];
@@ -24,6 +26,7 @@ const TRIM=[
  A("bh","Back hem border","A band along the bottom edge","back",[.10,.86,.90,.96],[90,10])];
 const LONG=[
  A("ff","Big front print","The main print on the bodice","front",[.30,.14,.70,.40],[30,40]),
+ A("xf","Whole front","One design from the neck to the hem, from seam to seam","front",[.24,.12,.76,.97],[50,120]),
  A("cc","Centre chest","A wide line across the chest","front",[.35,.13,.65,.21],[25,10]),
  A("lc","Left chest logo","Small logo over the heart","front",[.56,.13,.68,.20],[10,10]),
  A("rc","Right chest","Small logo on the other side","front",[.32,.13,.44,.20],[10,10]),
@@ -31,6 +34,7 @@ const LONG=[
  A("rs","Right sleeve","On the upper right arm","front",[.07,.14,.20,.24],[8,9]),
  A("hm","Hem border","A band along the bottom edge","front",[.10,.86,.90,.96],[60,10]),
  A("bf","Big back print","The main print on the back","back",[.28,.12,.72,.40],[30,40]),
+ A("xb","Whole back","One design from the neck to the hem, from seam to seam","back",[.24,.06,.76,.97],[50,125]),
  A("bn","Back neck","A small mark under the collar","back",[.43,.03,.57,.07],[8,4]),
  A("bh","Back hem border","A band along the bottom edge","back",[.10,.86,.90,.96],[60,10])];
 const BOTTOM=[

@@ -371,3 +371,6 @@ body.tee .sv-toast{top:auto;bottom:26px}
 .bx-ou img{width:110px;height:110px}.bx-ou span{display:grid;gap:4px;justify-items:start}.bx-od{padding-block:30px}.bx-k{margin:12px 0}
 
 .t-cr{color:var(--mut);font-size:12px;white-space:nowrap}.t-cr a{color:inherit}
+
+/* the whole panel, and what the print method can do */
+.t-whb{display:grid;gap:10px}.t-wh{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font-weight:700}.t-lm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.t-lm button{min-height:38px;padding:0 12px;border:1px solid #C9CED2;border-radius:8px;background:#fff;font-weight:600;font-size:14px}.t-lm button:hover{border-color:var(--ink)}
