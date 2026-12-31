@@ -997,5 +997,12 @@
 "PDF, PNG, JPG, WebP or SVG. It is shown on the packaging as it is, nothing is removed from it.": "PDF أو PNG أو JPG أو WebP أو SVG. يظهر على التغليف كما هو، ولا نحذف منه شيئًا.",
 "The packaging matches the product.": "يصبح التغليف مطابقًا للمنتج.",
 "The pattern of your product is on the packaging": "نقشة المنتج على التغليف الآن",
-"The pattern is removed from the packaging": "أُزيلت النقشة من التغليف"
+"The pattern is removed from the packaging": "أُزيلت النقشة من التغليف",
+"The product": "المنتج",
+"A pattern covers your product, so the colour does not show.": "النقشة تغطي المنتج، لذلك لا يظهر اللون.",
+"Where on the product?": "أين على المنتج؟",
+"The whole product": "المنتج كله",
+"Remove the pattern from the whole product": "أزل النقشة من المنتج كله",
+"Both legs": "الساقان",
+"The whole front": "الأمام كله"
 }
