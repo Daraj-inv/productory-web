@@ -9,7 +9,7 @@ N = {PK+'04': [('Front, around the window', 26, 29, 'white', 'rect', (.1, .13, .
  PP+'10': [('Front, around the window', 7.5, 17, 'kraft', 'rect', (.11, .17, .89, .79)), ('Back panel', 7.5, 12, 'kraft', 'rect')],
  PK+'02': [('Lid', 24, 29, 'white', 'rect'), ('Front', 24, 9, 'white', 'rect')], PK+'06': [('Front', 16, 20, 'white', 'rect'), ('Side', 10, 20, 'white', 'rect')], PK+'08': [('Front', 25, 9, 'white', 'rect'), ('Side', 25, 9, 'white', 'rect')],
  PL+'39': [('Lid', 22, 37, 'wood', 'rect')], PL+'37': [('Front', 8, 18, 'white', 'rect'), ('Side', 7, 18, 'white', 'rect'), ('Top', 8, 7, 'white', 'rect')], F+'04': [('Block, front', 23, 17, 'white', 'round'), ('Strap', 30, 4, 'white', 'rect')], PP+'08': [('Lid', 12, 12, 'white', 'rect'), ('Front', 12, 4, 'white', 'rect')],
- PP+'16': [('Wrapper, front', 8, 15.5, 'white', 'rect')], PP+'24': [('Label', 5, 7, 'white', 'round')], FB+'11': [('Label on the lid', 9, 5.5, 'white', 'round'), ('Front', 22, 3, 'white', 'rect')]}
+ 'blank-product-c-pr-18': [('Front, the tall side', 13.5, 8, 'white', 'round')], PP+'16': [('Wrapper, front', 8, 15.5, 'white', 'rect')], PP+'24': [('Label', 5, 7, 'white', 'round')], FB+'11': [('Label on the lid', 9, 5.5, 'white', 'round'), ('Front', 22, 3, 'white', 'rect')]}
 a, G, z = load('sv2-geo.js'); b, S, y = load('sv2-data.js'); P = {i['id']: i for c in S['cats'] for q in c['subs'] for i in q['items']}; out, off = [], 0
 for pid, L in N.items():
     it = P[pid]; look = it['v']['look']; V, pcs = {}, []
