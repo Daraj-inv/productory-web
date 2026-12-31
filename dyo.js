@@ -123,7 +123,12 @@ var stem=function(w){w=w.replace(/^ال(?=.{3})/,"");return w.length>4?w.replace
 function found(){var w=fold(q).split(/[\s\-]+/).filter(Boolean).map(stem);
   return LIST.filter(function(p){var h=fold(p.n+" "+(AS[p.n]||"")+" "+p.sub.n+" "+p.sub.fam+" "+p.cat.n+" "+p.old+" "+p.g+" "+(isAr()?T(p.n)+" "+T(p.sub.n)+" "+(p.sub.fam?T(p.sub.fam):"")+" "+T(p.cat.n)+" "+T(p.g):""));return w.every(function(x){return h.indexOf(x)>=0})})}
 
-function draw(){
+/* the Studio sends the client here to choose a product: first one (?pick=1), or one more for the same order (?add=1) */
+var MODE=(function(){var u=new URLSearchParams(location.search),n=0,l=0;try{n=JSON.parse(localStorage.getItem("pt_sv3_cart")||"[]").length;l=!!JSON.parse(localStorage.getItem("pt_sv3_cur")||"{}").pid||JSON.parse(localStorage.getItem("pt_sv3_lib")||"[]").length}catch(e){}return u.get("add")&&n?{add:n}:u.get("pick")||u.get("add")?{pick:1,last:l}:null})();
+if(MODE)document.body.classList.add("picking");
+function modeBar(){if(!MODE)return;var e=$("#mode");if(!e){e=document.createElement("div");e.id="mode";e.className="wrap";$(".dfind").insertAdjacentElement("beforebegin",e)}
+  e.innerHTML='<div class="mode"><div><h1>'+esc(T(MODE.add?"Choose the next product":"Choose a product"))+'</h1><p>'+esc(T(MODE.add?"It is added to the same order. The products you finished are kept.":"Press a product and it opens in the Studio, ready to design."))+(MODE.add?' <b>'+esc(T("In your order now:"))+' '+count(MODE.add)+'</b>':'')+'</p></div>'+(MODE.add||MODE.last?'<a class="btn btn-ghost" href="studio.html?back=1'+(MODE.add?"&order=1":"")+'">'+esc(T(MODE.add?"Back to my order":"Continue my last design"))+'</a>':'')+'</div>'}
+function draw(){modeBar();
   var H="",crumb="",title;
   if(q){var l=found();title=l.length?T("Search results"):T("No product found");
     H='<div class="ptop"><div><h2>'+title+'</h2><p>'+(l.length?count(l.length):esc(T("Try another word, or tell us what you need and we will find it.")))+'</p></div><button type="button" class="btn btn-ghost" data-all>'+esc(T("All categories"))+'</button></div>'+(l.length?cards(l.slice(0,120)):'');

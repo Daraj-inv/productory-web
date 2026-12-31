@@ -17,7 +17,7 @@ let tShut=false,tGrp="",tEx=false;const tLast={};
 const exImg=(k,n,c)=>`<figure${c?` class="${c}"`:""}><img alt="${esc(T(n))}" ${TPA[k]?`data-tp="${k}"`:`loading="lazy" src="img/studio/${k}.webp"`} width="640" height="640"><figcaption>${esc(T(n))}</figcaption></figure>`;
 const exLoad=e=>$$("img[data-tp]",e).forEach(i=>{const k=i.dataset.tp;i.removeAttribute("data-tp");tpImg(k).then(m=>{if(m)i.src=m.src})});
 const grpOf=k=>(TPG.find(g=>g[2].includes(k))||TPG[0])[0];
-rPack=function(){const h0=$("#or-b"),y0=scrollY;if(TEE()&&h0){h0.style.minHeight=h0.offsetHeight+"px";setTimeout(()=>{h0.style.minHeight=""},400)}O_.rPack();if(!TEE()||$("#t-x2"))return;const g=tGrp||grpOf(S.pack),L=$(".bx-l"),P_=$(".bx-p"),ids=TPG.find(q=>q[0]===g)[2],me=TEXK[S.pack]||"ex-"+S.pack;
+rPack=function(){const h0=$("#or-b"),y0=scrollY;if(h0){h0.style.minHeight=h0.offsetHeight+"px";setTimeout(()=>{h0.style.minHeight=""},400)}O_.rPack();if(!TSH()||$("#t-x2"))return;const g=tGrp||grpOf(S.pack),L=$(".bx-l"),P_=$(".bx-p"),ids=TPG.find(q=>q[0]===g)[2],me=TEXK[S.pack]||"ex-"+S.pack;
   $$(".sv-pack",L).forEach(b=>{if(!ids.includes(b.dataset.pack))b.remove()});
   $("h2",L).textContent=T(TPG.find(q=>q[0]===g)[1]);$(".sv-note",L).remove();
   $(".bx").insertAdjacentHTML("beforebegin",`<h2 class="t-h2">${esc(T("Choose the packaging"))}</h2><div class="t-pg" role="tablist">${TPG.map(q=>`<button type="button" role="tab" data-tpg="${q[0]}" aria-selected="${q[0]===g}" class="${q[0]===g?"on":""}">${teeIcon(TPIC[q[0]],34)}<span><b>${esc(T(q[1]))}</b><small>${esc(T(TPA_[q[0]]))}</small></span></button>`).join("")}</div>`);
@@ -61,7 +61,7 @@ async function xDraw(){const e=EX(),b=S.box,t=bxText()||T("Your brand"),logo=awa
   tpDraw(c("st"),"st-"+e.st.shape,{col:e.st.fin==="clear"?"#C3CFD8":e.st.fin==="gold"?"#E2BC62":e.st.bg,fin:e.st.fin,fg:e.st.fg,art:logo,text:t,font:f});
   tpDraw(c("rib"),"ribbon",{col:e.rib.bg,fg:e.rib.fg,art:logo,text:t,font:f,tall:1})}
 const exTxt=()=>{const e=EX(),l=[],n=(a,v)=>(a.find(q=>q[0]===v)||a[0])[1];if(e.tis&&S.pack!=="tissue")l.push(T("Tissue paper")+": "+T(n(TIS,e.tis)));if(e.msg.on)l.push(T("Message card")+": "+(e.msg.text||T(MSGS[0])));if(e.st.on)l.push(T("Logo sticker")+": "+T(n(STS,e.st.shape))+(ar()?"، ":", ")+T(n(STF,e.st.fin)));if(e.rib.on)l.push(T("Satin ribbon"));return l};
-itemDl=function(){let h=O_.itemDl();if(!TEE())return h;const l=exTxt(),np=!packPriced(S.pack);
+itemDl=function(){let h=O_.itemDl();const l=TSH()?exTxt():[],np=TSH()&&!packPriced(S.pack);
   if(S.lab.tag)h=h.replace(" · "+esc(T("Hang tag")),"$& ("+esc(T(tagOf()[1]))+")");
   return h.replace(/<\/dl>$/,(l.length?`<dt>${esc(T("Packaging extras"))}</dt><dd>${l.map(q=>`<span class="pt-o">${esc(q)}</span>`).join("")}</dd>`:"")+(l.length||np?`<dt>${esc(T("Price"))}</dt><dd>${esc(T(l.length&&np?"The packaging and the extras are priced in your offer. They are not in the total yet.":np?"The packaging is priced in your offer. It is not in the total yet.":"The extras are priced in your offer. They are not in the total yet."))}</dd>`:"")+"</dl>")};
 

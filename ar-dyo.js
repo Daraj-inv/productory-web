@@ -4,6 +4,7 @@ window.PT_AR=Object.assign(window.PT_AR||{},{
 "Choose a category, pick a product you like, then add your art, logo or words in the Studio and see it live.":"اختر الفئة ثم المنتج الذي يعجبك، وأضف رسمك أو شعارك أو كلماتك في الاستوديو وشاهد النتيجة فورًا.",
 "Know what you want?":"تعرف ما تريد؟",
 "Try hoodie, tote bag, mug or box":"جرّب: هودي، حقيبة قماش، كوب أو علبة",
+"Choose the next product":"اختر المنتج التالي","Choose a product":"اختر المنتج","It is added to the same order. The products you finished are kept.":"يُضاف إلى نفس الطلب، والمنتجات التي انتهيت منها محفوظة.","Press a product and it opens in the Studio, ready to design.":"اضغط على المنتج ليفتح في الاستوديو جاهزًا للتصميم.","In your order now:":"في طلبك الآن:","Back to my order":"ارجع إلى طلبي","Continue my last design":"أكمل آخر تصميم",
 "Choose a category":"اختر الفئة",
 "All categories":"كل الفئات",
 "You are here":"أنت هنا",
