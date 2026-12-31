@@ -90,7 +90,7 @@ def read(items,D={},RC={}):
         a=[x.strip() for x in l.strip().split('|')]
         if not a[0]: continue
         if a[0][:2]=='# ': cats.append(dict(n=a[0][2:],ar=a[1],subs=[]));continue
-        if a[0][:3]=='## ': cats[-1]['subs'].append(dict(n=a[0][3:],ar=a[1],mats=a[2],types=[]));continue
+        if a[0][:3]=='## ': cats[-1]['subs'].append(dict(n=a[0][3:],ar=a[1],mats=a[2],up=a[3] if len(a)>3 else '',types=[]));continue
         en,ar,rule=a;got=[];mode=''
         for r in rule.split(';'):
             r=r.strip()

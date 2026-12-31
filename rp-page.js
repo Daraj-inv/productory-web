@@ -4,7 +4,7 @@
   var D=window.RP_DATA,$=function(s){return document.querySelector(s)},Q=new URLSearchParams(location.search);
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var cats={},types={},all=[];
-  D.cats.forEach(function(c){cats[c.id]=c;c.subs.forEach(function(s){s.t.forEach(function(t){t.sub=s;t.cat=c;types[t.s]=t;all.push(t)})})});
+  D.cats.forEach(function(c){cats[c.id]=c;c.subs.forEach(function(s){s.kids=c.subs.filter(function(x){return x.up===s.id});s.par=c.subs.filter(function(x){return x.id===s.up})[0]||null;s.t.forEach(function(t){t.sub=s;t.cat=c;types[t.s]=t;all.push(t)})})});
   /* links made before the categories were split (#c-fashion) open the new category */
   function oldLink(){var m=/^#c-([a-z-]+)$/.exec(location.hash);if(!m)return false;var id=D.oldcat[m[1]]||m[1];if(!cats[id])return false;location.replace("ready-products.html?c="+id);return true}
   if(oldLink())return;window.addEventListener("hashchange",oldLink);
@@ -26,20 +26,23 @@
   /* category: one tile per subcategory; subcategory (&s=): one card per kind; a kind opens all its products on ready-type.html */
   if(cat){
     document.body.classList.add("incat");
-    var sub=cat.subs.filter(function(s){return s.id===(Q.get("s")||location.hash.slice(1))})[0];
-    if(sub&&sub.t.length<2){location.replace("ready-type.html?t="+sub.t[0].s);return}
-    var used={},go=function(s){return s.t.length<2?"ready-type.html?t="+s.t[0].s:"ready-products.html?c="+cat.id+"&amp;s="+s.id};
-    var stile=function(s){var t=s.t.filter(function(t){return !used[t.p]})[0]||s.t[0];used[t.p]=1;
-      return '<article class="stile"><a href="'+go(s)+'"><figure>'+img(s.p||t.p)+'</figure><h2>'+esc(s.n)+'</h2></a><span class="n">'+many(s.q)+'</span>'+(s.t.length>1?'<ul>'+s.t.slice(0,5).map(function(t){return '<li><a href="ready-type.html?t='+t.s+'">'+esc(t.n)+'</a></li>'}).join("")+(s.t.length>5?'<li><a href="'+go(s)+'">See all kinds</a></li>':'')+'</ul>':'')+'</article>'};
+    var sub=cat.subs.filter(function(s){return s.id===(D.oldsub[Q.get("s")]||Q.get("s")||location.hash.slice(1))})[0];
+    if(sub&&sub.t.length<2&&!sub.kids.length){location.replace("ready-type.html?t="+sub.t[0].s);return}
+    /* a subcategory can sit inside another one (T-shirts > Polo shirts): its card stands among the kinds */
+    var total=function(s){var k={};[s].concat(s.kids).forEach(function(x){x.t.forEach(function(t){t.i.forEach(function(i){k[i]=1})})});return Object.keys(k).length};
+    var scard=function(s){return '<a class="door" href="'+go(s)+'"><figure>'+img(s.t[0].p)+'</figure><h3>'+esc(s.n)+'</h3><span class="n">'+many(total(s))+'</span></a>'};
+    var used={},go=function(s){return s.t.length<2&&!s.kids.length?"ready-type.html?t="+s.t[0].s:"ready-products.html?c="+cat.id+"&amp;s="+s.id};
+    var stile=function(s){var t=s.t.filter(function(t){return !used[t.p]})[0]||s.t[0];used[t.p]=1;var L=s.kids.map(function(k){return [go(k),k.n]}).concat(s.t.map(function(t){return ["ready-type.html?t="+t.s,t.n]}));
+      return '<article class="stile"><a href="'+go(s)+'"><figure>'+img(s.p||t.p)+'</figure><h2>'+esc(s.n)+'</h2></a><span class="n">'+many(total(s))+'</span>'+(L.length>1?'<ul>'+L.slice(0,5).map(function(x){return '<li><a href="'+x[0]+'">'+esc(x[1])+'</a></li>'}).join("")+(L.length>5?'<li><a href="'+go(s)+'">See all kinds</a></li>':'')+'</ul>':'')+'</article>'};
     var N=sub||cat,all_="ready-type.html?s="+(sub?sub.id:"");
     document.title=N.n+": finished products | Productory";
-    $("#catview").innerHTML='<section class="chero"><div class="wrap"><p class="crumb"><bdi><a href="ready-products.html">Ready Catalogue</a></bdi> / '+(sub?'<bdi><a href="ready-products.html?c='+cat.id+'">'+esc(cat.n)+'</a></bdi> / ':'')+'<bdi>'+esc(N.n)+'</bdi></p><h1>'+esc(N.n)+'</h1>'+(sub?'':'<p class="lead">'+esc(cat.d)+'</p>')+'<p class="cnt"><b>'+many(N.q)+'</b></p>'+
-        (sub?'<nav class="subs" aria-label="Subcategories">'+cat.subs.map(function(s){return '<a class="chip'+(s===sub?' on" aria-current="page':'')+'" href="'+go(s)+'">'+esc(s.n)+'</a>'}).join("")+'</nav>':'')+'</div></section>'+
+    $("#catview").innerHTML='<section class="chero"><div class="wrap"><p class="crumb"><bdi><a href="ready-products.html">Ready Catalogue</a></bdi> / '+(sub?'<bdi><a href="ready-products.html?c='+cat.id+'">'+esc(cat.n)+'</a></bdi> / '+(sub.par?'<bdi><a href="'+go(sub.par)+'">'+esc(sub.par.n)+'</a></bdi> / ':''):'')+'<bdi>'+esc(N.n)+'</bdi></p><h1>'+esc(N.n)+'</h1>'+(sub?'':'<p class="lead">'+esc(cat.d)+'</p>')+'<p class="cnt"><b>'+many(sub?total(sub):cat.q)+'</b></p>'+
+        (sub?'<nav class="subs" aria-label="Subcategories">'+cat.subs.filter(function(s){return sub.par?s.par===sub.par:!s.par}).map(function(s){return '<a class="chip'+(s===sub?' on" aria-current="page':'')+'" href="'+go(s)+'">'+esc(s.n)+'</a>'}).join("")+'</nav>':'')+'</div></section>'+
       '<section class="csec"><div class="wrap">'+(sub?
         '<div class="chead"><div><h2>Choose a kind</h2></div><a class="btn btn-ghost" href="'+all_+'">See all products</a></div>'+
         (sub.m?'<div class="mats"><span>By material</span>'+sub.m.map(function(m){return '<a class="chip" href="'+all_+'&amp;m='+encodeURIComponent(m)+'">'+esc(m)+'</a>'}).join("")+'</div>':'')+
-        '<div class="grid kinds">'+sub.t.map(function(t){return card(t)}).join("")+'</div>'
-        :'<div class="sgrid">'+cat.subs.map(stile).join("")+'</div>')+'</div></section>';
+        '<div class="grid kinds">'+sub.t.map(function(t){return card(t)}).concat(sub.kids.map(scard)).join("")+'</div>'
+        :'<div class="sgrid">'+cat.subs.filter(function(s){return !s.par}).map(stile).join("")+'</div>')+'</div></section>';
     PTP.load("photos/rc-"+cat.k+".txt").catch(function(){});
     /* on phones the open subcategory may sit outside its row */
     document.querySelectorAll(".subs .on").forEach(function(c){var b=c.parentNode;if(b.scrollWidth>b.clientWidth){var x=c.getBoundingClientRect(),y=b.getBoundingClientRect();b.scrollLeft+=x.left+x.width/2-y.left-y.width/2}});

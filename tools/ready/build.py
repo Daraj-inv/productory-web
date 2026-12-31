@@ -60,6 +60,7 @@ for c in sorted(CATS,key=lambda c:[x[1] for g in tree.GROUPS for x in g[3]].inde
         say(s['n'],s['ar']);ids=list(dict.fromkeys(i for t in T for i in t['i']))
         X=dict(id=cid+'-'+tree.slug(s['n']),n=s['n'],q=len(ids),t=T);m=materials.shown(cid,s['n'],[P[i][5] for i in ids])
         if m: X['m']=m
+        if s['up']: X['up']=cid+'-'+tree.slug(s['up'])      # shown inside that subcategory
         C['subs'].append(X)
     C['q']=len({i for s in C['subs'] for t in s['t'] for i in t['i']});C['p']=cover
 for m in {p[5] for p in P if p[5]}: say(m,materials.AR[m])
@@ -110,9 +111,11 @@ for d,v in place.items():
     fold[d]=b if t.count(b)>=.6*n else 's:'+max({x[2] for x in v},key=[x[2] for x in v].count)
 for a,b in FOLD.items(): fold[a]=fold[b]
 fold.update(underwear='mens-underwear',rug='woven-rugs',olive_oil='olive-oil',first_aid_kit='first-aid-kits',skirt='skirts',kids_pyjama='kids-pyjamas',wardrobe_nightstand='wardrobes')
+# types that moved on 2026-12-31
+fold.update({'tank-tops':'sleeveless-t-shirts','t-shirt-and-polo-dresses':'long-t-shirts','sweatshirt-and-hoodie-dresses':'s:clothing-sweatshirts','denim-jackets-and-shirts':'denim-jackets','denim-skirts-shorts-and-dungarees':'denim-shorts'})
 fold={a:b for a,b in fold.items() if a not in slugs and a not in more.PRICE}
 groups=[dict(id=g[0],n=g[1]) for g in tree.GROUPS]
-open('rp-data.js','w').write('/* made by tools/ready/build.py */\nwindow.RP_DATA='+dump(dict(q=len({p[0] for p in P}),groups=groups,cats=cats,oldcat=tree.OLDCAT,fold=fold,biz=biz,kits=kits))+';')
+open('rp-data.js','w').write('/* made by tools/ready/build.py */\nwindow.RP_DATA='+dump(dict(q=len({p[0] for p in P}),groups=groups,cats=cats,oldcat=tree.OLDCAT,oldsub={'clothing-jeans-and-denim':'clothing-jeans','clothing-knitwear':'clothing-pullovers-and-knitwear'},fold=fold,biz=biz,kits=kits))+';')
 open('rp-items.js','w').write('/* made by tools/ready/build.py: [photo, name, who, Studio product, price group ("" = on request), material]; types in rp-data.js list them by number */\nwindow.RP_ITEMS='+dump(P)+';')
 open('ar-items.js','w').write('/* made by tools/ready/build.py: Arabic of the Ready Catalogue names, and extra Arabic search words of the types */\nwindow.PT_AR='+dump(ar)+';\nwindow.RP_AR_WORDS='+dump(words)+';')
 J=json.load(open('tools/photos/packs.json'))
