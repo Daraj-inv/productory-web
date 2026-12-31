@@ -18,7 +18,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- product index ---------- */
 /* the cut-out of this photo lost half of the garment: it comes back when a new photo arrives */
 /* not designed here: no photo yet; the rope strap for a phone is sold ready made */
-const NOPHOTO=["abaya-product-c-ab-14","productory-mobi-mobile-31"];D.cats.forEach(c=>c.subs.forEach(s=>s.items=s.items.filter(i=>!NOPHOTO.includes(i.id))));
+const NOPHOTO=["productory-mobi-mobile-31"];D.cats.forEach(c=>c.subs.forEach(s=>s.items=s.items.filter(i=>!NOPHOTO.includes(i.id))));
 const P={}; D.cats.forEach((c,ci)=>c.subs.forEach((s,si)=>s.items.forEach(it=>{P[it.id]={it,cat:c.n,sub:s.n,b:s.b,ci,si}})));
 const CIF=D.ci||{};
 function loadScript(src){return new Promise(res=>{if(document.querySelector('script[data-src="'+src+'"]'))return res();const s=document.createElement("script");s.src=src;s.dataset.src=src;s.onload=res;s.onerror=res;document.body.appendChild(s)})}
@@ -127,7 +127,7 @@ function areasOf(it){if(it.pcs)return pcsAreas(it);const r=rules(it);let out=[];
   /* wall art: the print has the size in its name */
   if(it.t==="print"){const n=it.n,q=/ (\d+) x (\d+) cm/.exec(n),m=q?[+q[1],+q[2]]:/A4/.test(n)?[21,29.7]:/A2/.test(n)?[42,59.4]:/50\s?cm/.test(n)?[50,50]:/panoramic/i.test(n)?[90,30]:/roll up/i.test(n)?[85,200]:/growth/i.test(n)?[20,120]:/name sign/i.test(n)?[40,15]:null;out.forEach(a=>{if(C.WALL[it.id])a.r=C.WALL[it.id]});if(m)out.forEach(a=>{a.cm=[m[0]*(a.r[2]-a.r[0]),m[1]*(a.r[3]-a.r[1])];a.max=m})}
   /* aprons: the bib first, and the whole apron; a waist apron has no bib */
-  if(it.t==="apron"){const bib=/bib|barista/i.test(it.n);return (bib?out:[Object.assign({},out[0],{l:"Front",h:"In the middle of the apron",r:[.2,.22,.8,.62],cm:[36,24]})]).concat({id:"wa",l:"Whole apron",h:"One design from top to hem",v:"front",r:bib?[.14,.15,.86,.96]:[.08,.12,.92,.96],cm:[60,bib?75:55]})}
+  if(it.t==="apron"){const bib=/bib|barista|shop apron/i.test(it.n);return (bib?out:[Object.assign({},out[0],{l:"Front",h:"In the middle of the apron",r:[.2,.22,.8,.62],cm:[36,24]})]).concat({id:"wa",l:"Whole apron",h:"One design from top to hem",v:"front",r:bib?[.14,.15,.86,.96]:[.08,.12,.92,.96],cm:[60,bib?75:55]})}
   /* what is not a garment: the printed part, its name and its real size come from one table (print-parts.js) */
   const qp=SVP.of(it),bx=it.v.front;if(qp&&qp.m&&!qp.keep){const K=SVP.KIND[qp.k]||{},W=qp.h*(bx[2]-bx[0])/(bx[3]-bx[1]),m=qp.m;return [{id:"ff",l:qp.l||K.l,h:qp.t||K.t,v:"front",r:m.slice(0,4).map(n=>n/100),cm:[(m[2]-m[0])/100*W,(m[3]-m[1])/100*qp.h],ang:m[4]||0,fx:1}].concat(r.areas.filter(a=>a.v==="back"&&it.v.back))}
   const ce=C.CELLS[it.id];if(ce){const [m,l]=ce,b=it.v.front,c=l[m],w=(b[2]-b[0])*1000,h=(b[3]-b[1])*1000,x=(c[0]-b[0]*1000)/w,y=(c[1]-b[1]*1000)/h,q=[c[2]/w/2,c[3]/h/2];

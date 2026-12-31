@@ -26,7 +26,7 @@ async function cloth(cv,id,col){const im=await fsPic(id).then(img).catch(()=>nul
 const O_={panel,side,rDesign,render,matsFor,fabTile,paintOn,place,moveTo,near,guides,frameOn,setArea,undoState,rLabels,itemDl,openView,lens,drop,placeBox,layersBox,addName,addFrame,commit,embPanel,accPanel,shotsOf,rPreview,initCanvas,rPack,tag,methBox,travel,showObjs};
 render=function(){document.body.classList.toggle("tee",TEE());return O_.render()};
 matsFor=function(x,m){return x&&x.id==="tee-m1"?Object.keys(FS).map(i=>C.MAT.tee.find(q=>q.id===i)).filter(Boolean):O_.matsFor(x,m)};
-fabTile=function(id){if(!FS[id])return O_.fabTile(id);const t=fsTex(id);return t?{key:"fs-"+id,img:t,a:FS[id][1]*(TSH()?.4:.62)*(1+.9*(1-lumOf(S.col||'#FFFFFF')))+FS[id][1]*(.3*clamp((TV.px-9)/36,0,1)),sn:FS[id][2],sc:clamp((TSH()?110:150)/TV.px,3.6,16)*FS[id][3]}:null};
+fabTile=function(id){if(!FS[id])return O_.fabTile(id);const t=fsTex(id),own=((matsFor(it(),C.MAT[rules(it()).mat]||[])[0]||{}).id===id)?.4:1;/* the photo already shows the cloth it was made of */return t?{key:"fs-"+id,img:t,a:own*FS[id][1]*(TSH()?.4:.62)*(1+.9*(1-lumOf(S.col||'#FFFFFF')))+FS[id][1]*(.3*clamp((TV.px-9)/36,0,1)),sn:FS[id][2],sc:clamp((TSH()?110:150)/TV.px,3.6,16)*FS[id][3]}:null};
 paintOn=function(cv,sp,W,H,view,opt){if(TEE())TV.px=W/view[2]*(sp.ge&&sp.ge.k||1/70);return O_.paintOn(cv,sp,W,H,view,opt)};
 commit=function(){O_.commit();if(TEE())tvDraw()};
 travel=async function(d){await O_.travel(d);if(TEE()){tvDraw();if(S.step===1)O_.showObjs()}};

@@ -71,7 +71,7 @@ add("productory-drin-drink-",{"01":["mug",9.6,M([0,9,66,99,3,2],[8,22,59,86])],"
 R["new-slim-steel-bottle"]=Q("steel",27,M([0,15,100,91,1,1],[18,30,82,80]));R["new-clear-lid-tumbler"]=Q("steel",21,M([0,11,100,99,1.5,1.5],[18,26,82,84],{c:1,l:"Around the tumbler",t:"On the steel body. The clear lid is never printed"}));
 /* beauty and care: the cap, the pump and the dropper stay plain */
 const bt=(k,h,y0,y1,o)=>[k,h,Object.assign({b:[0,y0,100,y1],m:[18,y0+(y1-y0)*.18,82,y1-(y1-y0)*.14]},o)];
-add("productory-pack-beauty-",{"46":["tin",5,M([0,44,100,98,3,3],[20,54,80,90],{aop:0,l:"Front of the tin",me:["label","offset"]})],"41":bt("gbottle",12,31,95),"42":bt("gbottle",9,37,90),"44":bt("bottle",18,31,98),"21":bt("stick",13,28,92),"45":bt("gbottle",11,46,97),"47":bt("gbottle",14,31,95),"24":bt("metal",7.5,55,97,{l:"On the base",t:"On the metal base. Never over the joint"}),
+add("productory-pack-beauty-",{"46":["tin",5,M([0,44,100,98,3,3],[20,54,80,90],{aop:0,l:"Front of the tin",me:["label","offset"]})],"41":bt("gbottle",12,26,93),"42":bt("gbottle",9,37,90),"44":bt("bottle",18,31,98),"21":bt("stick",13,28,92),"45":bt("gbottle",11,46,97),"47":bt("gbottle",14,31,95),"24":bt("metal",7.5,55,97,{l:"On the base",t:"On the metal base. Never over the joint"}),
  "27":bt("stick",7,26,99),"29":bt("gbottle",13,38,92),"30":bt("stick",11,37,95),"31":bt("stick",12,37,97),"38":bt("bottle",17,31,98),"39":bt("gbottle",7,50,88),"25":bt("stick",11,39,98),"26":bt("stick",11,41,95),
  "01":bt("bottle",17,29,98),"02":bt("bottle",17,23,98),"03":bt("bottle",18,25,98),"04":bt("bottle",18,25,98),"05":bt("gbottle",16,37,92),"06":bt("gbottle",15,39,97),"07":bt("gbottle",10,55,92),"08":bt("bottle",15,34,98),"09":bt("bottle",17,36,98),"10":["bottle",24,M([25,33,92,98],[34,46,84,88],{t:"On the body. The trigger stays plain"})],"11":bt("bottle",16,33,98),"12":bt("bottle",17,19,98),"13":bt("bottle",17,25,98),
  "15":bt("jar",3,48,80),"16":bt("jar",6,33,86,{l:"Around the jar",t:"On the side. The lid stays plain",me:["screen-print-hard","label"]}),"17":bt("tin",5,40,95,{aop:0,l:"Front of the tin",me:["label","offset"]}),"18":bt("tube",15,8,82),"19":bt("tube",14,31,98),"20":bt("tube",8,8,80),"14":bt("gbottle",7,39,88),
@@ -114,9 +114,14 @@ R["moroccan-modest-b9"]={k:null,h:30,b:[0,0,100,100],x:[[27,13.5,77,47,50,1]],ke
 R["productory-pack-beauty-40"]=Q("leather",9,M([0,0,100,100],[10,40,44,72],{t:"On the flap, beside the tie"}));
 R["moroccan-modest-mr13"]=Q("leather",27,M([0,0,100,100],[60,16,89,42],{l:"Top of the slipper",t:"Above the toes. The same on both slippers",me:["embroidery","foil"]}));
 R["productory-blan-33"]={b:[0,0,100,100],me:["sublimation","screen-print"],aop:1,keep:1};
+/* STUDIO 44: real photos took the place of the flat drawings */
+R["productory-blan-29"]=Q("leather",15.3,M([0,28,100,100],[16,48,84,88],{x:[[36,28,60,35.5,20]],l:"Front of the tag",t:"On the tag, below the strap. The strap stays plain"}));
+R["blank-product-c-pr-17"]=Q("leather",7.2,M([0,0,100,100],[22,26,78,74],{l:"Front of the card holder"}));
+R["fitness-accesso-fa-03"]=Q("lid",5.5,M([0,0,100,100],[28,18,72,82],{l:"Along the band",t:"In the middle of the band",me:["screen-print-hard","pad-print"]}));
+R["fitness-accesso-fa-07"]=Q("lid",8,{p:[21,11,73,11,100,55,76,99.5,22,99.5,0,55],m:[24,36,76,76],l:"End of the dumbbell",t:"On the flat end",me:["screen-print-hard","pad-print"]});
 R["pan-eye-mask"]={b:[13,0,87,100],keep:1};
 /* wall art: the frame, the rope and the wooden parts keep their own colour */
-Object.entries({"pan-large-canvas":[3.5,2.8,96.5,97],"productory-wall-02":[4.5,3.5,95.5,96.5],"productory-wall-15":[9,6.5,93,94],"productory-wall-11":[8,24,92,100],"productory-wall-12":[0,12.5,100,100],"productory-wall-04":[4.5,3.5,95,96],"productory-wall-07":[7,5.5,93,94.5],"productory-wall-17":[8,10,92,97],"packaging-comme-pk-45":[0,3,100,93]}).forEach(([i,b])=>{R[i]={b,c:1,keep:1}});
+Object.entries({"pan-large-canvas":[3.5,2.8,96.5,97],"productory-wall-02":[4.5,3.5,95.5,96.5],"productory-wall-15":[9,6.5,93,94],"productory-wall-11":[8,24,92,100],"productory-wall-12":[0,12.5,100,100],"productory-wall-04":[4.5,3.5,95,96],"productory-wall-17":[8,10,92,97],"packaging-comme-pk-45":[0,3,100,93]}).forEach(([i,b])=>{R[i]={b,c:1,keep:1}});
 /* real choices of material. A glass bottle is glass and a jute bag is jute: no choice is shown there */
 const mat=x=>{const n=x.n.toLowerCase();if(R[x.id]&&R[x.id].mt)return R[x.id].mt;
   if(x.t==="bag")return /jute|non.woven|leather|felt|clear|foldable|garment/.test(n)?"none":/women|clutch|hobo|shoulder|mini top/.test(n)?"pubag":/tote|gift bag|laundry|bottle bag/.test(n)?"canvas":"polybag";
