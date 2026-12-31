@@ -90,7 +90,7 @@ var CATS=TREE.map(function(c){return {n:c[0],g:c[1],d:c[2],subs:c[3].map(functio
 var ALL={},LIST=[];
 function shelf(n,from){for(var words=1;words>=0;words--)for(var i=0;i<CATS.length;i++)for(var k=0;k<CATS[i].subs.length;k++){var t=CATS[i].subs[k];
   if(!!t.re===!!words&&t.from.indexOf(from)>=0&&(!words||t.re.test(n)))return [CATS[i],t]}return null}
-S.cats.forEach(function(c){c.subs.forEach(function(s){s.items.forEach(function(p){if(p.id==="productory-mobi-mobile-31")return;/* no blank photo yet; the rope phone strap is an accessory, nothing is printed on it */var x=shelf(p.n,s.n);if(!x)return;var o={id:p.id,n:p.n,g:p.g,sub:x[1],cat:x[0],old:s.n};ALL[p.id]=o;x[1].items.push(o)})})});
+S.cats.forEach(function(c){c.subs.forEach(function(s){s.items.forEach(function(p){if(p.id==="productory-mobi-mobile-31")return;/* no blank photo yet; the rope phone strap is an accessory, nothing is printed on it */if(p.id==="productory-mobi-mobile-31")return;/* hidden in the Studio too (NOPHOTO in sv2.js) */var x=shelf(p.n,s.n);if(!x)return;var o={id:p.id,n:p.n,g:p.g,sub:x[1],cat:x[0],old:s.n};ALL[p.id]=o;x[1].items.push(o)})})});
 CATS.forEach(function(c){c.subs.forEach(function(t){LIST=LIST.concat(t.items)})});
 /* a product that lives on another shelf and belongs here too (a gym T-shirt is also a T-shirt) */
 CATS.forEach(function(c){c.subs.forEach(function(t){if(t.also)t.items=t.items.concat(LIST.filter(function(p){return p.cat!==c&&t.also.test(p.n)}))});c.subs=c.subs.filter(function(t){return t.items.length})});CATS=CATS.filter(function(c){return c.subs.length});

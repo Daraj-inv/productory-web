@@ -9,7 +9,7 @@ from PIL import Image,ImageDraw,ImageFilter,ImageChops
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import art
 W,H=720,900
 # products with a frame: the design stays inside this part of the product
-INNER={'pan-large-canvas':(.035,.028,.965,.97),'productory-wall-02':(.155,.12,.845,.88),'productory-wall-07':(.055,.04,.945,.96)}
+INNER={'pan-large-canvas':(.035,.028,.965,.97),'productory-wall-02':(.05,.036,.95,.964)}
 # a loop photographed on white: its inside is cut out
 HOLE={'productory-mobi-mobile-31'}
 def bg():
