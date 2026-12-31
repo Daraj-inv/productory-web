@@ -64,7 +64,7 @@ let teeFont,teeSty;
 place=async function(o,kind,fill,x){if(!TEE())return O_.place(o,kind,fill,x);
   const a0=areaById(S.area),vw=isSleeve(S.area)?S.area:a0.v;if(!sp0||sp0.pid!==S.pid||curView!==vw){const k=S.area;await openView(vw);S.area=k}
   const a=areaById(S.area),F=frame(a,sp0),W=F.w*F.u,H=F.h*F.u,t=F.ang*Math.PI/180,rt=o.scaleX/o.scaleY||1;Object.assign(o,x||{});o.area=a.id;o.kind=kind;o.objectCaching=false;fill=/^t?x[fb]$/.test(a.id)?.98:/^(ff|bf)$/.test(a.id)?Math.max(fill||0,.92):fill||.8;
-  const ow=o.width*rt,oh=o.height,k=Math.min(W*fill/ow,H*fill/oh);let z=k,dy=F.ang||!/^(ff|bf|t?x[fb])$/.test(a.id)?0:-Math.max(0,(H-oh*k)/2)*(/x/.test(a.id)?H>W*1.9?.8:0:.75),over=0;
+  const ow=o.width*rt,oh=o.height,k=Math.min(W*fill/ow,H*fill/oh);let z=k,dy=F.ang||!/^(top|bottom)$/.test((it()||{}).t)||!/^(ff|bf|t?x[fb])$/.test(a.id)?0:-Math.max(0,(H-oh*k)/2)*(/x/.test(a.id)?H>W*1.9?.8:0:.75),over=0;
   /* something is here already: use the empty part when there is real room, otherwise lie on top at the normal size */
   const oth=artIn(a.id).filter(q=>q!==o);if(oth.length&&kind!=="patch"){let u=1e9,b=-1e9;oth.forEach(q=>{const c=q.getCenterPoint(),y=-(c.x-F.x)*Math.sin(t)+(c.y-F.y)*Math.cos(t),h=(turned(q,F)?q.getScaledWidth():q.getScaledHeight())/2;u=Math.min(u,y-h);b=Math.max(b,y+h)});const up=u+H/2,dn=H/2-b,g=Math.max(up,dn);
     if(oh*k<=g*.94||g*.9/oh>=k*.6||kind==="text"&&g>H*.16){const n=Math.min(k,g*.9/oh);z=n;const gap=Math.min(g/2,oh*n/2+H*.05);dy=dn>=up?b+gap:u-gap}else{over=1;dy=0}}

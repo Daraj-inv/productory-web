@@ -17,6 +17,9 @@ def make():
                 k, _, v = l.rstrip('\n').partition('\t')
                 if v: P.setdefault(b, {})[k] = v
     G, W = js('sv2-geo.js', 'SVG2')['v'], js('sv2-worn.js', 'SVW')
+    for i, g in G.items():   # the photo the Studio points to
+        q, k = P['p-%d.txt' % g['p']], g.get('as') or i; v = open(R + 'photos/p-%d.txt' % g['p'], 'rb').read()[g['o']:g['o'] + g['n']].decode().split('\t')[-1].strip()
+        if q.get(k, '').strip() != v: q[k] = v
     seq, seen = [], {}
     def add(b, k, g):
         if k in seen:

@@ -996,7 +996,7 @@ async function place(o,kind,fill,x){if(setOnly()||!sp0||sp0.pid!==S.pid||(areaBy
   const turn=(kind==="text"||kind==="name")&&FH>F.w*F.u*2&&o.width>o.height*1.6,ow=o.width*(o.scaleX||1),oh=o.height*(o.scaleY||1);
   const k=Math.min(F.w*F.u*(fill||.8)/(turn?oh:ow),FH*(fill||.8)/(turn?ow:oh));o.scaleX=(o.scaleX||1)*k;o.scaleY=(o.scaleY||1)*k;
   /* big pictures sit at the top of the frame, like a real chest print */
-  const dy=squeezed?sh:F.ang||!sp0.ge.b?0:-Math.max(0,(F.h*F.u-o.getScaledHeight())/2)*(/ff|bf/.test(a.id)?.75:0);
+  const dy=squeezed?sh:F.ang||!sp0.ge.b||!/^(top|bottom|denim)$/.test((it()||{}).t)?0:-Math.max(0,(F.h*F.u-o.getScaledHeight())/2)*(/ff|bf/.test(a.id)?.75:0);
   o.set({left:F.x-(squeezed?Math.sin(T0)*dy:0),top:F.y+(squeezed?Math.cos(T0):1)*dy,originX:"center",originY:"center",angle:F.ang+(turn?(a.id.endsWith("ls")?90:-90):0)});
   if(/^b?[lr]f$/.test(a.id)){if(!turn&&!squeezed)o.top-=F.h*F.u*.2;legFit(o,a,F)}
   o.setCoords();(live[a.v]=live[a.v]||[]).push(o);fc.add(o);fc.setActiveObject(o);guides();commit();side();if(!typing)toast(T("Added to")+" "+areaName(a))}
