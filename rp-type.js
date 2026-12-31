@@ -39,7 +39,7 @@
     var L=list.filter(function(r){return ok(r,now,mat,who)});
     $("#cnt").textContent=L.length+(L.length===1?" product":" products");
     $("#vg").innerHTML=L.map(function(r){
-      return '<article class="var"><button type="button" class="pic" data-v="'+r.id+'" aria-label="See it larger"><img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700" loading="lazy" decoding="async"></button><h3>'+esc(r.n)+'</h3>'+cost(r)+acts(r)+'</article>'}).join("");
+      return '<article class="var"><button type="button" class="pic" data-v="'+r.id+'" aria-label="See it larger"><img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700" loading="lazy" decoding="async"></button><h3>'+esc(r.n)+'</h3>'+cost(r)+(window.FM&&FM.has(r.k)?'<button type="button" class="fm-go" data-v="'+r.id+'"><i></i>Change the materials</button>':'')+acts(r)+'</article>'}).join("");
     document.querySelectorAll("[data-f]").forEach(function(b){var f=b.dataset.f,v=b.dataset.v,on=v===(f==="t"?(now?now.s:""):f==="m"?mat:who);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
       /* a choice that would give an empty page is switched off */
       b.disabled=!on&&!!v&&!list.some(function(r){return f==="t"?ok(r,types[v],mat,who):f==="m"?ok(r,now,v,who):ok(r,now,mat,v)})});
@@ -47,16 +47,17 @@
   function url(){history.replaceState(null,"","ready-type.html?"+(now?"t="+now.s:"s="+S.id)+(mat?"&m="+encodeURIComponent(mat):""))}
 
   var dlg=$("#view");
-  function view(r){dlg.querySelector(".vw").innerHTML='<img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700"><div class="vt"><p class="vs">'+esc(types[r.t[0]].n)+'</p><h2>'+esc(r.n)+'</h2>'+cost(r)+'<p class="vm"><span>Product number</span> <b data-noi18n dir="ltr">'+esc(r.k)+'</b></p>'+(r.m?'<p class="vm"><span>Material</span> <b>'+esc(r.m)+'</b></p>':'')+
+  function view(r){dlg.querySelector(".vw").innerHTML='<img src="'+PTP.src(r.src)+'" alt="'+esc(r.n)+'" width="560" height="700"><div class="vt"><p class="vs">'+esc(types[r.t[0]].n)+'</p><h2>'+esc(r.n)+'</h2>'+cost(r)+'<p class="vm"><span>Product number</span> <b data-noi18n dir="ltr">'+esc(r.k)+'</b></p>'+(window.FM&&FM.has(r.k)?'<div class="fm"></div>':r.m?'<p class="vm"><span>Material</span> <b>'+esc(r.m)+'</b></p>':'')+
       /* specifications come with the supplier's upload: [[name, value], ...]; nothing shows until then */
       (r.spec&&r.spec.length?'<h3>Specifications</h3><dl>'+r.spec.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join("")+'</dl>':'')+
       '<ul class="ticks"><li>Your logo, colours and packaging</li><li>Sample before production</li><li>Fixed quote</li><li>WhatsApp reply in 24h</li></ul>'+acts(r)+'</div>';
+    var fb=dlg.querySelector(".fm");if(fb)FM.mount(r.k,fb,dlg.querySelector(".vw img"),function(){if(RPT.has(r.k))RPT.note(r.k,FM.chosen(r.k))});
     window.PTC&&PTC.paint();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
   document.addEventListener("click",function(e){var c=e.target.closest("[data-f]");
     if(c){var v=c.dataset.v;if(c.dataset.f==="t")now=types[v]||null;else if(c.dataset.f==="m")mat=v;else who=v;url();draw();window.PT_top&&PT_top();return}
     var p=e.target.closest("[data-v]");if(p){view(list[+p.dataset.v]);return}
     if(e.target===dlg||e.target.closest("#view .vx")){dlg.close();return}
-    var b=e.target.closest("[data-n]");if(b)RPT.toggle({k:b.dataset.n,n:list[+b.dataset.i].n})});
+    var b=e.target.closest("[data-n]");if(b){var ch=window.FM?FM.chosen(b.dataset.n):[];RPT.toggle(ch.length?{k:b.dataset.n,n:list[+b.dataset.i].n,m:ch}:{k:b.dataset.n,n:list[+b.dataset.i].n})}});
   window.addEventListener("rp:tray",function(){document.querySelectorAll("[data-n]").forEach(function(b){var on=RPT.has(b.dataset.n);b.textContent=on?"Added":"Add to request";b.classList.toggle("added",on);b.setAttribute("aria-pressed",on)})});
   draw();
   /* on phones the chosen chip may sit outside its row */
