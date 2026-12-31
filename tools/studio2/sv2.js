@@ -214,7 +214,7 @@ function rawFrame(a,sp){
     const avail=t=>Math.max(8,Math.min((end-s)/u,ge.ln||999)-t-(ge.ln?9:6));
     const col=(t,w,h,dx)=>box(cx+(dx||0)*u,s+(t+h/2)*u,w,h);
     /* international print placement for a chest of b cm: the middle of a chest logo is level with the lower armhole, a full front starts below the collar */
-    const nar=!ge.L&&/dress|tank|cami|slip|sleeveless/i.test((it()||{}).n||""),wd=nar?.66:S.pid==="tee-m1"?.88:.76, /* no sleeves: the armholes leave less room */lv=(nar?3:0)+Math.min(b*.48+deep*.6,Math.max(b*.56,deep+b*.2)),hood=/hood/i.test((it()||{}).n||""),tip=a.v==="back"&&ge.Q&&ge.Q.h&&!patchH()?(Math.max(...ge.Q.h[0].filter((_,i)=>i%2))*H-s)/u+1.5:0; /* tip: where the hanging hood ends */
+    const nar=!ge.L&&/dress|tank|cami|slip|sleeveless/i.test((it()||{}).n||""),wd=nar?.66:S.pid==="tee-m1"?.88:.76, /* no sleeves: the armholes leave less room */lv=(nar?3:0)+Math.min(b*.48+deep*.6,Math.max(b*.56,deep+b*.2)),hood=!ge.up&&/hood/i.test((it()||{}).n||""),tip=a.v==="back"&&ge.Q&&ge.Q.h&&!patchH()?(Math.max(...ge.Q.h[0].filter((_,i)=>i%2))*H-s)/u+1.5:0; /* tip: where the hanging hood ends */
     switch(id){
       case"lk":case"rk":{const F=cuffOf(sp,id==="lk"?"R":"L");if(F)return F;break}
       case"hm":case"bh":{const up=sp.worn||id==="bh"?0:(C.HEMUP[S.pid]||0)*H,Z=clothOf(sp),q=Z.w/LW,y0=Math.min(Z.h-1,Math.round((end-up-7*u)*q));let l=-1,r=-1;for(let x=0;x<Z.w;x++)if(Z.d[(y0*Z.w+x)*4+Z.ch]>127){if(l<0)l=x;r=x}if(l<0)break;return box((l+r)/2/q,end-up-7.5*u,clamp((r-l)/q/u*.9,20,110),10)}
@@ -231,7 +231,7 @@ function rawFrame(a,sp){
       case"bu":return col(Math.max(tip+1,b*(hood?.33:.15)+deep),Math.min(40,b*wd),Math.min(14,b*.27)); /* same size as the centre chest */
       case"bn":return col(deep?deep+3.5:-.5,b>=44?8:5,b>=44?4:2.5);
       case"bl":{const h=8,w=Math.min(20,b*.42),pr=/^b/.test(id)&&partRow(sp);return box(cx,(pr?Math.min(end,pr*H-(6+(C.LOWB[S.pid]||0))*u):end)-(5+h/2)*u,w,h)}
-      case"ls":case"rs":{const K=id==="ls"?"R":"L",k=K.toLowerCase(),c=ge[k+"c"];if(!c)break;const long=ge[k+"l"]>34,sw=ge[k+"w"],w=long?clamp(sw*.84,4,14):clamp(sw*.78,5,15),h=long?Math.min(w*2.6,ge[k+"l"]*.62):clamp(ge[k+"l"]*.56,4,10),ang=ge[k+"a"]||0,t=ang*Math.PI/180;
+      case"ls":case"rs":{const K=armK(id,sp),k=K.toLowerCase(),c=ge[k+"c"];if(!c)break;const long=ge[k+"l"]>34,sw=ge[k+"w"],w=long?clamp(sw*.84,4,14):clamp(sw*.78,5,15),h=long?Math.min(w*2.6,ge[k+"l"]*.62):clamp(ge[k+"l"]*.56,4,10),ang=ge[k+"a"]||0,t=ang*Math.PI/180;
         if(!long)return box(c[0]*LW+(K==="R"?1:-1)*sw*.11*u,c[1]*H+sw*.05*u,w,h,ang*.5); /* short sleeve: middle of the outer side, level with the hem */
         return box(c[0]*LW-Math.sin(t)*(h/2-4)*u,c[1]*H+Math.cos(t)*(h/2-4)*u,w,h,ang)}}}
   const b=sp.box||[0,0,1,1],bw=(b[2]-b[0])*LW,bh=(b[3]-b[1])*H,w=(a.r[2]-a.r[0])*bw,h=(a.r[3]-a.r[1])*bh,u=/^(bp|kq|kw)$/.test(a.id)&&rules(it())===C.T.denim?lowUnit(sp):Math.max(w/a.cm[0],h/a.cm[1]);
@@ -241,9 +241,20 @@ function rawFrame(a,sp){
 
 /* ---------- as large as the client likes: the whole panel, from the neck to the hem and from seam to seam ----------
    A design is never cut at its frame. Only the garment itself ends it: the seams of the sleeves, the hood, the ribs, the edge of the cloth. */
+/* which side of the photo a sleeve is on: seen from behind, the left sleeve is on the left */
+const armK=(id,sp)=>/ls$/.test(id)!==(sp&&sp.side==="back")?"R":"L";
+/* the whole sleeve, from the shoulder seam to the cuff: its middle in the photo, its width and length in cm, along the arm */
+function sleeveOf(a,sp){const K="slv"+a.id;if(K in sp)return sp[K];const f=freeCut(a,sp);if(!f||!f.keep)return sp[K]=null;const F=stdFrame(a,sp),Z=clothOf(sp),c=document.createElement("canvas");c.width=Z.w;c.height=Z.h;const g=c.getContext("2d",{willReadFrequently:true});g.fillRect(0,0,Z.w,Z.h);trim(c,f,[0,0,1,1],Z.w,Z.h);const d=g.getImageData(0,0,Z.w,Z.h).data,q=LW/Z.w,t=(F.ang||0)*Math.PI/180,A=Math.cos(t),B=Math.sin(t),X=[],Y=[];
+  for(let y=0;y<Z.h;y+=2)for(let x=0;x<Z.w;x+=2){const i=(y*Z.w+x)*4;if(d[i+3]<128||Z.d[i+Z.ch]<128)continue;const u=x*q-F.x,v=y*q-F.y;X.push((u*A+v*B)/F.u);Y.push((-u*B+v*A)/F.u)}
+  if(X.length<60)return sp[K]=null;X.sort((m,n)=>m-n);Y.sort((m,n)=>m-n);const e=X.length-1,p=.004,x0=X[Math.round(e*p)],x1=X[Math.round(e*(1-p))],y0=Y[Math.round(e*p)],y1=Y[Math.round(e*(1-p))],mx=(x0+x1)/2,my=(y0+y1)/2;
+  return sp[K]={x:F.x+(mx*A-my*B)*F.u,y:F.y+(mx*B+my*A)*F.u,w:x1-x0,h:y1-y0,ang:F.ang||0,u:F.u,dx:mx,dy:my}}
+/* a whole sleeve on another photo (from behind, on a person): the same part of the design on the same part of that sleeve */
+function sleeveFit(a,F,Q,hm,sp){const m=sleeveOf(a,hm),n=sleeveOf(a,sp);if(!m||!n)return F;const t=-(Q.ang||0)*Math.PI/180,X=(m.x-Q.x)/Q.u,Y=(m.y-Q.y)/Q.u,x=X*Math.cos(t)-Y*Math.sin(t),y=X*Math.sin(t)+Y*Math.cos(t),u=F.u*clamp(Math.max(n.h/m.h,n.w/m.w)*1.02,.7,1.6),r=(F.ang||0)*Math.PI/180;return Object.assign({},F,{u,x:n.x-(x*Math.cos(r)-y*Math.sin(r))*u,y:n.y-(x*Math.sin(r)+y*Math.cos(r))*u})}
+/* does this design cover its sleeve from edge to edge? */
+function sleeveFull(o){const a=areaById(o.area);if(!a||!isSleeve(a.id)||o.acc)return false;const h=specs[S.pid+"-"+a.v],s=h&&sleeveOf(a,h);if(!s)return false;const F=frame(a,h),r=((o.angle||0)-s.ang)*Math.PI/180,c=Math.abs(Math.cos(r)),n=Math.abs(Math.sin(r)),W=o.getScaledWidth()/F.u,H=o.getScaledHeight()/F.u;return W*c+H*n>s.w*.93&&W*n+H*c>s.h*.93}
 const NOSL=/sleeveless|tank|camisole|singlet|vest\b|gilet|strapless|tube top|bandeau|cami|slip/i;
 function freeCut(a,sp){const ge=sp&&sp.ge||{},x=it();if(!a||!x||x.pcs||a.fx||sp.at||!ge.k||/^t?(lk|rk|hm|bh|ol|or|bp|kq|kw|wb)$/.test(a.id))return null;
-  if(isSleeve(a.id)){if(sp.sa)return {};const p=ge[/ls$/.test(a.id)?"R":"L"];return p&&p.length>5?{keep:p}:null}
+  if(isSleeve(a.id)){if(sp.sa)return {};const p=ge[armK(a.id,sp)];return p&&p.length>5?{keep:p,cut:sp.worn||(C.PARTN[x.id]||{}).r?[]:((ge.Q||{}).r||[]).filter(q=>Array.isArray(q)&&q.length>5)}:null}
   if(sp.sa)return null;const lg=/^b?(ll|rl|lf|rf|kl|kr|wl)$/.exec(a.id);
   if(lg){const L=legsOf(sp);if(!L)return null;if(lg[1]==="wl")return {};const c=ge.cx||.5,r=/^(l[lf]|kr)$/.test(lg[1]);return {keep:r?[c,0,1,0,1,1,c,1]:[0,0,c,0,c,1,0,1]}}
   if(!ge.b&&!sp.worn||x.t==="bottom"||a.v==="bottom")return null;
@@ -268,7 +279,7 @@ function panelOf(a,sp){const K="pan"+a.id;if(K in sp)return sp[K];const f=freeCu
 /* some photos show a garment longer than it is: never say more cm than the real one has */
 const realH=h=>Math.min(h,isLong(it())?140:garLen(it())*1.06);
 /* the size of the panel in cm */
-function panelCm(a){const h=specs[S.pid+"-"+a.v]||sp0,F=stdFrame(a,h),f=freeCut(a,h);if(!f)return null;if(isSleeve(a.id)){const k=/ls$/.test(a.id)?"r":"l",g=h.ge;return g[k+"w"]?[Math.max(F.w,g[k+"w"]*1.1),Math.max(F.h,g[k+"l"]||0)]:[F.w*1.4,F.h*1.6]}const b=panelOf(a,h);if(!b)return null;return [Math.max(F.w,(b[2]-b[0])*LW/F.u),Math.max(F.h,(b[3]-b[1])*LW*h.h/h.w/F.u)]}
+function panelCm(a){const h=specs[S.pid+"-"+a.v]||sp0,F=stdFrame(a,h),f=freeCut(a,h);if(!f)return null;if(isSleeve(a.id)){const s=sleeveOf(a,h);if(s)return [Math.max(F.w,s.w),Math.max(F.h,s.h)];const k=/ls$/.test(a.id)?"r":"l",g=h.ge;return g[k+"w"]?[Math.max(F.w,g[k+"w"]*1.1),Math.max(F.h,g[k+"l"]||0)]:[F.w*1.4,F.h*1.6]}const b=panelOf(a,h);if(!b)return null;return [Math.max(F.w,(b[2]-b[0])*LW/F.u),Math.max(F.h,(b[3]-b[1])*LW*h.h/h.w/F.u)]}
 /* the box, around the middle of the frame, that holds everything drawn in it */
 function roomy(a,os,Q,sp){if(!freeCut(a,sp))return null;let w=Q.w/2,h=Q.h/2;const t=(Q.ang||0)*Math.PI/180;os.forEach(o=>o.getCoords(true,true).forEach(p=>{const x=p.x-Q.x,y=p.y-Q.y;w=Math.max(w,Math.abs(x*Math.cos(t)+y*Math.sin(t))/Q.u);h=Math.max(h,Math.abs(-x*Math.sin(t)+y*Math.cos(t))/Q.u)}));return {w:Math.min(500,w*2),h:Math.min(500,h*2)}}
 /* the largest width a design can get: it may cover the whole panel and more */
@@ -569,7 +580,9 @@ function layer(sp,view,W,H){lay=lay||document.createElement("canvas");ltmp=ltmp|
   const g=lay.getContext("2d"),t=ltmp.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
   const LH=LW*sp.h/sp.w,sx=W/(view[2]*LW),sy=H/(view[3]*LH),tx=-view[0]*LW*sx,ty=-view[1]*LH*sy,x=it();
   const home=specs[S.pid+"-"+sp.side]||sp,by={};(sp.at&&x.pcs||sp.sa?allObjs():live[sp.side]||[]).forEach(o=>{if(sp.sa&&!onSide(areaById(o.area),sp))return;(by[o.area]=by[o.area]||[]).push(o)});
-  const extra=[];areaList().forEach(a=>{if(!by[a.id])return;const os=by[a.id].filter(o=>!o.acc),ac=by[a.id].filter(o=>o.acc);let Q=frame(a,specs[S.pid+"-"+a.v]||home);const hm=specs[S.pid+"-"+a.v]||home,fc_=sp.at?null:freeCut(a,sp),big=fc_&&os.length?roomy(a,os,Q,hm):null;if(big&&!isSleeve(a.id)&&!fc_.keep&&(sp.ge.b||sp.worn)){panelOf(a,sp);fc_.run=sp["pan"+a.id+"r"]}if(big)Q=Object.assign({},Q,big);(sp.at?usedAt(a,sp,home):[frame(a,sp)]).forEach(F=>{if(big)F=Object.assign({},F,big);const rad=F.ang*Math.PI/180;
+  /* a design over a whole sleeve goes round the arm: it is there from behind too */
+  if(sp.side==="back"&&!sp.at&&!sp.sa)allObjs().forEach(o=>{if((areaById(o.area)||{}).v!=="back"&&sleeveFull(o)&&freeCut(areaById(o.area),sp))(by[o.area]=by[o.area]||[]).push(o)});
+  const extra=[];areaList().forEach(a=>{if(!by[a.id])return;const os=by[a.id].filter(o=>!o.acc),ac=by[a.id].filter(o=>o.acc);let Q=frame(a,specs[S.pid+"-"+a.v]||home);const hm=specs[S.pid+"-"+a.v]||home,fc_=sp.at?null:freeCut(a,sp),big=fc_&&os.length?roomy(a,os,Q,hm):null;if(big&&!isSleeve(a.id)&&!fc_.keep&&(sp.ge.b||sp.worn)){panelOf(a,sp);fc_.run=sp["pan"+a.id+"r"]}if(big)Q=Object.assign({},Q,big);(sp.at?usedAt(a,sp,home):[frame(a,sp)]).forEach(F=>{if(isSleeve(a.id)&&sp!==hm&&!sp.at&&os.some(sleeveFull))F=sleeveFit(a,F,Q,hm,sp);if(big)F=Object.assign({},F,big);const rad=F.ang*Math.PI/180;
     t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,W,H);const base=()=>{t.setTransform(sx,0,0,sy,tx,ty);if(F.m)t.transform(...F.m);t.translate(F.x,F.y);t.rotate(rad)};
     if(ac.length)extra.push([ac,base,F,Q,a]);if(!os.length)return;
     if(isEmb(S.meth[a.id]||defMeth(a.id,os))&&!moving()){const E=embArt(a,os,Q,sx*F.u);if(E){t.save();base();t.scale(F.u,F.u);t.imageSmoothingQuality="high";t.drawImage(E.cv,-F.w/2,-F.h/2,F.w,F.h);t.restore();methodFx(t,a,os,F,base,sx*F.u,Q,1);part(ltmp,a,F,sp,view,W,H);trim(ltmp,big&&fc_,view,W,H);g.drawImage(ltmp,0,0);return}}

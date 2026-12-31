@@ -1455,5 +1455,7 @@
 "Your size stays as it is.": "المقاس الذي اخترته يبقى كما هو.",
 "{0} prints up to {1} cm in one piece.": "{0}: أقصى مقاس للقطعة الواحدة {1} سم.",
 "These print it in one piece:": "هذه الطرق تطبعه قطعة واحدة:",
-"For this size we print the fabric before sewing. Our team confirms it with you.": "لهذا المقاس نطبع القماش قبل الخياطة، ويؤكد فريقنا ذلك معك."
+"For this size we print the fabric before sewing. Our team confirms it with you.": "لهذا المقاس نطبع القماش قبل الخياطة، ويؤكد فريقنا ذلك معك.",
+"Make it fill the whole sleeve": "اجعله يملأ الكم كله",
+"Show the complete design inside the sleeve": "أظهر التصميم كاملًا داخل الكم"
 }

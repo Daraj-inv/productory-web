@@ -26,9 +26,9 @@ async function build(){
     s.fragmentShader=s.fragmentShader.replace("#include <common>",`#include <common>
 varying vec2 vPat;uniform sampler2D tr;uniform float rs;${KEYS.map((k,i)=>`uniform sampler2D t${i};uniform vec4 b${i};uniform float x${i};`).join("")}
 vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
-void put(sampler2D t,vec4 b,float cx,inout vec3 col,inout float ink){float w=b.z-b.x;vec2 p=vec2((vPat.x-cx)/w+.5,(vPat.y-b.y)/(b.w-b.y));vec4 c=texture2D(t,p);
+void put(sampler2D t,vec4 b,float cx,float dir,inout vec3 col,inout float ink){float w=b.z-b.x;vec2 p=vec2(dir*(vPat.x-cx)/w+.5,(vPat.y-b.y)/(b.w-b.y));vec4 c=texture2D(t,p);
  float a=c.a*step(b.x,vPat.x)*step(vPat.x,b.z)*step(0.,p.y)*step(p.y,1.)*step(0.,p.x)*step(p.x,1.);col=mix(col,lin(clamp(c.rgb/max(c.a,.004),0.,1.)),a);ink=max(ink,a);}`)
-    .replace("#include <map_fragment>",`float ink=0.;if(gl_FrontFacing){${KEYS.map((k,i)=>`put(t${i},b${i},x${i},diffuseColor.rgb,ink);`).join("")}if(rs>0.&&(vPat.y<.015||vPat.y>.94||(vPat.y>.722&&vPat.x>.76))){diffuseColor.rgb=lin(texture2D(tr,vPat*rs).rgb);ink=1.;}}else{diffuseColor.rgb*=.8;}`)
+    .replace("#include <map_fragment>",`float ink=0.;if(gl_FrontFacing){${KEYS.map((k,i)=>`put(t${i},b${i},x${i},${k==="right"?"-1.":"1."},diffuseColor.rgb,ink);`).join("")}if(rs>0.&&(vPat.y<.015||vPat.y>.94||(vPat.y>.722&&vPat.x>.76))){diffuseColor.rgb=lin(texture2D(tr,vPat*rs).rgb);ink=1.;}}else{diffuseColor.rgb*=.8;}`)
     .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.72,ink);")};
   const m=new T.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;G=new T.Group();G.add(m);S.add(G);hands();
   /* the drawing program is prepared here, not at the first look */cam.position.z=3;try{await R.compileAsync(S,cam)}catch(e){}R.setSize(64,64,false);R.render(S,cam)}
