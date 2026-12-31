@@ -128,15 +128,18 @@ var MODE=(function(){var u=new URLSearchParams(location.search),n=0,l=0;try{n=JS
 if(MODE)document.body.classList.add("picking");
 function modeBar(){if(!MODE)return;var e=$("#mode");if(!e){e=document.createElement("div");e.id="mode";e.className="wrap";$(".dfind").insertAdjacentElement("beforebegin",e)}
   e.innerHTML='<div class="mode"><div><h1>'+esc(T(MODE.add?"Choose the next product":"Choose a product"))+'</h1><p>'+esc(T(MODE.add?"It is added to the same order. The products you finished are kept.":"Press a product and it opens in the Studio, ready to design."))+(MODE.add?' <b>'+esc(T("In your order now:"))+' '+count(MODE.add)+'</b>':'')+'</p></div>'+(MODE.add||MODE.last?'<a class="btn btn-ghost" href="studio.html?back=1'+(MODE.add?"&order=1":"")+'">'+esc(T(MODE.add?"Back to my order":"Continue my last design"))+'</a>':'')+'</div>'}
+/* furniture has its own page: colours of fabric and wood, nothing is printed on it */
+function FTILE(){return '<a class="ptile" href="design-furniture.html"><img src="img/furniture-card.webp" alt="" width="720" height="900"><span class="tx"><b>'+esc(T("Furniture"))+'</b><small>'+count(3)+'</small><span class="in">'+esc(T("A sofa, a chair and a table in your own fabric and wood colours."))+'</span></span></a>'}
+var FURNQ=/furnit|sofa|couch|chair|table$|coffee table|اثاث|كنب|كرسي|كراسي|فوتيه|طاول|ترابيز|انتريه|موبيليا/;
 function draw(){modeBar();
   var H="",crumb="",title;
-  if(q){var l=found();title=l.length?T("Search results"):T("No product found");
-    H='<div class="ptop"><div><h2>'+title+'</h2><p>'+(l.length?count(l.length):esc(T("Try another word, or tell us what you need and we will find it.")))+'</p></div><button type="button" class="btn btn-ghost" data-all>'+esc(T("All categories"))+'</button></div>'+(l.length?cards(l.slice(0,120)):'');
+  if(q){var l=found();title=l.length||FURNQ.test(fold(q))?T("Search results"):T("No product found");
+    H='<div class="ptop"><div><h2>'+title+'</h2><p>'+(l.length?count(l.length):FURNQ.test(fold(q))?"":esc(T("Try another word, or tell us what you need and we will find it.")))+'</p></div><button type="button" class="btn btn-ghost" data-all>'+esc(T("All categories"))+'</button></div>'+(FURNQ.test(fold(q))?'<div class="ptiles">'+FTILE()+'</div>':'')+(l.length?cards(l.slice(0,120)):'');
     l.slice(0,120).forEach(function(p){pack(p.cat)})}
   else if(!cat){
     PTP.load("photos/dyo.txt").catch(function(){});
     H='<div class="ptop"><div><h2>'+esc(T("Choose a category"))+'</h2></div></div><nav class="pchips" aria-label="'+esc(T("All categories"))+'">'+GROUPS.map(function(x){return '<button type="button" class="chip" data-grp="'+x[0]+'">'+esc(T(x[1]))+'</button>'}).join("")+'</nav>'+
-      GROUPS.map(function(x){return '<section class="pgroup" id="g-'+x[0]+'"><h3>'+esc(T(x[1]))+'</h3><div class="ptiles">'+CATS.filter(function(c){return c.g===x[0]}).map(function(c){return tile(link(c.n),c.n,size(c),COVER[c.n],T(c.d))}).join("")+'</div></section>'}).join("")}
+      GROUPS.map(function(x){return '<section class="pgroup" id="g-'+x[0]+'"><h3>'+esc(T(x[1]))+'</h3><div class="ptiles">'+(x[0]==="home"?FTILE():"")+CATS.filter(function(c){return c.g===x[0]}).map(function(c){return tile(link(c.n),c.n,size(c),COVER[c.n],T(c.d))}).join("")+'</div></section>'}).join("")}
   else{
     var path=[["#",T("All categories")],[link(cat.n),T(cat.n)]];if(fam)path.push([link(cat.n,fam),T(fam)]);if(sub&&cat.subs.length>1)path.push([link(cat.n,sub.n),T(sub.n)]);
     crumb='<nav class="pcrumb" aria-label="'+esc(T("You are here"))+'">'+path.map(function(x,i){return i===path.length-1?'<b>'+esc(x[1])+'</b>':'<a href="'+x[0]+'">'+esc(x[1])+'</a>'}).join("<span>/</span>")+'</nav>';
