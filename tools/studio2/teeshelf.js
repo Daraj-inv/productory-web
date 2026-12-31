@@ -63,7 +63,7 @@ function ptDraw(){const e=$("#lb-pt");if(e){e.outerHTML=ptBox();ptWire()}const o
 O_.reCut=reCut;reCut=function(){if(!LIBON())return O_.reCut();ptDraw()};
 async function ptSet(key){const c=allCuts();ptKeys(LB.part).forEach(k=>c[k]=key);const v=Object.values(c),l=v.filter(Boolean),cm=(S.aop&&S.aop.cm)||aopCm0();
   if(!l.length){S.aop=null;aopImg=null;aopWhere="all"}else if(v.every(k=>k===v[0]))S.aop={key:v[0],cm,sleeves:true,body:true};else S.aop={key:l.includes(S.aop&&S.aop.key)?S.aop.key:l[0],cm,cuts:c};
-  aopWhere=S.aop?aopAt():"all";if(key&&matsFor(it(),C.MAT[rules(it()).mat]).some(m=>m.id==="polyester"))S.mat="polyester";if(fc){swapping=true;fc.discardActiveObject();swapping=false}busy(key,true);try{await readyAop()}catch(e){}busy(key,false);commit();ptDraw();guides();side();redraw();libFoot()}
+  aopWhere=S.aop?aopAt():"all";if(key)polyFor();if(fc){swapping=true;fc.discardActiveObject();swapping=false}busy(key,true);try{await readyAop()}catch(e){}busy(key,false);commit();ptDraw();guides();side();redraw();libFoot()}
 O_.setAop=setAop;setAop=async function(key){if(!canAop(it()))return O_.setAop(key);if(!PTL().length){await O_.setAop(key);ptDraw();libFoot();return}await ptSet(key);const n=(PTL().find(q=>q[0]===LB.part)||[])[1];toast(T("Pattern added:")+" "+T(n))};
 
 /* the frame of the library: wide beside the product while it is open, narrow after "Done" */

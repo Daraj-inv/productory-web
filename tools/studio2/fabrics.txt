@@ -1,0 +1,129 @@
+# id | photo | English name | Arabic name | what it is | Arabic | made of | Arabic | strength of the threads | shine | width shown | own colour
+poplin | 32_01 | Cotton poplin | بوبلين قطن | Crisp and smooth. For shirts. | ناعم ومتماسك، مناسب للقمصان. | Cotton | قطن | .4 | 0 | 1 |
+poplin-bed | 32_02 | Bed poplin | بوبلين ملايات | A little softer and denser than shirt poplin. | أنعم وأكثف قليلًا من بوبلين القمصان. | Cotton | قطن | .4 | 0 | 1 |
+oxford | 32_03 | Oxford cloth | أكسفورد | Soft basket weave. For casual shirts. | نسيج مربعات ناعم للقمصان غير الرسمية. | Cotton | قطن | .6 | 0 | 1 |
+chambray | 32_04 | Chambray | شامبراي | Light blue and white threads, like soft denim. | خيوط زرقاء وبيضاء، يشبه الجينز الخفيف. | Cotton | قطن | .85 | 0 | 1.2 | #8AA3C2
+calico | 32_05 | Calico | دمور | Simple raw cotton with small natural specks. | قطن خام بسيط بنقاط طبيعية صغيرة. | Cotton | قطن | .75 | 0 | 1.2 | #EFE3D2
+waffle | 32_06 | Waffle cotton | قطن وافل | Deep square cells. Light and dries fast. | مربعات بارزة، خفيف ويجف بسرعة. | Cotton | قطن | .8 | 0 | .55 |
+cotton-crepe | 32_07 | Cotton crepe | كريب قطن | Thin cotton with soft crinkles. | قطن رقيق بتجعيدة ناعمة. | Cotton | قطن | .8 | 0 | 1.4 |
+cotton-gabardine | 32_08 | Cotton gabardine | جبردين قطن | Smooth, strong, with fine diagonal lines. | ناعم وقوي بخطوط مائلة دقيقة. | Cotton | قطن | .5 | 0 | 1 |
+gabardine-stretch | 32_09 | Stretch gabardine | جبردين ليكرا | Cotton gabardine that stretches a little. | جبردين قطن بمرونة خفيفة. | Cotton and elastane | قطن وليكرا | .42 | 0 | 1 |
+gabardine-blend | 35_17 | Poly-cotton gabardine | جبردين مخلوط | Strong, easy to wash, creases less. | قوي وسهل الغسيل ولا يتجعد كثيرًا. | Cotton and polyester | قطن وبوليستر | .45 | 0 | 1 |
+twill | 32_10 | Cotton twill | تويل قطن | Clear diagonal lines. For trousers and uniforms. | خطوط مائلة واضحة، للبناطيل والزي الموحد. | Cotton | قطن | .6 | 0 | 1 |
+uniform | 33_26 | Uniform twill | قماش يونيفورم | Clean, strong twill made for daily washing. | تويل قوي ونظيف يتحمل الغسيل اليومي. | Cotton and polyester | قطن وبوليستر | .5 | 0 | 1 |
+poly-cotton | 35_12 | Poly-cotton plain | قطن مخلوط سادة | Flat and clean. Easy to iron. | سادة وناعم وسهل الكي. | Cotton and polyester | قطن وبوليستر | .4 | 0 | 1 |
+denim-light | 32_11 | Light denim | جينز خفيف | Thin and soft, light washed blue. | رفيع وناعم، أزرق فاتح مغسول. | Cotton | قطن | .8 | 0 | 1.2 | #86AEC6
+denim | 32_12 | Classic denim | جينز كلاسيك | The classic blue jeans fabric. | قماش الجينز الأزرق المعروف. | Cotton | قطن | .85 | 0 | 1.2 | #2F5580
+denim-heavy | 32_13 | Vintage heavy denim | جينز ثقيل فينتدج | Thick, washed, with uneven threads. | سميك ومغسول بخيوط غير منتظمة. | Cotton | قطن | .95 | 0 | 1.5 | #5F88A5
+denim-satin | 32_14 | Satin denim | جينز ساتان | Very smooth and dark. | ناعم جدًا وغامق. | Cotton and elastane | قطن وليكرا | .5 | .18 | 1.2 | #1B2C48
+corduroy | 32_15 | Fine corduroy | قطيفة مضلعة رفيعة | Narrow, soft velvet lines. | خطوط قطيفة رفيعة وناعمة. | Cotton | قطن | .9 | .08 | 1.2 |
+duck | 32_16 | Heavy duck canvas | قماش قلع ثقيل | Thick, very strong threads. | خيوط سميكة وقوية جدًا. | Cotton | قطن | .9 | 0 | 1.5 |
+canvas | 35_18 | Cotton canvas | كانفاس قطن | Medium weight, for tote bags. | وزن متوسط، لشنط القماش. | Cotton | قطن | .85 | 0 | 1.2 |
+interlock | 32_19 | Cotton interlock | إنترلوك قطن | Thick double knit, soft on both sides. | تريكو مزدوج ناعم من الوجهين. | Cotton | قطن | .45 | 0 | 1 |
+interlock-poly | 32_20 | Smooth interlock | إنترلوك أملس | Smooth sports face with cotton inside. | وجه رياضي أملس وقطن من الداخل. | Polyester and cotton | بوليستر وقطن | .45 | .2 | 1 |
+interlock-warm | 32_21 | Brushed interlock | إنترلوك وبري | Soft raised fibres inside. Warm. | وبرة ناعمة من الداخل، دافئ. | Cotton | قطن | .5 | 0 | 1 |
+jersey | 32_17 | Single jersey | سنجل جيرسي | Everyday knit, soft and light. | تريكو يومي ناعم وخفيف. | Cotton | قطن | .55 | 0 | 1 |
+cotton-knit | 32_41 | Classic cotton knit | تريكو قطن كلاسيك | Clear small stitches, a little thicker. | غرز صغيرة واضحة، أسمك قليلًا. | Cotton | قطن | .6 | 0 | 1 |
+pique | 32_22 | Cotton pique | بيكيه قطن | Honeycomb texture, the classic polo fabric. | نسيج خلية النحل، قماش البولو المعروف. | Cotton | قطن | .85 | 0 | 1.15 |
+pique-blend | 32_23 | Poly-cotton pique | بيكيه مخلوط | Flatter pique that keeps its shape. | بيكيه أنعم يحافظ على شكله. | Cotton and polyester | قطن وبوليستر | .75 | 0 | 1 |
+rib | 32_24 | Narrow rib | ريب رفيع | Raised lines that stretch and fit close. | خطوط بارزة مرنة تلتصق بالجسم. | Cotton and elastane | قطن وليكرا | .95 | 0 | 1.2 |
+rib-wide | 32_25 | Wide rib | ريب عريض | Clear wide lines, thick and stretchy. | خطوط عريضة واضحة، سميك ومرن. | Cotton and elastane | قطن وليكرا | .95 | 0 | 1.6 |
+sweat-heavy | 32_26 | Heavy brushed fleece | ملتون ثقيل وبري | Thick and spongy inside. For winter hoodies. | سميك وإسفنجي من الداخل، لهوديز الشتاء. | Cotton | قطن | .5 | 0 | 1 | | 35_34
+fleece | 32_27 | Brushed fleece | ملتون وبري | Warm and fluffy inside. | دافئ وله وبرة ناعمة من الداخل. | Cotton and polyester | قطن وبوليستر | .55 | 0 | 1.1 | | 35_34
+sweat-light | 32_28 | Light brushed fleece | ملتون خفيف وبري | A thin warm layer inside. | طبقة دفء خفيفة من الداخل. | Cotton and polyester | قطن وبوليستر | .45 | 0 | .95 | | 35_34
+sweat-plush | 32_29 | Plush back sweatshirt | ملتون هايدي | Long soft plush inside. | وبرة طويلة وناعمة من الداخل. | Cotton and polyester | قطن وبوليستر | .5 | .06 | 1 | | 35_34
+sweat-air | 35_14 | Airy brushed fleece | ملتون وبري هوائي | Light combed fibres inside. | ألياف خفيفة ممشطة من الداخل. | Cotton and polyester | قطن وبوليستر | .42 | 0 | .9 | | 35_34
+sweat-summer | 32_30 | Summer sweatshirt cotton | ملتون صيفي | Small loops inside, not brushed. | عراوٍ صغيرة من الداخل بدون وبرة. | Cotton | قطن | .55 | 0 | 1 | | 35_34
+french-terry | 32_31 | French terry | فرنش تيري | Clear loops inside, smooth outside. | عراوٍ من الداخل وناعم من الخارج. | Cotton | قطن | .6 | 0 | 1.1 | | 35_34
+sweat-towel | 35_13 | Towel back sweatshirt | ملتون بشكير | Thick cotton loops inside, like a towel. | عراوٍ قطنية سميكة من الداخل كالمنشفة. | Cotton | قطن | .6 | 0 | 1 | | 35_34
+sweat-pique | 32_33 | Pique back sweatshirt | ملتون بيكيه | A light pique pattern inside. | نقشة بيكيه خفيفة من الداخل. | Cotton and polyester | قطن وبوليستر | .55 | 0 | 1 | | 35_34
+plush | 32_35 | Short plush | بلش وجه واحد | Short, dense and velvety. | وبرة قصيرة كثيفة كالقطيفة. | Polyester | بوليستر | .75 | .12 | 1.4 |
+plush-double | 32_34 | Double plush | بلش وجهين | Long silky pile on both sides. | وبرة طويلة حريرية من الوجهين. | Polyester | بوليستر | .85 | .16 | 1.6 | | 32_35
+polar | 32_36 | Polar fleece | بولار | Matte, warm and light. | دافئ وخفيف بدون لمعة. | Polyester | بوليستر | .85 | 0 | 1.3 |
+scuba-plush | 32_37 | Winter scuba with plush back | سكوبا شتوي مبطن | Smooth and firm outside, plush inside. | أملس ومتماسك من الخارج وبلش من الداخل. | Polyester and elastane | بوليستر وليكرا | .3 | .1 | 1 | | 33_06
+velour | 32_38 | Cotton velour | فيلور قطن | Short soft velvet knit. | تريكو بوبرة قطيفة قصيرة. | Cotton and polyester | قطن وبوليستر | .7 | .2 | 1.2 |
+sport-jacquard | 32_39 | Sports jacquard | جاكار رياضي | Stretch knit with a small raised pattern. | تريكو مرن بنقشة صغيرة بارزة. | Polyester and elastane | بوليستر وليكرا | .8 | .18 | 1.1 |
+nylon | 33_01 | Jacket nylon | نايلون جاكيت | Very thin, light and wind resistant. | رفيع وخفيف ويحمي من الهواء. | Nylon | نايلون | .5 | .5 | 1 |
+waterproof | 35_21 | Waterproof polyester | بوليستر ضد الماء | Tight weave with a fine grid. | نسيج محكم بمربعات دقيقة. | Polyester | بوليستر | .65 | .3 | 1 |
+nylon-stretch | 33_02 | Stretch nylon | نايلون ليكرا | Smooth sports knit with a soft shine. | تريكو رياضي أملس بلمعة خفيفة. | Nylon and elastane | نايلون وليكرا | .4 | .38 | 1 |
+nylon-soft | 33_03 | Soft matte nylon | نايلون ناعم مطفي | Buttery soft, for leggings. | ناعم جدًا، لليجنز. | Nylon and elastane | نايلون وليكرا | .35 | .1 | 1 |
+swim | 33_04 | Swimsuit fabric | قماش مايوه | Tight, smooth and dries fast. | محكم وأملس ويجف بسرعة. | Nylon and elastane | نايلون وليكرا | .4 | .45 | 1 |
+mesh | 33_05 | Close sports mesh | شبك رياضي ضيق | Small holes that let air in. | ثقوب صغيرة تسمح بمرور الهواء. | Polyester | بوليستر | .8 | .1 | 1 |
+mesh-open | 35_15 | Open sports mesh | شبك رياضي واسع | Larger holes, for team jerseys. | ثقوب أكبر لقمصان الفرق. | Polyester | بوليستر | .85 | .1 | 1 |
+scuba | 33_06 | Suede scuba | سكوبا سويد | Thick, smooth and firm. | سميك وأملس ومتماسك. | Polyester and elastane | بوليستر وليكرا | .3 | .05 | 1 |
+scuba-crepe | 33_07 | Scuba crepe | سكوبا كريب | Thick stretch fabric with a fine grain. | قماش مرن سميك بحبيبات دقيقة. | Polyester and elastane | بوليستر وليكرا | .6 | 0 | 1.1 |
+ponte | 33_13 | Thick legging knit | ليجنز ثقيل | Dense stretch double knit. | تريكو مزدوج كثيف ومرن. | Viscose, nylon and elastane | فسكوز ونايلون وليكرا | .5 | .05 | 1 |
+suit-melange | 33_08 | Light suiting melange | قماش بدل ميلانج خفيف | Mixed threads, light for trousers. | خيوط مخلوطة، خفيف للبناطيل. | Polyester and viscose | بوليستر وفسكوز | .85 | 0 | 1.2 | #8B8981
+suit-grain | 33_09 | Suiting with a small grain | قماش بدل محبب | Tiny raised squares. | مربعات صغيرة بارزة. | Polyester and viscose | بوليستر وفسكوز | .9 | 0 | 1.2 | #82848A
+suit-soft | 33_10 | Soft light suiting | قماش بدل خفيف ناعم | Fine, smooth and light. | دقيق وناعم وخفيف. | Polyester and viscose | بوليستر وفسكوز | .4 | .06 | 1 |
+trouser-plain | 33_11 | Plain trouser fabric | قماش بناطيل سادة | Smooth with a very fine diagonal. | أملس بخطوط مائلة دقيقة جدًا. | Polyester and viscose | بوليستر وفسكوز | .5 | .05 | 1 |
+trouser-firm | 33_12 | Firm suit fabric | قماش بدل متماسك | A little thicker, keeps its shape. | أسمك قليلًا ويحافظ على شكله. | Polyester and viscose | بوليستر وفسكوز | .6 | 0 | 1 |
+wool-winter | 33_18 | Winter wool | صوف شتوي | Thick, dense and warm. | سميك وكثيف ودافئ. | Wool blend | صوف مخلوط | .9 | 0 | 1.4 | #434343
+wool-autumn | 33_19 | Autumn wool | صوف خريفي | Medium weight with mixed grey threads. | وزن متوسط بخيوط رمادية مخلوطة. | Wool blend | صوف مخلوط | .95 | 0 | 1.4 | #85827E
+wool-summer | 33_20 | Summer wool | صوف صيفي | Thin, dry and airy. | رفيع وجاف ويسمح بمرور الهواء. | Wool blend | صوف مخلوط | .85 | 0 | 1.2 | #ABA399
+wool-fine | 33_21 | Fine luxury wool | صوف فاخر دقيق | Extremely thin and smooth. | رفيع جدًا وأملس. | Wool | صوف | .4 | .15 | 1 | #1C2440
+suiting-winter | 33_22 | Winter suiting | قماش بدل شتوي | Dense, soft and lightly brushed. | كثيف وناعم بوبرة خفيفة. | Polyester, viscose and wool | بوليستر وفسكوز وصوف | .7 | 0 | 1.2 | #3B4552
+suiting-classic | 33_23 | Classic herringbone suiting | قماش بدل كلاسيك | Fine zigzag weave, two close tones. | نسيج زجزاج دقيق بدرجتين متقاربتين. | Polyester and viscose | بوليستر وفسكوز | .75 | .05 | 1.2 | #1A2236
+abaya-wool | 33_24 | Winter abaya wool | صوف عبايات شتوي | Soft and warm, falls well. | ناعم ودافئ وينسدل جيدًا. | Wool blend | صوف مخلوط | .5 | 0 | 1.1 |
+kaftan | 33_25 | Fine thobe fabric | قماش ثياب فاخر | Smooth and dense with thin vertical lines. | أملس وكثيف بخطوط طولية رفيعة. | Polyester and viscose | بوليستر وفسكوز | .55 | .12 | 1.2 |
+broadcloth | 33_27 | Wool broadcloth | جوخ | Felted coat wool with no visible weave. | صوف معاطف مضغوط بدون نسيج ظاهر. | Wool blend | صوف مخلوط | .75 | 0 | 1.6 | #B07C4B
+broadcloth-loop | 33_28 | Textured coat wool | جوخ بارز | Thick wool with small raised loops. | صوف سميك بعراوٍ صغيرة بارزة. | Wool blend | صوف مخلوط | .95 | 0 | 1.6 | #DCCDB2
+cashmere | 33_29 | Cashmere blend | كشمير مخلوط | Very soft, with fine hairs. | ناعم جدًا بشعيرات دقيقة. | Wool and cashmere | صوف وكشمير | .85 | .12 | 1.7 | #ABA9A6
+tweed-soft | 33_30 | Hairy tweed | تويد وبري | Loose, thick weave in mixed greens. | نسيج سميك مفتوح بدرجات أخضر مخلوطة. | Wool blend | صوف مخلوط | 1 | 0 | 1.9 | #8E9268
+tweed | 33_31 | Classic tweed | تويد كلاسيك | Herringbone in grey and cream. | زجزاج رمادي وكريمي. | Wool blend | صوف مخلوط | 1 | 0 | 1.9 | #998C80
+wool-rib | 33_32 | Stretch wool rib | ريب صوف مرن | Raised stripes, stretchy and warm. | خطوط بارزة، مرن ودافئ. | Wool blend | صوف مخلوط | 1 | 0 | 1.4 | #6D6F72
+faux-leather | 33_15 | Soft faux leather | جلد صناعي ناعم | Fine leather grain with a low shine. | حبيبات جلد دقيقة بلمعة خفيفة. | Polyurethane on polyester | بولي يوريثان على بوليستر | .7 | .55 | 1.3 |
+crepe-royal | 33_33 | Royal crepe | كريب رويال | Slightly heavy, very even grain. | ثقيل قليلًا بحبيبات متساوية. | Polyester | بوليستر | .45 | .06 | 1 |
+crepe | 35_19 | Classic crepe | كريب كلاسيك | Flowing, does not crease easily. | منسدل ولا يتجعد بسهولة. | Polyester | بوليستر | .6 | 0 | 1.1 |
+crepe-pebble | 34_12 | Pebble crepe | كريب حبيبات | A stronger grain you can feel. | حبيبات أوضح يمكن الإحساس بها. | Polyester | بوليستر | .8 | 0 | 1.2 |
+satin-crepe | 33_16 | Satin back crepe | كريب ساتان | Smooth crepe with a soft pearl shine. | كريب أملس بلمعة لؤلؤية ناعمة. | Polyester | بوليستر | .3 | .7 | 1 |
+ity | 33_17 | Stretch dress jersey | جيرسي فساتين مرن | Cool, smooth and flowing. | بارد وأملس ومنسدل. | Polyester and elastane | بوليستر وليكرا | .4 | .4 | 1 |
+nida | 35_27 | Nida | ندى | The classic abaya fabric: matte, soft and light. | قماش العبايات المعروف: مطفي وناعم وخفيف. | Polyester | بوليستر | .35 | 0 | 1 |
+chiffon | 34_02 | Chiffon | شيفون | Sheer and airy, for layers. | شفاف وخفيف، للطبقات. | Polyester | بوليستر | .7 | .12 | 1.2 |
+satin | 34_03 | Bridal satin | ساتان زفاف | Heavy and smooth with a rich shine. | ثقيل وأملس بلمعة غنية. | Polyester | بوليستر | .2 | 1 | 1 |
+satin-stretch | 34_04 | Stretch satin | ساتان ليكرا | Thin and liquid smooth, bright shine. | رفيع وأملس جدًا بلمعة قوية. | Polyester and elastane | بوليستر وليكرا | .2 | .85 | 1 |
+satin-plisse | 34_13 | Pleated satin | ساتان بليسيه | Sharp narrow pleats with a shine. | كسرات ضيقة حادة بلمعة. | Polyester | بوليستر | .95 | .5 | 1.4 |
+plisse | 34_16 | Stretch plisse | بليسيه مرن | Very fine soft pleats. | كسرات دقيقة ناعمة. | Polyester | بوليستر | .9 | .1 | 1.3 |
+taffeta | 34_01 | Taffeta | تفتاه | Thin and crisp with a light shine. | رفيع ومتماسك بلمعة خفيفة. | Polyester | بوليستر | .4 | .5 | 1 |
+lace-floral | 34_05 | Floral lace | دانتيل ورد | Flowers and leaves over a lining. | ورود وأوراق فوق بطانة. | Polyester and nylon | بوليستر ونايلون | 1 | .05 | 2 |
+lace-eyelash | 34_06 | French lace | دانتيل فرنسي | Delicate flowers with an eyelash edge, over a lining. | ورود رقيقة بحافة رموش فوق بطانة. | Nylon and cotton | نايلون وقطن | 1 | .05 | 2.2 |
+lace-corded | 34_07 | Corded lace | دانتيل محدد بخيط | Flowers outlined with a raised cord, over a lining. | ورود محددة بخيط بارز فوق بطانة. | Nylon and cotton | نايلون وقطن | 1 | .08 | 2.2 |
+guipure | 34_11 | Guipure lace | جيبير | Heavy flowers joined together, over a lining. | ورود ثقيلة متصلة فوق بطانة. | Polyester | بوليستر | 1 | .06 | 2 |
+tulle | 34_10 | Tulle | تل | Soft light net over a lining. | شبك ناعم وخفيف فوق بطانة. | Nylon | نايلون | .8 | .1 | 1 |
+organza | 35_20 | Organza | أورجانزا | Stiff, crisp and airy. | متماسك وخفيف وشفاف. | Polyester | بوليستر | .65 | .5 | 1 |
+sequin | 34_14 | Sequins | ترتر | Round overlapping sequins. | ترتر دائري متراكب. | Polyester | بوليستر | 1 | .5 | 1.7 | #C3CBD2
+embroidered | 34_15 | Dense evening embroidery | تطريز سواريه كثيف | Thread flowers with small beads. | ورود مطرزة بخرز صغير. | Polyester | بوليستر | 1 | .2 | 1.9 | #C3A077
+silk | 35_09 | Natural silk | حرير طبيعي | Very fine with a gentle shine. | دقيق جدًا بلمعة هادئة. | Silk | حرير | .4 | .5 | 1 |
+silk-art | 35_10 | Artificial silk | حرير صناعي | Smooth with a brighter shine. | أملس بلمعة أقوى. | Viscose | فسكوز | .3 | .75 | 1 |
+viscose | 34_29 | Viscose | فسكوز | Soft, thin and flowing. | ناعم ورقيق ومنسدل. | Viscose | فسكوز | .4 | .12 | 1 |
+rayon | 35_16 | Rayon | رايون | Light with small natural creases. | خفيف بتجعيدات طبيعية بسيطة. | Viscose | فسكوز | .6 | .08 | 1.4 |
+linen | 35_23 | Classic linen | كتان كلاسيك | Natural and breathable, for summer. | طبيعي ويسمح بمرور الهواء، للصيف. | Linen | كتان | .8 | 0 | 1.3 |
+linen-dry | 35_01 | Dry linen | كتان خشن | Clear natural threads. | خيوط طبيعية واضحة. | Linen | كتان | .9 | 0 | 1.3 |
+linen-fine | 35_02 | Fine linen | كتان ناعم | Thinner and more even. | أرفع وأكثر انتظامًا. | Linen | كتان | .65 | 0 | 1.1 |
+linen-washed | 35_03 | Washed linen | كتان مغسول | Soft, with a gentle crumple. | ناعم بتجعيدة خفيفة. | Linen | كتان | .85 | 0 | 1.6 |
+linen-twill | 35_04 | Linen twill | كتان تويل | Diagonal weave, heavier. | نسيج مائل وأثقل. | Linen | كتان | .9 | 0 | 1.3 |
+linen-premium | 35_05 | Premium linen | كتان فاخر | Dense and very even. | كثيف ومنتظم جدًا. | Linen | كتان | .55 | .05 | 1 |
+linen-basket | 35_06 | Basket weave linen | كتان مضفر | Threads in pairs, like a small plait. | خيوط مزدوجة كالضفيرة. | Linen | كتان | .95 | 0 | 1.4 |
+linen-shimmer | 35_07 | Linen with shimmer | كتان بلمعة | Thin sparkling threads inside. | بداخله خيوط رفيعة لامعة. | Linen and metallic thread | كتان وخيط لامع | .8 | .35 | 1.3 |
+linen-curtain | 35_08 | Curtain linen look | قماش ستائر شكل كتان | Loose, airy weave. | نسيج مفتوح وخفيف. | Polyester and linen | بوليستر وكتان | .95 | 0 | 1.8 |
+voile | 34_33 | Voile | فوال | Thin and sheer, for curtains and scarves. | رقيق وشفاف، للستائر والأوشحة. | Polyester | بوليستر | .65 | .1 | 1.1 |
+blackout | 34_30 | Blackout curtain | بلاك أوت | Thick and smooth, keeps the light out. | سميك وأملس ويمنع الضوء. | Polyester | بوليستر | .4 | 0 | 1.2 |
+blackout-velvet | 34_32 | Blackout velvet | بلاك أوت قطيفة | Thick curtain velvet. | قطيفة ستائر سميكة. | Polyester | بوليستر | .7 | .25 | 1.4 |
+velvet | 34_23 | Cotton velvet | قطيفة قطن | Deep and matte. | عميقة وبدون لمعة. | Cotton | قطن | .4 | .4 | 1.2 |
+velvet-royal | 34_24 | Royal velvet | قطيفة رويال | Rich pile with a strong soft shine. | وبرة غنية بلمعة قوية ناعمة. | Polyester | بوليستر | .34 | .9 | 1.4 | | 34_23
+velvet-crushed | 34_19 | Crushed velvet | قطيفة مكسرة | Shiny pile pressed in all directions. | وبرة لامعة مضغوطة في كل اتجاه. | Polyester | بوليستر | 1 | .5 | 2 |
+suede | 34_18 | Suede | شامواه | Soft nap with lighter and darker areas. | وبرة ناعمة بمناطق أفتح وأغمق. | Polyester | بوليستر | .5 | .05 | 1.6 | #7A4524
+chamois | 34_17 | Chamois look | شكل الشامواه الخفيف | Smooth, with an extremely short nap. | أملس بوبرة قصيرة جدًا. | Polyester | بوليستر | .6 | .05 | 1.5 | #C59A63
+faux-suede | 34_28 | Reversed faux leather | جلد مقلوب صناعي | Soft matte face like suede. | وجه ناعم مطفي كالشامواه. | Polyester | بوليستر | .7 | 0 | 1.6 | #8B5026
+upholstery | 34_26 | Plain upholstery | قماش تنجيد سادة | Strong, chunky weave. | نسيج قوي وسميك. | Polyester | بوليستر | .95 | 0 | 1.6 |
+jacquard | 34_20 | Upholstery jacquard | جاكار تنجيد | Woven leaf pattern, matte and shiny. | نقشة أوراق منسوجة، مطفية ولامعة. | Polyester and cotton | بوليستر وقطن | 1 | .1 | 2.4 | #B9C2A6
+chenille | 34_21 | Chenille | شانيل | Thick, soft, fuzzy yarns. | خيوط سميكة ناعمة وبرية. | Polyester | بوليستر | 1 | .1 | 1.7 |
+sateen | 35_11 | Cotton sateen | قطن ساتان | Very smooth with a soft shine. | أملس جدًا بلمعة ناعمة. | Cotton | قطن | .3 | .6 | 1 |
+percale | 35_31 | Cotton percale | بيركال قطن | Crisp and cool, hotel style. | متماسك وبارد بأسلوب الفنادق. | Cotton | قطن | .35 | 0 | 1 |
+microfibre | 35_32 | Microfibre | مايكروفايبر | Thin, smooth and lightly brushed. | رفيع وأملس بوبرة خفيفة. | Polyester | بوليستر | .3 | .1 | 1 |
+terry | 35_22 | Cotton terry | بشكير قطن | Thick soft loops that take up water. | عراوٍ سميكة ناعمة تمتص الماء. | Cotton | قطن | 1 | 0 | 1.4 |
+jute | 35_30 | Jute | خيش | Rough natural weave. | نسيج طبيعي خشن. | Jute | جوت | 1 | 0 | 1.5 | #C08B45
+nonwoven | 34_34 | Non-woven | نن ووفن | Light and low cost, with pressed dots. | خفيف واقتصادي بنقاط مضغوطة. | Polypropylene | بولي بروبيلين | .8 | .05 | 1 |
+medical | 34_36 | Medical non-woven | نن ووفن طبي | Smooth layers for single use. | طبقات ملساء للاستخدام مرة واحدة. | Polypropylene | بولي بروبيلين | .7 | .05 | 1 | #A5D3E4
+cap-mesh | 35_33 | Cap mesh | شبك كابات | Firm net with six-sided holes. | شبك متماسك بثقوب سداسية. | Polyester | بوليستر | .95 | .1 | 1.2 |
+polyester-plain | 33_14 | Plain polyester | بوليستر سادة | Smooth, light and easy to print. | أملس وخفيف وسهل الطباعة. | Polyester | بوليستر | .35 | .3 | 1 |

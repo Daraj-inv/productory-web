@@ -67,8 +67,13 @@ html = f'''<!doctype html>
 '''
 open(R + 'studio.html', 'w', encoding='utf8').write(html)
 js = '\n'.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() for f in ('sv2-config.js', 'print-parts.js', 'finished.js', 'mock.js', 'box.js', 'stitch.js', 'motifs.js', 'acc.js', 'up.js', 'sv2.js'))
+rows = [[c.strip() for c in l.rstrip('\n').split('|')] for l in open(R + 'tools/studio2/fabrics.txt', encoding='utf8') if l.strip() and l[0] != '#']
+import json
+FAT = json.load(open(R + 'tools/studio2/fabrics-at.json'))
+FB = {r[0]: {k: v for k, v in dict(n=r[2], d=r[4], c=r[6], a=float(r[8]), s=float(r[9]), w=float(r[10]), o=r[11] if len(r) > 11 else '', p=r[1], u=r[12] if len(r) > 12 else '', k=FAT[(r[12] if len(r) > 12 else '') or r[1]]).items() if v not in ('', None)} for r in rows}
 js = js.replace('/*BAGS2*/', open(R + 'tools/studio2/bags2.json').read())
-js = js.replace('/*TEE*/\n', ''.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() + '\n' for f in ('tee-first.js', 'tee.js', 'teetext.js', 'teeshelf.js', 'tee-packs.js', 'teebox.js', 'examples-pk.js', 'examples.js')))
+js = js.replace('/*TEE*/\n', ''.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() + '\n' for f in ('tee-first.js', 'tee.js', 'fabrics.js', 'teetext.js', 'teeshelf.js', 'tee-packs.js', 'teebox.js', 'examples-pk.js', 'examples.js')))
+js = js.replace('/*FABRICS*/{}', json.dumps(FB, ensure_ascii=False, separators=(',', ':')))
 open(R + 'sv2.js', 'w', encoding='utf8').write(js)
 print('ok', len(html), len(js))
 
