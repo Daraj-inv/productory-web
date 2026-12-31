@@ -8,6 +8,9 @@ from PIL import Image
 sys.path.insert(0,'tools/dyo')
 # cover of a category = one of its cards: Category=Studio id. Without a line: its first finished photo.
 COVERS='''
+Corporate gifts=productory-blan-26
+Food & drinks=packaging-mocku-fb-16
+Perfume & oud=productory-pack-beauty-42
 Shirts=e-commerce-appa-shirts-m16
 Dresses=blank-dress-pro-dr-28
 Abayas=abaya-product-c-ab-06
@@ -16,9 +19,7 @@ Fitness accessories=fitness-accesso-fa-05
 Corporate wear=uniform-catalog-wt2
 Bedding=bedding-product-08
 Skincare, haircare & grooming=productory-pack-beauty-48
-Food & drinks=packaging-mocku-fb-21
 Hotel supplies=hotel-amenities-20
-Corporate gifts=productory-blan-39
 Boxes=blank-packaging-pk-02
 Luxury boxes=luxury-packagin-pl-35
 T-shirts=tee-u2
