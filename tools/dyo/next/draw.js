@@ -1,7 +1,7 @@
 const fs=require("fs"),{chromium}=require("playwright");
 const jobs=require(process.argv[2]),only=(process.argv[3]||"").split(",").filter(Boolean);
 (async()=>{const b=await chromium.launch({args:["--use-gl=swiftshader","--enable-webgl","--ignore-gpu-blocklist"]}),p=await b.newPage({viewport:{width:1300,height:860}});
-await p.route(/sv-blobs.js|er-api/,r=>r.abort());
+await p.route(/sv-(blobs|packs).js|er-api/,r=>r.abort());
  const open=async()=>{await p.goto("http://localhost:8124/studio.html?p=tee-m1");await p.waitForFunction(()=>window.SV2_TEST&&SV2_TEST.spec(),0,{timeout:60000})};await open();
  for(const j of jobs){if(only.length&&!only.includes(j.o))continue;let r;
   const T64=n=>"data:image/svg+xml;base64,"+Buffer.from(fs.readFileSync("/tmp/w/tiles/"+n+".svg")).toString("base64");if(j.map)j.tiles=Object.fromEntries([...new Set(Object.values(j.map))].filter(n=>fs.existsSync("/tmp/w/tiles/"+n+".svg")).map(n=>[n,T64(n)]));if(j.svg)j.tile="data:image/svg+xml;base64,"+Buffer.from(fs.readFileSync("/tmp/w/tiles/"+j.svg+".svg")).toString("base64");
