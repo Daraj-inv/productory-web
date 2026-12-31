@@ -573,7 +573,7 @@ function textCol(o,c){o.au=0;if(letOn>=0)letCol(o,letOn,c);else{o.set("fill",c);
 const letFill=(o,p)=>{const q=(o.getSelectionStyles(p[0],p[0]+1)||[])[0];return q&&q.fill||o.fill};
 function threads(attr,cur,none){return `<div class="sv-sw thr">${none?`<button type="button" data-${attr}="" class="org${cur?"":" on"}" aria-label="${esc(T("Original colours"))}" title="${esc(T("Original colours"))}"></button>`:""}${THREAD.map(([c,n],i)=>`<button type="button" data-${attr}="${c}" style="--c:${c}" class="${i<3?"mt":""}${String(cur).toUpperCase()===c?" on":""}" aria-label="${esc(T(n))}" title="${esc(T(n))}"></button>`).join("")}</div>`}
 function textColours(o,emb){const P_=partsIn(o.text),ar=/[\u0600-\u06FF]/.test(o.text);if(letOn>=P_.length)letOn=-1;const cur=letOn<0?o.fill:letFill(o,P_[letOn]);
-  return `<h3>${esc(T(emb?"Thread colour":"Text colour"))}</h3>${P_.length>1?`<div class="let"><button type="button" data-let="-1" class="${letOn<0?"on":""}">${esc(T(ar?"All words":"All letters"))}</button>${P_.slice(0,40).map((p,i)=>`<button type="button" data-let="${i}" class="${letOn===i?"on":""}" data-noi18n><b style="--c:${letFill(o,p)}">${esc(p[2])}</b></button>`).join("")}</div>`:""}${emb?threads("ocol",cur):swatches("ocol",cur)}${P_.length>1?`<button type="button" class="sv-link" data-mix="1">${esc(T(ar?"A different colour for each word":"A different colour for each letter"))}</button>`:""}`}
+  return `<h3>${esc(T(emb?"Thread colour":"Text colour"))}</h3>${P_.length>1?`<div class="let" dir="${ar?"rtl":"ltr"}"><button type="button" data-let="-1" class="${letOn<0?"on":""}">${esc(T(ar?"All words":"All letters"))}</button>${P_.slice(0,40).map((p,i)=>`<button type="button" data-let="${i}" class="${letOn===i?"on":""}" data-noi18n><b style="--c:${letFill(o,p)}">${esc(p[2])}</b></button>`).join("")}</div>`:""}${emb?threads("ocol",cur):swatches("ocol",cur)}${P_.length>1?`<button type="button" class="sv-link" data-mix="1">${esc(T(ar?"A different colour for each word":"A different colour for each letter"))}</button>`:""}`}
 function mixLetters(o,emb){o.au=0;const base=(emb?["#C92A0F","#F2C230","#2F57B8","#4E9A51","#F07F3C","#E0457B","#1E8C8C"]:["#C92A0F","#D7A532","#2F57B8","#2F5240","#FF4D2E","#7A2433"]);partsIn(o.text).forEach((p,i)=>letCol(o,i,base[i%base.length]));letOn=-1;o.dirty=true;commit();side();redraw()}
 let thOn="";
 function embBox(aid){const m=S.meth[aid]||defMeth(aid),x=it();if(!rules(x).meth.includes("embroidery"))return "";if(!isEmb(m))return `<div class="emb0"><button type="button" class="sv-btn ghost wide" data-emb-on="${aid}">${esc(T("Turn it into embroidery"))}</button></div>`;
@@ -715,9 +715,10 @@ async function rebuild(design){for(const k of Object.keys(design||{})){const arr
 async function revive(j){j=JSON.parse(JSON.stringify(j));const src=async()=>j.acc?accPic(j.acc):j.mk?MOT.svg(j.mk):j.dk?DES.full(j.dk).catch(()=>DES.thumb(j.dk)):j.up?UP.get(j.up):j.src||"";
   if(j.kind==="patch"){const im=await img(await src().catch(()=>""));if(!im)return null;const o=patchObj(im,j.width,j.height,j.pcm);o.set({left:j.left,top:j.top,scaleX:j.scaleX,scaleY:j.scaleY,angle:j.angle,originX:"center",originY:"center"});return tag(o,j)}
   if(j.type==="image"){j.src=await src().catch(()=>"");if(!j.src)return null}
+  if(j.fontFamily)await fontReady(j.fontFamily).catch(()=>{});
   return new Promise(r=>fabric.util.enlivenObjects([j],a=>r(a[0]?tag(a[0],j):null)))}
-function tag(o,j){["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv","nm"].forEach(k=>{if(j[k]!=null)o[k]=j[k]});o.objectCaching=false;o.setCoords();return o}
-const pack=o=>{const j=o.toObject(["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv","nm"]);delete j.clipPath;if(j.dk||j.up||j.acc||j.mk){j.src="";if(o.kind==="patch"){j.fill="";j.type="patch"}}return j};
+function tag(o,j){["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv","nm","fx"].forEach(k=>{if(j[k]!=null)o[k]=j[k]});o.objectCaching=false;o.setCoords();return o}
+const pack=o=>{const j=o.toObject(["area","kind","dk","up","srcW","pcm","sty","emb","acc","mk","au","pv","nm","fx"]);delete j.clipPath;if(j.dk||j.up||j.acc||j.mk){j.src="";if(o.kind==="patch"){j.fill="";j.type="patch"}}return j};
 function keepView(){Object.keys(live).forEach(k=>{if(Array.isArray(live[k]))S.design[k]=live[k].map(pack)});save()}
 const allObjs=()=>Object.keys(live).filter(k=>Array.isArray(live[k])).reduce((a,k)=>a.concat(live[k]),[]);
 function usedAreas(all){const out=new Set();Object.values(S.design).forEach(a=>(a||[]).forEach(o=>{if(all||!o.acc)out.add(o.area)}));return [...out]}
@@ -909,7 +910,7 @@ const catsOf=l=>{const n={};l.forEach(d=>d.cats.forEach(c=>{if((c[0]==="@")===(S
 const fold=s=>String(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 let query="";
 /* design names are English; in Arabic they read as "Animals, design 12", and common Arabic words find the English names */
-const nameOf=d=>!ar()?d.n:T(d.cats[0]?DES.cats[d.cats[0]]:"Designs")+"، "+T("Design")+" "+(DES.list.indexOf(d)+1);
+let nameOf=d=>!ar()?d.n:T(d.cats[0]?DES.cats[d.cats[0]]:"Designs")+"، "+T("Design")+" "+(DES.list.indexOf(d)+1);
 const words=w=>{const q=window.PT_ARQ||{},k=Object.keys(q).filter(x=>{const f=fold(x);return f===w||"ال"+f===w||(w.length>2&&f.startsWith(w))});return [w,...k.map(x=>q[x])]};
 function found(){const l=pool(),q=fold(query.trim()),qs=q.split(/\s+/).map(words);return l.filter(d=>(!S.cat||d.cats.includes(S.cat))&&(!q||qs.every(ws=>{const h=fold(d.n+" "+d.cats.map(c=>DES.cats[c]+" "+T(DES.cats[c])).join(" "));return ws.some((w,i)=>i?(" "+h).includes(" "+w):h.includes(w))})))}
 function gridHtml(){const l=found();return l.length?`<div class="ds-g">${l.slice(0,shown).map(d=>`<button type="button" data-des="${d.key}" class="${d.kind}${(beltPick&&beltOn()?S.belt.key:S.aop&&(cutsOn()?cutKey(cutOn):S.aop.key))===d.key?" on":""}" aria-label="${esc(nameOf(d))}" title="${esc(nameOf(d))}"><img alt="" data-dt="${d.key}" width="100" height="100"></button>`).join("")}</div>${l.length>shown?`<div id="sv-more" class="ds-more"></div>`:""}`:`<p class="sv-note">${esc(T("Nothing found. Try another word, or press All."))}</p>`}
@@ -991,9 +992,9 @@ function accPanel(p,x){p.innerHTML=`<h2>${esc(T("Accessories"))}</h2><p class="s
 const accOf=()=>allObjs().filter(o=>o.acc),accNames=()=>{const n={};accOf().forEach(o=>{n[o.acc[0]]=(n[o.acc[0]]||0)+1});return Object.entries(n).map(([k,c])=>esc(T(ACC.by[k][1]))+(c>1?` <span data-noi18n>× ${c}</span>`:"")).join(document.documentElement.dir==="rtl"?"، ":", ")};
 
 /* ---------- adding things ---------- */
-const fontReady=f=>document.fonts&&document.fonts.load?document.fonts.load("40px '"+f+"'").catch(()=>{}):Promise.resolve();
+let fontReady=f=>document.fonts&&document.fonts.load?document.fonts.load("40px '"+f+"'").catch(()=>{}):Promise.resolve();
 async function pick(key){const d=DES.by[key];if(!d)return;if(beltPick&&d.kind==="p"&&beltOn()){busy(key,true);await beltSet({mode:"pat",key});busy(key,false);$$(".ds-g button[data-des]").forEach(b=>b.classList.toggle("on",b.dataset.des===key));return}if(d.kind==="p"){if(canAop(it()))return setAop(key);return patch(key)}
-  busy(key,true);const un=TEE()?await ghost(DES.thumb(key),d.ar,/ff|bf/.test(S.area)?.92:.95):0;let s="";try{s=await DES.full(key)}catch(e){}if(un)setTimeout(un,60);busy(key,false);if(!s){toast(T("This design did not load. Please try again."));return}
+  busy(key,true);let s="";try{s=await DES.full(key)}catch(e){}busy(key,false);if(!s){toast(T("This design did not load. Please try again."));return}
   fabric.Image.fromURL(s,o=>{if(o&&o.width)place(o,"gfx",/ff|bf/.test(S.area)?.92:.95,{dk:key,srcW:4096})})}
 function busy(k,on){const b=$(`[data-des="${k}"],[data-frame="${k}"]`);if(b)b.classList.toggle("wait",on)}
 let aopWhere="all",cutOn="fl"; /* where the next pattern goes: all, body, sleeves, or cuts (one cut at a time) */
@@ -1019,7 +1020,7 @@ function addText(txt,opt){const o=new fabric.IText(txt,Object.assign({fontFamily
 /* the words appear on the product while the person types. txNow = the text that the box is writing */
 let txNow=null,typing=false,txWait=null;
 const txLive=()=>txNow&&Object.values(live).some(l=>Array.isArray(l)&&l.includes(txNow))?txNow:txNow=null;
-const txBtn=()=>{const b=$('[data-act="addtext"]');if(b)b.textContent=T(txLive()?"Add another text":"Add text")};
+let txBtn=()=>{const b=$('[data-act="addtext"]');if(b)b.textContent=T(txLive()?"Add another text":"Add text")};
 async function typeText(){const e=$("#sv-tx");if(!e||S.step!==1)return;if(typing){txWait=1;return}typing=true;
   try{do{txWait=null;const v=e.value.trimEnd(),o=txLive();
     if(!v){if(o){txNow=null;drop(o)}}

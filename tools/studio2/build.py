@@ -67,7 +67,7 @@ html = f'''<!doctype html>
 '''
 open(R + 'studio.html', 'w', encoding='utf8').write(html)
 js = '\n'.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() for f in ('sv2-config.js', 'mock.js', 'box.js', 'stitch.js', 'motifs.js', 'acc.js', 'up.js', 'sv2.js'))
-js = js.replace('/*TEE*/\n', ''.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() + '\n' for f in ('tee-first.js', 'tee.js', 'tee-packs.js', 'teebox.js')))
+js = js.replace('/*TEE*/\n', ''.join(open(R + 'tools/studio2/' + f, encoding='utf8').read() + '\n' for f in ('tee-first.js', 'tee.js', 'teetext.js', 'teeshelf.js', 'tee-packs.js', 'teebox.js')))
 open(R + 'sv2.js', 'w', encoding='utf8').write(js)
 print('ok', len(html), len(js))
 
