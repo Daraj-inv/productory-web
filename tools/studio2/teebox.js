@@ -17,7 +17,7 @@ let tShut=false,tGrp="",tEx=false;const tLast={};
 const exImg=(k,n,c)=>`<figure${c?` class="${c}"`:""}><img alt="${esc(T(n))}" ${TPA[k]?`data-tp="${k}"`:`loading="lazy" src="img/studio/${k}.webp"`} width="640" height="640"><figcaption>${esc(T(n))}</figcaption></figure>`;
 const exLoad=e=>$$("img[data-tp]",e).forEach(i=>{const k=i.dataset.tp;i.removeAttribute("data-tp");tpImg(k).then(m=>{if(m)i.src=m.src})});
 const grpOf=k=>(TPG.find(g=>g[2].includes(k))||TPG[0])[0];
-rPack=function(){const h0=$("#or-b"),y0=scrollY;if(h0){h0.style.minHeight=h0.offsetHeight+"px";setTimeout(()=>{h0.style.minHeight=""},400)}O_.rPack();if(!TSH()||$("#t-x2"))return;const g=tGrp||grpOf(S.pack),L=$(".bx-l"),P_=$(".bx-p"),ids=TPG.find(q=>q[0]===g)[2],me=TEXK[S.pack]||"ex-"+S.pack;
+rPack=function(){const h0=$("#or-b"),y0=scrollY;if(h0){h0.style.minHeight=h0.offsetHeight+"px";setTimeout(()=>{h0.style.minHeight=""},400)}O_.rPack();if(!TSH()){xsStage();return}if($("#t-x2"))return;const g=tGrp||grpOf(S.pack),L=$(".bx-l"),P_=$(".bx-p"),ids=TPG.find(q=>q[0]===g)[2],me=TEXK[S.pack]||"ex-"+S.pack;
   $$(".sv-pack",L).forEach(b=>{if(!ids.includes(b.dataset.pack))b.remove()});
   $("h2",L).textContent=T(TPG.find(q=>q[0]===g)[1]);$(".sv-note",L).remove();
   $(".bx").insertAdjacentHTML("beforebegin",`<h2 class="t-h2">${esc(T("Choose the packaging"))}</h2><div class="t-pg" role="tablist">${TPG.map(q=>`<button type="button" role="tab" data-tpg="${q[0]}" aria-selected="${q[0]===g}" class="${q[0]===g?"on":""}">${teeIcon(TPIC[q[0]],34)}<span><b>${esc(T(q[1]))}</b><small>${esc(T(TPA_[q[0]]))}</small></span></button>`).join("")}</div>`);
