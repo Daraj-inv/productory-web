@@ -820,7 +820,7 @@ const UPL=(function(){
    in sv2-geo.js and the client's design, so the same print in the same cm shows on every photo. */
 (function(){
 "use strict";
-const T=s=>window.PT?PT(s):s;
+const T=s=>{s=(window.PT_AS||{})[s]||s;return window.PT?PT(s):s};
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const C=window.SVC, D=window.SV2, PR=window.PT_PRICES||{}, G=window.SVG2||{}, WORN=window.SVW||[];

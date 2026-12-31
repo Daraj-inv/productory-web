@@ -22,8 +22,8 @@ Corporate gifts=productory-blan-39
 Boxes=blank-packaging-pk-02
 Luxury boxes=luxury-packagin-pl-35
 T-shirts=tee-u2
+Shorts=pan-linen-shorts
 Hoodies=apparel-photogr-w3
-Burkinis=sportswear-prod-b17
 Bottles, jars & tubes=productory-pack-beauty-07
 '''
 TREE=open('tools/dyo/tree.js',encoding='utf-8').read()

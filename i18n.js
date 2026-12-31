@@ -9,6 +9,8 @@
    Page words win over shared words, whichever arrives first. */
 (function(){
 if(window.PT_set)return;
+/* names shown in Design Your Own and the Studio in place of the ones in sv2-data.js (the Studio still picks print areas and packs by the old name) */
+window.PT_AS={"T-shirt dress":"Long T-shirt","Oversized T-shirt dress":"Oversized long T-shirt","Long sleeve T-shirt dress":"Long T-shirt with long sleeves","Maxi T-shirt dress":"Ankle length T-shirt","Skater T-shirt dress":"Skater dress","Hoodie dress":"Long hoodie","Sweatshirt dress":"Long sweatshirt","Polo dress":"Fitted long polo","Polo T-shirt dress":"Long polo","Pleated tennis dress":"Pleated tennis outfit","Sporty tennis dress":"Sleeveless tennis outfit","Women's tennis dress":"Women's tennis outfit"};
 var me=document.currentScript,root=document.documentElement;
 /* on the launched site each language has its own address (tools/seo/build.py): data-other is this page in
    the other language. Without it, as in the preview, one page holds both and the button switches in place */
